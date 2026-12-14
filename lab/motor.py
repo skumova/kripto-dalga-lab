@@ -91,10 +91,10 @@ def islem(o, h, l, c, j0, stop_atr, atr_d, X):
     if son_j - j0 + 1 < X["max_gun"]: return None                      # dönem sonu: tamamlanmadı
     pnl += cik(c[son_j], kal); return pnl / risk, ("süre+tp1" if al1 else "süre"), son_j
 
-def islemler(ad, G, F, S, bas, bit, kiyas=True):
+def islemler(ad, G, F, S, bas, bit, kiyas=True, X=None):
     """Kıyas (excess): AYNI GÜN evrendeki rastgele başka coinler, aynı çıkış kuralı (kendi ATR%'leriyle).
        Zaman-merkezli pencere KULLANILMAZ: sinyal öncesi günler sinyali doğuran hareketi içerdiği için yanlılık yaratır."""
-    H = SPEC["hipotezler"][ad]; X = H["cikis"]; K = SPEC["kiyas"]; idx = G["c"].index; kol = list(G["c"].columns)
+    X = X or SPEC["hipotezler"][ad]["cikis"]; K = SPEC["kiyas"]; idx = G["c"].index; kol = list(G["c"].columns)
     O, Hh, L, C = (G[k].values for k in ("o", "h", "l", "c")); A = F["atr"].values; EV = F["evren"].values; SG = S[ad].values
     bas_i = idx.searchsorted(pd.Timestamp(bas)); bit_i = idx.searchsorted(pd.Timestamp(bit), side="right") - 1
     out = []
@@ -150,6 +150,8 @@ def portfoy(T, P):
     return dict(son=float(s.iloc[-1]), cagr=cagr, dd=dd, alinan=alinan, yillik={str(k.year): float(v) for k, v in yillik.items()})
 
 def degerlendir(T, kapi):
+    if T is None or len(T) == 0:
+        b = ozet(None); return dict(ozet=b, h1=b, h2=b, R10=np.nan, portfoy=portfoy(pd.DataFrame(), {}), rejim={}, yil={})
     T = T.sort_values("t"); S = ozet(T)
     yari = T["t"].iloc[len(T) // 2] if len(T) else None
     h1 = ozet(T[T["t"] < yari]) if yari is not None else ozet(None); h2 = ozet(T[T["t"] >= yari]) if yari is not None else ozet(None)

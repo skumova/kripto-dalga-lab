@@ -4,11 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       faz:
-        description: "gelistirme | sakli_sinav (saklı sınav TEK SEFER açılır)"
+        description: "gelistirme | sakli_sinav | gelistirme_v2 | sakli_sinav_v2 (saklı sınav TEK SEFER açılır)"
         required: true
         default: gelistirme
   push:
-    paths: ["tetik/gelistirme.txt", "tetik/sakli_sinav.txt"]
+    paths: ["tetik/gelistirme.txt", "tetik/sakli_sinav.txt", "tetik/gelistirme_v2.txt", "tetik/sakli_sinav_v2.txt"]
 
 permissions:
   contents: write
@@ -30,6 +30,8 @@ jobs:
         id: faz
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then F="${{ inputs.faz }}";
+          elif git diff --name-only HEAD~1 HEAD | grep -q "tetik/sakli_sinav_v2.txt"; then F=sakli_sinav_v2;
+          elif git diff --name-only HEAD~1 HEAD | grep -q "tetik/gelistirme_v2.txt"; then F=gelistirme_v2;
           elif git diff --name-only HEAD~1 HEAD | grep -q "tetik/sakli_sinav.txt"; then F=sakli_sinav;
           else F=gelistirme; fi
           echo "faz=$F" >> "$GITHUB_OUTPUT"; echo "::notice::faz = $F"
@@ -41,7 +43,9 @@ jobs:
       - name: Arşiv önbelleği
         uses: actions/cache/restore@v4
         with:
-          path: veri/ham
+          path: |
+            veri/ham
+            veri/fonlama
           key: kdl-veri-${{ github.run_id }}
           restore-keys: kdl-veri-
       - name: Koş
@@ -49,12 +53,15 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: |
           set -o pipefail
-          python calistir.py ${{ steps.faz.outputs.faz }} 2>&1 | tee calisma.log
+          F=${{ steps.faz.outputs.faz }}
+          case "$F" in *_v2) python calistir_v2.py "${F%_v2}" ;; *) python calistir.py "$F" ;; esac 2>&1 | tee calisma.log
       - name: Arşiv önbelleğini kaydet
         if: always()
         uses: actions/cache/save@v4
         with:
-          path: veri/ham
+          path: |
+            veri/ham
+            veri/fonlama
           key: kdl-veri-${{ github.run_id }}
       - name: Sonuçları depoya işle
         if: always()
