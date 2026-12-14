@@ -1,21 +1,20 @@
 arşivde 3788 spot parite klasörü; 716 uygun USDT paritesi (delist dahil) indiriliyor…
-veri tamam: 711 parite, 820,332 günlük bar, 514 sn; hata 0
-evren: günde ort. 102 coin (min 37, maks 150) · toplam 333 farklı parite · 517 sn
-H1_BANKER_K: 1675 işlem · net R -0.123 · excess -0.010 · t -0.00 · 518 sn
-H2_RS_BTC: 2987 işlem · net R +0.008 · excess +0.020 · t +0.31 · 519 sn
-H3_KAPITULASYON: 280 işlem · net R -0.058 · excess -0.036 · t -1.61 · 520 sn
-# KDL geliştirme sonucu — ❌ hiçbir hipotez geçmedi
+veri tamam: 711 parite, 820,332 günlük bar, 533 sn; hata 0
+fonlama arşivi: 1025 vadeli sembol; spot evreniyle eşleşen 471
+fonlama tamam: 471 coin, 352 sn, hata 0
+H4_FUNDING_NEGATIF: 1885 işlem
+H5_SPOT_LIDERLI: 3516 işlem
+H6_PIYASA_FUNDING: 44 işlem
+# KDL-v2 (fonlama) geliştirme — ❌ hiçbir hipotez geçmedi
 
-Sürüm **KDL-v1** · spec hash `94326708a2de` · dönem 2021-01-01 → 2023-12-31 · delist dahil arşiv · giriş ertesi gün açılışı · maliyet taraf başı %0.2
-Evren: günde ort. 102 coin (30g medyan hacim ≥ 5M USDT, ilk 150), toplam 333 farklı parite
+Spec v2 hash `5728ecf146a3` · 2021-01-01 → 2023-12-31 · fonlamalı coin/gün ort. 68 · H6 sinyal günü 148 (tüm veri)
+Saklı sınav **açılmadı** (veri 2024-01-20'de kesildi).
 
-Saklı sınav (2024-01 → 2026-11) bu koşuda **açılmadı**; veri 2024-01-20'de kesildi.
-
-### H1_BANKER_K — BIST'te testi geçen #1 sinyalin (DERİN_DEĞER+BANKER) kriptoya birebir uyarlaması: dövülmüş + para girişi pozitif
-**Karar: ❌ ELENDİ** · etiket: **BOĞA-ODAKLI** · BH q = 0.7515
+### H4_FUNDING_NEGATIF — Short yığılması: 3 günlük toplam fonlama < 0 ve kesitin en düşük %10'u (fonlaması olan evren coinleri içinde)
+**Karar: ❌ ELENDİ** · etiket: **BOĞA-ODAKLI** · kümülatif BH q = 0.9459
 
 - ✅ İşlem ≥ 150
-- ❌ Excess > 0 ve BH q ≤ 0.05
+- ❌ Excess > 0 ve kümülatif BH q ≤ 0.05 (v1+v2 = 6 test)
 - ❌ Net R > 0 (maliyet sonrası)
 - ❌ İki yarıda excess > 0 ve net R > 0
 - ❌ En iyi 10 gün hariç net R > 0
@@ -23,63 +22,63 @@ Saklı sınav (2024-01 → 2026-11) bu koşuda **açılmadı**; veri 2024-01-20'
 
 | | İşlem | Net R ort. | Kazanma | Rastgele R | Excess | t |
 |---|---|---|---|---|---|---|
-| Tümü | 1675 | -0.123 | 39% | -0.113 | -0.010 | -0.00 |
-| 1. yarı | 822 | -0.201 | 35% | -0.176 | -0.025 | +0.09 |
-| 2. yarı | 853 | -0.047 | 42% | -0.052 | +0.005 | -0.08 |
-| BTC DÜŞÜŞ | 772 | -0.108 | 39% | -0.123 | +0.015 | +0.23 |
-| BTC NÖTR | 264 | -0.177 | 37% | -0.109 | -0.068 | -1.00 |
-| BTC YÜKSELİŞ | 639 | -0.118 | 39% | -0.101 | -0.016 | +0.28 |
-| 2021 | 522 | -0.157 | 37% | -0.105 | -0.052 | +0.07 |
-| 2022 | 638 | -0.144 | 38% | -0.193 | +0.048 | +0.91 |
-| 2023 | 515 | -0.061 | 41% | -0.022 | -0.039 | -0.87 |
+| Tümü | 1885 | -0.043 | 40% | -0.026 | -0.018 | -0.85 |
+| 1. yarı | 941 | -0.033 | 41% | -0.028 | -0.005 | +0.19 |
+| 2. yarı | 944 | -0.053 | 39% | -0.023 | -0.030 | -1.35 |
+| BTC DÜŞÜŞ | 859 | -0.070 | 41% | -0.066 | -0.004 | +0.19 |
+| BTC NÖTR | 350 | -0.016 | 43% | +0.004 | -0.020 | -1.31 |
+| BTC YÜKSELİŞ | 676 | -0.023 | 37% | +0.011 | -0.034 | -0.64 |
+| 2021 | 564 | +0.033 | 42% | +0.060 | -0.027 | -0.63 |
+| 2022 | 791 | -0.119 | 40% | -0.111 | -0.008 | -0.03 |
+| 2023 | 530 | -0.011 | 38% | +0.011 | -0.021 | -0.69 |
 
-En iyi 10 gün hariç net R: **-0.203** · Portföy (5 pozisyon, %1 risk): son **0.75×**, yıllık **%-9.0**, maks. düşüş **%-50.1**, alınan 620 · yıllar: 2021 %+4, 2022 %-18, 2023 %-10, 2024 %-2
+En iyi 10 gün hariç net R: **-0.070** · Portföy (5 pozisyon, %1 risk): son **0.70×**, yıllık **%-11.1**, maks. düşüş **%-54.9**, alınan 984 · yıllar: 2021 %+15, 2022 %-38, 2023 %+1, 2024 %-2
 
-### H2_RS_BTC — BTC'ye göre göreli güç: 14 günlük getirisi BTC'yi en çok aşan ilk %10, fiyat EMA20 üstünde
-**Karar: ❌ ELENDİ** · etiket: **BOĞA-ODAKLI** · BH q = 0.7515
+### H5_SPOT_LIDERLI — Kaldıraçsız yükseliş: 7 günlük getiri kesitin ilk %20'si VE 3 günlük fonlama kesit medyanının altında (yükselişi kaldıraç değil spot alım taşıyor)
+**Karar: ❌ ELENDİ** · etiket: **BOĞA-ODAKLI** · kümülatif BH q = 0.4544
 
 - ✅ İşlem ≥ 150
-- ❌ Excess > 0 ve BH q ≤ 0.05
+- ❌ Excess > 0 ve kümülatif BH q ≤ 0.05 (v1+v2 = 6 test)
+- ❌ Net R > 0 (maliyet sonrası)
+- ❌ İki yarıda excess > 0 ve net R > 0
+- ❌ En iyi 10 gün hariç net R > 0
+- ❌ Portföy son > 1 ve maks. düşüş > %-35
+
+| | İşlem | Net R ort. | Kazanma | Rastgele R | Excess | t |
+|---|---|---|---|---|---|---|
+| Tümü | 3516 | -0.007 | 43% | -0.019 | +0.012 | +1.26 |
+| 1. yarı | 1754 | +0.040 | 45% | +0.027 | +0.013 | +0.84 |
+| 2. yarı | 1762 | -0.054 | 40% | -0.065 | +0.011 | +0.95 |
+| BTC DÜŞÜŞ | 1317 | -0.074 | 42% | -0.083 | +0.009 | +0.28 |
+| BTC NÖTR | 491 | +0.048 | 48% | +0.047 | +0.000 | +0.44 |
+| BTC YÜKSELİŞ | 1708 | +0.028 | 42% | +0.010 | +0.017 | +1.22 |
+| 2021 | 1374 | +0.080 | 47% | +0.056 | +0.024 | +1.26 |
+| 2022 | 1189 | -0.130 | 39% | -0.139 | +0.009 | +0.17 |
+| 2023 | 953 | +0.018 | 42% | +0.021 | -0.002 | +0.52 |
+
+En iyi 10 gün hariç net R: **-0.031** · Portföy (5 pozisyon, %1 risk): son **0.98×**, yıllık **%-0.6**, maks. düşüş **%-52.8**, alınan 1104 · yıllar: 2021 %+36, 2022 %-33, 2023 %+7, 2024 %-0
+
+### H6_PIYASA_FUNDING — Piyasa zamanlaması: evrendeki coinlerin 3 günlük fonlama MEDYANI < 0 (piyasa geneli short yığılması) → en likit 20 coinlik eşit ağırlıklı sepet
+**Karar: ❌ ELENDİ** · etiket: **TÜM-REJİM** · kümülatif BH q = 0.4544
+
+- ❌ İşlem ≥ 150
+- ❌ Excess > 0 ve kümülatif BH q ≤ 0.05 (v1+v2 = 6 test)
 - ✅ Net R > 0 (maliyet sonrası)
 - ❌ İki yarıda excess > 0 ve net R > 0
 - ❌ En iyi 10 gün hariç net R > 0
-- ❌ Portföy son > 1 ve maks. düşüş > %-35
+- ✅ Portföy son > 1 ve maks. düşüş > %-35
 
 | | İşlem | Net R ort. | Kazanma | Rastgele R | Excess | t |
 |---|---|---|---|---|---|---|
-| Tümü | 2987 | +0.008 | 40% | -0.013 | +0.020 | +0.31 |
-| 1. yarı | 1492 | +0.062 | 42% | +0.023 | +0.039 | +0.81 |
-| 2. yarı | 1495 | -0.047 | 38% | -0.048 | +0.001 | -0.27 |
-| BTC DÜŞÜŞ | 911 | -0.080 | 37% | -0.079 | -0.001 | -0.59 |
-| BTC NÖTR | 442 | +0.002 | 40% | +0.019 | -0.017 | -1.15 |
-| BTC YÜKSELİŞ | 1634 | +0.058 | 41% | +0.016 | +0.042 | +1.38 |
-| 2021 | 1302 | +0.112 | 44% | +0.070 | +0.042 | +0.85 |
-| 2022 | 871 | -0.148 | 34% | -0.150 | +0.002 | -0.18 |
-| 2023 | 814 | +0.007 | 39% | +0.003 | +0.004 | -0.22 |
+| Tümü | 44 | +0.081 | 48% | +0.003 | +0.078 | +1.03 |
+| 1. yarı | 22 | -0.020 | 36% | -0.002 | -0.018 | -0.16 |
+| 2. yarı | 22 | +0.182 | 59% | +0.007 | +0.175 | +1.71 |
+| BTC DÜŞÜŞ | 34 | +0.081 | 50% | +0.005 | +0.076 | +0.88 |
+| BTC NÖTR | 7 | -0.012 | 43% | -0.003 | -0.009 | -0.05 |
+| BTC YÜKSELİŞ | 3 | +0.298 | 33% | -0.007 | +0.306 | +0.86 |
+| 2021 | 6 | +0.170 | 50% | -0.003 | +0.172 | +0.64 |
+| 2022 | 31 | +0.036 | 45% | +0.007 | +0.029 | +0.34 |
+| 2023 | 7 | +0.207 | 57% | -0.012 | +0.218 | +0.98 |
 
-En iyi 10 gün hariç net R: **-0.024** · Portföy (5 pozisyon, %1 risk): son **1.26×**, yıllık **%8.0**, maks. düşüş **%-36.4**, alınan 1049 · yıllar: 2021 %+38, 2022 %-29, 2023 %+29, 2024 %-1
-
-### H3_KAPITULASYON — Kapitülasyon dönüşü: 3 günde ≤ −%15 ve kesitin en kötü %10'u, günlük hacim ≥ 2× 20g medyan
-**Karar: ❌ ELENDİ** · etiket: **BOĞA-ODAKLI** · BH q = 0.9459
-
-- ✅ İşlem ≥ 150
-- ❌ Excess > 0 ve BH q ≤ 0.05
-- ❌ Net R > 0 (maliyet sonrası)
-- ❌ İki yarıda excess > 0 ve net R > 0
-- ❌ En iyi 10 gün hariç net R > 0
-- ❌ Portföy son > 1 ve maks. düşüş > %-35
-
-| | İşlem | Net R ort. | Kazanma | Rastgele R | Excess | t |
-|---|---|---|---|---|---|---|
-| Tümü | 280 | -0.058 | 42% | -0.022 | -0.036 | -1.61 |
-| 1. yarı | 140 | +0.018 | 49% | +0.042 | -0.024 | -0.51 |
-| 2. yarı | 140 | -0.134 | 35% | -0.087 | -0.047 | -1.73 |
-| BTC DÜŞÜŞ | 103 | -0.122 | 39% | -0.171 | +0.048 | +1.22 |
-| BTC NÖTR | 51 | +0.064 | 47% | +0.075 | -0.011 | -0.73 |
-| BTC YÜKSELİŞ | 126 | -0.055 | 42% | +0.060 | -0.114 | -3.64 |
-| 2021 | 136 | +0.036 | 50% | +0.054 | -0.018 | -0.35 |
-| 2022 | 94 | -0.212 | 33% | -0.220 | +0.007 | +0.22 |
-| 2023 | 50 | -0.023 | 36% | +0.140 | -0.164 | -3.47 |
-
-En iyi 10 gün hariç net R: **-0.130** · Portföy (5 pozisyon, %1 risk): son **0.86×**, yıllık **%-4.9**, maks. düşüş **%-20.6**, alınan 268 · yıllar: 2021 %+6, 2022 %-18, 2023 %-1, 2024 %-0
+En iyi 10 gün hariç net R: **-0.124** · Portföy (5 pozisyon, %1 risk): son **1.04×**, yıllık **%1.5**, maks. düşüş **%-2.4**, alınan 44 · yıllar: 2021 %+1, 2022 %+1, 2023 %+2
 
