@@ -19,3 +19,13 @@ Amaç: BTC ayıda da boğada da **yükselen / kısa dalga veren** Binance spot U
 
 ## Çalıştırma
 Actions → "KDL araştırma koşusu" → Run workflow (faz: `gelistirme` / `sakli_sinav`). Sonuçlar `sonuc/` klasörüne yazılır ve e-postayla gelir.
+
+## 🧭 Kripto Pusulası (`kripto_pusula.py`, `.github/workflows/pusula.yml`)
+Binance spot USDT için Mini-Aladdin. KTS ve KDL akışlarından bağımsızdır, onlara dokunmaz.
+1. **BlackRock'ın izi:** IBIT (Bitcoin ETF) ve ETHA (Ethereum ETF) para akışı, USDT ve BTC dominansı, altcoin sezonu oranı.
+2. **Rejim (−4…+4):** BTC trendi · IBIT akışı · USDT dominansı (stablecoin'e kaçış) · oynaklık stresi.
+3. **Model portföy:** Çekirdek BTC+ETH (RİSK-ON %50, NÖTR %70, RİSK-OFF %100) + faktörle seçilen, yükselen trenddeki en fazla 8 altcoin (her biri ≤ %10, ağırlık ∝ 1/oynaklık).
+4. **Risk & kriz provası:** Risk katkısı, 1 aylık VaR/CVaR, BTC betası. Senaryolar: BTC −%30 / −%50, ETH −%40, IBIT −%20, USDT.D +%20, en kötü 20 gün.
+5. **Katkı:** `kripto_plani.json` → `aylik_katki_usdt` (yoksa 250 USDT varsayılır). Rejime göre %100 / %60 / %25'i piyasaya girer.
+
+Günlük 03:47 (panel verisi), Pazar 10:17 (mail). Spot, kaldıraçsız; bilgi amaçlıdır.
