@@ -5,7 +5,8 @@ import os, sys, io, json, time, hashlib, requests, numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 KOK = os.path.dirname(os.path.abspath(__file__)); SONUC = os.environ.get("KDL_SONUC", os.path.join(KOK, "sonuc")); os.makedirs(SONUC, exist_ok=True)
-SP_YOL = os.path.join(KOK, "spec_trend.json"); SP = json.load(open(SP_YOL, encoding="utf-8"))
+SP_YOL = os.path.join(KOK, os.environ.get("KTS_SPEC", "spec_trend.json")); SP = json.load(open(SP_YOL, encoding="utf-8"))
+ON = "trend" if SP["surum"] == "KTS-v1" else "trend" + SP["surum"].split("-v")[-1]      # dosya öneki: trend (v1), trend2 (v2)
 SP_HASH = hashlib.sha256(open(SP_YOL, "rb").read()).hexdigest()[:12]
 VAR = list(SP["varyantlar"]); VARL = SP["varliklar"]; MAL = 0.0015; BANT = 0.05
 
@@ -46,7 +47,7 @@ def hedef(c, varyant, vx):
              for n in SP["trend"]["pencereler"]) / len(SP["trend"]["pencereler"])
     w = oy.fillna(0.0)
     if varyant in ("T2_TREND_VOL", "T3_TREND_VOL_VIX"):
-        V = SP["varyantlar"]["T2_TREND_VOL"]; vol = np.log(c).diff().rolling(V["vol_pencere"]).std() * np.sqrt(365)
+        V = SP["varyantlar"].get("T2_TREND_VOL", SP["varyantlar"].get(varyant)); vol = np.log(c).diff().rolling(V["vol_pencere"]).std() * np.sqrt(365)
         w = w * np.minimum(1.0, V["hedef_yillik_vol"] / vol).fillna(0.0)
     if varyant == "T3_TREND_VOL_VIX":
         X = SP["varyantlar"]["T3_TREND_VOL_VIX"]; m = pd.Series(1.0, index=c.index)
@@ -119,35 +120,35 @@ def degerlendir(bas, bit, kapi):
 def gelistirme():
     bas, bit = SP["donemler"]["gelistirme"]; M, K = degerlendir(bas, bit, SP["kapilar_gelistirme"])
     gecen = [v for v in VAR if all(K[v].values())]
-    L = [f"# KTS geliştirme ({bas} → {bit}) — {'✅ ' + ', '.join(gecen) + ' saklı sınava' if gecen else '❌ hiçbir varyant geçmedi'}", "",
+    L = [f"# {SP['surum']} geliştirme ({bas} → {bit}) — {'✅ ' + ', '.join(gecen) + ' saklı sınava' if gecen else '❌ hiçbir varyant geçmedi'}", "",
          f"Spec `{SP_HASH}` · BTC+ETH 50/50 kollar · giriş ertesi gün açılışı · maliyet taraf başı %0,15 · saklı dönem (2024+) yüklenmedi", "", *tablo(M), ""]
     for v in VAR: L += [f"### {v} — {SP['varyantlar'][v]['aciklama']}: {'✅' if all(K[v].values()) else '❌'}", *[f"- {'✅' if x else '❌'} {k}" for k, x in K[v].items()], ""]
-    md = "\n".join(L); open(f"{SONUC}/trend_gelistirme_rapor.md", "w").write(md)
-    json.dump({"spec_hash": SP_HASH, "gecen": gecen, "metrik": M}, open(f"{SONUC}/trend_gelistirme.json", "w"), ensure_ascii=False, indent=2, default=float)
-    open("baslik.txt", "w").write(f"KTS geliştirme — {'GEÇEN: ' + ', '.join(gecen) if gecen else 'hiçbiri geçmedi'}"); print(md)
+    md = "\n".join(L); open(f"{SONUC}/{ON}_gelistirme_rapor.md", "w").write(md)
+    json.dump({"spec_hash": SP_HASH, "gecen": gecen, "metrik": M}, open(f"{SONUC}/{ON}_gelistirme.json", "w"), ensure_ascii=False, indent=2, default=float)
+    open("baslik.txt", "w").write(f"{SP['surum']} geliştirme — {'GEÇEN: ' + ', '.join(gecen) if gecen else 'hiçbiri geçmedi'}"); print(md)
 
 def sakli_sinav():
-    yol = f"{SONUC}/trend_sakli_sinav.json"
+    yol = f"{SONUC}/{ON}_sakli_sinav.json"
     if os.path.exists(yol): sys.exit("⛔ KTS saklı sınavı daha önce açıldı — ikinci kez açılmaz.")
-    g = json.load(open(f"{SONUC}/trend_gelistirme.json", encoding="utf-8"))
+    g = json.load(open(f"{SONUC}/{ON}_gelistirme.json", encoding="utf-8"))
     if g["spec_hash"] != SP_HASH: sys.exit("⛔ spec değişmiş — saklı sınav açılmaz.")
     if not g["gecen"]:
         json.dump({"acildi": False}, open(yol, "w")); open("baslik.txt", "w").write("KTS saklı sınav — açılmadı (aday yok)"); return
     bas, bit = SP["donemler"]["sakli_sinav"]; M, K = degerlendir(bas, bit, SP["kapilar_sakli_sinav"])
     M = {k: v for k, v in M.items() if k == "AL-TUT 50/50" or k in g["gecen"]}
     gecen = [v for v in g["gecen"] if all(K[v].values())]; canli = gecen[0] if gecen else None
-    L = [f"# KTS SAKLI SINAV ({bas} → {bit}) — {'✅ KANITLANDI: ' + ', '.join(gecen) + f' · canlıya: {canli}' if gecen else '❌ tutmadı'}", "", f"Spec `{SP_HASH}` · tek seferlik", "", *tablo(M), ""]
+    L = [f"# {SP['surum']} SAKLI SINAV ({bas} → {bit}) — {'✅ KANITLANDI: ' + ', '.join(gecen) + f' · canlıya: {canli}' if gecen else '❌ tutmadı'}", "", f"Spec `{SP_HASH}` · tek seferlik", "", *tablo(M), ""]
     for v in g["gecen"]: L += [f"### {v}: {'✅' if all(K[v].values()) else '❌'}", *[f"- {'✅' if x else '❌'} {k}" for k, x in K[v].items()], ""]
-    md = "\n".join(L); open(f"{SONUC}/trend_sakli_sinav_rapor.md", "w").write(md)
+    md = "\n".join(L); open(f"{SONUC}/{ON}_sakli_sinav_rapor.md", "w").write(md)
     json.dump({"spec_hash": SP_HASH, "acildi": True, "gecen": gecen, "canli": canli, "metrik": M}, open(yol, "w"), ensure_ascii=False, indent=2, default=float)
-    open("baslik.txt", "w").write(f"KTS SAKLI SINAV — {'KANITLANDI: ' + ', '.join(gecen) if gecen else 'tutmadı'}"); print(md)
+    open("baslik.txt", "w").write(f"{SP['surum']} SAKLI SINAV — {'KANITLANDI: ' + ', '.join(gecen) if gecen else 'tutmadı'}"); print(md)
 
 def canli():
-    yol = f"{SONUC}/trend_sakli_sinav.json"; s = json.load(open(yol, encoding="utf-8")) if os.path.exists(yol) else {}
+    yol = f"{SONUC}/{ON}_sakli_sinav.json"; s = json.load(open(yol, encoding="utf-8")) if os.path.exists(yol) else {}
     v = s.get("canli") if s.get("spec_hash") == SP_HASH else None; mod = "AKTİF" if v else "KAĞIT"; v = v or "T3_TREND_VOL_VIX"
     P = fiyatlar(canli=True); son = min(d.index[-1] for d in P.values())
     vx_son = vix(P["BTCUSDT"].index).iloc[-1:]
-    L = [f"## 📈 KTS — {(son + pd.Timedelta(days=1)):%d.%m.%Y} günlük hedef ({mod}{'' if mod == 'AKTİF' else ': saklı sınav geçilmedi, gerçek işlem için değil'})", "",
+    L = [f"## 📈 {SP['surum']} — {(son + pd.Timedelta(days=1)):%d.%m.%Y} günlük hedef ({mod}{'' if mod == 'AKTİF' else ': saklı sınav geçilmedi, gerçek işlem için değil'})", "",
          f"Varyant **{v}** · karar {son:%d.%m.%Y} kapanışı · VIX (önceki ABD kapanışı) **{float(vx_son.iloc[0]):.1f}**", "",
          "| Varlık | Fiyat | Trend oyu | Bugünkü hedef | Dünkü hedef | Yapılacak |", "|---|---|---|---|---|---|"]
     kayit = {"tarih": str(son.date()), "mod": mod, "varyant": v}; top = 0.0
@@ -158,10 +159,10 @@ def canli():
         is_ = "değişiklik yok" if abs(h - h0) < 1e-9 else (f"⬆️ %{100 * h0:.0f} → %{100 * h:.0f} (al)" if h > h0 else f"⬇️ %{100 * h0:.0f} → %{100 * h:.0f} (sat)")
         L.append(f"| {s_[:-4]} | {c.iloc[-1]:,.2f} | {int(oy)}/4 | **%{100 * h:.0f}** | %{100 * h0:.0f} | {is_} |"); kayit[s_[:-4]] = round(h, 4)
     L += [f"| USDT | | | **%{100 * (1 - top):.0f}** | | |", "", "<sub>Emirler ertesi gün açılışta (03:00 TR sonrası) uygulanır. Kaldıraç yok. Yatırım tavsiyesi değildir; kurallı bir sistem çıktısıdır.</sub>"]
-    dy = f"{SONUC}/trend_canli_defter.csv"; Dd = pd.read_csv(dy) if os.path.exists(dy) else pd.DataFrame()
+    dy = f"{SONUC}/{ON}_canli_defter.csv"; Dd = pd.read_csv(dy) if os.path.exists(dy) else pd.DataFrame()
     if not len(Dd) or str(Dd["tarih"].iloc[-1]) != kayit["tarih"]: pd.concat([Dd, pd.DataFrame([kayit])]).to_csv(dy, index=False)
-    md = "\n".join(L); open(f"{SONUC}/trend_canli_son.md", "w").write(md)
-    open("baslik.txt", "w").write(f"📈 KTS {(son + pd.Timedelta(days=1)):%d.%m} — BTC %{100 * kayit['BTC']:.0f} · ETH %{100 * kayit['ETH']:.0f} · USDT %{100 * (1 - top):.0f} ({mod})"); print(md)
+    md = "\n".join(L); open(f"{SONUC}/{ON}_canli_son.md", "w").write(md)
+    open("baslik.txt", "w").write(f"📈 {SP['surum']} {(son + pd.Timedelta(days=1)):%d.%m} — BTC %{100 * kayit['BTC']:.0f} · ETH %{100 * kayit['ETH']:.0f} · USDT %{100 * (1 - top):.0f} ({mod})"); print(md)
 
 if __name__ == "__main__":
     {"gelistirme": gelistirme, "sakli_sinav": sakli_sinav, "canli": canli}[sys.argv[1] if len(sys.argv) > 1 else "gelistirme"]()

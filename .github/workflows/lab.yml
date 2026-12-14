@@ -9,7 +9,8 @@ on:
         default: gelistirme
   push:
     paths: ["tetik/gelistirme.txt", "tetik/sakli_sinav.txt", "tetik/gelistirme_v2.txt", "tetik/sakli_sinav_v2.txt",
-            "tetik/trend_gelistirme.txt", "tetik/trend_sakli_sinav.txt", "tetik/trend_canli.txt"]
+            "tetik/trend_gelistirme.txt", "tetik/trend_sakli_sinav.txt", "tetik/trend_canli.txt",
+            "tetik/trend2_gelistirme.txt", "tetik/trend2_sakli_sinav.txt", "tetik/trend2_canli.txt"]
   schedule:
     - cron: "23 0 * * *"      # KTS günlük hedef (03:23 TR; günlük mum 00:00 UTC'de kapanır)
 
@@ -33,8 +34,8 @@ jobs:
         id: faz
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then F="${{ inputs.faz }}";
-          elif [ "${{ github.event_name }}" = "schedule" ]; then F=trend_canli;
-          elif git diff --name-only HEAD~1 HEAD | grep -q "tetik/trend_"; then F=$(git diff --name-only HEAD~1 HEAD | grep "tetik/trend_" | head -1 | sed 's#tetik/##; s#.txt##');
+          elif [ "${{ github.event_name }}" = "schedule" ]; then F=trend2_canli;
+          elif git diff --name-only HEAD~1 HEAD | grep -q "tetik/trend"; then F=$(git diff --name-only HEAD~1 HEAD | grep "tetik/trend" | head -1 | sed 's#tetik/##; s#.txt##');
           elif git diff --name-only HEAD~1 HEAD | grep -q "tetik/sakli_sinav_v2.txt"; then F=sakli_sinav_v2;
           elif git diff --name-only HEAD~1 HEAD | grep -q "tetik/gelistirme_v2.txt"; then F=gelistirme_v2;
           elif git diff --name-only HEAD~1 HEAD | grep -q "tetik/sakli_sinav.txt"; then F=sakli_sinav;
@@ -59,7 +60,7 @@ jobs:
         run: |
           set -o pipefail
           F=${{ steps.faz.outputs.faz }}
-          case "$F" in trend_*) python trend.py "${F#trend_}" ;; *_v2) python calistir_v2.py "${F%_v2}" ;; *) python calistir.py "$F" ;; esac 2>&1 | tee calisma.log
+          case "$F" in trend2_*) KTS_SPEC=spec_trend_v2.json python trend.py "${F#trend2_}" ;; trend_*) python trend.py "${F#trend_}" ;; *_v2) python calistir_v2.py "${F%_v2}" ;; *) python calistir.py "$F" ;; esac 2>&1 | tee calisma.log
       - name: Arşiv önbelleğini kaydet
         if: always()
         uses: actions/cache/save@v4
@@ -82,7 +83,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          R=sonuc/${{ steps.faz.outputs.faz }}_rapor.md; [ "${{ steps.faz.outputs.faz }}" = "trend_canli" ] && R=sonuc/trend_canli_son.md; [ -f "$R" ] || R=sonuc/son_calisma.log
+          R=sonuc/${{ steps.faz.outputs.faz }}_rapor.md; case "${{ steps.faz.outputs.faz }}" in *canli) R=sonuc/$(echo ${{ steps.faz.outputs.faz }} | sed 's/_canli//')_canli_son.md ;; esac; [ -f "$R" ] || R=sonuc/son_calisma.log
           gh label create kdl --color 5319e7 --description "KDL araştırma" 2>/dev/null || true
           { cat "$R"; echo; echo "<sub>${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} · @${{ github.repository_owner }}</sub>"; } > govde.md
           gh issue create --title "$(cat baslik.txt 2>/dev/null || echo KDL rapor)" --label kdl --assignee "${{ github.repository_owner }}" --body-file govde.md
