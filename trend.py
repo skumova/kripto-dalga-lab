@@ -158,7 +158,14 @@ def canli():
         h, h0 = pay * b.iloc[-1], pay * b.iloc[-2]; top += h
         is_ = "değişiklik yok" if abs(h - h0) < 1e-9 else (f"⬆️ %{100 * h0:.0f} → %{100 * h:.0f} (al)" if h > h0 else f"⬇️ %{100 * h0:.0f} → %{100 * h:.0f} (sat)")
         L.append(f"| {s_[:-4]} | {c.iloc[-1]:,.2f} | {int(oy)}/4 | **%{100 * h:.0f}** | %{100 * h0:.0f} | {is_} |"); kayit[s_[:-4]] = round(h, 4)
-    L += [f"| USDT | | | **%{100 * (1 - top):.0f}** | | |", "", "<sub>Emirler ertesi gün açılışta (03:00 TR sonrası) uygulanır. Kaldıraç yok. Yatırım tavsiyesi değildir; kurallı bir sistem çıktısıdır.</sub>"]
+    sermaye = float(os.environ.get("KTS_SERMAYE", "1000"))
+    L += [f"| USDT | | | **%{100 * (1 - top):.0f}** | | |", "", f"**Örnek {sermaye:,.0f} USDT kasa için:** " + " · ".join(f"{k} ≈ {sermaye * kayit[k]:,.0f} USDT" for k in ("BTC", "ETH")) + f" · USDT ≈ {sermaye * (1 - top):,.0f}", "",
+          "### Seviyeler (stop/hedef yerine geçen eşikler)", "Pozisyon tek bir stopla değil, 4 trend eşiğiyle kademeli değişir. **Günlük kapanış** (03:00 TR) bir eşiğin altına inerse o varlığın payı ¼ azalır, üstüne çıkarsa ¼ artar. Tüm eşiklerin altında = o varlıkta %0 (tamamen USDT).", "",
+          "| Varlık | Fiyat | SMA20 | SMA50 | SMA100 | SMA200 |", "|---|---|---|---|---|---|"]
+    for s_ in VARL:
+        c = P[s_]["c"]; sm = {n: c.rolling(n).mean().iloc[-1] for n in SP["trend"]["pencereler"]}
+        L.append(f"| {s_[:-4]} | {c.iloc[-1]:,.2f} | " + " | ".join(f"{'🟢' if c.iloc[-1] > sm[n] else '🔴'} {sm[n]:,.2f}" for n in SP["trend"]["pencereler"]) + " |")
+    L += ["", "🟢 fiyat eşiğin üstünde (o oy pozitif) · 🔴 altında. Ek olarak: oynaklık yükselirse pay küçülür; VIX > 25 olursa yarıya, > 35 olursa sıfıra iner.", "", "<sub>Emirler ertesi gün açılışta (03:00 TR sonrası) uygulanır. Kaldıraç yok. Yatırım tavsiyesi değildir; kurallı bir sistem çıktısıdır.</sub>"]
     dy = f"{SONUC}/{ON}_canli_defter.csv"; Dd = pd.read_csv(dy) if os.path.exists(dy) else pd.DataFrame()
     if not len(Dd) or str(Dd["tarih"].iloc[-1]) != kayit["tarih"]: pd.concat([Dd, pd.DataFrame([kayit])]).to_csv(dy, index=False)
     md = "\n".join(L); open(f"{SONUC}/{ON}_canli_son.md", "w").write(md)
