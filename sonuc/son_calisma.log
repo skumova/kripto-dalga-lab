@@ -1,84 +1,44 @@
-arşivde 3788 spot parite klasörü; 716 uygun USDT paritesi (delist dahil) indiriliyor…
-veri tamam: 711 parite, 820,332 günlük bar, 533 sn; hata 0
-fonlama arşivi: 1025 vadeli sembol; spot evreniyle eşleşen 471
-fonlama tamam: 471 coin, 352 sn, hata 0
-H4_FUNDING_NEGATIF: 1885 işlem
-H5_SPOT_LIDERLI: 3516 işlem
-H6_PIYASA_FUNDING: 44 işlem
-# KDL-v2 (fonlama) geliştirme — ❌ hiçbir hipotez geçmedi
+# KTS geliştirme (2018-01-01 → 2023-12-31) — ❌ hiçbir varyant geçmedi
 
-Spec v2 hash `5728ecf146a3` · 2021-01-01 → 2023-12-31 · fonlamalı coin/gün ort. 68 · H6 sinyal günü 148 (tüm veri)
-Saklı sınav **açılmadı** (veri 2024-01-20'de kesildi).
+Spec `ff0b97ffa396` · BTC+ETH 50/50 kollar · giriş ertesi gün açılışı · maliyet taraf başı %0,15 · saklı dönem (2024+) yüklenmedi
 
-### H4_FUNDING_NEGATIF — Short yığılması: 3 günlük toplam fonlama < 0 ve kesitin en düşük %10'u (fonlaması olan evren coinleri içinde)
-**Karar: ❌ ELENDİ** · etiket: **BOĞA-ODAKLI** · kümülatif BH q = 0.9459
+| | Yıllık bileşik | Maks. düşüş | Calmar | Sharpe | En kötü yıl | Pozitif ay | Ort. piyasada | Toplam |
+|---|---|---|---|---|---|---|---|---|
+| AL-TUT 50/50 | %+24.8 | %-87.9 | 0.28 | 0.68 | %-76.9 | %56 (72 ay) | %100 | 3.78× |
+| T1_TREND | %+47.5 | %-48.5 | 0.98 | 1.10 | %-29.1 | %47 (70 ay) | %50 | 10.31× |
+| T2_TREND_VOL | %+33.4 | %-35.1 | 0.95 | 1.23 | %-21.5 | %49 (70 ay) | %31 | 5.65× |
+| T3_TREND_VOL_VIX | %+30.0 | %-33.9 | 0.88 | 1.20 | %-20.1 | %50 (70 ay) | %28 | 4.82× |
 
-- ✅ İşlem ≥ 150
-- ❌ Excess > 0 ve kümülatif BH q ≤ 0.05 (v1+v2 = 6 test)
-- ❌ Net R > 0 (maliyet sonrası)
-- ❌ İki yarıda excess > 0 ve net R > 0
-- ❌ En iyi 10 gün hariç net R > 0
-- ❌ Portföy son > 1 ve maks. düşüş > %-35
+| Yıl | AL-TUT 50/50 | T1_TREND | T2_TREND_VOL | T3_TREND_VOL_VIX |
+|---|---|---|---|---|
+| 2018 | %-77 | %-25 | %-14 | %-14 |
+| 2019 | %+42 | %+60 | %+57 | %+57 |
+| 2020 | %+395 | %+222 | %+135 | %+122 |
+| 2021 | %+199 | %+130 | %+49 | %+37 |
+| 2022 | %-65 | %-29 | %-21 | %-20 |
+| 2023 | %+123 | %+64 | %+52 | %+48 |
 
-| | İşlem | Net R ort. | Kazanma | Rastgele R | Excess | t |
-|---|---|---|---|---|---|---|
-| Tümü | 1885 | -0.043 | 40% | -0.026 | -0.018 | -0.85 |
-| 1. yarı | 941 | -0.033 | 41% | -0.028 | -0.005 | +0.19 |
-| 2. yarı | 944 | -0.053 | 39% | -0.023 | -0.030 | -1.35 |
-| BTC DÜŞÜŞ | 859 | -0.070 | 41% | -0.066 | -0.004 | +0.19 |
-| BTC NÖTR | 350 | -0.016 | 43% | +0.004 | -0.020 | -1.31 |
-| BTC YÜKSELİŞ | 676 | -0.023 | 37% | +0.011 | -0.034 | -0.64 |
-| 2021 | 564 | +0.033 | 42% | +0.060 | -0.027 | -0.63 |
-| 2022 | 791 | -0.119 | 40% | -0.111 | -0.008 | -0.03 |
-| 2023 | 530 | -0.011 | 38% | +0.011 | -0.021 | -0.69 |
+### T1_TREND — Yalnız trend oylaması: ❌
+- ✅ Yıllık bileşik > 0
+- ❌ Maks. düşüş > %-35
+- ❌ En kötü takvim yılı > %-20
+- ✅ Calmar (getiri/maks. düşüş) 0.98 > al-tut 0.28
+- ✅ İki yarı pozitif (2018-20 %+57/yıl, 2021-23 %+39/yıl)
+- ❌ Pozitif ay oranı ≥ %50
 
-En iyi 10 gün hariç net R: **-0.070** · Portföy (5 pozisyon, %1 risk): son **0.70×**, yıllık **%-11.1**, maks. düşüş **%-54.9**, alınan 984 · yıllar: 2021 %+15, 2022 %-38, 2023 %+1, 2024 %-2
+### T2_TREND_VOL — T1 × min(1, hedef oynaklık / 30g gerçekleşen oynaklık) — kaldıraç yok: ❌
+- ✅ Yıllık bileşik > 0
+- ❌ Maks. düşüş > %-35
+- ❌ En kötü takvim yılı > %-20
+- ✅ Calmar (getiri/maks. düşüş) 0.95 > al-tut 0.28
+- ✅ İki yarı pozitif (2018-20 %+47/yıl, 2021-23 %+21/yıl)
+- ❌ Pozitif ay oranı ≥ %50
 
-### H5_SPOT_LIDERLI — Kaldıraçsız yükseliş: 7 günlük getiri kesitin ilk %20'si VE 3 günlük fonlama kesit medyanının altında (yükselişi kaldıraç değil spot alım taşıyor)
-**Karar: ❌ ELENDİ** · etiket: **BOĞA-ODAKLI** · kümülatif BH q = 0.4544
-
-- ✅ İşlem ≥ 150
-- ❌ Excess > 0 ve kümülatif BH q ≤ 0.05 (v1+v2 = 6 test)
-- ❌ Net R > 0 (maliyet sonrası)
-- ❌ İki yarıda excess > 0 ve net R > 0
-- ❌ En iyi 10 gün hariç net R > 0
-- ❌ Portföy son > 1 ve maks. düşüş > %-35
-
-| | İşlem | Net R ort. | Kazanma | Rastgele R | Excess | t |
-|---|---|---|---|---|---|---|
-| Tümü | 3516 | -0.007 | 43% | -0.019 | +0.012 | +1.26 |
-| 1. yarı | 1754 | +0.040 | 45% | +0.027 | +0.013 | +0.84 |
-| 2. yarı | 1762 | -0.054 | 40% | -0.065 | +0.011 | +0.95 |
-| BTC DÜŞÜŞ | 1317 | -0.074 | 42% | -0.083 | +0.009 | +0.28 |
-| BTC NÖTR | 491 | +0.048 | 48% | +0.047 | +0.000 | +0.44 |
-| BTC YÜKSELİŞ | 1708 | +0.028 | 42% | +0.010 | +0.017 | +1.22 |
-| 2021 | 1374 | +0.080 | 47% | +0.056 | +0.024 | +1.26 |
-| 2022 | 1189 | -0.130 | 39% | -0.139 | +0.009 | +0.17 |
-| 2023 | 953 | +0.018 | 42% | +0.021 | -0.002 | +0.52 |
-
-En iyi 10 gün hariç net R: **-0.031** · Portföy (5 pozisyon, %1 risk): son **0.98×**, yıllık **%-0.6**, maks. düşüş **%-52.8**, alınan 1104 · yıllar: 2021 %+36, 2022 %-33, 2023 %+7, 2024 %-0
-
-### H6_PIYASA_FUNDING — Piyasa zamanlaması: evrendeki coinlerin 3 günlük fonlama MEDYANI < 0 (piyasa geneli short yığılması) → en likit 20 coinlik eşit ağırlıklı sepet
-**Karar: ❌ ELENDİ** · etiket: **TÜM-REJİM** · kümülatif BH q = 0.4544
-
-- ❌ İşlem ≥ 150
-- ❌ Excess > 0 ve kümülatif BH q ≤ 0.05 (v1+v2 = 6 test)
-- ✅ Net R > 0 (maliyet sonrası)
-- ❌ İki yarıda excess > 0 ve net R > 0
-- ❌ En iyi 10 gün hariç net R > 0
-- ✅ Portföy son > 1 ve maks. düşüş > %-35
-
-| | İşlem | Net R ort. | Kazanma | Rastgele R | Excess | t |
-|---|---|---|---|---|---|---|
-| Tümü | 44 | +0.081 | 48% | +0.003 | +0.078 | +1.03 |
-| 1. yarı | 22 | -0.020 | 36% | -0.002 | -0.018 | -0.16 |
-| 2. yarı | 22 | +0.182 | 59% | +0.007 | +0.175 | +1.71 |
-| BTC DÜŞÜŞ | 34 | +0.081 | 50% | +0.005 | +0.076 | +0.88 |
-| BTC NÖTR | 7 | -0.012 | 43% | -0.003 | -0.009 | -0.05 |
-| BTC YÜKSELİŞ | 3 | +0.298 | 33% | -0.007 | +0.306 | +0.86 |
-| 2021 | 6 | +0.170 | 50% | -0.003 | +0.172 | +0.64 |
-| 2022 | 31 | +0.036 | 45% | +0.007 | +0.029 | +0.34 |
-| 2023 | 7 | +0.207 | 57% | -0.012 | +0.218 | +0.98 |
-
-En iyi 10 gün hariç net R: **-0.124** · Portföy (5 pozisyon, %1 risk): son **1.04×**, yıllık **%1.5**, maks. düşüş **%-2.4**, alınan 44 · yıllar: 2021 %+1, 2022 %+1, 2023 %+2
+### T3_TREND_VOL_VIX — T2 × global risk çarpanı: önceki günün VIX kapanışı > 25 → 0.5, > 35 → 0 (FRED VIXCLS): ❌
+- ✅ Yıllık bileşik > 0
+- ✅ Maks. düşüş > %-35
+- ❌ En kötü takvim yılı > %-20
+- ✅ Calmar (getiri/maks. düşüş) 0.88 > al-tut 0.28
+- ✅ İki yarı pozitif (2018-20 %+44/yıl, 2021-23 %+17/yıl)
+- ✅ Pozitif ay oranı ≥ %50
 
