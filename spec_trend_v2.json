@@ -41,9 +41,7 @@
     "en_kotu_takvim_yili_min": -0.2,
     "calmar_al_tuttan_buyuk": true,
     "_calmar": "yıllık bileşik getiri / |maks. düşüş| — kayba göre ayarlı getiri; hedef: al-tuttan daha az kayıpla daha verimli",
-    "iki_yari_pozitif": "2018-2020 ve 2021-2023 bileşik getirileri > 0",
-    "pozitif_ay_orani_min": 0.5,
-    "_ay": "piyasada bulunulan (ortalama ağırlık > 0) aylar içinde getirisi > 0 olan ayların oranı"
+    "iki_yari_pozitif": "2018-2020 ve 2021-2023 bileşik getirileri > 0"
   },
   "kapilar_sakli_sinav": {
     "yillik_bilesik_pozitif": true,
@@ -51,5 +49,6 @@
     "en_kotu_takvim_yili_min": -0.2
   },
   "secim": "Tek varyant. Saklı sınavı geçerse canlıya alınır.",
-  "durust_not": "Saklı dönemin genel BTC seyri (2024 yükseliş, 2025-26 düşüş) kamuya açık bilgidir; kurallar bu dönem incelenmeden, genel kabul görmüş parametrelerle sabitlenmiştir. v2'nin geliştirme sonucu yarı-örneklem-içidir (risk seviyesi v1 sonucuna bakılarak seçildi); bağımsız kanıt yalnız saklı sınavdır."
+  "durust_not": "Saklı dönemin genel BTC seyri (2024 yükseliş, 2025-26 düşüş) kamuya açık bilgidir; kurallar bu dönem incelenmeden, genel kabul görmüş parametrelerle sabitlenmiştir. v2'nin geliştirme sonucu yarı-örneklem-içidir (risk seviyesi v1 sonucuna bakılarak seçildi); bağımsız kanıt yalnız saklı sınavdır.",
+  "karar_kaydi": "2026-12-14 14:35 TR — Sertan'ın kararı (saklı sınav AÇILMADAN önce): 'pozitif ay ≥ %50' kapısı kaldırıldı. Gerekçe: trend takibi yapısı gereği ayların yarısından azını kazanır (çok küçük kayıp, az büyük kazanç); hedef kazanma oranı değil kaybı sınırlamaktır. KTS-v2 geliştirme sonucu bu karardan önce görüldü (pozitif ay %47, diğer tüm kapılar geçti). Kayıp kapıları (maks. düşüş, en kötü yıl, Calmar) AYNEN duruyor. Saklı sınav kapıları değişmedi."
 }

@@ -113,7 +113,7 @@ def degerlendir(bas, bit, kapi):
             k[f"Calmar (getiri/maks. düşüş) {m['calmar']:.2f} > al-tut {M['AL-TUT 50/50']['calmar']:.2f}"] = m["calmar"] > M["AL-TUT 50/50"]["calmar"]
             y1 = metrik(donem(r, "2018-01-01", "2020-12-31"), W); y2 = metrik(donem(r, "2021-01-01", "2023-12-31"), W)
             k[f"İki yarı pozitif (2018-20 %{100 * y1['cagr']:+.0f}/yıl, 2021-23 %{100 * y2['cagr']:+.0f}/yıl)"] = y1["cagr"] > 0 and y2["cagr"] > 0
-            k[f"Pozitif ay oranı ≥ %{100 * kapi['pozitif_ay_orani_min']:.0f}"] = m["poz_ay"] >= kapi["pozitif_ay_orani_min"]
+            if "pozitif_ay_orani_min" in kapi: k[f"Pozitif ay oranı ≥ %{100 * kapi['pozitif_ay_orani_min']:.0f}"] = m["poz_ay"] >= kapi["pozitif_ay_orani_min"]
         K[v] = k
     return M, K
 
