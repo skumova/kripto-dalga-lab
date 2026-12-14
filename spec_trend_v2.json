@@ -1,0 +1,55 @@
+{
+  "_not": "KTS-v2 ÖN-KAYDI (2026-12-14). KTS-v1 geliştirme sonucu GÖRÜLDÜKTEN SONRA yazıldı: v1-T3 en kötü yıl kapısını −%20,1 ile kaçırdı. Sinyal AYNI; yalnız risk seviyesi düşürüldü (hedef oynaklık %40 → %30). Geliştirme verisi bu ayarı gördüğü için kanıt yükü TAMAMEN saklı sınavdadır. Tek varyant, sonuca bakıp değiştirilmez.",
+  "surum": "KTS-v2",
+  "varliklar": {
+    "BTCUSDT": 0.5,
+    "ETHUSDT": 0.5
+  },
+  "trend": {
+    "tanim": "her varlık için kapanış > SMA(n) oyları, n ∈ pencereler; hedef ağırlık = oy oranı (0, 0.25, 0.5, 0.75, 1)",
+    "pencereler": [
+      20,
+      50,
+      100,
+      200
+    ]
+  },
+  "varyantlar": {
+    "T3_TREND_VOL_VIX": {
+      "aciklama": "Trend oylaması × min(1, %30 / 30g oynaklık) × VIX çarpanı (>25 → 0.5, >35 → 0)",
+      "hedef_yillik_vol": 0.3,
+      "vol_pencere": 30,
+      "vix_yarim": 25,
+      "vix_sifir": 35
+    }
+  },
+  "islem": "karar gün kapanışında (00:00 UTC) o ana kadarki veriyle; uygulama ertesi gün AÇILIŞINDA. Maliyet: değişen ağırlık × taraf başı %0,15 (komisyon %0,10 + kayma %0,05). Hedef ağırlık değişimi < 0,05 ise işlem yapılmaz.",
+  "kiyas": "50/50 BTC+ETH al-tut (aynı dönem)",
+  "donemler": {
+    "gelistirme": [
+      "2018-01-01",
+      "2023-12-31"
+    ],
+    "sakli_sinav": [
+      "2024-01-01",
+      "2026-11-30"
+    ]
+  },
+  "kapilar_gelistirme": {
+    "yillik_bilesik_pozitif": true,
+    "maks_dd_min": -0.35,
+    "en_kotu_takvim_yili_min": -0.2,
+    "calmar_al_tuttan_buyuk": true,
+    "_calmar": "yıllık bileşik getiri / |maks. düşüş| — kayba göre ayarlı getiri; hedef: al-tuttan daha az kayıpla daha verimli",
+    "iki_yari_pozitif": "2018-2020 ve 2021-2023 bileşik getirileri > 0",
+    "pozitif_ay_orani_min": 0.5,
+    "_ay": "piyasada bulunulan (ortalama ağırlık > 0) aylar içinde getirisi > 0 olan ayların oranı"
+  },
+  "kapilar_sakli_sinav": {
+    "yillik_bilesik_pozitif": true,
+    "maks_dd_min": -0.35,
+    "en_kotu_takvim_yili_min": -0.2
+  },
+  "secim": "Tek varyant. Saklı sınavı geçerse canlıya alınır.",
+  "durust_not": "Saklı dönemin genel BTC seyri (2024 yükseliş, 2025-26 düşüş) kamuya açık bilgidir; kurallar bu dönem incelenmeden, genel kabul görmüş parametrelerle sabitlenmiştir. v2'nin geliştirme sonucu yarı-örneklem-içidir (risk seviyesi v1 sonucuna bakılarak seçildi); bağımsız kanıt yalnız saklı sınavdır."
+}
