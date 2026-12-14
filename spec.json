@@ -1,0 +1,51 @@
+{
+  "_not": "KDL — Kripto Dalga Lab ÖN-KAYDI. Sonuca bakıp DEĞİŞTİRİLMEZ. Değişiklik = yeni sürüm + yeni ön-kayıt. Saklı sınav (holdout) bu hash ile TEK SEFER açılır.",
+  "surum": "KDL-v1",
+  "kaynak": "data.binance.vision aylık 1d arşivi (delist olmuş pariteler DAHİL)",
+  "evren": {
+    "quote": "USDT",
+    "min_medyan_hacim_30g_usdt": 5000000,
+    "max_coin_gun": 150,
+    "min_gecmis_gun": 90,
+    "haric_baz": ["USDC","FDUSD","TUSD","BUSD","DAI","USDP","PAX","EUR","TRY","BRL","GBP","AUD","USD1","PAXG","XAUT","USDE","AEUR","RLUSD","BFUSD","EURI","U","USDS","PYUSD","WBTC","WBETH","BNSOL","SOXSB","USDSB","SUSD","BKRW","IDRT","BIDR","UAH","NGN","RUB","ZAR"],
+    "haric_sonek": ["UP","DOWN","BULL","BEAR"]
+  },
+  "donemler": {
+    "isinma_baslangic": "2020-01-01",
+    "gelistirme": ["2021-01-01", "2023-12-31"],
+    "saklı_sinav": ["2024-01-01", "2026-11-30"]
+  },
+  "maliyet_taraf": 0.002,
+  "giris": "sinyal gününün kapanışından sonra, ertesi günün AÇILIŞI",
+  "hipotezler": {
+    "H1_BANKER_K": {
+      "aciklama": "BIST'te testi geçen #1 sinyalin (DERİN_DEĞER+BANKER) kriptoya birebir uyarlaması: dövülmüş + para girişi pozitif",
+      "cmf20_min": 0.02, "getiri20_max": -0.02, "yil_pozisyon_max": 0.30, "yil_pencere": 365, "yil_min_gun": 120,
+      "cikis": {"stop_atr": 1.0, "tp1_R": 1.5, "tp1_pay": 0.5, "tp2_R": 3.0, "max_gun": 10}
+    },
+    "H2_RS_BTC": {
+      "aciklama": "BTC'ye göre göreli güç: 14 günlük getirisi BTC'yi en çok aşan ilk %10, fiyat EMA20 üstünde",
+      "pencere": 14, "ust_dilim": 0.90, "ema": 20,
+      "cikis": {"stop_atr": 2.0, "tp1_R": null, "tp1_pay": 0.0, "tp2_R": null, "max_gun": 5}
+    },
+    "H3_KAPITULASYON": {
+      "aciklama": "Kapitülasyon dönüşü: 3 günde ≤ −%15 ve kesitin en kötü %10'u, günlük hacim ≥ 2× 20g medyan",
+      "pencere": 3, "getiri_max": -0.15, "alt_dilim": 0.10, "hacim_kat": 2.0,
+      "cikis": {"stop_atr": 2.0, "tp1_R": null, "tp1_pay": 0.0, "tp2_R": null, "max_gun": 3}
+    }
+  },
+  "ortak": {"atr": 14, "atr_tanim": "yüzde ATR = Wilder(TR / önceki kapanış); stop = giriş × (1 − k × ATR%)", "ayni_coin_bekleme": "önceki işlemin tutma süresi bitmeden aynı coinde yeni sinyal yok", "tp1_sonrasi_stop": "giris"},
+  "kiyas": {"rastgele_n": 20, "_not": "AYNI GÜN evrendeki rastgele 20 başka coin, aynı çıkış kuralı (kendi ATR%). Zaman-merkezli pencere kullanılmaz (sinyal öncesi günler look-ahead yanlılığı yaratır)."},
+  "kapilar_gelistirme": {
+    "min_islem": 150,
+    "bh_fdr_q": 0.05,
+    "_q": "gün-kümeli excess t → tek yönlü p → 3 hipotez üzerinde Benjamini-Hochberg",
+    "net_R_pozitif": true,
+    "yarilar_pozitif": "her iki yarıda excess > 0 ve net R > 0",
+    "en_iyi_10_gun_haric_net_pozitif": true,
+    "portfoy": {"max_pozisyon": 5, "risk_islem": 0.01, "son_deger_min": 1.0, "maks_dd_min": -0.35}
+  },
+  "etiket": "BTC DÜŞÜŞ rejiminde (günlük EMA50<EMA200 ve fiyat<EMA200) excess>0 ve net R>0 ise 'TÜM-REJİM', değilse 'BOĞA-ODAKLI' (kapı değil, etiket)",
+  "kapilar_sakli_sinav": {"min_islem": 50, "net_R_pozitif": true, "excess_pozitif": true, "excess_p_tek_yon_max": 0.10, "portfoy_son_deger_min": 1.0,
+                          "_not": "yalnız geliştirmeyi geçen hipotezler; tek sefer; sonuç ne olursa olsun kurallar değişmez"}
+}

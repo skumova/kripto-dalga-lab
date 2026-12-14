@@ -1,0 +1,83 @@
+name: KDL araştırma koşusu
+
+on:
+  workflow_dispatch:
+    inputs:
+      faz:
+        description: "gelistirme | sakli_sinav (saklı sınav TEK SEFER açılır)"
+        required: true
+        default: gelistirme
+  push:
+    paths: ["tetik/gelistirme.txt", "tetik/sakli_sinav.txt"]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: kdl
+  cancel-in-progress: false
+
+jobs:
+  kos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Faz
+        id: faz
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then F="${{ inputs.faz }}";
+          elif git diff --name-only HEAD~1 HEAD | grep -q "tetik/sakli_sinav.txt"; then F=sakli_sinav;
+          else F=gelistirme; fi
+          echo "faz=$F" >> "$GITHUB_OUTPUT"; echo "::notice::faz = $F"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Arşiv önbelleği
+        uses: actions/cache/restore@v4
+        with:
+          path: veri/ham
+          key: kdl-veri-${{ github.run_id }}
+          restore-keys: kdl-veri-
+      - name: Koş
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          set -o pipefail
+          python calistir.py ${{ steps.faz.outputs.faz }} 2>&1 | tee calisma.log
+      - name: Arşiv önbelleğini kaydet
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: veri/ham
+          key: kdl-veri-${{ github.run_id }}
+      - name: Sonuçları depoya işle
+        if: always()
+        run: |
+          mkdir -p sonuc; tail -n 150 calisma.log > sonuc/son_calisma.log 2>/dev/null || true
+          git config user.name "kdl-bot"; git config user.email "kdl-bot@users.noreply.github.com"
+          git add -A sonuc
+          git diff --cached --quiet || git commit -m "KDL ${{ steps.faz.outputs.faz }} $(date -u +%Y-%m-%d)"
+          git pull --rebase -q origin main || true
+          git push
+      - name: Raporu e-postala
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          R=sonuc/${{ steps.faz.outputs.faz }}_rapor.md; [ -f "$R" ] || R=sonuc/son_calisma.log
+          gh label create kdl --color 5319e7 --description "KDL araştırma" 2>/dev/null || true
+          { cat "$R"; echo; echo "<sub>${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} · @${{ github.repository_owner }}</sub>"; } > govde.md
+          gh issue create --title "$(cat baslik.txt 2>/dev/null || echo KDL rapor)" --label kdl --assignee "${{ github.repository_owner }}" --body-file govde.md
+      - name: Hata bildirimi
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          { echo "@${{ github.repository_owner }} KDL koşusu hata verdi:"; echo '```'; tail -n 60 calisma.log 2>/dev/null; echo '```'; } > hata.md
+          gh issue create --title "⚠️ KDL hata — $(TZ=Europe/Istanbul date +%d.%m.%Y)" --assignee "${{ github.repository_owner }}" --body-file hata.md
