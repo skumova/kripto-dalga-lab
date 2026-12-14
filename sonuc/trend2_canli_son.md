@@ -1,4 +1,4 @@
-## 📈 KTS-v2 — 14.12.2026 günlük hedef (KAĞIT: saklı sınav geçilmedi, gerçek işlem için değil)
+## 📈 KTS-v2 — 14.12.2026 günlük hedef (AKTİF)
 
 Varyant **T3_TREND_VOL_VIX** · karar 13.12.2026 kapanışı · VIX (önceki ABD kapanışı) **26.2**
 
