@@ -1,6 +1,8 @@
 {
-  "spec_hash": "f8e704d64a17",
-  "gecen": [],
+  "spec_hash": "5ee81cd370e9",
+  "gecen": [
+    "T3_TREND_VOL_VIX"
+  ],
   "metrik": {
     "AL-TUT 50/50": {
       "cagr": 0.24795118063446764,
