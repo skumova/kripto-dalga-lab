@@ -1,23 +1,44 @@
-## 📈 KTS-v2 — 15.12.2026 günlük hedef (AKTİF)
+# Anlık tarama — 16.12.2026 10:23 TR
 
-Varyant **T3_TREND_VOL_VIX** · karar 14.12.2026 kapanışı · VIX (önceki ABD kapanışı) **23.2**
+96 likit USDT paritesi (24s hacim ≥ 3M) · 24 saatte yükselen %71 · 4H+günlük yapısı sağlam (≥3/4) %22
+BTC 44,401.06 · 24s %+1.6 · 7g %-6.2 · yapı 0/4 · 1H RSI 39
 
-| Varlık | Fiyat | Trend oyu | Bugünkü hedef | Dünkü hedef | Yapılacak |
+## Adaylar (yapı ≥3/4, 7 günde BTC'yi geçmiş, aşırı uzamamış)
+
+| Coin | Fiyat | 24s | 7g | BTC'ye göre 7g | Yapı | RSI 1H/4H/G | Hacim (24s/ort) | 4H EMA20 | 4H EMA50 | 2g dibi | 7g tepe | 30g tepe | 4H ATR |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ARK | 0.137900 | %+30.1 | %+26.2 | %+32.4 | 3/4 | 49/51/62 | 19.2× | 0.133679 | 0.121467 | 0.104900 | 0.365100 | 0.365100 | %24.0 |
+| OPG | 0.152100 | %+1.5 | %+8.6 | %+14.8 | 4/4 | 51/69/57 | 3.6× | 0.145734 | 0.140490 | 0.136200 | 0.157800 | 0.188300 | %4.0 |
+| CFG | 0.052900 | %+0.4 | %+10.0 | %+16.2 | 3/4 | 49/59/54 | 12.2× | 0.050354 | 0.048322 | 0.044500 | 0.078100 | 0.078100 | %11.7 |
+| INIT | 0.164120 | %-0.1 | %+15.0 | %+21.1 | 4/4 | 58/53/59 | 0.7× | 0.156630 | 0.146946 | 0.109450 | 0.238040 | 0.238040 | %11.9 |
+| MUB | 767.94 | %+2.1 | %+16.9 | %+23.1 | 3/4 | 59/54/52 | 1.3× | 757.64 | 743.63 | 736.86 | 806.50 | 806.50 | %2.5 |
+| 币安人生 | 0.482300 | %+3.1 | %+2.9 | %+9.1 | 3/4 | 55/48/52 | 1.2× | 0.478902 | 0.477940 | 0.460200 | 0.509900 | 0.513500 | %2.3 |
+| HYPE | 62.9500 | %+4.8 | %+6.1 | %+12.3 | 3/4 | 55/57/47 | 0.9× | 61.5544 | 61.2807 | 59.1600 | 65.3500 | 72.2100 | %3.0 |
+| ALGO | 0.099300 | %+7.5 | %+2.0 | %+8.1 | 3/4 | 56/55/54 | 0.8× | 0.096286 | 0.097116 | 0.089300 | 0.105400 | 0.140500 | %3.7 |
+
+## Güçlü ama aşırı uzamış (kovalamaya değmez, geri çekilme beklenir)
+
+| Coin | Fiyat | 24s | 7g | RSI 1H | 4H EMA20'den uzaklık (ATR) |
 |---|---|---|---|---|---|
-| BTC | 45,740.22 | 0/4 | **%0** | %0 | değişiklik yok |
-| ETH | 1,384.60 | 0/4 | **%0** | %0 | değişiklik yok |
-| USDT | | | **%100** | | |
+| FRAX | 0.285400 | %+73.5 | %+71.1 | 63 | 4.1 |
+| LTC | 42.0700 | %+7.8 | %+20.3 | 66 | 2.1 |
+| DODO | 0.040220 | %+15.0 | %+13.4 | 63 | 2.4 |
+| SPCXB | 150.41 | %+2.6 | %+12.6 | 69 | 2.1 |
+| CFX | 0.031470 | %+11.4 | %+10.1 | 71 | 1.7 |
+| TRUMP | 0.814000 | %+13.4 | %+9.9 | 71 | 1.9 |
+| TRX | 0.281200 | %+1.7 | %+4.4 | 63 | 2.4 |
 
-**Örnek 1,000 USDT kasa için:** BTC ≈ 0 USDT · ETH ≈ 0 USDT · USDT ≈ 1,000
+## 24 saatin en çok yükselenleri (bağlam)
 
-### Seviyeler (stop/hedef yerine geçen eşikler)
-Pozisyon tek bir stopla değil, 4 trend eşiğiyle kademeli değişir. **Günlük kapanış** (03:00 TR) bir eşiğin altına inerse o varlığın payı ¼ azalır, üstüne çıkarsa ¼ artar. Tüm eşiklerin altında = o varlıkta %0 (tamamen USDT).
-
-| Varlık | Fiyat | SMA20 | SMA50 | SMA100 | SMA200 |
-|---|---|---|---|---|---|
-| BTC | 45,740.22 | 🔴 52,324.41 | 🔴 63,729.90 | 🔴 72,791.73 | 🔴 69,622.12 |
-| ETH | 1,384.60 | 🔴 1,535.48 | 🔴 1,839.47 | 🔴 2,192.09 | 🔴 2,054.41 |
-
-🟢 fiyat eşiğin üstünde (o oy pozitif) · 🔴 altında. Ek olarak: oynaklık yükselirse pay küçülür; VIX > 25 olursa yarıya, > 35 olursa sıfıra iner.
-
-<sub>Emirler ertesi gün açılışta (03:00 TR sonrası) uygulanır. Kaldıraç yok. Yatırım tavsiyesi değildir; kurallı bir sistem çıktısıdır.</sub>
+| Coin | 24s | 7g | Yapı | RSI 1H |
+|---|---|---|---|---|
+| FRAX | %+73.5 | %+71.1 | 3/4 | 63 |
+| ARK | %+30.1 | %+26.2 | 3/4 | 49 |
+| VTHO | %+27.9 | %+17.0 | 2/4 | 64 |
+| LUMIA | %+21.3 | %+14.1 | 1/4 | 57 |
+| DODO | %+15.0 | %+13.4 | 4/4 | 63 |
+| TRUMP | %+13.4 | %+9.9 | 3/4 | 71 |
+| IMX | %+12.2 | %+2.9 | 1/4 | 67 |
+| CFX | %+11.4 | %+10.1 | 3/4 | 71 |
+| BANK | %+10.9 | %+8.9 | 1/4 | 56 |
+| MUBARAK | %+8.6 | %+6.8 | 3/4 | 62 |
