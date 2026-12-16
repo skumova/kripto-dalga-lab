@@ -129,6 +129,10 @@ def main():
     for i, (_, r) in enumerate(Q.iterrows(), 1):
         K1.append(f"| {i} | **{r.coin}** | {f(r.fiyat)} | {f(r.alt)} – {f(r.ust)} | %{100*r.uz:+.1f} | {f(r.stop)} | {f(r.tp1)} | {f(r.tp2)} | %{100*r.risk:.1f} | {r.r1:.1f}/{r.r2:.1f} | {r.adx:.0f} | {r.rsi1:.0f} | {'✅' if r.y4 else '—'} | %{100*r.rs7:+.1f} | {r.qv/1e6:.1f}M |")
     K1 += ["", f"1H kuralına uyan {len(S1)} parite, {len(Q)} plan.", ""]
+    if len(Q):                                                     # 1H planlarını da karneye yaz (takip için)
+        kn1 = f"{OUT}/plan_karnesi.csv"; Kd1 = pd.read_csv(kn1) if os.path.exists(kn1) else pd.DataFrame()
+        Y1 = Q[["coin", "fiyat", "alt", "ust", "stop", "tp1", "tp2"]].copy(); Y1.insert(0, "zaman_utc", pd.Timestamp.now("UTC").strftime("%Y-%m-%d %H:%M"))
+        Y1["kural"] = "1H_trend_geri_cekilme"; Y1["durum"] = "BEKLİYOR"; pd.concat([Kd1, Y1]).to_csv(kn1, index=False)
     # ---- önceki planların takibi (karnedeki BEKLİYOR satırları; plan saatinden sonraki kapanmış 1H mumlarıyla)
     kn = f"{OUT}/plan_karnesi.csv"; TK = []
     if os.path.exists(kn):
