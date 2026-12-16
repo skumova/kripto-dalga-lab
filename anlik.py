@@ -3,7 +3,7 @@
 import os, time, requests, numpy as np, pandas as pd
 from concurrent.futures import ThreadPoolExecutor
 API = "https://data-api.binance.vision/api/v3"; OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sonuc")
-HARIC = {"USDC","FDUSD","TUSD","BUSD","DAI","USDP","EUR","TRY","BRL","GBP","AUD","USD1","PAXG","XAUT","USDE","AEUR","RLUSD","BFUSD","EURI","U","USDS","PYUSD","WBTC","WBETH","BNSOL","XUSD","MUB","SPCXB","SNXXB"}
+HARIC = {"USDC","FDUSD","TUSD","BUSD","DAI","USDP","EUR","TRY","BRL","GBP","AUD","USD1","PAXG","XAUT","USDE","AEUR","RLUSD","BFUSD","EURI","U","USDS","PYUSD","WBTC","WBETH","BNSOL","XUSD","MUB","SPCXB","SNXXB","RWUSD","TSLAB","USD"}
 H1C = {}
 
 def get(p, q=None):
