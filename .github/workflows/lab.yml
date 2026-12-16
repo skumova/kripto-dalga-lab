@@ -10,7 +10,7 @@ on:
   push:
     paths: ["tetik/gelistirme.txt", "tetik/sakli_sinav.txt", "tetik/gelistirme_v2.txt", "tetik/sakli_sinav_v2.txt",
             "tetik/trend_gelistirme.txt", "tetik/trend_sakli_sinav.txt", "tetik/trend_canli.txt",
-            "tetik/trend2_gelistirme.txt", "tetik/trend2_sakli_sinav.txt", "tetik/trend2_canli.txt"]
+            "tetik/trend2_gelistirme.txt", "tetik/trend2_sakli_sinav.txt", "tetik/trend2_canli.txt", "tetik/anlik.txt"]
   schedule:
     - cron: "23 0 * * *"      # KTS günlük hedef (03:23 TR; günlük mum 00:00 UTC'de kapanır)
 
@@ -35,6 +35,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then F="${{ inputs.faz }}";
           elif [ "${{ github.event_name }}" = "schedule" ]; then F=trend2_canli;
+          elif git diff --name-only HEAD~1 HEAD | grep -q "tetik/anlik.txt"; then F=anlik;
           elif git diff --name-only HEAD~1 HEAD | grep -q "tetik/trend"; then F=$(git diff --name-only HEAD~1 HEAD | grep "tetik/trend" | head -1 | sed 's#tetik/##; s#.txt##');
           elif git diff --name-only HEAD~1 HEAD | grep -q "tetik/sakli_sinav_v2.txt"; then F=sakli_sinav_v2;
           elif git diff --name-only HEAD~1 HEAD | grep -q "tetik/gelistirme_v2.txt"; then F=gelistirme_v2;
@@ -60,7 +61,7 @@ jobs:
         run: |
           set -o pipefail
           F=${{ steps.faz.outputs.faz }}
-          case "$F" in trend2_*) KTS_SPEC=spec_trend_v2.json python trend.py "${F#trend2_}" ;; trend_*) python trend.py "${F#trend_}" ;; *_v2) python calistir_v2.py "${F%_v2}" ;; *) python calistir.py "$F" ;; esac 2>&1 | tee calisma.log
+          case "$F" in anlik) python anlik.py ;; trend2_*) KTS_SPEC=spec_trend_v2.json python trend.py "${F#trend2_}" ;; trend_*) python trend.py "${F#trend_}" ;; *_v2) python calistir_v2.py "${F%_v2}" ;; *) python calistir.py "$F" ;; esac 2>&1 | tee calisma.log
       - name: Arşiv önbelleğini kaydet
         if: always()
         uses: actions/cache/save@v4
