@@ -40,6 +40,7 @@ def analiz(s):
     try:
         D, H4, H1 = kl(s, "1d", 120), kl(s, "4h", 150), kl(s, "1h", 120)
         if H1 is not None: H1C[s[:-4]] = H1
+        M15 = kl(s, "15m", 100)
         if D is None or H4 is None or H1 is None or len(D) < 60 or len(H4) < 100: return None
         c = H1["c"].iloc[-1]; e4_20, e4_50 = ema(H4["c"], 20).iloc[-1], ema(H4["c"], 50).iloc[-1]
         d20, d50 = ema(D["c"], 20).iloc[-1], ema(D["c"], 50).iloc[-1]; a4 = atr(H4).iloc[-1]
@@ -56,7 +57,15 @@ def analiz(s):
         hacim4 = b["qv"] / max(H4["qv"].iloc[-31:-1].mean(), 1e-9); ust_kapanis = (b["c"] - b["l"]) / rngb; mum4 = b["c"] / b["o"] - 1
         e1_20, e1_50 = ema(H1["c"], 20).iloc[-1], ema(H1["c"], 50).iloc[-1]; a1 = atr(H1).iloc[-1]
         x1, p1, m1 = adx(H1); x1, p1, m1 = x1.iloc[-1], p1.iloc[-1], m1.iloc[-1]
-        h1d = dict(e1_20=e1_20, e1_50=e1_50, atr1=a1, adx1=x1, pdi1=p1, mdi1=m1, uzama1=(c - e1_20) / a1,
+        m15 = {}
+        if M15 is not None and len(M15) >= 60:
+            c15 = M15["c"]; e15_20, e15_50 = ema(c15, 20).iloc[-1], ema(c15, 50).iloc[-1]; a15 = atr(M15).iloc[-1]; lb = M15.iloc[-1]
+            v15 = M15["qv"].iloc[-1] / max(M15["qv"].iloc[-41:-1].mean(), 1e-9); r15 = lb["h"] - lb["l"]
+            cn = c15.iloc[-1]
+            m15 = dict(fiyat15=cn, e15_20=e15_20, e15_50=e15_50, atr15=a15, rsi15=rsi(c15).iloc[-1], uzama15=(cn - e15_20) / a15 if a15 > 0 else np.nan,
+                       v15=v15, mum15=lb["c"] / lb["o"] - 1, ust15=(lb["c"] - lb["l"]) / r15 if r15 > 0 else 0, ret1s=cn / c15.iloc[-5] - 1,
+                       dip3s=M15["l"].iloc[-12:].min(), tepe3s=M15["h"].iloc[-12:].max(), t15=pd.to_datetime(lb["t"] + 900_000, unit="ms"))
+        h1d = dict(**m15, e1_20=e1_20, e1_50=e1_50, atr1=a1, adx1=x1, pdi1=p1, mdi1=m1, uzama1=(c - e1_20) / a1,
                    kesisim4=kesisim, hacim4=hacim4, ust_kap4=ust_kapanis, mum4=mum4, t4=pd.to_datetime(H4["t"].iloc[-1] + 14_400_000, unit="ms"),
                    dip12=H1["l"].iloc[-12:].min(), tepe24=H1["h"].iloc[-24:].max(), t1=pd.to_datetime(H1["t"].iloc[-1] + 3_600_000, unit="ms"))
         return dict(coin=s[:-4], fiyat=c, h24=ret24, g7=ret7, yapi=yapi, rsi1=r1, rsi4=r4, rsiD=rd, hacim_k=vol_k, uzama_atr=uzama,
@@ -167,7 +176,28 @@ def main():
            "| Coin | Fiyat | 4H mum | Hacim katı | 4H RSI | Yapı | 4H EMA20 | 24s hacim |", "|---|---|---|---|---|---|---|---|"]
     KX += [f"| **{r.coin}** | {f(r.fiyat)} | %{100*r.mum4:+.1f} | {r.hacim4:.1f}× | {r.rsi4:.0f} | {r.yapi}/4 | {f(r.e4_20)} | {r.qv24/1e6:.1f}M |" for _, r in X2.iterrows()] or ["| — | | | | | | | |"]
     KX += [""]
-    L = L[:4] + K1 + KX + K2 + K + L[4:]
+    # ---- 15 DAKİKA katmanı
+    K15 = []
+    if "e15_20" in T.columns:
+        b = T[T.coin == "BTC"].iloc[0]; t15 = T["t15"].max()
+        K15 = [f"## ⚡ 15 dakika (son kapanan 15m: {(pd.Timestamp(t15) + pd.Timedelta(hours=3)):%H:%M} TR)", "",
+               f"BTC 15m: fiyat {f(b.fiyat15)} · 15m EMA20 {f(b.e15_20)} / EMA50 {f(b.e15_50)} · 15m RSI {b.rsi15:.0f} · son 1 saat %{100*b.ret1s:+.2f} · son 3 saat dip {f(b.dip3s)} / tepe {f(b.tepe3s)}", ""]
+        G15 = T[(T.e1_20 > T.e1_50) & (T.e15_20 > T.e15_50) & (T.fiyat15 > T.e15_50) & (T.uzama15.between(-0.5, 1.2)) & (T.rsi15.between(40, 66)) & (T.qv24 >= 2e6) & (T.coin != "BTC")].copy()
+        G15["skor"] = G15.rs7.rank(pct=True) + G15.adx1.clip(upper=50).rank(pct=True) + (G15.e4_20 > G15.e4_50) * 0.5
+        G15 = G15.sort_values("skor", ascending=False).head(12)
+        K15 += ["**15m EMA20'ye geri çekilme** (1H trend yukarı, 15m EMA20>EMA50, fiyat 15m EMA20'ye yakın)", "",
+                "| Coin | Fiyat | 15m EMA20 / EMA50 | 15m RSI | Son 1s | Alım (limit) | Stop | Hedef 1 | Hedef 2 | Risk | 4H trend |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+        for _, r in G15.iterrows():
+            g = min(r.fiyat15, r.e15_20); st = min(r.e15_50, r.dip3s) - 0.3 * r.atr15; rk = g - st
+            if rk <= 0 or rk / g > 0.05: continue
+            h1_ = max(r.tepe3s, g + 1.5 * rk); h1_ = min(h1_, g + 2 * rk); h2_ = g + 3 * rk
+            K15.append(f"| **{r.coin}** | {f(r.fiyat15)} | {f(r.e15_20)} / {f(r.e15_50)} | {r.rsi15:.0f} | %{100*r.ret1s:+.1f} | {f(g)} | {f(st)} | {f(h1_)} | {f(h2_)} | %{100*rk/g:.1f} | {'✅' if r.e4_20 > r.e4_50 else '—'} |")
+        X15 = T[(T.v15 >= 3) & (T.mum15 > 0) & (T.ust15 >= 0.6) & (T.qv24 >= 2e6) & (T.coin != "BTC")].sort_values("v15", ascending=False).head(10)
+        K15 += ["", "**15m hacim patlamaları** (son 15m mum hacmi ≥ 3× son 40 mum ort., yeşil, üst %40'ta kapanış — kovalama, izle)", "",
+                "| Coin | Fiyat | 15m mum | Hacim katı | 15m RSI | 1H trend | 4H trend | 24s hacim |", "|---|---|---|---|---|---|---|---|"]
+        K15 += [f"| **{r.coin}** | {f(r.fiyat15)} | %{100*r.mum15:+.1f} | {r.v15:.1f}× | {r.rsi15:.0f} | {'✅' if r.e1_20 > r.e1_50 else '—'} | {'✅' if r.e4_20 > r.e4_50 else '—'} | {r.qv24/1e6:.1f}M |" for _, r in X15.iterrows()] or ["| — | | | | | | | |"]
+        K15 += [""]
+    L = L[:4] + K15 + K1 + KX + K2 + K + L[4:]
     if len(P):
         kn = f"{OUT}/plan_karnesi.csv"; Kd = pd.read_csv(kn) if os.path.exists(kn) else pd.DataFrame()
         Y = P[["coin", "fiyat", "alt", "ust", "stop", "tp1", "tp2"]].copy(); Y.insert(0, "zaman_utc", pd.Timestamp.now("UTC").strftime("%Y-%m-%d %H:%M")); Y["kural"] = "4H_trend_geri_cekilme"; Y["durum"] = "BEKLİYOR"
