@@ -28,6 +28,13 @@ def atr(d, n=14):
     pc = d["c"].shift(); tr = pd.concat([d["h"] - d["l"], (d["h"] - pc).abs(), (d["l"] - pc).abs()], axis=1).max(axis=1)
     return tr.ewm(alpha=1/n, adjust=False).mean()
 
+def adx(d, n=14):
+    up = d["h"].diff(); dn = -d["l"].diff()
+    pdm = pd.Series(np.where((up > dn) & (up > 0), up, 0.0)); mdm = pd.Series(np.where((dn > up) & (dn > 0), dn, 0.0))
+    a = atr(d, n); pdi = 100 * pdm.ewm(alpha=1/n, adjust=False).mean() / a; mdi = 100 * mdm.ewm(alpha=1/n, adjust=False).mean() / a
+    dx = 100 * (pdi - mdi).abs() / (pdi + mdi).replace(0, np.nan)
+    return dx.ewm(alpha=1/n, adjust=False).mean(), pdi, mdi
+
 def analiz(s):
     try:
         D, H4, H1 = kl(s, "1d", 120), kl(s, "4h", 150), kl(s, "1h", 120)
@@ -40,14 +47,16 @@ def analiz(s):
         yapi = int(c > e4_20) + int(e4_20 > e4_50) + int(c > d20) + int(d20 > d50)
         uzama = (c - e4_20) / a4
         dip = H4["l"].iloc[-12:].min()                                                  # son 2 gün dibi
+        ax, pdi, mdi = adx(H4); ax, pdi, mdi = ax.iloc[-1], pdi.iloc[-1], mdi.iloc[-1]
         return dict(coin=s[:-4], fiyat=c, h24=ret24, g7=ret7, yapi=yapi, rsi1=r1, rsi4=r4, rsiD=rd, hacim_k=vol_k, uzama_atr=uzama,
-                    e4_20=e4_20, e4_50=e4_50, d20=d20, atr4=a4 / c, dip2g=dip, tepe7=D["h"].iloc[-7:].max(), tepe30=D["h"].iloc[-30:].max(), qv24=H1["qv"].iloc[-24:].sum())
+                    e4_20=e4_20, e4_50=e4_50, d20=d20, atr4=a4 / c, dip2g=dip, tepe7=D["h"].iloc[-7:].max(), tepe30=D["h"].iloc[-30:].max(), qv24=H1["qv"].iloc[-24:].sum(),
+                    adx4=ax, pdi4=pdi, mdi4=mdi, atr4_abs=a4, d_ust=int(c > d20))
     except Exception: return None
 
 def main():
     info = get("exchangeInfo", {"permissions": "SPOT"}); tk = {d["symbol"]: float(d["quoteVolume"]) for d in get("ticker/24hr", {"type": "MINI"})}
     sem = [x["symbol"] for x in info["symbols"] if x["quoteAsset"] == "USDT" and x["status"] == "TRADING" and x["baseAsset"] not in HARIC
-           and not any(x["baseAsset"].endswith(z) and len(x["baseAsset"]) > len(z) + 1 for z in ("UP", "DOWN", "BULL", "BEAR")) and tk.get(x["symbol"], 0) >= 3e6]
+           and not any(x["baseAsset"].endswith(z) and len(x["baseAsset"]) > len(z) + 1 for z in ("UP", "DOWN", "BULL", "BEAR")) and tk.get(x["symbol"], 0) >= float(os.environ.get("ANLIK_MIN_HACIM", "2e6"))]
     with ThreadPoolExecutor(8) as ex: R = [r for r in ex.map(analiz, sem) if r]
     T = pd.DataFrame(R); btc = T[T.coin == "BTC"].iloc[0]
     T["rs24"] = T["h24"] - btc["h24"]; T["rs7"] = T["g7"] - btc["g7"]
@@ -58,7 +67,7 @@ def main():
     A = A.sort_values("skor", ascending=False).head(12)
     f = lambda v: f"{v:,.2f}" if v >= 100 else f"{v:.4f}" if v >= 1 else f"{v:.6f}" if v >= 0.001 else f"{v:.8f}"
     L = [f"# Anlık tarama — {pd.Timestamp.now('Europe/Istanbul'):%d.%m.%Y %H:%M} TR", "",
-         f"{len(T)} likit USDT paritesi (24s hacim ≥ 3M) · 24 saatte yükselen %{100*pozitif:.0f} · 4H+günlük yapısı sağlam (≥3/4) %{100*yapi_iyi:.0f}",
+         f"{len(T)} likit USDT paritesi (24s hacim ≥ {float(os.environ.get('ANLIK_MIN_HACIM', '2e6'))/1e6:.0f}M) · 24 saatte yükselen %{100*pozitif:.0f} · 4H+günlük yapısı sağlam (≥3/4) %{100*yapi_iyi:.0f}",
          f"BTC {f(btc['fiyat'])} · 24s %{100*btc['h24']:+.1f} · 7g %{100*btc['g7']:+.1f} · yapı {btc['yapi']}/4 · 1H RSI {btc['rsi1']:.0f}", "",
          "## Adaylar (yapı ≥3/4, 7 günde BTC'yi geçmiş, aşırı uzamamış)", "",
          "| Coin | Fiyat | 24s | 7g | BTC'ye göre 7g | Yapı | RSI 1H/4H/G | Hacim (24s/ort) | 4H EMA20 | 4H EMA50 | 2g dibi | 7g tepe | 30g tepe | 4H ATR |", "|" + "---|" * 14]
@@ -69,6 +78,34 @@ def main():
     L += [f"| {r.coin} | {f(r.fiyat)} | %{100*r.h24:+.1f} | %{100*r.g7:+.1f} | {r.rsi1:.0f} | {r.uzama_atr:.1f} |" for _, r in U.iterrows()]
     B = T.sort_values("h24", ascending=False).head(10)
     L += ["", "## 24 saatin en çok yükselenleri (bağlam)", "", "| Coin | 24s | 7g | Yapı | RSI 1H |", "|---|---|---|---|---|"] + [f"| {r.coin} | %{100*r.h24:+.1f} | %{100*r.g7:+.1f} | {r.yapi}/4 | {r.rsi1:.0f} |" for _, r in B.iterrows()]
+    # ---- KURAL (16.12 karnesinden): 4H trend + ADX>25 + EMA20/50 bandına GERİ ÇEKİLME girişi (kırılım değil)
+    G = T[(T.e4_20 > T.e4_50) & (T.fiyat > T.e4_50) & (T.adx4 > 25) & (T.pdi4 > T.mdi4) & (T.uzama_atr <= 2.5) & (T.rsi1 < 75) & (T.coin != "BTC")].copy()
+    P = []
+    for _, r in G.iterrows():
+        a = r.atr4_abs; ust = min(r.fiyat, r.e4_20 + 0.25 * a); alt = max(r.e4_50, r.e4_20 - 0.5 * a)
+        if alt >= ust: alt = ust - 0.5 * a
+        giris = (alt + ust) / 2; stop = min(r.e4_50 - 0.6 * a, r.dip2g - 0.2 * a) if r.dip2g < giris else r.e4_50 - 0.6 * a
+        risk = giris - stop
+        if risk <= 0 or risk / giris > 0.15: continue
+        h = sorted([x for x in (r.tepe7, r.tepe30) if x > giris + 0.8 * risk]); tp1 = min(h[0], giris + 2 * risk) if h else giris + 1.5 * risk
+        tp2 = min(h[1], giris + 4 * risk) if len(h) > 1 and h[1] > tp1 + 0.5 * risk else min(max(giris + 3 * risk, tp1 + risk), (h[0] if h and h[0] > tp1 + 0.5 * risk else giris + 3 * risk))
+        P.append(dict(coin=r.coin, fiyat=r.fiyat, alt=alt, ust=ust, stop=stop, tp1=tp1, tp2=tp2, risk_pct=risk / giris, r1=(tp1 - giris) / risk, r2=(tp2 - giris) / risk,
+                      uzaklik=(r.fiyat - ust) / r.fiyat, adx=r.adx4, rs7=r.rs7, d_ust=r.d_ust, atr=r.atr4, qv=r.qv24, rsi1=r.rsi1))
+    P = pd.DataFrame(P)
+    if len(P):
+        P = P[(P.r1 >= 1.0) & (P.qv >= 2e6)]
+        P["skor"] = P.rs7.rank(pct=True) + P.adx.clip(upper=50).rank(pct=True) + P.d_ust * 0.5 - P.atr.rank(pct=True) * 0.5 - (P.uzaklik.clip(lower=0) / 0.05).clip(upper=1) * 0.3
+        P = P.sort_values("skor", ascending=False).head(15)
+    K = ["## ⭐ Geri çekilme planları (kural: 4H EMA20>EMA50, fiyat üstünde, ADX>25, +DI>−DI; BEKLEYEN LİMİT alım)", "",
+         "| # | Coin | Fiyat | Alım bandı | Banda uzaklık | Stop | TP1 | TP2 | Risk | R1/R2 | 4H ADX | 7g BTC'ye göre | Günlük EMA20 üstü | 4H ATR | 24s hacim |", "|" + "---|" * 15]
+    for i, (_, r) in enumerate(P.iterrows(), 1):
+        K.append(f"| {i} | **{r.coin}** | {f(r.fiyat)} | {f(r.alt)} – {f(r.ust)} | %{100*r.uzaklik:+.1f} | {f(r.stop)} | {f(r.tp1)} | {f(r.tp2)} | %{100*r.risk_pct:.1f} | {r.r1:.1f}/{r.r2:.1f} | {r.adx:.0f} | %{100*r.rs7:+.1f} | {'✅' if r.d_ust else '—'} | %{100*r.atr:.1f} | {r.qv/1e6:.1f}M |")
+    K += ["", f"Kurala uyan {len(G)} parite; R1 ≥ 1 ve likidite şartıyla {len(P)} plan.", ""]
+    L = L[:4] + K + L[4:]
+    if len(P):
+        kn = f"{OUT}/plan_karnesi.csv"; Kd = pd.read_csv(kn) if os.path.exists(kn) else pd.DataFrame()
+        Y = P[["coin", "fiyat", "alt", "ust", "stop", "tp1", "tp2"]].copy(); Y.insert(0, "zaman_utc", pd.Timestamp.now("UTC").strftime("%Y-%m-%d %H:%M")); Y["kural"] = "4H_trend_geri_cekilme"; Y["durum"] = "BEKLİYOR"
+        pd.concat([Kd, Y]).to_csv(kn, index=False)
     md = "\n".join(L); open(f"{OUT}/anlik_rapor.md", "w").write(md); T.to_csv(f"{OUT}/anlik_tum.csv", index=False)
     open("baslik.txt", "w").write(f"Anlık tarama {pd.Timestamp.now('Europe/Istanbul'):%d.%m %H:%M} — {len(A)} aday"); print(md)
 
