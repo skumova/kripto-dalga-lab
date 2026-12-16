@@ -50,9 +50,14 @@ def analiz(s):
         uzama = (c - e4_20) / a4
         dip = H4["l"].iloc[-12:].min()                                                  # son 2 gün dibi
         ax, pdi, mdi = adx(H4); ax, pdi, mdi = ax.iloc[-1], pdi.iloc[-1], mdi.iloc[-1]
+        E20, E50 = ema(H4["c"], 20), ema(H4["c"], 50)
+        kesisim = bool(E20.iloc[-1] > E50.iloc[-1] and (E20.iloc[-3] <= E50.iloc[-3] or E20.iloc[-2] <= E50.iloc[-2]))
+        b = H4.iloc[-1]; rngb = max(b["h"] - b["l"], 1e-12)
+        hacim4 = b["qv"] / max(H4["qv"].iloc[-31:-1].mean(), 1e-9); ust_kapanis = (b["c"] - b["l"]) / rngb; mum4 = b["c"] / b["o"] - 1
         e1_20, e1_50 = ema(H1["c"], 20).iloc[-1], ema(H1["c"], 50).iloc[-1]; a1 = atr(H1).iloc[-1]
         x1, p1, m1 = adx(H1); x1, p1, m1 = x1.iloc[-1], p1.iloc[-1], m1.iloc[-1]
         h1d = dict(e1_20=e1_20, e1_50=e1_50, atr1=a1, adx1=x1, pdi1=p1, mdi1=m1, uzama1=(c - e1_20) / a1,
+                   kesisim4=kesisim, hacim4=hacim4, ust_kap4=ust_kapanis, mum4=mum4, t4=pd.to_datetime(H4["t"].iloc[-1] + 14_400_000, unit="ms"),
                    dip12=H1["l"].iloc[-12:].min(), tepe24=H1["h"].iloc[-24:].max(), t1=pd.to_datetime(H1["t"].iloc[-1] + 3_600_000, unit="ms"))
         return dict(coin=s[:-4], fiyat=c, h24=ret24, g7=ret7, yapi=yapi, rsi1=r1, rsi4=r4, rsiD=rd, hacim_k=vol_k, uzama_atr=uzama,
                     e4_20=e4_20, e4_50=e4_50, d20=d20, atr4=a4 / c, dip2g=dip, tepe7=D["h"].iloc[-7:].max(), tepe30=D["h"].iloc[-30:].max(), qv24=H1["qv"].iloc[-24:].sum(),
@@ -151,7 +156,18 @@ def main():
             fy = H["c"].iloc[-1]
             TK.append(f"| {p.coin} | {f(p.alt)} – {f(p.ust)} | {f(p.stop)} | {f(p.tp1)} | {f(fy)} | {f(H['l'].min())} / {f(H['h'].max())} | {dur} |")
     K2 = (["## 📋 Önceki planların durumu", "", "| Coin | Bant | Stop | TP1 | Şimdi | Plan sonrası dip / tepe | Durum |", "|---|---|---|---|---|---|---|"] + TK + [""]) if TK else []
-    L = L[:4] + K1 + K2 + K + L[4:]
+    # ---- KEŞİF: yeni 4H trend dönüşleri + 4H hacim patlamaları (izleme; kırılım KOVALANMAZ, geri çekilme beklenir)
+    t4 = T["t4"].max()
+    X1 = T[(T.kesisim4) & (T.adx4 > 18) & (T.pdi4 > T.mdi4) & (T.coin != "BTC")].sort_values("rs7", ascending=False).head(10)
+    X2 = T[(T.hacim4 >= 3) & (T.mum4 > 0) & (T.ust_kap4 >= 0.6) & (T.coin != "BTC")].sort_values("hacim4", ascending=False).head(10)
+    KX = [f"## 🔭 Keşif (son kapanan 4H mum: {(t4 + pd.Timedelta(hours=3)):%H:%M} TR)", "", "**Yeni başlayan 4H trendler** (EMA20 son 1–2 mumda EMA50'yi yukarı kesti, +DI > −DI)", "",
+          "| Coin | Fiyat | 4H EMA20 / EMA50 | 4H ADX | 1H RSI | 7g BTC'ye göre | Günlük EMA20 üstü | 24s hacim |", "|---|---|---|---|---|---|---|---|"]
+    KX += [f"| **{r.coin}** | {f(r.fiyat)} | {f(r.e4_20)} / {f(r.e4_50)} | {r.adx4:.0f} | {r.rsi1:.0f} | %{100*r.rs7:+.1f} | {'✅' if r.d_ust else '—'} | {r.qv24/1e6:.1f}M |" for _, r in X1.iterrows()] or ["| — | | | | | | | |"]
+    KX += ["", "**4H hacim patlamaları** (kapanan 4H mumda hacim ≥ 3× son 30 mum ort., yeşil, mumun üst %40'ında kapanış)", "",
+           "| Coin | Fiyat | 4H mum | Hacim katı | 4H RSI | Yapı | 4H EMA20 | 24s hacim |", "|---|---|---|---|---|---|---|---|"]
+    KX += [f"| **{r.coin}** | {f(r.fiyat)} | %{100*r.mum4:+.1f} | {r.hacim4:.1f}× | {r.rsi4:.0f} | {r.yapi}/4 | {f(r.e4_20)} | {r.qv24/1e6:.1f}M |" for _, r in X2.iterrows()] or ["| — | | | | | | | |"]
+    KX += [""]
+    L = L[:4] + K1 + KX + K2 + K + L[4:]
     if len(P):
         kn = f"{OUT}/plan_karnesi.csv"; Kd = pd.read_csv(kn) if os.path.exists(kn) else pd.DataFrame()
         Y = P[["coin", "fiyat", "alt", "ust", "stop", "tp1", "tp2"]].copy(); Y.insert(0, "zaman_utc", pd.Timestamp.now("UTC").strftime("%Y-%m-%d %H:%M")); Y["kural"] = "4H_trend_geri_cekilme"; Y["durum"] = "BEKLİYOR"
