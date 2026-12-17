@@ -5,6 +5,27 @@ from concurrent.futures import ThreadPoolExecutor
 API = "https://data-api.binance.vision/api/v3"; OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sonuc")
 HARIC = {"USDC","FDUSD","TUSD","BUSD","DAI","USDP","EUR","TRY","BRL","GBP","AUD","USD1","PAXG","XAUT","USDE","AEUR","RLUSD","BFUSD","EURI","U","USDS","PYUSD","WBTC","WBETH","BNSOL","XUSD","MUB","SPCXB","SNXXB","RWUSD","TSLAB","USD","SNDKB","INTCB","NBISB","SOXLB","NVDAB","AAPLB","MSTRB","COINB","HOODB","GOOGLB","AMZNB","METAB","QQQB","SPYB"}
 H1C = {}
+ALPHA_API = "https://www.binance.com/bapi/defi/v1/public"; ALPHA_AD = {}; ALPHA_NOT = ""
+
+def alpha_liste(min_hacim=2e6, min_likidite=5e5):
+    """Binance Alpha (zincir üstü) tokenleri: spotta listeli olmayan, aktif, hacim/likidite eşiğini geçenler."""
+    global ALPHA_NOT
+    try:
+        r = requests.get(f"{ALPHA_API}/wallet-direct/buw/wallet/cex/alpha/all/token/list", timeout=30, headers={"User-Agent": "Mozilla/5.0"})
+        d = r.json().get("data") or []
+    except Exception as e:
+        ALPHA_NOT = f"Alpha listesine erişilemedi ({type(e).__name__})"; return []
+    out = []
+    for t in d:
+        try:
+            if t.get("listingCex") or t.get("offline") or t.get("offsell") or (t.get("symbol") or "").upper() in HARIC: continue
+            v, lq = float(t.get("volume24h") or 0), float(t.get("liquidity") or 0)
+            if v >= min_hacim and lq >= min_likidite:
+                sym = f"{t['alphaId']}USDT"; ALPHA_AD[sym] = f"{t['symbol']}·α"; out.append((sym, v))
+        except Exception: continue
+    out = [s_ for s_, _ in sorted(out, key=lambda x: -x[1])[:60]]
+    ALPHA_NOT = f"Alpha: {len(d)} token listede, {len(out)} tanesi eşikleri geçti (24s hacim ≥ 2M $, likidite ≥ 0,5M $, spotta listeli değil)"
+    return out
 
 def get(p, q=None):
     for i in range(6):
@@ -16,7 +37,16 @@ def get(p, q=None):
     return None
 
 def kl(s, iv, n):
-    k = get("klines", {"symbol": s, "interval": iv, "limit": n})
+    if s.startswith("ALPHA_"):
+        k = None
+        for i in range(4):
+            try:
+                r = requests.get(f"{ALPHA_API}/alpha-trade/klines", params={"symbol": s, "interval": iv, "limit": n}, timeout=30, headers={"User-Agent": "Mozilla/5.0"})
+                if r.status_code == 200: k = r.json().get("data"); break
+            except Exception: pass
+            time.sleep(1 + i)
+    else:
+        k = get("klines", {"symbol": s, "interval": iv, "limit": n})
     if not k: return None
     d = pd.DataFrame(k).iloc[:, [0, 1, 2, 3, 4, 7, 6]].astype(float); d.columns = ["t", "o", "h", "l", "c", "qv", "ct"]
     return d[d["ct"] <= time.time() * 1000].reset_index(drop=True)          # yalnız kapanmış mumlar
@@ -77,8 +107,12 @@ def main():
     info = get("exchangeInfo", {"permissions": "SPOT"}); tk = {d["symbol"]: float(d["quoteVolume"]) for d in get("ticker/24hr", {"type": "MINI"})}
     sem = [x["symbol"] for x in info["symbols"] if x["quoteAsset"] == "USDT" and x["status"] == "TRADING" and x["baseAsset"] not in HARIC
            and not any(x["baseAsset"].endswith(z) and len(x["baseAsset"]) > len(z) + 1 for z in ("UP", "DOWN", "BULL", "BEAR")) and tk.get(x["symbol"], 0) >= float(os.environ.get("ANLIK_MIN_HACIM", "2e6"))]
+    sem += alpha_liste()
     with ThreadPoolExecutor(8) as ex: R = [r for r in ex.map(analiz, sem) if r]
     T = pd.DataFrame(R); btc = T[T.coin == "BTC"].iloc[0]
+    T["coin"] = [ALPHA_AD.get(c + "USDT", c) for c in T["coin"]]
+    for k_ in list(H1C):
+        if k_ + "USDT" in ALPHA_AD: H1C[ALPHA_AD[k_ + "USDT"]] = H1C.pop(k_)
     T["rs24"] = T["h24"] - btc["h24"]; T["rs7"] = T["g7"] - btc["g7"]
     pozitif = (T["h24"] > 0).mean(); yapi_iyi = (T["yapi"] >= 3).mean()
     # aday: yapı ≥3/4, BTC'yi 7 günde geçmiş, aşırı uzamamış (4H EMA20'ye ≤1.5 ATR, 1H RSI<72), likit
@@ -88,6 +122,7 @@ def main():
     f = lambda v: f"{v:,.2f}" if v >= 100 else f"{v:.4f}" if v >= 1 else f"{v:.6f}" if v >= 0.001 else f"{v:.8f}"
     L = [f"# Anlık tarama — {pd.Timestamp.now('Europe/Istanbul'):%d.%m.%Y %H:%M} TR", "",
          f"{len(T)} likit USDT paritesi (24s hacim ≥ {float(os.environ.get('ANLIK_MIN_HACIM', '2e6'))/1e6:.0f}M) · 24 saatte yükselen %{100*pozitif:.0f} · 4H+günlük yapısı sağlam (≥3/4) %{100*yapi_iyi:.0f}",
+         (ALPHA_NOT or "Alpha: veri yok") + f" · Alpha'dan analiz edilen: {int(T.coin.str.endswith('·α').sum())}",
          f"BTC {f(btc['fiyat'])} · 24s %{100*btc['h24']:+.1f} · 7g %{100*btc['g7']:+.1f} · yapı {btc['yapi']}/4 · 1H RSI {btc['rsi1']:.0f}", "",
          "## Adaylar (yapı ≥3/4, 7 günde BTC'yi geçmiş, aşırı uzamamış)", "",
          "| Coin | Fiyat | 24s | 7g | BTC'ye göre 7g | Yapı | RSI 1H/4H/G | Hacim (24s/ort) | 4H EMA20 | 4H EMA50 | 2g dibi | 7g tepe | 30g tepe | 4H ATR |", "|" + "---|" * 14]
