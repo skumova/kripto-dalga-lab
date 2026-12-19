@@ -273,6 +273,10 @@ def main():
         KA += [f"| {i} | **{r.coin}** | {r.zd} | {f(r.ust) if r.alt == r.ust else f(r.alt) + ' – ' + f(r.ust)} | {f(r.stop)} | {f(r.tp1)} | {f(r.tp2) if r.tp2 == r.tp2 else 'takipli'} | %{100*r.risk:.1f} | {r.boyut} | {r.sure} |" for i, (_, r) in enumerate(SIMDI.iterrows(), 1)] or ["| — | Şu an bölgede alım yok | | | | | | | | |"]
         KA += ["", "**2) BEKLEYEN LİMİT EMİRLER — fiyat bölgeye %0,5–3 uzaklıkta (emri koy, gelirse dolsun)**", "", "| # | Coin | Zaman dilimi | Alım bandı | Uzaklık | Stop | TP1 | TP2 | Risk | Boyut |", "|" + "---|" * 10]
         KA += [f"| {i} | **{r.coin}** | {r.zd} | {f(r.alt)} – {f(r.ust)} | %{100*r.uz:.1f} | {f(r.stop)} | {f(r.tp1)} | {f(r.tp2) if r.tp2 == r.tp2 else 'takipli'} | %{100*r.risk:.1f} | {r.boyut} |" for i, (_, r) in enumerate(BEK.iterrows(), 1)] or ["| — | | | | | | | | | |"]
+        if len(SIMDI):                                             # ALIM LİSTESİ'ndeki "şimdi al" satırlarını da karneye yaz (takip için)
+            kn2 = f"{OUT}/plan_karnesi.csv"; Kd2 = pd.read_csv(kn2) if os.path.exists(kn2) else pd.DataFrame()
+            Y2 = SIMDI[["coin", "fiyat", "alt", "ust", "stop", "tp1", "tp2"]].copy(); Y2.insert(0, "zaman_utc", pd.Timestamp.now("UTC").strftime("%Y-%m-%d %H:%M"))
+            Y2["kural"] = "ALIM_LISTESI_" + SIMDI.zd.str.replace(" ", "_").values; Y2["durum"] = "BEKLİYOR"; pd.concat([Kd2, Y2]).to_csv(kn2, index=False)
     KA += ["", "Kurallar: işlem başına risk kasanın %0,5–1'i · TP1'de yarısını sat, stopu girişe çek · aynı anda en fazla 3 işlem · Alpha yarım boyut · blow-off ve 4H hacim patlaması yaşayanlar listeden otomatik çıkarıldı.", ""]
     L = L[:4] + KA + K15 + K1 + KX + K2 + K + L[4:]
     if len(P):
