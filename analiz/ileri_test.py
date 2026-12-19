@@ -33,3 +33,11 @@ for k, m in K.items():
     R.append(dict(liste=k, n=len(d), coin=d.coin.nunique(), ort_ex=100 * d.ex.mean(), med_ex=100 * d.ex.median(), gecen=100 * (d.ex > 0).mean(), buyuk=100 * (d.fwd > 0.05).mean(), kotu=100 * (d.fwd < -0.05).mean(),
                   gunler=" / ".join(f"{v:+.1f}" for v in d.groupby("gun").ex.mean().mul(100))))
 print(pd.DataFrame(R).round(1).to_string(index=False))
+
+D["saat"] = (D.ts + pd.Timedelta(hours=3)).dt.hour
+D["grup"] = np.where(D.saat.isin([1, 5, 9, 13, 17, 21]), "01/05/09/13/17/21", np.where(D.saat.isin([3, 7, 11, 15, 19, 23]), "4H_kapanis", "diger"))
+print("\n== Tarama saati grubuna göre (evrenin ham ortalama ileri getirisi + listelerin evrene göre farkı)")
+print("evren ham:", D.groupby("grup").fwd.mean().mul(100).round(2).to_dict(), "| gözlem:", D.groupby("grup").ts.nunique().to_dict())
+for k in ["momentum_lider", "15m_geri_cekilme", "plan_1H_tipi", "plan_4H_tipi", "blowoff"]:
+    d = D[K[k] & (D.qv24 >= 2e6)]
+    print(k, d.groupby("grup").ex.agg(["size", "mean"]).assign(mean=lambda x: (x["mean"] * 100).round(2)).to_dict("index"))
