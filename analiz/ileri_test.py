@@ -1,0 +1,35 @@
+"""Geçmiş anlık taramaları (git geçmişindeki sonuc/anlik_tum.csv sürümleri) okuyup liste kurallarının ileri getirisini ölçer.
+Kullanım: git fetch --unshallow (gerekirse); python analiz/ileri_test.py [ufuk_saat=16]"""
+import subprocess, io, sys, pandas as pd, numpy as np
+UFUK = float(sys.argv[1]) if len(sys.argv) > 1 else 16
+rows = subprocess.run(["git", "log", "--format=%h %cI", "origin/main", "--", "sonuc/anlik_tum.csv"], capture_output=True, text=True).stdout.split("\n")
+dfs = []
+for r in rows:
+    if not r.strip(): continue
+    h, t = r.split()
+    d = pd.read_csv(io.StringIO(subprocess.run(["git", "show", f"{h}:sonuc/anlik_tum.csv"], capture_output=True, text=True).stdout)); d["ts"] = pd.Timestamp(t).tz_convert("UTC"); dfs.append(d)
+A = pd.concat(dfs, ignore_index=True)
+A = A[~(A.coin.str.match(r"^[A-Z]+B$") & ~A.coin.isin(["BNB", "ORB"]))]
+A = A.sort_values("ts").drop_duplicates(["coin", pd.Grouper(key="ts", freq="30min")] if False else ["coin", "ts"])
+ts = sorted(A.ts.unique()); Pv = A.pivot_table(index="ts", columns="coin", values="fiyat")
+out = []
+for t in ts:
+    fut = [u for u in ts if pd.Timedelta(hours=UFUK * 0.6) <= u - t <= pd.Timedelta(hours=UFUK * 1.6)]
+    if not fut: continue
+    u = min(fut, key=lambda u: abs((u - t) - pd.Timedelta(hours=UFUK)))
+    x = A[A.ts == t].copy(); x["fwd"] = x.coin.map(Pv.loc[u] / Pv.loc[t] - 1); x = x.dropna(subset=["fwd"]); x["ex"] = x.fwd - x.fwd.median(); out.append(x)
+D = pd.concat(out); D["di"] = D.pdi4 - D.mdi4; D["gun"] = D.ts.dt.floor("D")
+bo = (D.coin != "BTC") & ((D.rsi1 > 80) | ((D.hacim4 >= 5) & (D.mum4 > 0))) & ((D.uzama_atr > 1.5) | (D.h24 > 0.1))
+K = {"evren": D.coin != "", "momentum_lider": (D.yapi >= 3) & (D.rs7 >= 0.15) & (D.adx4 >= 30) & (D.di >= 20) & (D.rsi1 <= 78) & (D.hacim4 < 5) & (D.qv24 >= 5e6) & ~bo,
+     "blowoff": bo, "plan_4H_tipi": (D.e4_20 > D.e4_50) & (D.fiyat > D.e4_50) & (D.adx4 > 25) & (D.pdi4 > D.mdi4) & (D.uzama_atr <= 1.5) & (D.rsi1 < 72),
+     "plan_1H_tipi": (D.e1_20 > D.e1_50) & (D.adx1 > 25) & (D.pdi1 > D.mdi1) & (D.uzama1 <= 1.0) & (D.rsi1 < 72) & (D.fiyat > D.e4_50),
+     "15m_geri_cekilme": (D.e1_20 > D.e1_50) & (D.e15_20 > D.e15_50) & D.uzama15.between(-0.5, 1.2) & D.rsi15.between(40, 66),
+     "kesif_4H_kesisim": D.kesisim4 == True, "kesif_4H_hacim": (D.hacim4 >= 3) & (D.mum4 > 0), "24s_hacim_patlamasi": D.hacim_k >= 3}
+print(f"tarama {D.ts.nunique()} · gözlem {len(D)} · coin {D.coin.nunique()} · ufuk ~{UFUK}s · {D.ts.min():%d.%m %H:%M} – {D.ts.max():%d.%m %H:%M} UTC")
+R = []
+for k, m in K.items():
+    d = D[m & (D.qv24 >= 2e6)]
+    if not len(d): continue
+    R.append(dict(liste=k, n=len(d), coin=d.coin.nunique(), ort_ex=100 * d.ex.mean(), med_ex=100 * d.ex.median(), gecen=100 * (d.ex > 0).mean(), buyuk=100 * (d.fwd > 0.05).mean(), kotu=100 * (d.fwd < -0.05).mean(),
+                  gunler=" / ".join(f"{v:+.1f}" for v in d.groupby("gun").ex.mean().mul(100))))
+print(pd.DataFrame(R).round(1).to_string(index=False))

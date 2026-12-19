@@ -13,6 +13,7 @@ on:
             "tetik/trend2_gelistirme.txt", "tetik/trend2_sakli_sinav.txt", "tetik/trend2_canli.txt", "tetik/anlik.txt", "tetik/tek.txt"]
   schedule:
     - cron: "23 0 * * *"      # KTS günlük hedef (03:23 TR; günlük mum 00:00 UTC'de kapanır)
+    - cron: "4 * * * *"       # anlik_oto: saatlik veri toplama (ileri test için; e-posta yok)
 
 permissions:
   contents: write
@@ -34,7 +35,7 @@ jobs:
         id: faz
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then F="${{ inputs.faz }}";
-          elif [ "${{ github.event_name }}" = "schedule" ]; then F=trend2_canli;
+          elif [ "${{ github.event_name }}" = "schedule" ]; then if [ "${{ github.event.schedule }}" = "23 0 * * *" ]; then F=trend2_canli; else F=anlik_oto; fi;
           elif git diff --name-only HEAD~1 HEAD | grep -q "tetik/tek.txt"; then F=tek;
           elif git diff --name-only HEAD~1 HEAD | grep -q "tetik/anlik.txt"; then F=anlik;
           elif git diff --name-only HEAD~1 HEAD | grep -q "tetik/trend"; then F=$(git diff --name-only HEAD~1 HEAD | grep "tetik/trend" | head -1 | sed 's#tetik/##; s#.txt##');
@@ -62,7 +63,7 @@ jobs:
         run: |
           set -o pipefail
           F=${{ steps.faz.outputs.faz }}
-          case "$F" in anlik) python anlik.py ;; tek) python tek.py ;; trend2_*) KTS_SPEC=spec_trend_v2.json python trend.py "${F#trend2_}" ;; trend_*) python trend.py "${F#trend_}" ;; *_v2) python calistir_v2.py "${F%_v2}" ;; *) python calistir.py "$F" ;; esac 2>&1 | tee calisma.log
+          case "$F" in anlik|anlik_oto) python anlik.py ;; tek) python tek.py ;; trend2_*) KTS_SPEC=spec_trend_v2.json python trend.py "${F#trend2_}" ;; trend_*) python trend.py "${F#trend_}" ;; *_v2) python calistir_v2.py "${F%_v2}" ;; *) python calistir.py "$F" ;; esac 2>&1 | tee calisma.log
       - name: Arşiv önbelleğini kaydet
         if: always()
         uses: actions/cache/save@v4
@@ -81,7 +82,7 @@ jobs:
           git pull --rebase -q origin main || true
           git push
       - name: Raporu e-postala
-        if: success()
+        if: success() && steps.faz.outputs.faz != 'anlik_oto'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
