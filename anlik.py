@@ -3,7 +3,7 @@
 import os, time, requests, numpy as np, pandas as pd
 from concurrent.futures import ThreadPoolExecutor
 API = "https://data-api.binance.vision/api/v3"; OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sonuc")
-HARIC = {"USDC","FDUSD","TUSD","BUSD","DAI","USDP","EUR","TRY","BRL","GBP","AUD","USD1","PAXG","XAUT","USDE","AEUR","RLUSD","BFUSD","EURI","U","USDS","PYUSD","WBTC","WBETH","BNSOL","XUSD","MUB","SPCXB","SNXXB","RWUSD","TSLAB","USD","SNDKB","INTCB","NBISB","SOXLB","NVDAB","AAPLB","MSTRB","COINB","HOODB","GOOGLB","AMZNB","METAB","QQQB","SPYB"}
+HARIC = {"USDC","FDUSD","TUSD","BUSD","DAI","USDP","EUR","TRY","BRL","GBP","AUD","USD1","PAXG","XAUT","USDE","AEUR","RLUSD","BFUSD","EURI","U","USDS","PYUSD","WBTC","WBETH","BNSOL","XUSD","MUB","SPCXB","SNXXB","RWUSD","TSLAB","USD","SNDKB","INTCB","NBISB","SOXLB","NVDAB","AAPLB","MSTRB","COINB","HOODB","GOOGLB","AMZNB","METAB","QQQB","SPYB", "TQQQB", "CRCLB", "CRWVB", "BNCB", "SKHYB", "MUUB", "DRAMB", "MRNAB", "KORUB", "AMDB", "SOXSB"}
 H1C = {}
 ALPHA_API = "https://www.binance.com/bapi/defi/v1/public"; ALPHA_AD = {}; ALPHA_NOT = ""
 
@@ -110,6 +110,9 @@ def main():
     sem += alpha_liste()
     with ThreadPoolExecutor(8) as ex: R = [r for r in ex.map(analiz, sem) if r]
     T = pd.DataFrame(R); btc = T[T.coin == "BTC"].iloc[0]
+    # tokenize hisse güvenlik ağı (19.12): HARIC'te olmayan yeni "…B" hisse tokenlarını ele (gerçek kriptolar beyaz listede)
+    BEYAZ_B = {"BNB", "ARB", "ORB", "COMB", "SUB", "CRB", "WLFIB"}
+    T = T[~(T.coin.str.fullmatch(r"[A-Z]{3,6}B") & ~T.coin.isin(BEYAZ_B) & (T.fiyat > 5))].reset_index(drop=True)
     T["coin"] = [ALPHA_AD.get(c + "USDT", c) for c in T["coin"]]
     for k_ in list(H1C):
         if k_ + "USDT" in ALPHA_AD: H1C[ALPHA_AD[k_ + "USDT"]] = H1C.pop(k_)
@@ -222,7 +225,7 @@ def main():
     KX = [f"## 🔭 Keşif (son kapanan 4H mum: {(t4 + pd.Timedelta(hours=3)):%H:%M} TR)", "", "**Yeni başlayan 4H trendler** (EMA20 son 1–2 mumda EMA50'yi yukarı kesti, +DI > −DI)", "",
           "| Coin | Fiyat | 4H EMA20 / EMA50 | 4H ADX | 1H RSI | 7g BTC'ye göre | Günlük EMA20 üstü | 24s hacim |", "|---|---|---|---|---|---|---|---|"]
     KX += [f"| **{r.coin}** | {f(r.fiyat)} | {f(r.e4_20)} / {f(r.e4_50)} | {r.adx4:.0f} | {r.rsi1:.0f} | %{100*r.rs7:+.1f} | {'✅' if r.d_ust else '—'} | {r.qv24/1e6:.1f}M |" for _, r in X1.iterrows()] or ["| — | | | | | | | |"]
-    KX += ["", "**4H hacim patlamaları** (kapanan 4H mumda hacim ≥ 3× son 30 mum ort., yeşil, mumun üst %40'ında kapanış)", "",
+    KX += ["", "**4H hacim patlamaları** (kapanan 4H mumda hacim ≥ 3× son 30 mum ort., yeşil, mumun üst %40'ında kapanış) — ⚠️ ileri testte 4 günün 4'ünde de evrenin gerisinde (8s ufuk); sadece izle, kırılımda alma", "",
            "| Coin | Fiyat | 4H mum | Hacim katı | 4H RSI | Yapı | 4H EMA20 | 24s hacim |", "|---|---|---|---|---|---|---|---|"]
     KX += [f"| **{r.coin}** | {f(r.fiyat)} | %{100*r.mum4:+.1f} | {r.hacim4:.1f}× | {r.rsi4:.0f} | {r.yapi}/4 | {f(r.e4_20)} | {r.qv24/1e6:.1f}M |" for _, r in X2.iterrows()] or ["| — | | | | | | | |"]
     KX += [""]

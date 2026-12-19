@@ -9,7 +9,7 @@ for r in rows:
     h, t = r.split()
     d = pd.read_csv(io.StringIO(subprocess.run(["git", "show", f"{h}:sonuc/anlik_tum.csv"], capture_output=True, text=True).stdout)); d["ts"] = pd.Timestamp(t).tz_convert("UTC"); dfs.append(d)
 A = pd.concat(dfs, ignore_index=True)
-A = A[~(A.coin.str.match(r"^[A-Z]+B$") & ~A.coin.isin(["BNB", "ORB"]))]
+A = A[~(A.coin.str.fullmatch(r"[A-Z]{3,6}B") & ~A.coin.isin(["BNB", "ARB", "ORB", "COMB", "SUB", "CRB", "WLFIB"]) & (A.fiyat > 5))]
 A = A.sort_values("ts").drop_duplicates(["coin", pd.Grouper(key="ts", freq="30min")] if False else ["coin", "ts"])
 ts = sorted(A.ts.unique()); Pv = A.pivot_table(index="ts", columns="coin", values="fiyat")
 out = []
