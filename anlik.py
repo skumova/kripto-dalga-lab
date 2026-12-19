@@ -128,9 +128,24 @@ def main():
          "| Coin | Fiyat | 24s | 7g | BTC'ye göre 7g | Yapı | RSI 1H/4H/G | Hacim (24s/ort) | 4H EMA20 | 4H EMA50 | 2g dibi | 7g tepe | 30g tepe | 4H ATR |", "|" + "---|" * 14]
     for _, r in A.iterrows():
         L.append(f"| {r.coin} | {f(r.fiyat)} | %{100*r.h24:+.1f} | %{100*r.g7:+.1f} | %{100*r.rs7:+.1f} | {r.yapi}/4 | {r.rsi1:.0f}/{r.rsi4:.0f}/{r.rsiD:.0f} | {r.hacim_k:.1f}× | {f(r.e4_20)} | {f(r.e4_50)} | {f(r.dip2g)} | {f(r.tepe7)} | {f(r.tepe30)} | %{100*r.atr4:.1f} |")
-    U = T[(T.yapi >= 3) & ((T.uzama_atr > 1.5) | (T.rsi1 >= 72))].sort_values("g7", ascending=False).head(10)
-    L += ["", "## Güçlü ama aşırı uzamış (kovalamaya değmez, geri çekilme beklenir)", "", "| Coin | Fiyat | 24s | 7g | RSI 1H | 4H EMA20'den uzaklık (ATR) |", "|---|---|---|---|---|---|"]
-    L += [f"| {r.coin} | {f(r.fiyat)} | %{100*r.h24:+.1f} | %{100*r.g7:+.1f} | {r.rsi1:.0f} | {r.uzama_atr:.1f} |" for _, r in U.iterrows()]
+    # ---- 19.12 revizyonu: "uzamış" listesi ikiye ayrıldı. Blow-off (1H RSI>80 ya da 4H hacim ≥5×) → 3 günlük ileri veride ort. −%8, kazanan %7 → GİRME.
+    #      Momentum lideri (blow-off değil) → sağa çarpık getiri (büyük kazanan da kaybeden de çok) → sadece 1H EMA20 geri çekilmesinde ÇEYREK boyut, takipli stop.
+    BO = T[(T.coin != "BTC") & ((T.rsi1 > 80) | ((T.hacim4 >= 5) & (T.mum4 > 0))) & ((T.uzama_atr > 1.5) | (T.h24 > 0.1))].sort_values("h24", ascending=False).head(10)
+    ML = T[(T.coin != "BTC") & (T.yapi >= 3) & (T.rs7 >= 0.15) & (T.adx4 >= 30) & (T.pdi4 - T.mdi4 >= 20) & (T.rsi1 <= 78) & (T.hacim4 < 5) & (T.qv24 >= 5e6) & ~T.coin.isin(BO.coin)].copy()
+    MLP = []
+    for _, r in ML.iterrows():
+        a = r.atr1; ust = r.e1_20 + 0.2 * a; alt = r.e1_20 - 0.3 * a; g = (alt + ust) / 2
+        stop = min(r.e1_50, r.dip12) - 0.5 * a; rk = g - stop
+        if rk <= 0 or rk / g > 0.10: continue
+        MLP.append(dict(coin=r.coin, fiyat=r.fiyat, alt=alt, ust=min(ust, r.fiyat), stop=stop, tp1=g + 2 * rk, risk=rk / g, uz=(r.fiyat - min(ust, r.fiyat)) / r.fiyat, rs7=r.rs7, adx=r.adx4, di=r.pdi4 - r.mdi4, rsi1=r.rsi1, qv=r.qv24))
+    MLP = pd.DataFrame(MLP)
+    if len(MLP): MLP = MLP.sort_values("rs7", ascending=False).head(10)
+    L += ["", "## 🏃 Momentum liderleri (deneysel — yalnızca 1H EMA20 geri çekilmesinde, ÇEYREK boyut, kalan için 1H EMA20 takipli stop)", "",
+          "Kural: yapı ≥3/4, 7g BTC'ye göre ≥ +%15, 4H ADX ≥30, +DI−−DI ≥20, 1H RSI ≤78, 4H hacim <5×, 24s hacim ≥5M, blow-off değil.", "",
+          "| Coin | Fiyat | Alım bandı (1H EMA20) | Banda uzaklık | Stop | TP1 (2R) | Risk | 7g BTC'ye göre | 4H ADX / DI farkı | 1H RSI | 24s hacim |", "|" + "---|" * 11]
+    L += [f"| **{r.coin}** | {f(r.fiyat)} | {f(r.alt)} – {f(r.ust)} | %{100*r.uz:+.1f} | {f(r.stop)} | {f(r.tp1)} | %{100*r.risk:.1f} | %{100*r.rs7:+.1f} | {r.adx:.0f} / {r.di:.0f} | {r.rsi1:.0f} | {r.qv/1e6:.1f}M |" for _, r in MLP.iterrows()] or ["| — | | | | | | | | | | |"]
+    L += ["", "## 🚫 Blow-off — GİRME (1H RSI >80 ya da 4H hacim ≥5× ile dikey yükseliş; ileri testte ort. −%8)", "", "| Coin | Fiyat | 24s | 7g | RSI 1H | 4H hacim katı | 4H EMA20'den uzaklık (ATR) |", "|---|---|---|---|---|---|---|"]
+    L += [f"| {r.coin} | {f(r.fiyat)} | %{100*r.h24:+.1f} | %{100*r.g7:+.1f} | {r.rsi1:.0f} | {r.hacim4:.1f}× | {r.uzama_atr:.1f} |" for _, r in BO.iterrows()] or ["| — | | | | | | |"]
     B = T.sort_values("h24", ascending=False).head(10)
     L += ["", "## 24 saatin en çok yükselenleri (bağlam)", "", "| Coin | 24s | 7g | Yapı | RSI 1H |", "|---|---|---|---|---|"] + [f"| {r.coin} | %{100*r.h24:+.1f} | %{100*r.g7:+.1f} | {r.yapi}/4 | {r.rsi1:.0f} |" for _, r in B.iterrows()]
     # ---- KURAL (16.12 karnesinden): 4H trend + ADX>25 + EMA20/50 bandına GERİ ÇEKİLME girişi (kırılım değil)
@@ -237,6 +252,26 @@ def main():
         kn = f"{OUT}/plan_karnesi.csv"; Kd = pd.read_csv(kn) if os.path.exists(kn) else pd.DataFrame()
         Y = P[["coin", "fiyat", "alt", "ust", "stop", "tp1", "tp2"]].copy(); Y.insert(0, "zaman_utc", pd.Timestamp.now("UTC").strftime("%Y-%m-%d %H:%M")); Y["kural"] = "4H_trend_geri_cekilme"; Y["durum"] = "BEKLİYOR"
         pd.concat([Kd, Y]).to_csv(kn, index=False)
+    # ---- 🧪 Liste ileri testi: her çalışmada listeleri kaydet, 12–36 saat önceki listelerin bugüne getirisini evren medyanına göre ölç
+    try:
+        now = pd.Timestamp.now("UTC"); lg = f"{OUT}/liste_log.csv"
+        kay = [("evren", T.coin), ("momentum_lider", MLP.coin if len(MLP) else []), ("blowoff", BO.coin), ("plan_4H", P.coin if len(P) else []),
+               ("plan_1H", Q.coin if len(Q) else []), ("15m_geri_cekilme", G15.coin if "e15_20" in T.columns else []), ("kesif_4H_kesisim", X1.coin), ("kesif_4H_hacim", X2.coin)]
+        fy = T.set_index("coin").fiyat
+        Y = pd.DataFrame([dict(zaman_utc=now.strftime("%Y-%m-%d %H:%M"), liste=k, coin=c, fiyat=fy.get(c)) for k, cs in kay for c in cs])
+        LG = pd.read_csv(lg) if os.path.exists(lg) else pd.DataFrame(columns=Y.columns)
+        LG = pd.concat([LG, Y]); LG = LG[pd.to_datetime(LG.zaman_utc, utc=True) >= now - pd.Timedelta(days=14)]; LG.to_csv(lg, index=False)
+        E = LG[pd.to_datetime(LG.zaman_utc, utc=True).between(now - pd.Timedelta(hours=36), now - pd.Timedelta(hours=12))].copy()
+        if len(E):
+            E["simdi"] = E.coin.map(fy); E = E.dropna(subset=["simdi", "fiyat"]); E["ret"] = E.simdi / E.fiyat - 1
+            med = E[E.liste == "evren"].groupby("zaman_utc").ret.median(); E["ex"] = E.ret - E.zaman_utc.map(med)
+            ozet = E.groupby("liste").agg(n=("ret", "size"), ort=("ret", "mean"), fark=("ex", "mean"), kaz=("ex", lambda x: (x > 0).mean()), buyuk=("ret", lambda x: (x > 0.05).mean()), kotu=("ret", lambda x: (x < -0.05).mean()))
+            TT = ["## 🧪 Liste ileri testi (12–36 saat önce verilen listeler → şimdiki fiyat)", "",
+                  "| Liste | Gözlem | Ort. getiri | Evren medyanına göre | Evreni geçen % | > +%5 | < −%5 |", "|---|---|---|---|---|---|---|"]
+            TT += [f"| {k} | {int(r.n)} | %{100*r.ort:+.1f} | %{100*r.fark:+.1f} | %{100*r.kaz:.0f} | %{100*r.buyuk:.0f} | %{100*r.kotu:.0f} |" for k, r in ozet.iterrows()]
+            L += [""] + TT + ["", "<sub>Az gözlemde sonuçlar gürültülüdür; kural değişikliği için en az 1–2 haftalık veri beklenir.</sub>"]
+    except Exception as e:
+        L += ["", f"(ileri test hatası: {e})"]
     md = "\n".join(L); open(f"{OUT}/anlik_rapor.md", "w").write(md); T.to_csv(f"{OUT}/anlik_tum.csv", index=False)
     open("baslik.txt", "w").write(f"Anlık tarama {pd.Timestamp.now('Europe/Istanbul'):%d.%m %H:%M} — {len(A)} aday"); print(md)
 
