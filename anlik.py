@@ -269,7 +269,16 @@ def main():
             TT = ["## 🧪 Liste ileri testi (12–36 saat önce verilen listeler → şimdiki fiyat)", "",
                   "| Liste | Gözlem | Ort. getiri | Evren medyanına göre | Evreni geçen % | > +%5 | < −%5 |", "|---|---|---|---|---|---|---|"]
             TT += [f"| {k} | {int(r.n)} | %{100*r.ort:+.1f} | %{100*r.fark:+.1f} | %{100*r.kaz:.0f} | %{100*r.buyuk:.0f} | %{100*r.kotu:.0f} |" for k, r in ozet.iterrows()]
-            L += [""] + TT + ["", "<sub>Az gözlemde sonuçlar gürültülüdür; kural değişikliği için en az 1–2 haftalık veri beklenir.</sub>"]
+            L += [""] + TT
+            # tarama saatine göre (TR): Ekonomikoçu saatleri (01/05/09/13/17/21) · Binance 4H kapanışları (03/07/11/15/19/23) · diğer
+            E["saat"] = (pd.to_datetime(E.zaman_utc, utc=True) + pd.Timedelta(hours=3)).dt.hour
+            E["grup"] = np.where(E.saat.isin([1, 5, 9, 13, 17, 21]), "01/05/09/13/17/21", np.where(E.saat.isin([3, 7, 11, 15, 19, 23]), "4H kapanış 03/07/11/15/19/23", "diğer saatler"))
+            SG = E[E.liste != "evren"].groupby(["liste", "grup"]).agg(n=("ex", "size"), fark=("ex", "mean"), kaz=("ex", lambda x: (x > 0).mean()))
+            EV = E[E.liste == "evren"].groupby("grup").ret.mean()
+            if len(SG):
+                L += ["", "**Tarama saatine göre** (liste getirisi evren medyanına göre; parantez: evrenin ortalama getirisi)", "", "| Liste | Saat grubu | Gözlem | Evrene göre | Evreni geçen % |", "|---|---|---|---|---|"]
+                L += [f"| {k[0]} | {k[1]} (%{100*EV.get(k[1], np.nan):+.1f}) | {int(r.n)} | %{100*r.fark:+.1f} | %{100*r.kaz:.0f} |" for k, r in SG.iterrows()]
+            L += ["", "<sub>Az gözlemde sonuçlar gürültülüdür; kural değişikliği için en az 1–2 haftalık veri beklenir.</sub>"]
     except Exception as e:
         L += ["", f"(ileri test hatası: {e})"]
     md = "\n".join(L); open(f"{OUT}/anlik_rapor.md", "w").write(md); T.to_csv(f"{OUT}/anlik_tum.csv", index=False)

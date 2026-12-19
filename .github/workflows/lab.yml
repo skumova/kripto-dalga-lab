@@ -13,7 +13,8 @@ on:
             "tetik/trend2_gelistirme.txt", "tetik/trend2_sakli_sinav.txt", "tetik/trend2_canli.txt", "tetik/anlik.txt", "tetik/tek.txt"]
   schedule:
     - cron: "23 0 * * *"      # KTS günlük hedef (03:23 TR; günlük mum 00:00 UTC'de kapanır)
-    - cron: "4 * * * *"       # anlik_oto: saatlik veri toplama (ileri test için; e-posta yok)
+    - cron: "3 0,2,6,8,10,12,14,16,18,20,22 * * *"   # anlik (e-postalı): TR 03 günlük kapanış · 05 · 09 · 11 · 13 · 15 · 17 · 19 · 21 · 23 · 01
+    - cron: "4 1,3,4,5,7,9,11,13,15,17,19,21,23 * * *" # anlik_oto: kalan saatlerde veri toplama (ileri test için; e-posta yok)
 
 permissions:
   contents: write
@@ -35,7 +36,7 @@ jobs:
         id: faz
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then F="${{ inputs.faz }}";
-          elif [ "${{ github.event_name }}" = "schedule" ]; then if [ "${{ github.event.schedule }}" = "23 0 * * *" ]; then F=trend2_canli; else F=anlik_oto; fi;
+          elif [ "${{ github.event_name }}" = "schedule" ]; then case "${{ github.event.schedule }}" in "23 0 * * *") F=trend2_canli ;; "3 0,2,6,8,10,12,14,16,18,20,22 * * *") F=anlik ;; *) F=anlik_oto ;; esac;
           elif git diff --name-only HEAD~1 HEAD | grep -q "tetik/tek.txt"; then F=tek;
           elif git diff --name-only HEAD~1 HEAD | grep -q "tetik/anlik.txt"; then F=anlik;
           elif git diff --name-only HEAD~1 HEAD | grep -q "tetik/trend"; then F=$(git diff --name-only HEAD~1 HEAD | grep "tetik/trend" | head -1 | sed 's#tetik/##; s#.txt##');
@@ -86,7 +87,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          R=sonuc/${{ steps.faz.outputs.faz }}_rapor.md; case "${{ steps.faz.outputs.faz }}" in *canli) R=sonuc/$(echo ${{ steps.faz.outputs.faz }} | sed 's/_canli//')_canli_son.md ;; esac; [ -f "$R" ] || R=sonuc/son_calisma.log
+          R=sonuc/${{ steps.faz.outputs.faz }}_rapor.md; [ "${{ steps.faz.outputs.faz }}" = "anlik" ] && R=sonuc/anlik_rapor.md; case "${{ steps.faz.outputs.faz }}" in *canli) R=sonuc/$(echo ${{ steps.faz.outputs.faz }} | sed 's/_canli//')_canli_son.md ;; esac; [ -f "$R" ] || R=sonuc/son_calisma.log
           gh label create kdl --color 5319e7 --description "KDL araştırma" 2>/dev/null || true
           { cat "$R"; echo; echo "<sub>${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} · @${{ github.repository_owner }}</sub>"; } > govde.md
           gh issue create --title "$(cat baslik.txt 2>/dev/null || echo KDL rapor)" --label kdl --assignee "${{ github.repository_owner }}" --body-file govde.md
