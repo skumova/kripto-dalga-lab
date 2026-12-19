@@ -230,7 +230,7 @@ def main():
     KX += [f"| **{r.coin}** | {f(r.fiyat)} | %{100*r.mum4:+.1f} | {r.hacim4:.1f}× | {r.rsi4:.0f} | {r.yapi}/4 | {f(r.e4_20)} | {r.qv24/1e6:.1f}M |" for _, r in X2.iterrows()] or ["| — | | | | | | | |"]
     KX += [""]
     # ---- 15 DAKİKA katmanı
-    K15 = []
+    K15 = []; AL = []
     if "e15_20" in T.columns:
         b = T[T.coin == "BTC"].iloc[0]; t15 = T["t15"].max()
         K15 = [f"## ⚡ 15 dakika (son kapanan 15m: {(pd.Timestamp(t15) + pd.Timedelta(hours=3)):%H:%M} TR)", "",
@@ -245,12 +245,36 @@ def main():
             if rk <= 0 or rk / g > 0.05: continue
             h1_ = max(r.tepe3s, g + 1.5 * rk); h1_ = min(h1_, g + 2 * rk); h2_ = g + 3 * rk
             K15.append(f"| **{r.coin}** | {f(r.fiyat15)} | {f(r.e15_20)} / {f(r.e15_50)} | {r.rsi15:.0f} | %{100*r.ret1s:+.1f} | {f(g)} | {f(st)} | {f(h1_)} | {f(h2_)} | %{100*rk/g:.1f} | {'✅' if r.e4_20 > r.e4_50 else '—'} |")
+            AL.append(dict(coin=r.coin, zd="15m vur-kaç", fiyat=r.fiyat15, alt=g, ust=g, stop=st, tp1=h1_, tp2=h2_, risk=rk / g, uz=max(0.0, (r.fiyat15 - g) / r.fiyat15), boyut="tam", sure="90 dk", qv=r.qv24, oncelik=1 + (0 if r.e4_20 > r.e4_50 else 1)))
         X15 = T[(T.v15 >= 3) & (T.mum15 > 0) & (T.ust15 >= 0.6) & (T.qv24 >= 2e6) & (T.coin != "BTC")].sort_values("v15", ascending=False).head(10)
         K15 += ["", "**15m hacim patlamaları** (son 15m mum hacmi ≥ 3× son 40 mum ort., yeşil, üst %40'ta kapanış — kovalama, izle)", "",
                 "| Coin | Fiyat | 15m mum | Hacim katı | 15m RSI | 1H trend | 4H trend | 24s hacim |", "|---|---|---|---|---|---|---|---|"]
         K15 += [f"| **{r.coin}** | {f(r.fiyat15)} | %{100*r.mum15:+.1f} | {r.v15:.1f}× | {r.rsi15:.0f} | {'✅' if r.e1_20 > r.e1_50 else '—'} | {'✅' if r.e4_20 > r.e4_50 else '—'} | {r.qv24/1e6:.1f}M |" for _, r in X15.iterrows()] or ["| — | | | | | | | |"]
         K15 += [""]
-    L = L[:4] + K15 + K1 + KX + K2 + K + L[4:]
+    # ---- ✅ ALIM LİSTESİ (19.12): tüm katmanlardan şu an bantta olan net alımlar + bekleyen limit emirler
+    for _, r in Q.iterrows() if len(Q) else []:
+        AL.append(dict(coin=r.coin, zd="1H gün içi", fiyat=r.fiyat, alt=r.alt, ust=r.ust, stop=r.stop, tp1=r.tp1, tp2=r.tp2, risk=r.risk, uz=r.uz, boyut="tam", sure="12 saat", qv=r.qv, oncelik=2))
+    for _, r in P.iterrows() if len(P) else []:
+        AL.append(dict(coin=r.coin, zd="4H swing", fiyat=r.fiyat, alt=r.alt, ust=r.ust, stop=r.stop, tp1=r.tp1, tp2=r.tp2, risk=r.risk_pct, uz=r.uzaklik, boyut="tam" if r.risk_pct <= 0.06 else "yarım", sure="3 gün", qv=r.qv, oncelik=3))
+    for _, r in MLP.iterrows() if len(MLP) else []:
+        AL.append(dict(coin=r.coin, zd="Momentum lideri", fiyat=r.fiyat, alt=r.alt, ust=r.ust, stop=r.stop, tp1=r.tp1, tp2=np.nan, risk=r.risk, uz=r.uz, boyut="çeyrek", sure="takipli stop", qv=r.qv, oncelik=4))
+    AL = pd.DataFrame(AL); SIMDI = BEK = pd.DataFrame()
+    BTCZ = (btc.get("fiyat15", btc["fiyat"]) < btc.get("e15_50", 0)) if "e15_50" in T.columns else False
+    KA = ["## ✅ ALIM LİSTESİ", ""]
+    if BTCZ:
+        KA += [f"⛔ **BTC 15m EMA50'nin altında ({f(btc['e15_50'])}) — yeni alım YOK.** Aşağıdaki seviyeler yalnızca BTC 15m EMA50 üstünde kapanırsa geçerli.", ""]
+    if len(AL):
+        AL = AL[~AL.coin.isin(BO.coin) & ~AL.coin.isin(T[(T.hacim4 >= 3) & (T.mum4 > 0)].coin) & (AL.qv >= 2e6)]
+        AL["alpha"] = AL.coin.str.endswith("·α"); AL.loc[AL.alpha & (AL.boyut == "tam"), "boyut"] = "yarım"
+        SIMDI = AL[AL.uz <= 0.005].sort_values(["oncelik", "risk"]).drop_duplicates("coin").head(10)
+        BEK = AL[(AL.uz > 0.005) & (AL.uz <= 0.03) & ~AL.coin.isin(SIMDI.coin)].sort_values(["uz"]).drop_duplicates("coin").head(10)
+        hd = "| # | Coin | Zaman dilimi | Alım (limit) | Stop | TP1 | TP2 | Risk | Boyut | Süre sınırı |"
+        KA += ["**1) ŞİMDİ AL — fiyat alım bölgesinde (limit emir)**", "", hd, "|" + "---|" * 10]
+        KA += [f"| {i} | **{r.coin}** | {r.zd} | {f(r.ust) if r.alt == r.ust else f(r.alt) + ' – ' + f(r.ust)} | {f(r.stop)} | {f(r.tp1)} | {f(r.tp2) if r.tp2 == r.tp2 else 'takipli'} | %{100*r.risk:.1f} | {r.boyut} | {r.sure} |" for i, (_, r) in enumerate(SIMDI.iterrows(), 1)] or ["| — | Şu an bölgede alım yok | | | | | | | | |"]
+        KA += ["", "**2) BEKLEYEN LİMİT EMİRLER — fiyat bölgeye %0,5–3 uzaklıkta (emri koy, gelirse dolsun)**", "", "| # | Coin | Zaman dilimi | Alım bandı | Uzaklık | Stop | TP1 | TP2 | Risk | Boyut |", "|" + "---|" * 10]
+        KA += [f"| {i} | **{r.coin}** | {r.zd} | {f(r.alt)} – {f(r.ust)} | %{100*r.uz:.1f} | {f(r.stop)} | {f(r.tp1)} | {f(r.tp2) if r.tp2 == r.tp2 else 'takipli'} | %{100*r.risk:.1f} | {r.boyut} |" for i, (_, r) in enumerate(BEK.iterrows(), 1)] or ["| — | | | | | | | | | |"]
+    KA += ["", "Kurallar: işlem başına risk kasanın %0,5–1'i · TP1'de yarısını sat, stopu girişe çek · aynı anda en fazla 3 işlem · Alpha yarım boyut · blow-off ve 4H hacim patlaması yaşayanlar listeden otomatik çıkarıldı.", ""]
+    L = L[:4] + KA + K15 + K1 + KX + K2 + K + L[4:]
     if len(P):
         kn = f"{OUT}/plan_karnesi.csv"; Kd = pd.read_csv(kn) if os.path.exists(kn) else pd.DataFrame()
         Y = P[["coin", "fiyat", "alt", "ust", "stop", "tp1", "tp2"]].copy(); Y.insert(0, "zaman_utc", pd.Timestamp.now("UTC").strftime("%Y-%m-%d %H:%M")); Y["kural"] = "4H_trend_geri_cekilme"; Y["durum"] = "BEKLİYOR"
@@ -285,6 +309,6 @@ def main():
     except Exception as e:
         L += ["", f"(ileri test hatası: {e})"]
     md = "\n".join(L); open(f"{OUT}/anlik_rapor.md", "w").write(md); T.to_csv(f"{OUT}/anlik_tum.csv", index=False)
-    open("baslik.txt", "w").write(f"Anlık tarama {pd.Timestamp.now('Europe/Istanbul'):%d.%m %H:%M} — {len(A)} aday"); print(md)
+    open("baslik.txt", "w").write(f"Alım listesi {pd.Timestamp.now('Europe/Istanbul'):%d.%m %H:%M} — {len(SIMDI) if len(AL) else 0} şimdi al, {len(BEK) if len(AL) else 0} bekleyen emir"); print(md)
 
 if __name__ == "__main__": main()
