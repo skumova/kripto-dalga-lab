@@ -128,7 +128,7 @@ def main():
          "| Coin | Fiyat | 24s | 7g | BTC'ye göre 7g | Yapı | RSI 1H/4H/G | Hacim (24s/ort) | 4H EMA20 | 4H EMA50 | 2g dibi | 7g tepe | 30g tepe | 4H ATR |", "|" + "---|" * 14]
     for _, r in A.iterrows():
         L.append(f"| {r.coin} | {f(r.fiyat)} | %{100*r.h24:+.1f} | %{100*r.g7:+.1f} | %{100*r.rs7:+.1f} | {r.yapi}/4 | {r.rsi1:.0f}/{r.rsi4:.0f}/{r.rsiD:.0f} | {r.hacim_k:.1f}× | {f(r.e4_20)} | {f(r.e4_50)} | {f(r.dip2g)} | {f(r.tepe7)} | {f(r.tepe30)} | %{100*r.atr4:.1f} |")
-    # ---- 19.12 revizyonu: "uzamış" listesi ikiye ayrıldı. Blow-off (1H RSI>80 ya da 4H hacim ≥5×) → 3 günlük ileri veride ort. −%8, kazanan %7 → GİRME.
+    # ---- 19.12 revizyonu: "uzamış" listesi ikiye ayrıldı. Blow-off (1H RSI>80 ya da 4H hacim ≥5×) → 3 günlük ileri veride evrene göre −%3,7 → GİRME.
     #      Momentum lideri (blow-off değil) → sağa çarpık getiri (büyük kazanan da kaybeden de çok) → sadece 1H EMA20 geri çekilmesinde ÇEYREK boyut, takipli stop.
     BO = T[(T.coin != "BTC") & ((T.rsi1 > 80) | ((T.hacim4 >= 5) & (T.mum4 > 0))) & ((T.uzama_atr > 1.5) | (T.h24 > 0.1))].sort_values("h24", ascending=False).head(10)
     ML = T[(T.coin != "BTC") & (T.yapi >= 3) & (T.rs7 >= 0.15) & (T.adx4 >= 30) & (T.pdi4 - T.mdi4 >= 20) & (T.rsi1 <= 78) & (T.hacim4 < 5) & (T.qv24 >= 5e6) & ~T.coin.isin(BO.coin)].copy()
@@ -144,7 +144,7 @@ def main():
           "Kural: yapı ≥3/4, 7g BTC'ye göre ≥ +%15, 4H ADX ≥30, +DI−−DI ≥20, 1H RSI ≤78, 4H hacim <5×, 24s hacim ≥5M, blow-off değil.", "",
           "| Coin | Fiyat | Alım bandı (1H EMA20) | Banda uzaklık | Stop | TP1 (2R) | Risk | 7g BTC'ye göre | 4H ADX / DI farkı | 1H RSI | 24s hacim |", "|" + "---|" * 11]
     L += [f"| **{r.coin}** | {f(r.fiyat)} | {f(r.alt)} – {f(r.ust)} | %{100*r.uz:+.1f} | {f(r.stop)} | {f(r.tp1)} | %{100*r.risk:.1f} | %{100*r.rs7:+.1f} | {r.adx:.0f} / {r.di:.0f} | {r.rsi1:.0f} | {r.qv/1e6:.1f}M |" for _, r in MLP.iterrows()] or ["| — | | | | | | | | | | |"]
-    L += ["", "## 🚫 Blow-off — GİRME (1H RSI >80 ya da 4H hacim ≥5× ile dikey yükseliş; ileri testte ort. −%8)", "", "| Coin | Fiyat | 24s | 7g | RSI 1H | 4H hacim katı | 4H EMA20'den uzaklık (ATR) |", "|---|---|---|---|---|---|---|"]
+    L += ["", "## 🚫 Blow-off — GİRME (1H RSI >80 ya da 4H hacim ≥5× ile dikey yükseliş; ilk 3 günlük veride evrene göre ort. −%3,7, evreni geçen %32)", "", "| Coin | Fiyat | 24s | 7g | RSI 1H | 4H hacim katı | 4H EMA20'den uzaklık (ATR) |", "|---|---|---|---|---|---|---|"]
     L += [f"| {r.coin} | {f(r.fiyat)} | %{100*r.h24:+.1f} | %{100*r.g7:+.1f} | {r.rsi1:.0f} | {r.hacim4:.1f}× | {r.uzama_atr:.1f} |" for _, r in BO.iterrows()] or ["| — | | | | | | |"]
     B = T.sort_values("h24", ascending=False).head(10)
     L += ["", "## 24 saatin en çok yükselenleri (bağlam)", "", "| Coin | 24s | 7g | Yapı | RSI 1H |", "|---|---|---|---|---|"] + [f"| {r.coin} | %{100*r.h24:+.1f} | %{100*r.g7:+.1f} | {r.yapi}/4 | {r.rsi1:.0f} |" for _, r in B.iterrows()]
