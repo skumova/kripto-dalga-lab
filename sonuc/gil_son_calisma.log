@@ -1,0 +1,24 @@
+[veri] 718 USDT parite taranıyor…
+[veri] 642 parite yüklendi (350 sn), hata 0
+[tablo] 1,181,076 karar satırı · 543 coin · 2024-01-31 03:00:00 – 2026-11-30 23:00:00 (392 sn)
+Traceback (most recent call last):
+  File "/home/runner/work/kripto-dalga-lab/kripto-dalga-lab/calistir_gil.py", line 14, in <module>
+    R, imp = walk_forward(T, SPEC, bit)
+             ~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/runner/work/kripto-dalga-lab/kripto-dalga-lab/gil/model.py", line 21, in walk_forward
+    m = lgb.LGBMRegressor(**p, verbose=-1, n_jobs=4)
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/lightgbm/sklearn.py", line 1343, in __init__
+    super().__init__(
+    ~~~~~~~~~~~~~~~~^
+        boosting_type=boosting_type,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<18 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/lightgbm/sklearn.py", line 632, in __init__
+    raise LightGBMError(
+    ...<2 lines>...
+    )
+lightgbm.basic.LightGBMError: scikit-learn is required for lightgbm.sklearn. You must install scikit-learn and restart your session to use this module.
