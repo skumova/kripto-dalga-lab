@@ -1,0 +1,104 @@
+{
+  "_not": "GİL-v2 ÖN-KAYDI (2026-12-20 04:20 TR). v1 geliştirme sonucu GÖRÜLDÜKTEN SONRA yazıldı: v1 ❌ (ilk-5 −0,10R) ama model evreni her ay geçti (25/25 ay, t=5,4). v1 dersi: (a) 1h-ATR stoplarında komisyon+kayma ≈ 0,2R/işlem → evren ortalaması −0,20R; maliyet kenarı yiyor, (b) model ağırlıkla piyasa-düzeyi özellikleri (BTC, genişlik) öğrendi = rejim, sıralama değil. v2 değişiklikleri SADECE bunlar: stop 4H ATR tabanlı (1,5×ATR4), hedef 2R, süre 48 saat; evren risk ≥ %2 (maliyet ≤ 0,15R); model kesitsel (hedef = R − aynı anın ortalaması, piyasa özellikleri sıralama modelinden çıkarıldı); rejim ayrıca raporlanır. Kriterler v1 ile AYNI. Saklı sınav (2026-08..11) hâlâ kapalı.",
+  "surum": "GIL-v2",
+  "veri": {
+    "kaynak": "data.binance.vision spot monthly klines 1h (delist dahil)",
+    "bas": "2024-01",
+    "bit": "2026-11"
+  },
+  "evren": {
+    "quote": "USDT",
+    "min_qv24": 2000000,
+    "min_yas_saat": 720,
+    "haric_baz": [
+      "USDC",
+      "FDUSD",
+      "TUSD",
+      "DAI",
+      "USDP",
+      "BUSD",
+      "EUR",
+      "EURI",
+      "XUSD",
+      "RWUSD",
+      "USD1",
+      "BFUSD",
+      "PYUSD",
+      "USDE",
+      "FRAX",
+      "AEUR",
+      "PAXG",
+      "WBTC",
+      "WBETH",
+      "BNSOL",
+      "USDS",
+      "UST",
+      "USTC",
+      "SUSD",
+      "GBP",
+      "AUD",
+      "TRY",
+      "BRL"
+    ],
+    "haric_sonek": [
+      "UP",
+      "DOWN",
+      "BULL",
+      "BEAR"
+    ],
+    "tokenize_hisse": "baz [A-Z]{3,6}B ve fiyat > 5$ (BNB, ARB beyaz liste)",
+    "min_risk_pct": 0.02
+  },
+  "karar": "UTC 00/04/08/12/16/20 saatlik mum kapanışında; giriş bir sonraki mumun açılışı",
+  "etiket": {
+    "islem": "giriş=açılış(t+1); stop = giriş − 1,5×ATR14(4h); hedef = 2R; en fazla 48 saat; aynı mumda ikisi → stop; süre sonunda kapanış",
+    "maliyet": "gidiş-dönüş %0,30 (komisyon 2×%0,10 + kayma 2×%0,05), R cinsinden düşülür",
+    "ikincil": "8 saatlik fazla getiri (evren medyanına göre)"
+  },
+  "model": {
+    "tip": "LightGBM regresyon, hedef = R − aynı karar anındaki evren ortalaması; piyasa-düzeyi özellikler hariç",
+    "egitim": "genişleyen pencere, her ay yeniden; tahmin ayından önce 2 gün ambargo",
+    "parametre": {
+      "n_estimators": 400,
+      "learning_rate": 0.03,
+      "num_leaves": 31,
+      "min_child_samples": 400,
+      "subsample": 0.8,
+      "subsample_freq": 1,
+      "colsample_bytree": 0.7,
+      "reg_lambda": 5.0
+    },
+    "kesitsel": true
+  },
+  "donemler": {
+    "ilk_egitim_bit": "2024-06",
+    "gelistirme_tahmin": [
+      "2024-07",
+      "2026-07"
+    ],
+    "sakli_sinav": [
+      "2026-08",
+      "2026-11"
+    ]
+  },
+  "portfoy": {
+    "secim": "her karar anında model skoru en yüksek 5 coin (skor > 0 şartı YOK, saf sıralama)",
+    "kiyas": [
+      "tüm uygun evren",
+      "momentum_lider kuralı",
+      "plan_1H kuralı",
+      "blowoff (ters kiyas)"
+    ]
+  },
+  "gecme_kriteri": {
+    "gelistirme": "ilk-5 ortalama net R ≥ +0,05 VE (ilk-5 − evren) ≥ +0,05 R VE aylık (ilk-5 − evren) farkı ayların ≥ %60'ında pozitif VE aylık farkın t-istatistiği ≥ 2",
+    "sakli_sinav": "ilk-5 ortalama net R > 0 VE (ilk-5 − evren) > 0 VE 4 ayın en az 3'ünde fark pozitif"
+  },
+  "etiket_param": {
+    "maliyet": 0.003,
+    "stop_atr": 1.5,
+    "hedef_r": 2.0,
+    "sure": 48,
+    "atr_tabani": "4h"
+  }
+}

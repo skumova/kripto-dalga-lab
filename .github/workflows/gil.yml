@@ -9,7 +9,7 @@ on:
         default: gelistirme
   push:
     branches: [main]
-    paths: ["tetik/gil_gelistirme.txt", "tetik/gil_sakli_sinav.txt"]
+    paths: ["tetik/gil_gelistirme.txt", "tetik/gil_sakli_sinav.txt", "tetik/gil_v2_gelistirme.txt", "tetik/gil_v2_sakli_sinav.txt"]
 
 permissions:
   contents: write
@@ -32,7 +32,9 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then F="${{ github.event.inputs.faz }}";
           elif git diff --name-only HEAD~1 HEAD | grep -q "tetik/gil_sakli_sinav.txt"; then F=sakli_sinav; else F=gelistirme; fi
-          echo "faz=$F" >> $GITHUB_OUTPUT
+          SP=spec_gil.json; PRE=gil
+          if git diff --name-only HEAD~1 HEAD | grep -q "tetik/gil_v2_"; then SP=spec_gil_v2.json; PRE=gilv2; git diff --name-only HEAD~1 HEAD | grep -q "gil_v2_sakli_sinav" && F=sakli_sinav; fi
+          echo "faz=$F" >> $GITHUB_OUTPUT; echo "spec=$SP" >> $GITHUB_OUTPUT; echo "pre=$PRE" >> $GITHUB_OUTPUT
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
@@ -49,7 +51,7 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: |
           set -o pipefail
-          python calistir_gil.py ${{ steps.faz.outputs.faz }} 2>&1 | tee calisma_gil.log
+          GIL_SPEC=${{ steps.faz.outputs.spec }} python calistir_gil.py ${{ steps.faz.outputs.faz }} 2>&1 | tee calisma_gil.log
       - name: GİL arşiv önbelleğini kaydet
         if: always()
         uses: actions/cache/save@v4
@@ -61,7 +63,7 @@ jobs:
         run: |
           mkdir -p sonuc; tail -n 200 calisma_gil.log > sonuc/gil_son_calisma.log 2>/dev/null || true
           git config user.name "kdl-bot"; git config user.email "kdl-bot@users.noreply.github.com"
-          git add -A sonuc/gil_* 
+          git add -A sonuc/gil*
           git diff --cached --quiet || git commit -m "GİL ${{ steps.faz.outputs.faz }} $(date -u +%Y-%m-%d)"
           for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push && break; sleep 5; done
       - name: Raporu e-postala
@@ -69,7 +71,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          R=sonuc/gil_${{ steps.faz.outputs.faz }}_rapor.md; [ -f "$R" ] || R=sonuc/gil_son_calisma.log
+          R=sonuc/${{ steps.faz.outputs.pre }}_${{ steps.faz.outputs.faz }}_rapor.md; [ -f "$R" ] || R=sonuc/gil_son_calisma.log
           gh label create kdl --color 5319e7 --description "KDL araştırma" 2>/dev/null || true
           { cat "$R"; echo; echo "<sub>${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} · @${{ github.repository_owner }}</sub>"; } > govde.md
-          gh issue create --title "GİL ${{ steps.faz.outputs.faz }} — $(TZ=Europe/Istanbul date +%d.%m.%Y)" --label kdl --assignee "${{ github.repository_owner }}" --body-file govde.md
+          gh issue create --title "${{ steps.faz.outputs.pre }} ${{ steps.faz.outputs.faz }} — $(TZ=Europe/Istanbul date +%d.%m.%Y)" --label kdl --assignee "${{ github.repository_owner }}" --body-file govde.md
