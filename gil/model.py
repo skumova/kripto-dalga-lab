@@ -1,6 +1,7 @@
 # GİL walk-forward model + değerlendirme
 import numpy as np, pandas as pd, lightgbm as lgb
 from gil.ozellik import OZELLIKLER
+PIYASA = ["btc_r4", "btc_r24", "btc_r72", "btc_r168", "btc_d4_e50", "btc_atrp", "btc_rsi4", "btc_e4", "genislik_e50", "piyasa_r24", "evren_n", "saat_tr", "gun"]
 
 def kurallar(T):
     """Mevcut tarayıcı kurallarının 1h karşılıkları (kıyas için)."""
@@ -14,6 +15,9 @@ def walk_forward(T, spec, bit_ay):
     p = spec["model"]["parametre"]; aylar = sorted(T.ay.unique())
     bas = spec["donemler"]["gelistirme_tahmin"][0]; hedef = [a for a in aylar if bas <= a <= bit_ay]
     T = T.dropna(subset=["R"]).copy(); T["skor"] = np.nan; onem = []
+    OZ = [k for k in OZELLIKLER if not (spec["model"].get("kesitsel") and k in PIYASA)]
+    if spec["model"].get("kesitsel"): T["hedef"] = T.R.clip(-1.5, 2.5) - T.groupby("t").R.transform(lambda x: x.clip(-1.5, 2.5).mean())
+    else: T["hedef"] = T.R.clip(-1.5, 2.5)
     for a in hedef:
         t0 = pd.Timestamp(a + "-01"); egit = T[T.t < t0 - pd.Timedelta(days=2)]
         test = T.ay == a
@@ -22,9 +26,8 @@ def walk_forward(T, spec, bit_ay):
         prm = dict(objective="regression", learning_rate=p["learning_rate"], num_leaves=p["num_leaves"], min_data_in_leaf=p["min_child_samples"],
                    bagging_fraction=p["subsample"], bagging_freq=p["subsample_freq"], feature_fraction=p["colsample_bytree"], lambda_l2=p["reg_lambda"],
                    verbose=-1, num_threads=4, seed=7)
-        y = egit.R.clip(-1.5, 2.5)
-        m = lgb.train(prm, lgb.Dataset(egit[OZELLIKLER].astype("float32"), label=y), num_boost_round=p["n_estimators"])
-        T.loc[test, "skor"] = m.predict(T.loc[test, OZELLIKLER].astype("float32")); onem.append(pd.Series(m.feature_importance(), index=OZELLIKLER))
+        m = lgb.train(prm, lgb.Dataset(egit[OZ].astype("float32"), label=egit.hedef), num_boost_round=p["n_estimators"])
+        T.loc[test, "skor"] = m.predict(T.loc[test, OZ].astype("float32")); onem.append(pd.Series(m.feature_importance(), index=OZ))
         print(f"[model] {a}: eğitim {len(egit):,} satır, test {test.sum():,}", flush=True)
     imp = pd.concat(onem, axis=1).mean(1).sort_values(ascending=False) if onem else pd.Series(dtype=float)
     return T[T.skor.notna()], imp
@@ -45,4 +48,6 @@ def degerlendir(D, K=5):
     D["dilim"] = D.groupby("t").skor.rank(pct=True).mul(10).clip(upper=9.999).astype(int)
     dil = D.groupby("dilim").agg(n=("R", "size"), ort_R=("R", "mean"), ex8=("ex8", "mean"))
     saat = pd.DataFrame({"evren": D.groupby("saat_tr").R.mean(), "ilk5": ust.groupby("saat_tr").R.mean()})
-    return sonuc, ozet, ay, dil, saat
+    rej = pd.DataFrame({"evren": D.groupby(D.btc_e4 > 0).R.mean(), "ilk5": ust.groupby(ust.btc_e4 > 0).R.mean(),
+                        "işlem_payı": D.groupby(D.btc_e4 > 0).size() / len(D)}).rename(index={True: "BTC 4H trend yukarı", False: "BTC 4H trend aşağı"}) if "btc_e4" in D else None
+    return sonuc, ozet, ay, dil, saat, rej

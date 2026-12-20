@@ -2,7 +2,7 @@
 import re, numpy as np, pandas as pd
 KARAR_SAAT = {3, 7, 11, 15, 19, 23}
 BEYAZ_B = {"BNB", "ARB", "ORB", "COMB", "SUB", "CRB", "WLFIB"}
-MALIYET = 0.003; STOP_ATR = 1.5; HEDEF_R = 2.0; SURE = 12
+ETIKET = dict(maliyet=0.003, stop_atr=1.5, hedef_r=2.0, sure=12, atr_tabani="1h")   # v1 varsayılanı; v2 spec ile değiştirilir
 
 def wilder(x, n): return x.ewm(alpha=1 / n, adjust=False, min_periods=n).mean()
 def ema(x, n): return x.ewm(span=n, adjust=False, min_periods=n).mean()
@@ -47,12 +47,15 @@ def tek(d):
     g = d.resample("4h", label="left", closed="left").agg({"o": "first", "h": "max", "l": "min", "c": "last"}).dropna()
     c4, h4b, l4b = [g[k].astype("float64") for k in ["c", "h", "l"]]; a4 = atr(h4b, l4b, c4)
     G = pd.DataFrame(index=g.index + pd.Timedelta(hours=3))
+    G["atr4"] = a4.values
     G["e4"] = ((ema(c4, 20) - ema(c4, 50)) / a4).values; G["d4_e20"] = ((c4 - ema(c4, 20)) / a4).values; G["d4_e50"] = ((c4 - ema(c4, 50)) / a4).values
     ad4, di4 = adx(h4b, l4b, c4); G["adx4"] = ad4.values; G["di4"] = di4.values; G["rsi4"] = rsi(c4).values
     F = F.join(G, how="left"); F[G.columns] = F[G.columns].ffill(limit=3)
     F["yas"] = np.arange(len(F)); F["c"] = c; F["atr"] = a
-    # olay bazlı etiket: giriş o[t+1], stop −1,5 ATR, hedef +2R, 12 saat
-    oo, hh, ll, cc, aa = o.values, h.values, l.values, c.values, a.values; N = len(cc)
+    # olay bazlı etiket: giriş o[t+1], stop −k×ATR (1h ya da 4h tabanlı), hedef +hR, en fazla 'sure' saat
+    MALIYET, STOP_ATR, HEDEF_R, SURE = ETIKET["maliyet"], ETIKET["stop_atr"], ETIKET["hedef_r"], ETIKET["sure"]
+    oo, hh, ll, cc = o.values, h.values, l.values, c.values
+    aa = (F["atr4"].values if ETIKET["atr_tabani"] == "4h" else a.values); N = len(cc)
     idx = np.arange(N); ok = idx + SURE < N
     giris = np.full(N, np.nan); giris[:-1] = oo[1:]
     R = np.full(N, np.nan); ex8 = np.full(N, np.nan)
@@ -61,15 +64,16 @@ def tek(d):
         H = np.stack([hh[j + k] for k in range(1, SURE + 1)], 1); L = np.stack([ll[j + k] for k in range(1, SURE + 1)], 1)
         e = giris[j]; risk = STOP_ATR * aa[j]; st = e - risk; tp = e + HEDEF_R * risk
         vs = L <= st[:, None]; vt = H >= tp[:, None]
-        fs = np.where(vs.any(1), vs.argmax(1), 99); ft = np.where(vt.any(1), vt.argmax(1), 99)
+        fs = np.where(vs.any(1), vs.argmax(1), 999); ft = np.where(vt.any(1), vt.argmax(1), 999)
         son = cc[j + SURE]
-        r = np.where((fs < 99) & (fs <= ft), -1.0, np.where(ft < 99, HEDEF_R, (son - e) / risk))
+        r = np.where((fs < 999) & (fs <= ft), -1.0, np.where(ft < 999, HEDEF_R, (son - e) / risk))
         R[j] = r - MALIYET * e / risk
         ex8[j] = np.log(cc[j + 8] / e)
+    F["risk_pct"] = STOP_ATR * aa / c.values
     F["R"] = R; F["g8"] = ex8
     return F
 
-def tablo(P):
+def tablo(P, min_risk=0.0):
     """Tüm coinler → karar anı satırları (uygunluk filtresi + kesitsel + piyasa özellikleri)."""
     tum = pd.date_range(min(d.index.min() for d in P.values()), max(d.index.max() for d in P.values()), freq="h")
     parcalar = []
@@ -78,7 +82,7 @@ def tablo(P):
         try: F = tek(d.reindex(tum))
         except Exception as e: print("özellik hatası", s, e); continue
         F = F[F.index.hour.isin(KARAR_SAAT)]
-        F = F[(F.qv24 >= 2e6) & (F.yas >= 720) & F.c.notna()]
+        F = F[(F.qv24 >= 2e6) & (F.yas >= 720) & F.c.notna() & (F.risk_pct >= min_risk)]
         if re.fullmatch(r"[A-Z]{3,6}B", s) and s not in BEYAZ_B: F = F[F.c <= 5]
         if not len(F): continue
         F = F.assign(coin=s); parcalar.append(F)
