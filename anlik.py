@@ -264,7 +264,8 @@ def main():
     if BTCZ:
         KA += [f"⛔ **BTC 15m EMA50'nin altında ({f(btc['e15_50'])}) — yeni alım YOK.** Aşağıdaki seviyeler yalnızca BTC 15m EMA50 üstünde kapanırsa geçerli.", ""]
     if len(AL):
-        AL = AL[~AL.coin.isin(BO.coin) & ~AL.coin.isin(T[(T.hacim4 >= 3) & (T.mum4 > 0)].coin) & (AL.qv >= 2e6)]
+        # 20.12 revizyonu: 24s hacim patlaması (hacim_k ≥3) da çıkarıldı — ileri testte 16s ufukta 4 günün 4'ünde evrenin gerisinde (ort. −%4,6)
+        AL = AL[~AL.coin.isin(BO.coin) & ~AL.coin.isin(T[(T.hacim4 >= 3) & (T.mum4 > 0)].coin) & ~AL.coin.isin(T[T.hacim_k >= 3].coin) & (AL.qv >= 2e6)]
         AL["alpha"] = AL.coin.str.endswith("·α"); AL.loc[AL.alpha & (AL.boyut == "tam"), "boyut"] = "yarım"
         SIMDI = AL[AL.uz <= 0.005].sort_values(["oncelik", "risk"]).drop_duplicates("coin").head(10)
         BEK = AL[(AL.uz > 0.005) & (AL.uz <= 0.03) & ~AL.coin.isin(SIMDI.coin)].sort_values(["uz"]).drop_duplicates("coin").head(10)
@@ -277,7 +278,7 @@ def main():
             kn2 = f"{OUT}/plan_karnesi.csv"; Kd2 = pd.read_csv(kn2) if os.path.exists(kn2) else pd.DataFrame()
             Y2 = SIMDI[["coin", "fiyat", "alt", "ust", "stop", "tp1", "tp2"]].copy(); Y2.insert(0, "zaman_utc", pd.Timestamp.now("UTC").strftime("%Y-%m-%d %H:%M"))
             Y2["kural"] = "ALIM_LISTESI_" + SIMDI.zd.str.replace(" ", "_").values; Y2["durum"] = "BEKLİYOR"; pd.concat([Kd2, Y2]).to_csv(kn2, index=False)
-    KA += ["", "Kurallar: işlem başına risk kasanın %0,5–1'i · TP1'de yarısını sat, stopu girişe çek · aynı anda en fazla 3 işlem · Alpha yarım boyut · blow-off ve 4H hacim patlaması yaşayanlar listeden otomatik çıkarıldı.", ""]
+    KA += ["", "Kurallar: işlem başına risk kasanın %0,5–1'i · TP1'de yarısını sat, stopu girişe çek · aynı anda en fazla 3 işlem · Alpha yarım boyut · blow-off, 4H hacim patlaması ve 24s hacim patlaması (≥3×) yaşayanlar listeden otomatik çıkarıldı (ileri testte üçü de tutarlı biçimde evrenin gerisinde).", ""]
     L = L[:4] + KA + K15 + K1 + KX + K2 + K + L[4:]
     if len(P):
         kn = f"{OUT}/plan_karnesi.csv"; Kd = pd.read_csv(kn) if os.path.exists(kn) else pd.DataFrame()
