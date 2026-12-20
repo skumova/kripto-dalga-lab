@@ -9,7 +9,7 @@ on:
         default: gelistirme
   push:
     branches: [main]
-    paths: ["tetik/gil_gelistirme.txt", "tetik/gil_sakli_sinav.txt", "tetik/gil_v2_gelistirme.txt", "tetik/gil_v2_sakli_sinav.txt", "tetik/gil_v3_gelistirme.txt", "tetik/gil_v3_sakli_sinav.txt"]
+    paths: ["tetik/gil_gelistirme.txt", "tetik/gil_sakli_sinav.txt", "tetik/gil_v2_gelistirme.txt", "tetik/gil_v2_sakli_sinav.txt", "tetik/gil_v3_gelistirme.txt", "tetik/gil_v3_sakli_sinav.txt", "tetik/gil_v2_final.txt"]
 
 permissions:
   contents: write
@@ -35,6 +35,7 @@ jobs:
           SP=spec_gil.json; PRE=gil
           if git diff --name-only HEAD~1 HEAD | grep -q "tetik/gil_v2_"; then SP=spec_gil_v2.json; PRE=gilv2; git diff --name-only HEAD~1 HEAD | grep -q "gil_v2_sakli_sinav" && F=sakli_sinav; fi
           if git diff --name-only HEAD~1 HEAD | grep -q "tetik/gil_v3_"; then SP=spec_gil_v3.json; PRE=gilv3; git diff --name-only HEAD~1 HEAD | grep -q "gil_v3_sakli_sinav" && F=sakli_sinav; fi
+          if git diff --name-only HEAD~1 HEAD | grep -q "tetik/gil_v2_final.txt"; then SP=spec_gil_v2.json; PRE=gilv2; F=final; fi
           echo "faz=$F" >> $GITHUB_OUTPUT; echo "spec=$SP" >> $GITHUB_OUTPUT; echo "pre=$PRE" >> $GITHUB_OUTPUT
       - uses: actions/setup-python@v5
         with:
@@ -52,7 +53,8 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: |
           set -o pipefail
-          GIL_SPEC=${{ steps.faz.outputs.spec }} python calistir_gil.py ${{ steps.faz.outputs.faz }} 2>&1 | tee calisma_gil.log
+          if [ "${{ steps.faz.outputs.faz }}" = "final" ]; then GIL_SPEC=${{ steps.faz.outputs.spec }} python -m gil.egit_final 2>&1 | tee calisma_gil.log;
+          else GIL_SPEC=${{ steps.faz.outputs.spec }} python calistir_gil.py ${{ steps.faz.outputs.faz }} 2>&1 | tee calisma_gil.log; fi
       - name: GİL arşiv önbelleğini kaydet
         if: always()
         uses: actions/cache/save@v4
@@ -64,7 +66,7 @@ jobs:
         run: |
           mkdir -p sonuc; tail -n 200 calisma_gil.log > sonuc/gil_son_calisma.log 2>/dev/null || true
           git config user.name "kdl-bot"; git config user.email "kdl-bot@users.noreply.github.com"
-          git add -A sonuc/gil*
+          git add -A sonuc/gil* model/ 2>/dev/null || git add -A sonuc/gil*
           git diff --cached --quiet || git commit -m "GİL ${{ steps.faz.outputs.faz }} $(date -u +%Y-%m-%d)"
           for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push && break; sleep 5; done
       - name: Raporu e-postala

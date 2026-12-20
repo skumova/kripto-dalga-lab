@@ -259,6 +259,15 @@ def main():
     for _, r in MLP.iterrows() if len(MLP) else []:
         AL.append(dict(coin=r.coin, zd="Momentum lideri", fiyat=r.fiyat, alt=r.alt, ust=r.ust, stop=r.stop, tp1=r.tp1, tp2=np.nan, risk=r.risk, uz=r.uz, boyut="çeyrek", sure="takipli stop", qv=r.qv, oncelik=4))
     AL = pd.DataFrame(AL); SIMDI = BEK = pd.DataFrame()
+    # ---- 🤖 GİL-v2 ML skoru (GÖLGE MOD, 20.12): gösterilir + ileri test için kaydedilir; kararı tek başına vermez
+    ML = None; ML_NOT = ""
+    try:
+        from gil.canli import skorla
+        ML, meta_ml = skorla(list(T.coin))
+        if ML is None: ML_NOT = f"ML skoru yok: {meta_ml}"
+    except Exception as e:
+        ML_NOT = f"ML skoru hesaplanamadı ({type(e).__name__}: {e})"
+    mlp = lambda c: (f"%{100*ML.skor_pct[c]:.0f}" if ML is not None and c in ML.index and ML.skor_pct[c] == ML.skor_pct[c] else "—")
     BTCZ = (btc.get("fiyat15", btc["fiyat"]) < btc.get("e15_50", 0)) if "e15_50" in T.columns else False
     KA = ["## ✅ ALIM LİSTESİ", ""]
     if BTCZ:
@@ -269,15 +278,25 @@ def main():
         AL["alpha"] = AL.coin.str.endswith("·α"); AL.loc[AL.alpha & (AL.boyut == "tam"), "boyut"] = "yarım"
         SIMDI = AL[AL.uz <= 0.005].sort_values(["oncelik", "risk"]).drop_duplicates("coin").head(10)
         BEK = AL[(AL.uz > 0.005) & (AL.uz <= 0.03) & ~AL.coin.isin(SIMDI.coin)].sort_values(["uz"]).drop_duplicates("coin").head(10)
-        hd = "| # | Coin | Zaman dilimi | Alım (limit) | Stop | TP1 | TP2 | Risk | Boyut | Süre sınırı |"
-        KA += ["**1) ŞİMDİ AL — fiyat alım bölgesinde (limit emir)**", "", hd, "|" + "---|" * 10]
-        KA += [f"| {i} | **{r.coin}** | {r.zd} | {f(r.ust) if r.alt == r.ust else f(r.alt) + ' – ' + f(r.ust)} | {f(r.stop)} | {f(r.tp1)} | {f(r.tp2) if r.tp2 == r.tp2 else 'takipli'} | %{100*r.risk:.1f} | {r.boyut} | {r.sure} |" for i, (_, r) in enumerate(SIMDI.iterrows(), 1)] or ["| — | Şu an bölgede alım yok | | | | | | | | |"]
-        KA += ["", "**2) BEKLEYEN LİMİT EMİRLER — fiyat bölgeye %0,5–3 uzaklıkta (emri koy, gelirse dolsun)**", "", "| # | Coin | Zaman dilimi | Alım bandı | Uzaklık | Stop | TP1 | TP2 | Risk | Boyut |", "|" + "---|" * 10]
-        KA += [f"| {i} | **{r.coin}** | {r.zd} | {f(r.alt)} – {f(r.ust)} | %{100*r.uz:.1f} | {f(r.stop)} | {f(r.tp1)} | {f(r.tp2) if r.tp2 == r.tp2 else 'takipli'} | %{100*r.risk:.1f} | {r.boyut} |" for i, (_, r) in enumerate(BEK.iterrows(), 1)] or ["| — | | | | | | | | | |"]
+        hd = "| # | Coin | Zaman dilimi | Alım (limit) | Stop | TP1 | TP2 | Risk | Boyut | Süre sınırı | ML skor |"
+        KA += ["**1) ŞİMDİ AL — fiyat alım bölgesinde (limit emir)** · ⚠️ stop %2'den darsa maliyet kazancı yer (GİL testi)", "", hd, "|" + "---|" * 11]
+        KA += [f"| {i} | **{r.coin}** | {r.zd} | {f(r.ust) if r.alt == r.ust else f(r.alt) + ' – ' + f(r.ust)} | {f(r.stop)} | {f(r.tp1)} | {f(r.tp2) if r.tp2 == r.tp2 else 'takipli'} | %{100*r.risk:.1f}{' ⚠️' if r.risk < 0.02 else ''} | {r.boyut} | {r.sure} | {mlp(r.coin)} |" for i, (_, r) in enumerate(SIMDI.iterrows(), 1)] or ["| — | Şu an bölgede alım yok | | | | | | | | | |"]
+        KA += ["", "**2) BEKLEYEN LİMİT EMİRLER — fiyat bölgeye %0,5–3 uzaklıkta (emri koy, gelirse dolsun)**", "", "| # | Coin | Zaman dilimi | Alım bandı | Uzaklık | Stop | TP1 | TP2 | Risk | Boyut | ML skor |", "|" + "---|" * 11]
+        KA += [f"| {i} | **{r.coin}** | {r.zd} | {f(r.alt)} – {f(r.ust)} | %{100*r.uz:.1f} | {f(r.stop)} | {f(r.tp1)} | {f(r.tp2) if r.tp2 == r.tp2 else 'takipli'} | %{100*r.risk:.1f}{' ⚠️' if r.risk < 0.02 else ''} | {r.boyut} | {mlp(r.coin)} |" for i, (_, r) in enumerate(BEK.iterrows(), 1)] or ["| — | | | | | | | | | | |"]
         if len(SIMDI):                                             # ALIM LİSTESİ'ndeki "şimdi al" satırlarını da karneye yaz (takip için)
             kn2 = f"{OUT}/plan_karnesi.csv"; Kd2 = pd.read_csv(kn2) if os.path.exists(kn2) else pd.DataFrame()
             Y2 = SIMDI[["coin", "fiyat", "alt", "ust", "stop", "tp1", "tp2"]].copy(); Y2.insert(0, "zaman_utc", pd.Timestamp.now("UTC").strftime("%Y-%m-%d %H:%M"))
             Y2["kural"] = "ALIM_LISTESI_" + SIMDI.zd.str.replace(" ", "_").values; Y2["durum"] = "BEKLİYOR"; pd.concat([Kd2, Y2]).to_csv(kn2, index=False)
+    MLU = MLS = pd.DataFrame()
+    if ML is not None:
+        U2 = ML[ML.uygun & ~ML.index.isin(BO.coin) & ~ML.index.isin(T[(T.hacim4 >= 3) & (T.mum4 > 0)].coin)]
+        MLU = U2.sort_values("skor", ascending=False).head(5); MLS = U2.sort_values("skor").head(5)
+        KA += ["", "**3) 🤖 ML gölge listesi (GİL-v2 modeli, en yüksek skorlu 5 — deneysel; kararı tek başına vermez)**",
+               "Modelin öğrendiği işlem: şimdiki fiyattan giriş · stop 1,5×ATR(4H) · hedef 2R · en fazla 48 saat. Geçmiş testte ilk-5 evreni her ayın %84'ünde geçti ama mutlak getiri ≈ başa baş (−0,025R).", "",
+               "| # | Coin | Fiyat | Stop | Hedef (2R) | Risk | 30g getiri | 30g tepeye uzaklık | ML skor |", "|" + "---|" * 9]
+        KA += [f"| {i} | **{c}** | {f(r.c)} | {f(r.stop)} | {f(r.tp)} | %{100*r.risk_pct:.1f} | %{100*(np.exp(r.r720)-1):+.0f} | %{100*(np.exp(r.d_hi720)-1):+.1f} | %{100*r.skor_pct:.0f} |" for i, (c, r) in enumerate(MLU.iterrows(), 1)]
+    elif ML_NOT:
+        KA += ["", f"<sub>{ML_NOT}</sub>"]
     KA += ["", "Kurallar: işlem başına risk kasanın %0,5–1'i · TP1'de yarısını sat, stopu girişe çek · aynı anda en fazla 3 işlem · Alpha yarım boyut · blow-off, 4H hacim patlaması ve 24s hacim patlaması (≥3×) yaşayanlar listeden otomatik çıkarıldı (ileri testte üçü de tutarlı biçimde evrenin gerisinde).", ""]
     L = L[:4] + KA + K15 + K1 + KX + K2 + K + L[4:]
     if len(P):
@@ -288,7 +307,8 @@ def main():
     try:
         now = pd.Timestamp.now("UTC"); lg = f"{OUT}/liste_log.csv"
         kay = [("evren", T.coin), ("momentum_lider", MLP.coin if len(MLP) else []), ("blowoff", BO.coin), ("plan_4H", P.coin if len(P) else []),
-               ("plan_1H", Q.coin if len(Q) else []), ("15m_geri_cekilme", G15.coin if "e15_20" in T.columns else []), ("kesif_4H_kesisim", X1.coin), ("kesif_4H_hacim", X2.coin)]
+               ("plan_1H", Q.coin if len(Q) else []), ("15m_geri_cekilme", G15.coin if "e15_20" in T.columns else []), ("kesif_4H_kesisim", X1.coin), ("kesif_4H_hacim", X2.coin),
+               ("ml_ilk5", MLU.index if len(MLU) else []), ("ml_son5", MLS.index if len(MLS) else [])]
         fy = T.set_index("coin").fiyat
         Y = pd.DataFrame([dict(zaman_utc=now.strftime("%Y-%m-%d %H:%M"), liste=k, coin=c, fiyat=fy.get(c)) for k, cs in kay for c in cs])
         LG = pd.read_csv(lg) if os.path.exists(lg) else pd.DataFrame(columns=Y.columns)
