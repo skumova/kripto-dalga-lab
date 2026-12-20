@@ -292,7 +292,8 @@ def main():
         U2 = ML[ML.uygun & ~ML.index.isin(BO.coin) & ~ML.index.isin(T[(T.hacim4 >= 3) & (T.mum4 > 0)].coin)]
         MLU = U2.sort_values("skor", ascending=False).head(5); MLS = U2.sort_values("skor").head(5)
         KA += ["", "**3) 🤖 ML gölge listesi (GİL-v2 modeli, en yüksek skorlu 5 — deneysel; kararı tek başına vermez)**",
-               "Modelin öğrendiği işlem: şimdiki fiyattan giriş · stop 1,5×ATR(4H) · hedef 2R · en fazla 48 saat. Geçmiş testte ilk-5 evreni her ayın %84'ünde geçti ama mutlak getiri ≈ başa baş (−0,025R).", "",
+               "Modelin öğrendiği işlem: şimdiki fiyattan giriş · stop 1,5×ATR(4H) · hedef 2R · en fazla 48 saat. Geliştirme (25 ay): ilk-5 −0,025R, evreni ayların %84'ünde geçti · **Saklı sınav (Ağu–Kas 2026): ilk-5 +0,070R, 4/4 ay evrenin üstünde ✅**. Boyut: risk/stop mesafesine göre — geniş stoplu coinde küçük pozisyon.",
+               f"BTC 4H rejimi şu an: **{'YUKARI ✅ (saklı sınavda ilk-5 +0,18R)' if btc['e4_20'] > btc['e4_50'] else 'AŞAĞI ⚠️ (saklı sınavda ilk-5 ≈ 0R — bekle ya da çeyrek boyut)'}**", "",
                "| # | Coin | Fiyat | Stop | Hedef (2R) | Risk | 30g getiri | 30g tepeye uzaklık | ML skor |", "|" + "---|" * 9]
         KA += [f"| {i} | **{c}** | {f(r.c)} | {f(r.stop)} | {f(r.tp)} | %{100*r.risk_pct:.1f} | %{100*(np.exp(r.r720)-1):+.0f} | %{100*(np.exp(r.d_hi720)-1):+.1f} | %{100*r.skor_pct:.0f} |" for i, (c, r) in enumerate(MLU.iterrows(), 1)]
     elif ML_NOT:
