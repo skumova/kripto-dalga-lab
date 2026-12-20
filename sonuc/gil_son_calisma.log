@@ -1,119 +1,25 @@
 [veri] 718 USDT parite taranıyor…
-[veri] 642 parite yüklendi (31 sn), hata 0
-[tablo] 1,155,537 karar satırı · 540 coin · 2024-01-31 03:00:00 – 2026-11-30 23:00:00 (59 sn)
-[model] 2024-07: eğitim 235,658 satır, test 34,602
-[model] 2024-08: eğitim 270,127 satır, test 36,558
-[model] 2024-09: eğitim 306,709 satır, test 34,068
-[model] 2024-10: eğitim 340,207 satır, test 38,789
-[model] 2024-11: eğitim 378,999 satır, test 52,783
-[model] 2024-12: eğitim 430,489 satır, test 61,057
-[model] 2025-01: eğitim 492,045 satır, test 50,015
-[model] 2025-02: eğitim 542,704 satır, test 41,445
-[model] 2025-03: eğitim 583,925 satır, test 38,374
-[model] 2025-04: eğitim 623,246 satır, test 37,141
-[model] 2025-05: eğitim 659,787 satır, test 41,766
-[model] 2025-06: eğitim 701,146 satır, test 30,693
-[model] 2025-07: eğitim 733,144 satır, test 40,006
-[model] 2025-08: eğitim 772,224 satır, test 38,981
-[model] 2025-09: eğitim 811,848 satır, test 33,864
-[model] 2025-10: eğitim 845,579 satır, test 39,426
-[model] 2025-11: eğitim 884,752 satır, test 33,950
-[model] 2025-12: eğitim 919,524 satır, test 24,068
-[model] 2026-01: eğitim 943,810 satır, test 25,334
-[model] 2026-02: eğitim 968,586 satır, test 20,566
-[model] 2026-03: eğitim 989,535 satır, test 19,388
-[model] 2026-04: eğitim 1,009,440 satır, test 20,982
-[model] 2026-05: eğitim 1,030,151 satır, test 20,942
-[model] 2026-06: eğitim 1,051,142 satır, test 19,004
-[model] 2026-07: eğitim 1,070,323 satır, test 14,607
-[model] 2026-08: eğitim 1,085,160 satır, test 15,288
-[model] 2026-09: eğitim 1,100,244 satır, test 20,235
-[model] 2026-10: eğitim 1,120,075 satır, test 20,351
-[model] 2026-11: eğitim 1,140,549 satır, test 12,457
-# GIL-v2 — sakli_sinav raporu
+[veri] 642 parite yüklendi (27 sn), hata 0
+# GIL-v2 — final model
 
-Spec hash `563b6f119237` · 2026-12-20 07:50 UTC · karar satırı 68,331 · coin 390 · aylar 2026-08 – 2026-11
+Eğitim: 1,154,325 satır · 540 coin · 2024-01-31 03:00:00 – 2026-11-28 23:00:00 · 122 sn
 
-## Sonuç
+Model canlı tarayıcıda GÖLGE modda kullanılır: skor gösterilir ve kaydedilir; alım kararı tek başına skorla verilmez.
 
-- İlk-5 (model) ortalama net R: **+0.070** · evren: -0.095 · fark: **+0.165 R**
-- Duyarlılık (ön-kayıtta kriter DEĞİL): maliyet %0,20 olsaydı ilk-5 +0.084 R · evren -0.075 R
-- Fark pozitif ay oranı: **%100** (4 ay) · aylık farkın t-istatistiği: **4.44**
+## En önemli 15 özellik
 
-**Saklı sınav kriteri:** ilk-5 ortalama net R > 0 VE (ilk-5 − evren) > 0 VE 4 ayın en az 3'ünde fark pozitif → ✅ GEÇTİ
-
-## Liste karşılaştırması (işlem başı net R; komisyon+kayma dahil)
-
-| Liste | İşlem | Ort. R | Kazanma | 8s fazla getiri |
-|---|---|---|---|---|
-| ilk5 (model) | 3,600 | +0.070 | %43 | %+0.41 |
-| son5 (model) | 3,600 | -0.268 | %28 | %-1.33 |
-| evren | 68,331 | -0.095 | %37 | %+0.10 |
-| momentum_lider | 4,212 | +0.003 | %38 | %-0.34 |
-| plan_1H | 9,300 | -0.057 | %37 | %-0.05 |
-| blowoff | 2,197 | +0.011 | %37 | %-1.00 |
-
-## Skor ondalıkları (0 = en kötü, 9 = en iyi) — model sıralaması tutarlı mı?
-
-| Ondalık | İşlem | Ort. R | 8s fazla getiri |
-|---|---|---|---|
-| 0 | 6,429 | -0.202 | %-0.83 |
-| 1 | 6,798 | -0.155 | %+0.08 |
-| 2 | 6,878 | -0.130 | %+0.13 |
-| 3 | 6,800 | -0.125 | %+0.13 |
-| 4 | 6,719 | -0.115 | %+0.20 |
-| 5 | 6,935 | -0.101 | %+0.13 |
-| 6 | 6,876 | -0.094 | %+0.13 |
-| 7 | 6,802 | -0.068 | %+0.19 |
-| 8 | 6,874 | -0.028 | %+0.30 |
-| 9 | 7,220 | +0.057 | %+0.43 |
-
-## Aylar
-
-| Ay | İlk-5 | Evren | Fark | Son-5 | Momentum lideri | Plan 1H |
-|---|---|---|---|---|---|---|
-| 2026-08 | +0.262 | +0.037 | +0.225 | -0.227 | +0.146 | +0.138 |
-| 2026-09 | +0.204 | +0.146 | +0.058 | -0.115 | +0.008 | +0.003 |
-| 2026-10 | -0.054 | -0.272 | +0.218 | -0.416 | -0.116 | -0.249 |
-| 2026-11 | -0.148 | -0.357 | +0.208 | -0.313 | -0.119 | -0.300 |
-
-## Karar saatine göre (TR, mum kapanışı)
-
-| Saat | Evren R | İlk-5 R |
-|---|---|---|
-| 03:00 | -0.098 | +0.117 |
-| 07:00 | -0.080 | +0.050 |
-| 11:00 | -0.088 | +0.027 |
-| 15:00 | -0.121 | +0.039 |
-| 19:00 | -0.083 | +0.078 |
-| 23:00 | -0.096 | +0.110 |
-
-## Piyasa rejimine göre (BTC 4H EMA20 > EMA50)
-
-| Rejim | Evren R | İlk-5 R | Karar payı |
-|---|---|---|---|
-| BTC 4H trend aşağı | -0.186 | -0.006 | %53 |
-| BTC 4H trend yukarı | +0.008 | +0.178 | %47 |
-
-## En önemli 20 özellik (ortalama bölünme sayısı)
-
-- r720: 822
-- d_hi720: 564
-- e4: 531
-- k_vz24: 436
-- k_r168: 425
-- rs168: 411
-- vz24: 407
-- lq: 404
+- r720: 838
+- d_hi720: 569
+- e4: 518
+- k_r168: 445
+- rs168: 426
+- k_vz24: 426
+- lq: 409
+- d_hi168: 403
 - k_lq: 398
-- adx4: 379
-- k_adx4: 371
-- rv_oran: 367
-- atrp: 356
-- r168: 351
-- islem_boy: 346
-- d_hi168: 330
-- rv24: 305
-- d_lo168: 297
-- di4: 284
-- rs72: 250
+- k_adx4: 394
+- vz24: 388
+- atrp: 387
+- islem_boy: 361
+- r168: 337
+- adx4: 332
