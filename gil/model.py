@@ -18,10 +18,13 @@ def walk_forward(T, spec, bit_ay):
         t0 = pd.Timestamp(a + "-01"); egit = T[T.t < t0 - pd.Timedelta(days=2)]
         test = T.ay == a
         if len(egit) < 20000 or not test.any(): continue
-        m = lgb.LGBMRegressor(**p, verbose=-1, n_jobs=4)
+        # yerel LightGBM API (scikit-learn bağımlılığı yok); parametreler spec'teki sklearn adlarının birebir karşılığı
+        prm = dict(objective="regression", learning_rate=p["learning_rate"], num_leaves=p["num_leaves"], min_data_in_leaf=p["min_child_samples"],
+                   bagging_fraction=p["subsample"], bagging_freq=p["subsample_freq"], feature_fraction=p["colsample_bytree"], lambda_l2=p["reg_lambda"],
+                   verbose=-1, num_threads=4, seed=7)
         y = egit.R.clip(-1.5, 2.5)
-        m.fit(egit[OZELLIKLER], y)
-        T.loc[test, "skor"] = m.predict(T.loc[test, OZELLIKLER]); onem.append(pd.Series(m.feature_importances_, index=OZELLIKLER))
+        m = lgb.train(prm, lgb.Dataset(egit[OZELLIKLER].astype("float32"), label=y), num_boost_round=p["n_estimators"])
+        T.loc[test, "skor"] = m.predict(T.loc[test, OZELLIKLER].astype("float32")); onem.append(pd.Series(m.feature_importance(), index=OZELLIKLER))
         print(f"[model] {a}: eğitim {len(egit):,} satır, test {test.sum():,}", flush=True)
     imp = pd.concat(onem, axis=1).mean(1).sort_values(ascending=False) if onem else pd.Series(dtype=float)
     return T[T.skor.notna()], imp
