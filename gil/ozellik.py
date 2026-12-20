@@ -2,7 +2,7 @@
 import re, numpy as np, pandas as pd
 KARAR_SAAT = {3, 7, 11, 15, 19, 23}
 BEYAZ_B = {"BNB", "ARB", "ORB", "COMB", "SUB", "CRB", "WLFIB"}
-ETIKET = dict(maliyet=0.003, stop_atr=1.5, hedef_r=2.0, sure=12, atr_tabani="1h")   # v1 varsayılanı; v2 spec ile değiştirilir
+ETIKET = dict(maliyet=0.003, stop_atr=1.5, hedef_r=2.0, sure=12, atr_tabani="1h", karar_saat=[3, 7, 11, 15, 19, 23])   # v1 varsayılanı; v2 spec ile değiştirilir
 
 def wilder(x, n): return x.ewm(alpha=1 / n, adjust=False, min_periods=n).mean()
 def ema(x, n): return x.ewm(span=n, adjust=False, min_periods=n).mean()
@@ -81,13 +81,13 @@ def tablo(P, min_risk=0.0):
     for s, d in P.items():
         try: F = tek(d.reindex(tum))
         except Exception as e: print("özellik hatası", s, e); continue
-        F = F[F.index.hour.isin(KARAR_SAAT)]
+        F = F[F.index.hour.isin(ETIKET["karar_saat"])]
         F = F[(F.qv24 >= 2e6) & (F.yas >= 720) & F.c.notna() & (F.risk_pct >= min_risk)]
         if re.fullmatch(r"[A-Z]{3,6}B", s) and s not in BEYAZ_B: F = F[F.c <= 5]
         if not len(F): continue
         F = F.assign(coin=s); parcalar.append(F)
     T = pd.concat(parcalar); T.index.name = "t"; T = T.reset_index()
-    B = btc.loc[btc.index.hour.isin(KARAR_SAAT), ["r4", "r24", "r72", "r168", "d4_e50", "atrp", "rsi4", "e4"]].add_prefix("btc_")
+    B = btc.loc[btc.index.hour.isin(ETIKET["karar_saat"]), ["r4", "r24", "r72", "r168", "d4_e50", "atrp", "rsi4", "e4"]].add_prefix("btc_")
     T = T.merge(B, left_on="t", right_index=True, how="left")
     for k in ["r24", "r72", "r168"]: T[f"rs{k[1:]}"] = T[k] - T[f"btc_{k}"]
     g = T.groupby("t")

@@ -21,6 +21,7 @@ s, oz, ay, dil, saat, rej = degerlendir(R)
 f = lambda x: f"{x:+.3f}" if pd.notna(x) else "—"
 L = [f"# {SURUM} — {faz} raporu", "", f"Spec hash `{h}` · {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())} · karar satırı {len(R):,} · coin {R.coin.nunique()} · aylar {R.ay.min()} – {R.ay.max()}", "",
      "## Sonuç", "", f"- İlk-5 (model) ortalama net R: **{f(s['ilk5_R'])}** · evren: {f(s['evren_R'])} · fark: **{f(s['fark'])} R**",
+     f"- Duyarlılık (ön-kayıtta kriter DEĞİL): maliyet %0,20 olsaydı ilk-5 {f(s['ilk5_R_m20'])} R · evren {f(s['evren_R_m20'])} R",
      f"- Fark pozitif ay oranı: **%{100*s['pozitif_ay']:.0f}** ({s['ay_sayisi']} ay) · aylık farkın t-istatistiği: **{s['t']:.2f}**", ""]
 if faz == "gelistirme":
     gec = s["ilk5_R"] >= 0.05 and s["fark"] >= 0.05 and s["pozitif_ay"] >= 0.6 and s["t"] >= 2

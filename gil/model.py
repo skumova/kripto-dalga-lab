@@ -21,7 +21,7 @@ def walk_forward(T, spec, bit_ay):
     for a in hedef:
         t0 = pd.Timestamp(a + "-01"); egit = T[T.t < t0 - pd.Timedelta(days=2)]
         test = T.ay == a
-        if len(egit) < 20000 or not test.any(): continue
+        if len(egit) < 8000 or not test.any(): continue
         # yerel LightGBM API (scikit-learn bağımlılığı yok); parametreler spec'teki sklearn adlarının birebir karşılığı
         prm = dict(objective="regression", learning_rate=p["learning_rate"], num_leaves=p["num_leaves"], min_data_in_leaf=p["min_child_samples"],
                    bagging_fraction=p["subsample"], bagging_freq=p["subsample_freq"], feature_fraction=p["colsample_bytree"], lambda_l2=p["reg_lambda"],
@@ -43,7 +43,8 @@ def degerlendir(D, K=5):
                        "momentum_lider": D[kr["momentum_lider"]].groupby("ay").R.mean(), "plan_1H": D[kr["plan_1H"]].groupby("ay").R.mean()})
     ay["fark"] = ay.ilk5 - ay.evren
     f = ay.fark.dropna(); t = f.mean() / (f.std(ddof=1) / np.sqrt(len(f))) if len(f) > 2 else np.nan
-    sonuc = dict(ilk5_R=ust.R.mean(), evren_R=D.R.mean(), fark=ust.R.mean() - D.R.mean(), pozitif_ay=(f > 0).mean(), t=t, ay_sayisi=len(f))
+    duz = lambda x: (x.R + 0.001 / x.risk_pct).mean() if "risk_pct" in x else np.nan   # maliyet %0,30 → %0,20 (limit emir + BNB indirimi) duyarlılığı
+    sonuc = dict(ilk5_R_m20=duz(ust), evren_R_m20=duz(D), ilk5_R=ust.R.mean(), evren_R=D.R.mean(), fark=ust.R.mean() - D.R.mean(), pozitif_ay=(f > 0).mean(), t=t, ay_sayisi=len(f))
     # dilim analizi: skor ondalıkları
     D["dilim"] = D.groupby("t").skor.rank(pct=True).mul(10).clip(upper=9.999).astype(int)
     dil = D.groupby("dilim").agg(n=("R", "size"), ort_R=("R", "mean"), ex8=("ex8", "mean"))
