@@ -245,7 +245,7 @@ def main():
             if rk <= 0 or rk / g > 0.05: continue
             h1_ = max(r.tepe3s, g + 1.5 * rk); h1_ = min(h1_, g + 2 * rk); h2_ = g + 3 * rk
             K15.append(f"| **{r.coin}** | {f(r.fiyat15)} | {f(r.e15_20)} / {f(r.e15_50)} | {r.rsi15:.0f} | %{100*r.ret1s:+.1f} | {f(g)} | {f(st)} | {f(h1_)} | {f(h2_)} | %{100*rk/g:.1f} | {'✅' if r.e4_20 > r.e4_50 else '—'} |")
-            AL.append(dict(coin=r.coin, zd="15m vur-kaç", fiyat=r.fiyat15, alt=g, ust=g, stop=st, tp1=h1_, tp2=h2_, risk=rk / g, uz=max(0.0, (r.fiyat15 - g) / r.fiyat15), boyut="tam", sure="90 dk", qv=r.qv24, oncelik=1 + (0 if r.e4_20 > r.e4_50 else 1)))
+            AL.append(dict(coin=r.coin, zd="15m vur-kaç", fiyat=r.fiyat15, alt=g, ust=g, stop=st, tp1=h1_, tp2=h2_, risk=rk / g, uz=max(0.0, (r.fiyat15 - g) / r.fiyat15), boyut="tam", sure="90 dk", qv=r.qv24, oncelik=3))
         X15 = T[(T.v15 >= 3) & (T.mum15 > 0) & (T.ust15 >= 0.6) & (T.qv24 >= 2e6) & (T.coin != "BTC")].sort_values("v15", ascending=False).head(10)
         K15 += ["", "**15m hacim patlamaları** (son 15m mum hacmi ≥ 3× son 40 mum ort., yeşil, üst %40'ta kapanış — kovalama, izle)", "",
                 "| Coin | Fiyat | 15m mum | Hacim katı | 15m RSI | 1H trend | 4H trend | 24s hacim |", "|---|---|---|---|---|---|---|---|"]
@@ -255,10 +255,10 @@ def main():
     for _, r in Q.iterrows() if len(Q) else []:
         AL.append(dict(coin=r.coin, zd="1H gün içi", fiyat=r.fiyat, alt=r.alt, ust=r.ust, stop=r.stop, tp1=r.tp1, tp2=r.tp2, risk=r.risk, uz=r.uz, boyut="tam", sure="12 saat", qv=r.qv, oncelik=2))
     for _, r in P.iterrows() if len(P) else []:
-        AL.append(dict(coin=r.coin, zd="4H swing", fiyat=r.fiyat, alt=r.alt, ust=r.ust, stop=r.stop, tp1=r.tp1, tp2=r.tp2, risk=r.risk_pct, uz=r.uzaklik, boyut="tam" if r.risk_pct <= 0.06 else "yarım", sure="3 gün", qv=r.qv, oncelik=3))
+        AL.append(dict(coin=r.coin, zd="4H swing", fiyat=r.fiyat, alt=r.alt, ust=r.ust, stop=r.stop, tp1=r.tp1, tp2=r.tp2, risk=r.risk_pct, uz=r.uzaklik, boyut="tam" if r.risk_pct <= 0.06 else "yarım", sure="3 gün", qv=r.qv, oncelik=1))
     for _, r in MLP.iterrows() if len(MLP) else []:
         AL.append(dict(coin=r.coin, zd="Momentum lideri", fiyat=r.fiyat, alt=r.alt, ust=r.ust, stop=r.stop, tp1=r.tp1, tp2=np.nan, risk=r.risk, uz=r.uz, boyut="çeyrek", sure="takipli stop", qv=r.qv, oncelik=4))
-    AL = pd.DataFrame(AL); SIMDI = BEK = pd.DataFrame()
+    AL = pd.DataFrame(AL); SIMDI = BEK = DAR = pd.DataFrame()
     # ---- 🤖 GİL-v2 ML skoru (GÖLGE MOD, 20.12): gösterilir + ileri test için kaydedilir; kararı tek başına vermez
     ML = None; ML_NOT = ""
     try:
@@ -276,6 +276,8 @@ def main():
         # 20.12 revizyonu: 24s hacim patlaması (hacim_k ≥3) da çıkarıldı — ileri testte 16s ufukta 4 günün 4'ünde evrenin gerisinde (ort. −%4,6)
         AL = AL[~AL.coin.isin(BO.coin) & ~AL.coin.isin(T[(T.hacim4 >= 3) & (T.mum4 > 0)].coin) & ~AL.coin.isin(T[T.hacim_k >= 3].coin) & (AL.qv >= 2e6)]
         AL["alpha"] = AL.coin.str.endswith("·α"); AL.loc[AL.alpha & (AL.boyut == "tam"), "boyut"] = "yarım"
+        # 20.12 15:00 revizyonu: stop < %2 olan satırlar alım listesinden çıkarıldı (GİL-v1: dar stopta maliyet ≈ −0,2R/işlem; 15m listesi ileri testte 5 günde ≈ 0)
+        DAR = AL[AL.risk < 0.02]; AL = AL[AL.risk >= 0.02]
         SIMDI = AL[AL.uz <= 0.005].sort_values(["oncelik", "risk"]).drop_duplicates("coin").head(10)
         BEK = AL[(AL.uz > 0.005) & (AL.uz <= 0.03) & ~AL.coin.isin(SIMDI.coin)].sort_values(["uz"]).drop_duplicates("coin").head(10)
         hd = "| # | Coin | Zaman dilimi | Alım (limit) | Stop | TP1 | TP2 | Risk | Boyut | Süre sınırı | ML skor |"
@@ -298,6 +300,8 @@ def main():
         KA += [f"| {i} | **{c}** | {f(r.c)} | {f(r.stop)} | {f(r.tp)} | %{100*r.risk_pct:.1f} | %{100*(np.exp(r.r720)-1):+.0f} | %{100*(np.exp(r.d_hi720)-1):+.1f} | %{100*r.skor_pct:.0f} |" for i, (c, r) in enumerate(MLU.iterrows(), 1)]
     elif ML_NOT:
         KA += ["", f"<sub>{ML_NOT}</sub>"]
+    if len(AL) and len(DAR):
+        KA += ["", f"<sub>Stop %2'den dar olduğu için alım listesine alınmayanlar (maliyet kazancı yer): {', '.join(DAR.drop_duplicates('coin').coin.head(12))}</sub>"]
     KA += ["", "Kurallar: işlem başına risk kasanın %0,5–1'i · TP1'de yarısını sat, stopu girişe çek · aynı anda en fazla 3 işlem · Alpha yarım boyut · blow-off, 4H hacim patlaması ve 24s hacim patlaması (≥3×) yaşayanlar listeden otomatik çıkarıldı (ileri testte üçü de tutarlı biçimde evrenin gerisinde).", ""]
     L = L[:4] + KA + K15 + K1 + KX + K2 + K + L[4:]
     if len(P):
