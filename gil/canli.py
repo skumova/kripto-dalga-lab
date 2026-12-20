@@ -43,4 +43,4 @@ def skorla(coins, surum="gilv2"):
     T["uygun"] = uyg; T.loc[uyg, "skor_pct"] = T.loc[uyg, "skor"].rank(pct=True)
     # modelin eğitildiği işlem: giriş = şimdiki fiyat (sonraki açılış), stop 1,5×ATR4, hedef 2R, 48 saat
     T["stop"] = T.c - meta["etiket"]["stop_atr"] * T.atr4; T["tp"] = T.c + meta["etiket"]["hedef_r"] * meta["etiket"]["stop_atr"] * T.atr4
-    return T.set_index("coin")[["c", "skor", "skor_pct", "uygun", "stop", "tp", "risk_pct", "r720", "d_hi720", "e4", "qv24"]], meta
+    return T.set_index("coin")[["c", "skor", "skor_pct", "uygun", "stop", "tp", "risk_pct", "r720", "r168", "d_hi720", "e4", "adx4", "qv24", "vz4", "vz24", "tbr4", "tbr24", "tbr_fark", "nz4"]], meta

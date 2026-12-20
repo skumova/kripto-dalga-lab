@@ -265,6 +265,7 @@ def main():
         from gil.canli import skorla
         ML, meta_ml = skorla(list(T.coin))
         if ML is None: ML_NOT = f"ML skoru yok: {meta_ml}"
+        else: ML.to_csv(f"{OUT}/ml_skor.csv")
     except Exception as e:
         ML_NOT = f"ML skoru hesaplanamadı ({type(e).__name__}: {e})"
     mlp = lambda c: (f"%{100*ML.skor_pct[c]:.0f}" if ML is not None and c in ML.index and ML.skor_pct[c] == ML.skor_pct[c] else "—")
