@@ -1,2 +1,3 @@
 giris_tarihi,coin,borsa,giris,cikis_tarihi,cikis,getiri_pct,kaynak_liste,kurala_uygun,not
 2026-12-20 00:50,WLD,Binance spot,0.2600,2026-12-20 03:00,0.2620,0.77,15m_vur_kac (00:22 taraması),kısmen,tüm kasa tek coinde (kural: tek coin ≤%25); çıkış fiyatı yaklaşık — kullanıcı teyidi bekleniyor
+2026-12-20 17:20,CKB,Binance spot,0.001411,,,,1H gün içi (17:00 taraması) + ML %93,boyut kuralı aşıldı,3289912 adet ≈ 4642 USD; plan ≈15 bin TL idi; stop 0.001348 TP1 0.001513 TP2 0.001568
