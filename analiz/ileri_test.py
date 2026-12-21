@@ -34,6 +34,8 @@ K.update({
     "alt_sikisma": (D.adx4 < 18) & (D.fiyat > D.e4_50) & D.uzama_atr.between(-0.5, 0.5) & (D.hacim4 < 1),
     "alt_dayanikli": (D.h24 > ev_h24 + 0.03) & (ev_h24 < 0) & (D.yapi >= 2) & (D.hacim_k < 3),
     "alt_asiri_satim": (D.rsi4 < 30) & (D.rsiD > 40),
+    **({"trn_rsi2_connors_4H": D.tv_rsi2_4H == True, "trn_zskor_dip_1H": D.tv_zskor_dip_1H == True, "trn_bb_alt_trendde_1H": D.tv_bb_alt_1H == True,
+        "trn_taker_alim_1H": D.tv_taker_1H == True, "trn_dusuk_oynaklik": (D.groupby("ts").vol30.rank(pct=True) <= 0.1) & (D.r30 > 0)} if "tv_rsi2_4H" in D.columns else {}),
     "alt_guclu_kapanis": (D.ust_kap4 >= 0.8) & (D.mum4 > 0) & D.hacim4.between(1.2, 3) & (D.rsi1 < 72),
 })
 print(f"tarama {D.ts.nunique()} · gözlem {len(D)} · coin {D.coin.nunique()} · ufuk ~{UFUK}s · {D.ts.min():%d.%m %H:%M} – {D.ts.max():%d.%m %H:%M} UTC")
