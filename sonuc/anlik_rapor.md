@@ -1,11 +1,11 @@
-# Kripto tarama — 21.12.2026 17:06 TR
+# Kripto tarama — 21.12.2026 17:54 TR
 
 ## Özet
 
-- **Piyasa:** 😨 KORKU · BTC 45,167.11 · günlük trend **aşağı**
-- **Alım kapısı:** ⛔ **KAPALI** — BTC 15 dakikalıkta 45,524.83 üstünde kapanırsa açılır
+- **Piyasa:** 😨 KORKU · BTC 44,724.22 · günlük trend **aşağı**
+- **Alım kapısı:** ⛔ **KAPALI** — BTC 15 dakikalıkta 45,444.38 üstünde kapanırsa açılır
 - **Pozisyon boyutu:** normalin **×0.5**'i (işlem başı risk kasanın %0,5'i × 0.5)
-- **Acil çıkış:** BTC 15 dakikalık kapanış 44,900.01 altına inerse açık pozisyonları kapat
+- **Acil çıkış:** BTC 15 dakikalık kapanış 44,678.00 altına inerse açık pozisyonları kapat
 
 ## 🧠 Piyasa psikolojisi
 
@@ -14,12 +14,12 @@ Aşırı korku: geçmişte **BTC** tepki verme eğiliminde, **altcoinler ise zay
 | Ölçü | Şu an | Ne söylüyor |
 |---|---|---|
 | Korku & Açgözlülük | 14 (Extreme Fear) · dün 13 · 30g ort. 10 | aşırı korku — geçmişte BTC'de tepki eğilimi (7g ort. +%1,1), altlar ise zayıf kaldı (−%1,2) |
-| Fonlama (kaldıraç yönü) | piyasa %-0.0055 / 8s · altlar %-0.0225 · pozitif kontrat %34 | negatif fonlama: short'lar kalabalık — geçmişte BTC 7g +%2,7, günlerin %59'u artıda (sıkışma yakıtı) |
+| Fonlama (kaldıraç yönü) | piyasa %-0.0041 / 8s · altlar %-0.0158 · pozitif kontrat %29 | negatif fonlama: short'lar kalabalık — geçmişte BTC 7g +%2,7, günlerin %59'u artıda (sıkışma yakıtı) |
 | Açık pozisyon (BTC vadeli, 24s) | OI %+0.9 · fiyat %-2.2 | açık pozisyon yatay — kaldıraç hareketi yok |
 | Tasfiyeler (24s) | long 12.5M$ · short 0.8M$ (long payı %94) | long'lar süpürüldü — zayıf eller çıktı, tepki ihtimali artar |
 | Kalabalık vs büyük oyuncular (BTC) | hesap L/S 1.75 (z +0.5) · büyük oyuncu pozisyon L/S 0.88 (z -0.5) | belirgin ayrışma yok |
-| Para nerede? (hakimiyet) | BTC %54.0 · stabil coin %14.2 · toplam piyasa 24s %-7.8 | para stabil coine kaçıyor — risk iştahı düşük |
-| Piyasa genişliği | coinlerin %45'i 4H EMA50 üstünde · %4'i 4H aşırı satımda | karışık |
+| Para nerede? (hakimiyet) | BTC %53.9 · stabil coin %14.3 · toplam piyasa 24s %-8.5 | para stabil coine kaçıyor — risk iştahı düşük |
+| Piyasa genişliği | coinlerin %45'i 4H EMA50 üstünde · %3'i 4H aşırı satımda | karışık |
 
 ## ✅ Alım listesi
 
@@ -46,6 +46,6 @@ Aşırı korku: geçmişte **BTC** tepki verme eğiliminde, **altcoinler ise zay
 
 ## 👀 Test edilen sinyaller (bilgi — alım listesi değil)
 
-- **🤖 ML ilk 5:** LISTA, ALLO, LUNA, MARSCOIN, FRAX — saklı sınavı geçen model; BTC 4H trendi aşağı ⚠️ (bu rejimde avantajı ≈ 0)
+- **🤖 ML ilk 5:** LISTA, LUNA, MARSCOIN, FRAX, NOT — saklı sınavı geçen model; BTC 4H trendi aşağı ⚠️ (bu rejimde avantajı ≈ 0)
 
 <sub>Ayrıntılı tablolar: sonuc/anlik_detay.md · Yatırım tavsiyesi değildir.</sub>
