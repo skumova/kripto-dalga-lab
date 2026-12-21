@@ -1,4 +1,4 @@
-# Anlık tarama — 21.12.2026 09:06 TR
+# Anlık tarama — 21.12.2026 09:13 TR
 
 77 likit USDT paritesi (24s hacim ≥ 2M) · 24 saatte yükselen %27 · 4H+günlük yapısı sağlam (≥3/4) %43
 Alpha: 690 token listede, 19 tanesi eşikleri geçti (24s hacim ≥ 2M $, likidite ≥ 0,5M $, spotta listeli değil) · Alpha'dan analiz edilen: 14
@@ -10,26 +10,26 @@ Alpha: 690 token listede, 19 tanesi eşikleri geçti (24s hacim ≥ 2M $, likidi
 
 | # | Coin | Zaman dilimi | Alım (limit) | Stop | TP1 | TP2 | Risk | Boyut | Süre sınırı | ML skor |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **LTC** | 4H swing | 42.0898 – 42.8286 | 40.6401 | 44.4100 | 45.6800 | %4.3 | tam | 3 gün | %21 |
-| 2 | **FIL** | 4H swing | 0.439054 – 0.444600 | 0.421871 | 0.481738 | 0.521649 | %4.5 | tam | 3 gün | %72 |
-| 3 | **PEPE** | 4H swing | 0.00000393 – 0.00000401 | 0.00000376 | 0.00000430 | 0.00000460 | %5.3 | tam | 3 gün | %13 |
-| 4 | **TAO** | 4H swing | 166.78 – 169.80 | 159.41 | 182.80 | 203.82 | %5.3 | tam | 3 gün | %33 |
-| 5 | **MMT** | 4H swing | 0.129597 – 0.137000 | 0.125244 | 0.149407 | 0.165516 | %6.0 | yarım | 3 gün | %20 |
-| 6 | **PUMP** | 4H swing | 0.002725 – 0.002770 | 0.002578 | 0.002936 | 0.003255 | %6.2 | yarım | 3 gün | %34 |
-| 7 | **BARD** | 4H swing | 0.079585 – 0.081200 | 0.074231 | 0.092715 | 0.105037 | %7.7 | yarım | 3 gün | %74 |
-| 8 | **WLD** | 4H swing | 0.236557 – 0.243000 | 0.220620 | 0.273400 | 0.297253 | %8.0 | yarım | 3 gün | %69 |
-| 9 | **ZIL** | 4H swing | 0.00083813 – 0.00086900 | 0.00077513 | 0.001010 | 0.001089 | %9.2 | yarım | 3 gün | %100 |
+| 1 | **LTC** | 4H swing ⭐ | 42.0898 – 42.8286 | 40.6401 | 44.4100 | 45.6800 | %4.3 | tam | 3 gün | %21 |
+| 2 | **FIL** | 4H swing ⭐ | 0.439054 – 0.444600 | 0.421871 | 0.481738 | 0.521649 | %4.5 | tam | 3 gün | %72 |
+| 3 | **PEPE** | 4H swing ⭐ | 0.00000393 – 0.00000401 | 0.00000376 | 0.00000430 | 0.00000460 | %5.3 | tam | 3 gün | %13 |
+| 4 | **TAO** | 4H swing ⭐ | 166.78 – 169.80 | 159.41 | 182.80 | 203.82 | %5.3 | tam | 3 gün | %33 |
+| 5 | **MMT** | 4H swing ⭐ | 0.129597 – 0.137000 | 0.125244 | 0.149407 | 0.165516 | %6.0 | yarım | 3 gün | %20 |
+| 6 | **PUMP** | 4H swing ⭐ | 0.002725 – 0.002770 | 0.002578 | 0.002936 | 0.003255 | %6.2 | yarım | 3 gün | %34 |
+| 7 | **BARD** | 4H swing ⭐ | 0.079585 – 0.081200 | 0.074231 | 0.092715 | 0.105037 | %7.7 | yarım | 3 gün | %74 |
+| 8 | **WLD** | 4H swing ⭐ | 0.236557 – 0.243000 | 0.220620 | 0.273400 | 0.297253 | %8.0 | yarım | 3 gün | %69 |
+| 9 | **ZIL** | 4H swing ⭐ | 0.00083813 – 0.00086900 | 0.00077513 | 0.001010 | 0.001089 | %9.2 | yarım | 3 gün | %100 |
 | 10 | **ALLO** | 1H gün içi | 0.183578 – 0.185600 | 0.177217 | 0.190800 | 0.206706 | %4.0 | tam | 12 saat | %89 |
 
 **2) BEKLEYEN LİMİT EMİRLER — fiyat bölgeye %0,5–3 uzaklıkta (emri koy, gelirse dolsun)**
 
 | # | Coin | Zaman dilimi | Alım bandı | Uzaklık | Stop | TP1 | TP2 | Risk | Boyut | ML skor |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **UNI** | 4H swing | 4.2834 – 4.3676 | %1.3 | 4.1011 | 4.6200 | 5.2231 | %5.2 | tam | %3 |
+| 1 | **UNI** | 4H swing ⭐ | 4.2834 – 4.3676 | %1.3 | 4.1011 | 4.6200 | 5.2231 | %5.2 | tam | %3 |
 | 2 | **CKB** | 1H gün içi | 0.001412 – 0.001443 | %1.8 | 0.001379 | 0.001525 | 0.001573 | %3.4 | tam | %62 |
-| 3 | **ENA** | 4H swing | 0.119825 – 0.123392 | %1.8 | 0.110950 | 0.139000 | 0.153582 | %8.8 | yarım | %7 |
+| 3 | **ENA** | 4H swing ⭐ | 0.119825 – 0.123392 | %1.8 | 0.110950 | 0.139000 | 0.153582 | %8.8 | yarım | %7 |
 | 4 | **EGLD** | 4H swing | 2.4695 – 2.5824 | %1.8 | 2.1977 | 3.1826 | 3.5109 | %13.0 | yarım | %75 |
-| 5 | **AERO** | 4H swing | 0.385878 – 0.395240 | %2.0 | 0.359224 | 0.431100 | 0.456000 | %8.0 | yarım | %44 |
+| 5 | **AERO** | 4H swing ⭐ | 0.385878 – 0.395240 | %2.0 | 0.359224 | 0.431100 | 0.456000 | %8.0 | yarım | %44 |
 
 **3) 🤖 ML gölge listesi (GİL-v2 modeli, en yüksek skorlu 5 — deneysel; kararı tek başına vermez)**
 Modelin öğrendiği işlem: şimdiki fiyattan giriş · stop 1,5×ATR(4H) · hedef 2R · en fazla 48 saat. Geliştirme (25 ay): ilk-5 −0,025R, evreni ayların %84'ünde geçti · **Saklı sınav (Ağu–Kas 2026): ilk-5 +0,070R, 4/4 ay evrenin üstünde ✅**. Boyut: risk/stop mesafesine göre — geniş stoplu coinde küçük pozisyon.
@@ -132,19 +132,6 @@ BTC 15m: fiyat 45,773.54 · 15m EMA20 45,790.56 / EMA50 46,071.20 · 15m RSI 46 
 | RIVER·α | 1.0895 – 1.1624 | 0.962375 | 1.4474 | 1.1263 | 1.1080 / 1.2084 | DOLDU |
 | LUNA | 0.028369 – 0.028760 | 0.027718 | 0.030259 | 0.028210 | 0.028120 / 0.028760 | DOLDU |
 | RARE | 0.009436 – 0.009620 | 0.009039 | 0.010500 | 0.009410 | 0.009290 / 0.009630 | DOLDU |
-| ENA | 0.119825 – 0.123392 | 0.110950 | 0.139000 | 0.125600 | 0.125300 / 0.126600 | banda gelmedi |
-| EGLD | 2.4695 – 2.5824 | 2.1977 | 3.1826 | 2.6290 | 2.6230 / 2.6450 | banda gelmedi |
-| AERO | 0.385878 – 0.395240 | 0.359224 | 0.431100 | 0.403200 | 0.399400 / 0.405500 | banda gelmedi |
-| WLD | 0.236557 – 0.242500 | 0.220620 | 0.273400 | 0.243000 | 0.241100 / 0.244300 | DOLDU |
-| PUMP | 0.002725 – 0.002759 | 0.002578 | 0.002936 | 0.002770 | 0.002747 / 0.002775 | DOLDU |
-| ZIL | 0.00083813 – 0.00088000 | 0.00077513 | 0.001027 | 0.00086900 | 0.00086300 / 0.00088100 | DOLDU |
-| MMT | 0.127197 – 0.134600 | 0.125244 | 0.142207 | 0.137000 | 0.134500 / 0.137500 | DOLDU |
-| TAO | 166.78 – 169.90 | 159.41 | 182.80 | 169.80 | 168.40 / 170.40 | DOLDU |
-| UNI | 4.2834 – 4.3676 | 4.1011 | 4.6200 | 4.4250 | 4.3840 / 4.4390 | banda gelmedi |
-| FIL | 0.439054 – 0.445200 | 0.421871 | 0.482638 | 0.444600 | 0.442300 / 0.446000 | DOLDU |
-| BARD | 0.079585 – 0.081600 | 0.074231 | 0.093315 | 0.081200 | 0.080400 / 0.081700 | DOLDU |
-| LTC | 42.0898 – 42.8286 | 40.6401 | 44.4100 | 42.8700 | 42.6700 / 42.9700 | DOLDU |
-| PEPE | 0.00000393 – 0.00000402 | 0.00000376 | 0.00000430 | 0.00000401 | 0.00000398 / 0.00000403 | DOLDU |
 
 ## ⭐ Geri çekilme planları (kural: 4H EMA20>EMA50, fiyat üstünde, ADX>25, +DI>−DI; BEKLEYEN LİMİT alım)
 
@@ -215,6 +202,20 @@ Kural: yapı ≥3/4, 7g BTC'ye göre ≥ +%15, 4H ADX ≥30, +DI−−DI ≥20, 
 | CKB | %+5.5 | %+23.0 | 4/4 | 60 |
 | PIEVERSE·α | %+5.5 | %-22.5 | 1/4 | 51 |
 | ALLO | %+4.6 | %+32.8 | 3/4 | 54 |
+
+## 🔬 Alternatif taramalar (ileri testte — alım listesi değil)
+
+Ana alım listesi **4H plan** (en tutarlı liste). Aşağıdakiler her taramada kaydedilip ileri testle ölçülüyor; birkaç gün tutarlı biçimde evreni geçen terfi eder. ⭐ = 4H plan + sakin hacim (alım listesinde öncelikli).
+
+| Tarama | Mantık | Adet | Coinler (24s hacme göre) |
+|---|---|---|---|
+| alt_4H_sakin_hacim | 4H plan + geri çekilme düşük hacimle (satış baskısı yok) | 22 | ENA, HYPE, PEPE, UNI, INIT, WLD, SUI, LTC |
+| alt_4H_gunluk_trend | 4H plan + günlük EMA20 üstü, günlük RSI 50–68 | 19 | ENA, HYPE, PEPE, RESOLV, UNI, WLD, LTC, ALGO |
+| alt_4H_derin_geri | 4H trend içinde derin geri çekilme (1H RSI < 45) | 15 | PEPE, WLD, SUI, LTC, ALGO, MMT, TAO, EIGEN |
+| alt_dayanikli | piyasa düşerken 24s'te evrenden ≥3 puan iyi, yapı sağlam | 8 | STRK, HYPE, INIT, FRAX, CKB, 牛来, MARSCOIN, ALLO |
+| alt_sikisma | 4H sıkışma: trendsiz, EMA50 üstü, sakin hacim (kırılım adayı) | 0 | — |
+| alt_guclu_kapanis | 4H mum tepeye yakın kapandı, ılımlı hacim artışı | 1 | VET |
+| alt_asiri_satim | 4H aşırı satım, günlük yapı bozulmamış (tepki adayı) | 0 | — |
 
 ## 🧪 Liste ileri testi (12–36 saat önce verilen listeler → şimdiki fiyat)
 
