@@ -1,4 +1,4 @@
-# Kripto tarama — 21.12.2026 13:06 TR
+# Kripto tarama — 21.12.2026 13:09 TR
 
 ## Özet
 
@@ -14,7 +14,7 @@ Aşırı korku: geçmişte **BTC** tepki verme eğiliminde, **altcoinler ise zay
 | Ölçü | Şu an | Ne söylüyor |
 |---|---|---|
 | Korku & Açgözlülük | 14 (Extreme Fear) · dün 13 · 30g ort. 10 | aşırı korku — geçmişte BTC'de tepki eğilimi (7g ort. +%1,1), altlar ise zayıf kaldı (−%1,2) |
-| Fonlama (kaldıraç yönü) | piyasa %-0.0044 / 8s · altlar %-0.0211 · pozitif kontrat %41 | negatif fonlama: short'lar kalabalık — geçmişte BTC 7g +%2,7, günlerin %59'u artıda (sıkışma yakıtı) |
+| Fonlama (kaldıraç yönü) | piyasa %-0.0045 / 8s · altlar %-0.0209 · pozitif kontrat %38 | negatif fonlama: short'lar kalabalık — geçmişte BTC 7g +%2,7, günlerin %59'u artıda (sıkışma yakıtı) |
 | Açık pozisyon (BTC vadeli, 24s) | OI %-5.6 · fiyat %-2.2 | long'lar tasfiye oluyor — temizlik/teslimiyet, dip arayışı |
 | Tasfiyeler (24s) | long 13.5M$ · short 2.7M$ (long payı %83) | long'lar süpürüldü — zayıf eller çıktı, tepki ihtimali artar |
 | Kalabalık vs büyük oyuncular (BTC) | hesap L/S 1.65 (z +0.2) · büyük oyuncu pozisyon L/S 0.89 (z -0.4) | belirgin ayrışma yok |
