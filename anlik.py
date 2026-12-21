@@ -48,7 +48,7 @@ def kl(s, iv, n):
     else:
         k = get("klines", {"symbol": s, "interval": iv, "limit": n})
     if not k: return None
-    d = pd.DataFrame(k).iloc[:, [0, 1, 2, 3, 4, 7, 6]].astype(float); d.columns = ["t", "o", "h", "l", "c", "qv", "ct"]
+    d = pd.DataFrame(k).iloc[:, [0, 1, 2, 3, 4, 7, 6, 8, 10]].astype(float); d.columns = ["t", "o", "h", "l", "c", "qv", "ct", "n", "tbq"]
     return d[d["ct"] <= time.time() * 1000].reset_index(drop=True)          # yalnız kapanmış mumlar
 
 def ema(x, n): return x.ewm(span=n, adjust=False).mean()
@@ -68,7 +68,7 @@ def adx(d, n=14):
 
 def analiz(s):
     try:
-        D, H4, H1 = kl(s, "1d", 120), kl(s, "4h", 150), kl(s, "1h", 120)
+        D, H4, H1 = kl(s, "1d", 120), kl(s, "4h", 260), kl(s, "1h", 260)
         if H1 is not None: H1C[s[:-4]] = H1
         M15 = kl(s, "15m", 100)
         if D is None or H4 is None or H1 is None or len(D) < 60 or len(H4) < 100: return None
@@ -98,7 +98,16 @@ def analiz(s):
         h1d = dict(**m15, e1_20=e1_20, e1_50=e1_50, atr1=a1, adx1=x1, pdi1=p1, mdi1=m1, uzama1=(c - e1_20) / a1,
                    kesisim4=kesisim, hacim4=hacim4, ust_kap4=ust_kapanis, mum4=mum4, t4=pd.to_datetime(H4["t"].iloc[-1] + 14_400_000, unit="ms"),
                    dip12=H1["l"].iloc[-12:].min(), tepe24=H1["h"].iloc[-24:].max(), t1=pd.to_datetime(H1["t"].iloc[-1] + 3_600_000, unit="ms"))
-        return dict(coin=s[:-4], fiyat=c, h24=ret24, g7=ret7, yapi=yapi, rsi1=r1, rsi4=r4, rsiD=rd, hacim_k=vol_k, uzama_atr=uzama,
+        # 21.12 turnuva adayları (geçmişte hem geliştirme hem saklı sınavda evrenin üstünde, ön-kayıt eşiğini geçemeyenler) — canlı ileri test
+        tv = {}
+        try:
+            from turnuva.gosterge import sinyaller
+            S4 = sinyaller(H4[["o", "h", "l", "c", "qv", "n", "tbq"]].astype("float64")).iloc[-1]; S1 = sinyaller(H1[["o", "h", "l", "c", "qv", "n", "tbq"]].astype("float64")).iloc[-1]
+            dr = np.log(D["c"]).diff().iloc[-30:]
+            tv = dict(tv_rsi2_4H=bool(S4.rsi2_connors), tv_bb_alt_4H=bool(S4.bb_alt_trendde), tv_zskor_dip_1H=bool(S1.zskor_dip_trendde), tv_bb_alt_1H=bool(S1.bb_alt_trendde),
+                      tv_taker_1H=bool(S1.taker_alim_baskisi), tv_taker_4H=bool(S4.taker_alim_baskisi), vol30=float(dr.std()), r30=float(c / D["c"].iloc[-31] - 1) if len(D) > 31 else np.nan)
+        except Exception: pass
+        return dict(coin=s[:-4], fiyat=c, **tv, h24=ret24, g7=ret7, yapi=yapi, rsi1=r1, rsi4=r4, rsiD=rd, hacim_k=vol_k, uzama_atr=uzama,
                     e4_20=e4_20, e4_50=e4_50, d20=d20, atr4=a4 / c, dip2g=dip, tepe7=D["h"].iloc[-7:].max(), tepe30=D["h"].iloc[-30:].max(), qv24=H1["qv"].iloc[-24:].sum(),
                     adx4=ax, pdi4=pdi, mdi4=mdi, atr4_abs=a4, d_ust=int(c > d20), **h1d)
     except Exception: return None
@@ -325,8 +334,15 @@ def main():
              "alt_sikisma": ((U.adx4 < 18) & (U.fiyat > U.e4_50) & U.uzama_atr.between(-0.5, 0.5) & (U.hacim4 < 1), "4H sıkışma: trendsiz, EMA50 üstü, sakin hacim (kırılım adayı)"),
              "alt_guclu_kapanis": ((U.ust_kap4 >= 0.8) & (U.mum4 > 0) & U.hacim4.between(1.2, 3) & (U.rsi1 < 72), "4H mum tepeye yakın kapandı, ılımlı hacim artışı"),
              "alt_asiri_satim": ((U.rsi4 < 30) & (U.rsiD > 40), "4H aşırı satım, günlük yapı bozulmamış (tepki adayı)")}
+        if "tv_rsi2_4H" in U.columns:   # 🏁 strateji turnuvası adayları (2,5 yıl geçmiş + saklı sınavda pozitif; canlıda doğrulanıyor)
+            vr = U.vol30.rank(pct=True)
+            M.update({"trn_rsi2_connors_4H": (U.tv_rsi2_4H == True, "🏁 4H RSI(2) < 10 + 4H SMA200 üstü (Connors; geçmiş +0,25, saklı +0,23, 3/4 ay)"),
+                      "trn_zskor_dip_1H": (U.tv_zskor_dip_1H == True, "🏁 1H z-skor < −2 + 1H EMA200 üstü (geçmiş +0,22, saklı +0,28, 3/4 ay)"),
+                      "trn_bb_alt_trendde_1H": (U.tv_bb_alt_1H == True, "🏁 1H alt Bollinger altı + SMA100 üstü (geçmiş +0,17, saklı +0,34, 4/4 ay)"),
+                      "trn_taker_alim_1H": (U.tv_taker_1H == True, "🏁 1H alıcı baskısı (taker ≥%58, hacim ılımlı) (saklı +0,32, 4/4 ay)"),
+                      "trn_dusuk_oynaklik": ((vr <= 0.1) & (U.r30 > 0), "🏁 en düşük oynaklık dilimi + 30g artıda (geçmiş t 3,1, %77 ay pozitif)")})
         AK = ["## 🔬 Alternatif taramalar (ileri testte — alım listesi değil)", "",
-              "Ana alım listesi **4H plan** (en tutarlı liste). Aşağıdakiler her taramada kaydedilip ileri testle ölçülüyor; birkaç gün tutarlı biçimde evreni geçen terfi eder. ⭐ = 4H plan + sakin hacim (alım listesinde öncelikli).", "",
+              "Ana alım listesi **4H plan** (canlı testte en tutarlı liste; 2,5 yıllık geçmişte evrene göre ≈0). 🏁 = strateji turnuvasından gelen, geçmişte ve saklı sınavda pozitif adaylar. Aşağıdakiler her taramada kaydedilip ileri testle ölçülüyor; birkaç gün tutarlı biçimde evreni geçen terfi eder. ⭐ = 4H plan + sakin hacim (alım listesinde öncelikli).", "",
               "| Tarama | Mantık | Adet | Coinler (24s hacme göre) |", "|---|---|---|---|"]
         for k, (m, ac) in M.items():
             c = U[m].sort_values("qv24", ascending=False).coin; ALT[k] = list(c)
