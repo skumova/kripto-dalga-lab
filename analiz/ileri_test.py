@@ -25,6 +25,17 @@ K = {"evren": D.coin != "", "momentum_lider": (D.yapi >= 3) & (D.rs7 >= 0.15) & 
      "plan_1H_tipi": (D.e1_20 > D.e1_50) & (D.adx1 > 25) & (D.pdi1 > D.mdi1) & (D.uzama1 <= 1.0) & (D.rsi1 < 72) & (D.fiyat > D.e4_50),
      "15m_geri_cekilme": (D.e1_20 > D.e1_50) & (D.e15_20 > D.e15_50) & D.uzama15.between(-0.5, 1.2) & D.rsi15.between(40, 66),
      "kesif_4H_kesisim": D.kesisim4 == True, "kesif_4H_hacim": (D.hacim4 >= 3) & (D.mum4 > 0), "24s_hacim_patlamasi": D.hacim_k >= 3}
+# ---- 🧪 Alternatif taramalar (21.12): ana liste plan_4H; bunlar ileri testte izlenir, kanıt birikirse terfi eder
+p4 = K["plan_4H_tipi"]; ev_h24 = D.groupby("ts").h24.transform("median")
+K.update({
+    "alt_4H_derin_geri": p4 & (D.rsi1 < 45),                               # trend içinde derin geri çekilme
+    "alt_4H_sakin_hacim": p4 & (D.hacim4 < 1),                             # geri çekilme düşük hacimle (sağlıklı)
+    "alt_4H_gunluk_trend": p4 & (D.fiyat > D.d20) & D.rsiD.between(50, 68),  # 4H plan + günlük trend onayı
+    "alt_sikisma": (D.adx4 < 18) & (D.fiyat > D.e4_50) & D.uzama_atr.between(-0.5, 0.5) & (D.hacim4 < 1),
+    "alt_dayanikli": (D.h24 > ev_h24 + 0.03) & (ev_h24 < 0) & (D.yapi >= 2) & (D.hacim_k < 3),
+    "alt_asiri_satim": (D.rsi4 < 30) & (D.rsiD > 40),
+    "alt_guclu_kapanis": (D.ust_kap4 >= 0.8) & (D.mum4 > 0) & D.hacim4.between(1.2, 3) & (D.rsi1 < 72),
+})
 print(f"tarama {D.ts.nunique()} · gözlem {len(D)} · coin {D.coin.nunique()} · ufuk ~{UFUK}s · {D.ts.min():%d.%m %H:%M} – {D.ts.max():%d.%m %H:%M} UTC")
 R = []
 for k, m in K.items():
