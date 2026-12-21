@@ -96,6 +96,11 @@ def rapor(R):
             L.append(f"| **{s}** | {f(r[f'ex{ANA}'])} | {r.t:.1f} | {int(q.n) if q is not None else 0} | {f(q[f'ex{ANA}']) if q is not None else '—'} | {f'{q.poz_ay_n}/{q.ay_n}' if q is not None else '—'} | {f(q.net) if q is not None else '—'} | {'✅ TERFİ ADAYI' if ok else '❌'} |")
     else:
         L += ["## 🏆 Geliştirmeyi geçen sinyal yok", ""]
+    G = G.join(Sk[[f"ex{ANA}", "poz_ay_n", "ay_n"]].add_suffix("_s"), how="left"); G = G[(G[f"ex{ANA}"] > 0) & (G[f"ex{ANA}_s"] > 0)]   # elenenler gösterilmez
+    L += ["", "## Hem geçmişte hem saklı sınavda evrenin üstünde kalanlar (aday havuzu)", "", "| Sinyal | İşlem | Geçmiş fark (24s) | Geçmiş kârlı ay | Güç (t) | Saklı fark | Saklı kârlı ay |", "|---|---|---|---|---|---|---|"]
+    L += [f"| {s} | {int(r.n):,} | {f(r[f'ex{ANA}'])} | %{100*r.poz_ay:.0f} | {f(r.t,1)} | {f(r[f'ex{ANA}_s'])} | {int(r.poz_ay_n_s)}/{int(r.ay_n_s)} |" for s, r in G.iterrows()]
+    L += ["", f"<sub>Fark: puan (%), aynı andaki likit evren ortalamasına göre. Diğer {len(R[R.faz=='gel']) - len(G)} sinyal geçmişte ya da saklı sınavda evrenin gerisinde kaldığı için listelenmedi.</sub>"]
+    return "\n".join(L), G, Sk
     L += ["", "## Tüm sinyaller (geliştirme dönemi, t'ye göre)", "", f"| Sinyal | n | fark 8s | fark {ANA}s | fark 72s | t | pozitif ay | evreni geçen % | net {ANA}s | BTC 4H yukarı | aşağı |", "|" + "---|" * 11]
     L += [f"| {'**'+s+'**' if r.gecti_gel else s} | {int(r.n):,} | {f(r.ex8)} | {f(r[f'ex{ANA}'])} | {f(r.ex72)} | {f(r.t,1)} | %{100*r.poz_ay:.0f} | %{r.kazanc:.0f} | {f(r.net)} | {f(r.yukari)} | {f(r.asagi)} |" for s, r in G.iterrows()]
     return "\n".join(L), G, Sk
