@@ -1,0 +1,27 @@
+{
+  "surum": "TURNUVA-v2",
+  "tarih": "2026-12-21",
+  "hipotez": "TREND_DIP: Yükseliş trendindeki bir coin kısa vadede aşırı satıma düştüğünde alınırsa, gerçek işlem kurallarıyla (stop, hedef, süre, maliyet) para kazandırır ve rastgele alımı geçer.",
+  "sinyal": {
+    "aile": ["rsi2_connors·4H", "zskor_dip_trendde·1H", "bb_alt_trendde·1H"],
+    "kural": "üçünden herhangi biri o mum kapanışında oluştuysa al (aynı coinde açık işlem varken yeni sinyal alınmaz)"
+  },
+  "islem": {
+    "giris": "sinyal mumunun kapanış fiyatı",
+    "stop": "giriş × (1 − max(%2, 1.5 × ATR14(4H)/fiyat))",
+    "hedef_R": 1.5,
+    "sure_saat": 24,
+    "ayni_mumda_stop_ve_hedef": "stop sayılır (temkinli)",
+    "maliyet": 0.003
+  },
+  "evren": {"min_qv24": 2000000, "min_yas_saat": 720},
+  "kiyas": ["rastgele: aynı saatlerde likit evrenden rastgele coin, aynı işlem kuralları", "mevcut ana liste: 4H plan (ref_plan·4H), aynı işlem kuralları"],
+  "portfoy": {"risk_islem": 0.005, "max_eszamanli": 3, "secim": "aynı saatte birden çok sinyal varsa en derin aşırı satım (en düşük 1H RSI) önce"},
+  "donemler": {"gelistirme": ["2024-02", "2026-07"], "sakli_sinav": ["2026-08", "2026-11"]},
+  "gecme_kriteri": {
+    "gelistirme": "işlem başı net ≥ +0,05R, t ≥ 2,5 (tek hipotez), ayların ≥ %60'ı pozitif, kâr faktörü ≥ 1,1, rastgeleden iyi",
+    "sakli_sinav": "işlem başı net > 0R ve 4 ayın ≥ 3'ü pozitif",
+    "min_R": 0.05, "min_t": 2.5, "min_poz_ay": 0.6, "min_pf": 1.1, "sak_min_poz_ay_n": 3
+  },
+  "ikincil_raporlanan_karar_disi": ["yalnız BTC 4H yukarı rejimde", "aile üyeleri tek tek", "+ alıcı baskısı (taker) teyidi"]
+}
