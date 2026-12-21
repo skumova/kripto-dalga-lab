@@ -1,0 +1,56 @@
+name: Strateji turnuvası
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["tetik/turnuva.txt"]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: gil
+  cancel-in-progress: false
+
+jobs:
+  kos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: GİL arşiv önbelleği
+        uses: actions/cache/restore@v4
+        with:
+          path: veri/gil
+          key: gil-veri-${{ github.run_id }}
+          restore-keys: gil-veri-
+      - name: Koş
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          set -o pipefail
+          python turnuva/kos.py 2>&1 | tee calisma_turnuva.log
+      - name: Sonuçları depoya işle
+        if: always()
+        run: |
+          mkdir -p sonuc; tail -n 200 calisma_turnuva.log > sonuc/turnuva_son_calisma.log 2>/dev/null || true
+          git config user.name "kdl-bot"; git config user.email "kdl-bot@users.noreply.github.com"
+          git add -A sonuc/turnuva*
+          git diff --cached --quiet || git commit -m "Turnuva $(date -u +%Y-%m-%d)"
+          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push && break; sleep 5; done
+      - name: Raporu e-postala
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          R=sonuc/turnuva_rapor.md; [ -f "$R" ] || R=sonuc/turnuva_son_calisma.log
+          gh label create kdl --color 5319e7 --description "KDL araştırma" 2>/dev/null || true
+          { head -c 60000 "$R"; echo; echo "<sub>${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} · @${{ github.repository_owner }}</sub>"; } > govde.md
+          gh issue create --title "Strateji turnuvası — $(TZ=Europe/Istanbul date +%d.%m.%Y)" --label kdl --assignee "${{ github.repository_owner }}" --body-file govde.md
