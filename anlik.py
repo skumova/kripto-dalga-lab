@@ -316,7 +316,16 @@ def main():
     if len(AL) and len(DAR):
         KA += ["", f"<sub>Stop %2'den dar olduğu için alım listesine alınmayanlar (maliyet kazancı yer): {', '.join(DAR.drop_duplicates('coin').coin.head(12))}</sub>"]
     KA += ["", "Kurallar: işlem başına risk kasanın %0,5–1'i · TP1'de yarısını sat, stopu girişe çek · aynı anda en fazla 3 işlem · Alpha yarım boyut · blow-off, 4H hacim patlaması ve 24s hacim patlaması (≥3×) yaşayanlar listeden otomatik çıkarıldı (ileri testte üçü de tutarlı biçimde evrenin gerisinde).", ""]
-    L = L[:4] + KA + K15 + K1 + KX + K2 + K + L[4:]
+    # ---- 🧠 Piyasa psikolojisi (21.12): korku/açgözlülük, fonlama, açık pozisyon, tasfiyeler, kalabalık vs büyükler, genişlik → yorum + boyut çarpanı
+    PS = []
+    try:
+        import psikoloji
+        PM, PS, _carp = psikoloji.olc(T, btc)
+        pl = f"{OUT}/psikoloji_log.csv"; Y = pd.DataFrame([{"zaman_utc": pd.Timestamp.now("UTC").strftime("%Y-%m-%d %H:%M"), "btc": btc["fiyat"], **{k: v for k, v in PM.items() if isinstance(v, (int, float, bool, np.floating, np.integer, str))}}])
+        (pd.concat([pd.read_csv(pl), Y]) if os.path.exists(pl) else Y).to_csv(pl, index=False)
+    except Exception as e:
+        PS = ["## 🧠 Piyasa psikolojisi", "", f"(veri alınamadı: {e})", ""]
+    L = L[:4] + PS + KA + K15 + K1 + KX + K2 + K + L[4:]
     if len(P):
         kn = f"{OUT}/plan_karnesi.csv"; Kd = pd.read_csv(kn) if os.path.exists(kn) else pd.DataFrame()
         Y = P[["coin", "fiyat", "alt", "ust", "stop", "tp1", "tp2"]].copy(); Y.insert(0, "zaman_utc", pd.Timestamp.now("UTC").strftime("%Y-%m-%d %H:%M")); Y["kural"] = "4H_trend_geri_cekilme"; Y["durum"] = "BEKLİYOR"
