@@ -1,0 +1,14 @@
+{
+  "surum": "TURNUVA-v1",
+  "tarih": "2026-12-21",
+  "amac": "Ana liste (4H plan) dışında farklı göstergeler, zaman dilimleri ve istatistik/finans faktörlerinden hangilerinin likit Binance spot USDT evrenini tutarlı biçimde geçtiğini ön-kayıtlı kriterle ölçmek.",
+  "veri": "gil.veri.panel(): data.binance.vision 1h arşivi 2024-01..2026-11, delist dahil",
+  "evren": {"min_qv24": 2000000, "min_yas_saat": 720},
+  "zaman_dilimleri": {"1H": "1h", "4H": "4h", "1G": "1D"},
+  "ufuklar_saat": [8, 24, 72],
+  "ana_ufuk_saat": 24,
+  "maliyet": 0.003,
+  "donemler": {"gelistirme": ["2024-02", "2026-07"], "sakli_sinav": ["2026-08", "2026-11"]},
+  "gecme_kriteri": {"min_n": 300, "min_ex_pct": 0.25, "min_t": 3.3, "min_poz_ay": 0.6, "sak_min_poz_ay_n": 3},
+  "not": "Giriş = sinyal mumunun kapanışı. Fark = getiri − aynı andaki likit evrenin eşit ağırlıklı ortalaması. t = günlük ortalama farkların t-istatistiği (örtüşen pencereler için gün kümeleme). Saklı sınav dönemi GİL-v2 saklı sınavıyla aynı aylar; bu sinyaller için ilk kez açılıyor. Geçenler canlı tarayıcıda ileri teste alınır, tek başına ana listeye girmez."
+}
