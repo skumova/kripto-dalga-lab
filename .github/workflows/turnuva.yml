@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["tetik/turnuva.txt", "tetik/turnuva_v2.txt"]
+    paths: ["tetik/turnuva.txt", "tetik/turnuva_v2.txt", "tetik/psikoloji_test.txt"]
 
 permissions:
   contents: write
@@ -25,7 +25,8 @@ jobs:
       - name: Sürüm
         id: s
         run: |
-          if git diff --name-only HEAD~1 HEAD | grep -q "tetik/turnuva_v2.txt"; then echo "py=turnuva/v2.py" >> $GITHUB_OUTPUT; echo "r=sonuc/turnuva_v2_rapor.md" >> $GITHUB_OUTPUT; echo "ad=v2 TREND_DIP" >> $GITHUB_OUTPUT;
+          if git diff --name-only HEAD~1 HEAD | grep -q "tetik/psikoloji_test.txt"; then echo "py=psikoloji_test.py" >> $GITHUB_OUTPUT; echo "r=sonuc/psikoloji_test_rapor.md" >> $GITHUB_OUTPUT; echo "ad=psikoloji doğrulama" >> $GITHUB_OUTPUT;
+          elif git diff --name-only HEAD~1 HEAD | grep -q "tetik/turnuva_v2.txt"; then echo "py=turnuva/v2.py" >> $GITHUB_OUTPUT; echo "r=sonuc/turnuva_v2_rapor.md" >> $GITHUB_OUTPUT; echo "ad=v2 TREND_DIP" >> $GITHUB_OUTPUT;
           else echo "py=turnuva/kos.py" >> $GITHUB_OUTPUT; echo "r=sonuc/turnuva_rapor.md" >> $GITHUB_OUTPUT; echo "ad=v1" >> $GITHUB_OUTPUT; fi
       - uses: actions/setup-python@v5
         with:
@@ -49,7 +50,7 @@ jobs:
         run: |
           mkdir -p sonuc; tail -n 200 calisma_turnuva.log > sonuc/turnuva_son_calisma.log 2>/dev/null || true
           git config user.name "kdl-bot"; git config user.email "kdl-bot@users.noreply.github.com"
-          git add -A sonuc/turnuva*
+          git add -A sonuc/turnuva* sonuc/psikoloji_test* 2>/dev/null || true
           git diff --cached --quiet || git commit -m "Turnuva $(date -u +%Y-%m-%d)"
           for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push && break; sleep 5; done
       - name: Raporu e-postala
