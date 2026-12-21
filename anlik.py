@@ -392,7 +392,38 @@ def main():
             L += ["", "<sub>Az gözlemde sonuçlar gürültülüdür; kural değişikliği için en az 1–2 haftalık veri beklenir.</sub>"]
     except Exception as e:
         L += ["", f"(ileri test hatası: {e})"]
-    md = "\n".join(L); open(f"{OUT}/anlik_rapor.md", "w").write(md); T.to_csv(f"{OUT}/anlik_tum.csv", index=False)
-    open("baslik.txt", "w").write(f"Alım listesi {pd.Timestamp.now('Europe/Istanbul'):%d.%m %H:%M} — {len(SIMDI) if len(AL) else 0} şimdi al, {len(BEK) if len(AL) else 0} bekleyen emir"); print(md)
+    open(f"{OUT}/anlik_detay.md", "w").write("\n".join(L))   # tüm ayrıntı (geliştirme için) — e-postaya gitmez
+    # ---- 📄 SADE RAPOR (21.12): sadece karar için gerekenler; elenen listeler/sistemler gösterilmez
+    S = [f"# Kripto tarama — {pd.Timestamp.now('Europe/Istanbul'):%d.%m.%Y %H:%M} TR", ""]
+    PMx = locals().get("PM", {}) or {}
+    carp = PMx.get("boyut_carpani", 1.0); e50 = btc.get("e15_50", np.nan); dip = btc.get("dip3s", np.nan)
+    S += ["## Özet", "",
+          f"- **Piyasa:** {PMx.get('faz', '—')} · BTC {f(btc.get('fiyat15', btc['fiyat']))} · günlük trend **{'yukarı' if btc['fiyat'] > btc['d20'] else 'aşağı'}**",
+          f"- **Alım kapısı:** " + (f"⛔ **KAPALI** — BTC 15 dakikalıkta {f(e50)} üstünde kapanırsa açılır" if BTCZ else "✅ **AÇIK**"),
+          f"- **Pozisyon boyutu:** normalin **×{carp:g}**'i (işlem başı risk kasanın %0,5'i × {carp:g})",
+          f"- **Acil çıkış:** BTC 15 dakikalık kapanış {f(dip)} altına inerse açık pozisyonları kapat", ""]
+    if PS:
+        yor = next((x[2:] for x in PS if x.startswith("> ")), "")
+        S += ["## 🧠 Piyasa psikolojisi", "", yor, ""] + [x for x in PS if x.startswith("|")] + [""]
+    S += ["## ✅ Alım listesi", ""]
+    if BTCZ: S += ["*Kapı kapalı: aşağıdaki seviyeler ancak kapı açılınca geçerli.*", ""]
+    rr = lambda r: f"{f(r.ust)}" if r.alt == r.ust else f"{f(r.alt)} – {f(r.ust)}"
+    tur = lambda z: {"4H swing ⭐": "4 saatlik ⭐ (3 gün)", "4H swing": "4 saatlik (3 gün)", "1H gün içi": "1 saatlik (12 saat)", "15m vur-kaç": "15 dk (90 dk)"}.get(z, z)
+    if len(AL) and len(SIMDI):
+        S += ["**Şimdi alınabilir** (limit emir):", "", "| Coin | Tür (süre) | Alım | Stop | Hedef 1 | Hedef 2 | Boyut |", "|---|---|---|---|---|---|---|"]
+        S += [f"| **{r.coin}** | {tur(r.zd)} | {rr(r)} | {f(r.stop)} (−%{100*r.risk:.1f}) | {f(r.tp1)} | {f(r.tp2) if r.tp2 == r.tp2 else 'takipli'} | {r.boyut} |" for _, r in SIMDI.head(6).iterrows()]
+    else: S += ["Şu an alım bölgesinde coin yok."]
+    if len(AL) and len(BEK):
+        S += ["", "**Bekleyen emir** (fiyat %0,5–3 uzakta; gelirse dolsun):", "", "| Coin | Tür (süre) | Alım | Uzaklık | Stop | Hedef 1 | Boyut |", "|---|---|---|---|---|---|---|"]
+        S += [f"| **{r.coin}** | {tur(r.zd)} | {rr(r)} | %{100*r.uz:.1f} | {f(r.stop)} (−%{100*r.risk:.1f}) | {f(r.tp1)} | {r.boyut} |" for _, r in BEK.head(5).iterrows()]
+    S += ["", "<sub>⭐ = geri çekilme düşük hacimle (en tutarlı alt tür). Stop altına inerse çık · Hedef 1'de yarısını sat, stopu girişe çek · süre dolarsa çık.</sub>", ""]
+    iz = []
+    td = ALT.get("trn_trend_dip_taker", []) if "ALT" in locals() else []
+    if len(td): iz.append(f"- **🏁⭐ Trend içi dip + alıcı baskısı:** {', '.join(td[:6])} — geçmişte iki dönemde de kârlı kalan tek varyant; nadir çıkar, küçük boyut")
+    if MLU is not None and len(MLU): iz.append(f"- **🤖 ML ilk 5:** {', '.join(MLU.index[:5])} — saklı sınavı geçen model; BTC 4H trendi {'yukarı ✅ (geçmişte en iyi dönem)' if btc['e4_20'] > btc['e4_50'] else 'aşağı ⚠️ (bu rejimde avantajı ≈ 0)'}")
+    if iz: S += ["## 👀 Test edilen sinyaller (bilgi — alım listesi değil)", ""] + iz + [""]
+    S += ["<sub>Ayrıntılı tablolar: sonuc/anlik_detay.md · Yatırım tavsiyesi değildir.</sub>"]
+    md = "\n".join(S); open(f"{OUT}/anlik_rapor.md", "w").write(md); T.to_csv(f"{OUT}/anlik_tum.csv", index=False)
+    open("baslik.txt", "w").write(f"Kripto {pd.Timestamp.now('Europe/Istanbul'):%d.%m %H:%M} — {'⛔ alım kapalı' if BTCZ else '✅ alım açık'} · {len(SIMDI) if len(AL) else 0} alım · {len(BEK) if len(AL) else 0} bekleyen · boyut ×{carp:g}"); print(md)
 
 if __name__ == "__main__": main()
