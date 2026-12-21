@@ -340,9 +340,11 @@ def main():
                       "trn_zskor_dip_1H": (U.tv_zskor_dip_1H == True, "🏁 1H z-skor < −2 + 1H EMA200 üstü (geçmiş +0,22, saklı +0,28, 3/4 ay)"),
                       "trn_bb_alt_trendde_1H": (U.tv_bb_alt_1H == True, "🏁 1H alt Bollinger altı + SMA100 üstü (geçmiş +0,17, saklı +0,34, 4/4 ay)"),
                       "trn_taker_alim_1H": (U.tv_taker_1H == True, "🏁 1H alıcı baskısı (taker ≥%58, hacim ılımlı) (saklı +0,32, 4/4 ay)"),
-                      "trn_dusuk_oynaklik": ((vr <= 0.1) & (U.r30 > 0), "🏁 en düşük oynaklık dilimi + 30g artıda (geçmiş t 3,1, %77 ay pozitif)")})
+                      "trn_dusuk_oynaklik": ((vr <= 0.1) & (U.r30 > 0), "🏁 en düşük oynaklık dilimi + 30g artıda (geçmiş t 3,1, %77 ay pozitif)"),
+                      "trn_trend_dip_taker": (((U.tv_rsi2_4H == True) | (U.tv_zskor_dip_1H == True) | (U.tv_bb_alt_1H == True)) & (U.tv_taker_1H == True),
+                                              "🏁⭐ trend içi aşırı satım + 1H alıcı baskısı (v2 işlem testi: geçmiş +0,20R 18/28 ay, saklı +0,31R 3/4 ay; nadir — ayda ~8)")})
         AK = ["## 🔬 Alternatif taramalar (ileri testte — alım listesi değil)", "",
-              "Ana alım listesi **4H plan** (canlı testte en tutarlı liste; 2,5 yıllık geçmişte evrene göre ≈0). 🏁 = strateji turnuvasından gelen, geçmişte ve saklı sınavda pozitif adaylar. Aşağıdakiler her taramada kaydedilip ileri testle ölçülüyor; birkaç gün tutarlı biçimde evreni geçen terfi eder. ⭐ = 4H plan + sakin hacim (alım listesinde öncelikli).", "",
+              "Ana alım listesi **4H plan** (canlı testte en tutarlı liste; 2,5 yıllık geçmişte evrene göre ≈0). 🏁 = strateji turnuvası adayları (evrene göre pozitif; tek başına işlem sistemi olarak v2'de geçmedi — TREND_DIP net −0,04R). 🏁⭐ = v2'de iki dönemde de kârlı kalan tek varyant. Aşağıdakiler her taramada kaydedilip ileri testle ölçülüyor; birkaç gün tutarlı biçimde evreni geçen terfi eder. ⭐ = 4H plan + sakin hacim (alım listesinde öncelikli).", "",
               "| Tarama | Mantık | Adet | Coinler (24s hacme göre) |", "|---|---|---|---|"]
         for k, (m, ac) in M.items():
             c = U[m].sort_values("qv24", ascending=False).coin; ALT[k] = list(c)
