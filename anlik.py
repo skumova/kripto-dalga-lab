@@ -256,7 +256,9 @@ def main():
         AL.append(dict(coin=r.coin, zd="1H gün içi", fiyat=r.fiyat, alt=r.alt, ust=r.ust, stop=r.stop, tp1=r.tp1, tp2=r.tp2, risk=r.risk, uz=r.uz, boyut="tam", sure="12 saat", qv=r.qv, oncelik=2))
     for _, r in P.iterrows() if len(P) else []:
         AL.append(dict(coin=r.coin, zd="4H swing", fiyat=r.fiyat, alt=r.alt, ust=r.ust, stop=r.stop, tp1=r.tp1, tp2=r.tp2, risk=r.risk_pct, uz=r.uzaklik, boyut="tam" if r.risk_pct <= 0.06 else "yarım", sure="3 gün", qv=r.qv, oncelik=1))
-    for _, r in MLP.iterrows() if len(MLP) else []:
+    # 21.12 revizyon: momentum lideri ALIM LİSTESİ'nden çıkarıldı (ileri test 16s: evrene göre −1,1 puan, 5 günün 3'ünde negatif,
+    # kötü sonuç oranı %21,5 vs evren %9). Bölüm bilgi amaçlı raporda kalır.
+    for _, r in (MLP.iloc[0:0] if len(MLP) else MLP).iterrows() if len(MLP) else []:
         AL.append(dict(coin=r.coin, zd="Momentum lideri", fiyat=r.fiyat, alt=r.alt, ust=r.ust, stop=r.stop, tp1=r.tp1, tp2=np.nan, risk=r.risk, uz=r.uz, boyut="çeyrek", sure="takipli stop", qv=r.qv, oncelik=4))
     AL = pd.DataFrame(AL); SIMDI = BEK = DAR = pd.DataFrame()
     # ---- 🤖 GİL-v2 ML skoru (GÖLGE MOD, 20.12): gösterilir + ileri test için kaydedilir; kararı tek başına vermez
