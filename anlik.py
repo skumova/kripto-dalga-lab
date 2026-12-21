@@ -288,6 +288,9 @@ def main():
     if len(AL):
         # 20.12 revizyonu: 24s hacim patlaması (hacim_k ≥3) da çıkarıldı — ileri testte 16s ufukta 4 günün 4'ünde evrenin gerisinde (ort. −%4,6)
         AL = AL[~AL.coin.isin(BO.coin) & ~AL.coin.isin(T[(T.hacim4 >= 3) & (T.mum4 > 0)].coin) & ~AL.coin.isin(T[T.hacim_k >= 3].coin) & (AL.qv >= 2e6)]
+        # 21.12 15:00 revizyonu: alım listesi yalnız 4H plan (6 günlük ileri test: 4H ≈0 / sakin hacimli 4H +0,5 ve 6 günün 5'i pozitif;
+        # 1H −0,3 ve 15m −0,3, ikisi de 6 günün 4'ünde negatif; 2,5 yıllık turnuvada 1H plan t −3,5). 1H/15m ayrıntı dosyasında kalır.
+        AL = AL[AL.zd.str.startswith("4H")]
         AL["alpha"] = AL.coin.str.endswith("·α"); AL.loc[AL.alpha & (AL.boyut == "tam"), "boyut"] = "yarım"
         # 20.12 15:00 revizyonu: stop < %2 olan satırlar alım listesinden çıkarıldı (GİL-v1: dar stopta maliyet ≈ −0,2R/işlem; 15m listesi ileri testte 5 günde ≈ 0)
         DAR = AL[AL.risk < 0.02]; AL = AL[AL.risk >= 0.02]
