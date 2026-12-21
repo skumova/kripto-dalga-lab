@@ -321,6 +321,7 @@ def main():
     try:
         import psikoloji
         PM, PS, _carp = psikoloji.olc(T, btc)
+        if KA: KA.insert(2, f"🧠 **Psikoloji boyut çarpanı ×{_carp:g}** ({PM.get('faz', '')}) — tablodaki boyutu bununla çarp."); KA.insert(3, "")
         pl = f"{OUT}/psikoloji_log.csv"; Y = pd.DataFrame([{"zaman_utc": pd.Timestamp.now("UTC").strftime("%Y-%m-%d %H:%M"), "btc": btc["fiyat"], **{k: v for k, v in PM.items() if isinstance(v, (int, float, bool, np.floating, np.integer, str))}}])
         (pd.concat([pd.read_csv(pl), Y]) if os.path.exists(pl) else Y).to_csv(pl, index=False)
     except Exception as e:
