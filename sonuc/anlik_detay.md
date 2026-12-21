@@ -1,24 +1,24 @@
-# Anlık tarama — 22.12.2026 01:10 TR
+# Anlık tarama — 22.12.2026 01:55 TR
 
-84 likit USDT paritesi (24s hacim ≥ 2M) · 24 saatte yükselen %15 · 4H+günlük yapısı sağlam (≥3/4) %21
+83 likit USDT paritesi (24s hacim ≥ 2M) · 24 saatte yükselen %16 · 4H+günlük yapısı sağlam (≥3/4) %22
 Alpha: 690 token listede, 21 tanesi eşikleri geçti (24s hacim ≥ 2M $, likidite ≥ 0,5M $, spotta listeli değil) · Alpha'dan analiz edilen: 17
 ## 🧠 Piyasa psikolojisi
 
-**Ruh hâli: 😐 KARARSIZLIK** (ısı -0.36; −2 panik … +2 coşku) · BTC günlük trend: **aşağı** · **boyut çarpanı ×0.5**
+**Ruh hâli: 😐 KARARSIZLIK** (ısı -0.37; −2 panik … +2 coşku) · BTC günlük trend: **aşağı** · **boyut çarpanı ×0.5**
 
 > Aşırı korku: geçmişte **BTC** tepki verme eğiliminde, **altcoinler ise zayıf kaldı** → alt boyutu yarıya indir; tepki oyunu oynanacaksa BTC/ETH tercih et. Fonlama negatif: short'lar kalabalık — geçmişte BTC 7 günde ortalama +%2,7 (sıkışma). BTC lehine bir işaret.
 
 | Ölçü | Şu an | Ne söylüyor |
 |---|---|---|
 | Korku & Açgözlülük | 14 (Extreme Fear) · dün 13 · 30g ort. 10 | aşırı korku — geçmişte BTC'de tepki eğilimi (7g ort. +%1,1), altlar ise zayıf kaldı (−%1,2) |
-| Fonlama (kaldıraç yönü) | piyasa %-0.0077 / 8s · altlar %-0.0172 · pozitif kontrat %22 | negatif fonlama: short'lar kalabalık — geçmişte BTC 7g +%2,7, günlerin %59'u artıda (sıkışma yakıtı) |
+| Fonlama (kaldıraç yönü) | piyasa %-0.0090 / 8s · altlar %-0.0192 · pozitif kontrat %19 | negatif fonlama: short'lar kalabalık — geçmişte BTC 7g +%2,7, günlerin %59'u artıda (sıkışma yakıtı) |
 | Açık pozisyon (BTC vadeli, 24s) | OI %+10.5 · fiyat %-2.3 | yeni short'lar açılıyor — düşüş kaldıraçla, sıkışma yakıtı birikiyor |
 | Tasfiyeler (24s) | long 3.7M$ · short 1.6M$ (long payı %70) | dengeli |
 | Kalabalık vs büyük oyuncular (BTC) | hesap L/S 1.86 (z +0.8) · büyük oyuncu pozisyon L/S 0.84 (z -0.9) | belirgin ayrışma yok |
-| Para nerede? (hakimiyet) | BTC %53.1 · stabil coin %14.0 · toplam piyasa 24s %-3.9 | para stabil coine kaçıyor — risk iştahı düşük |
-| Piyasa genişliği | coinlerin %37'i 4H EMA50 üstünde · %4'i 4H aşırı satımda | zayıf, seçici piyasa |
+| Para nerede? (hakimiyet) | BTC %53.1 · stabil coin %14.0 · toplam piyasa 24s %-3.7 | para stabil coine kaçıyor — risk iştahı düşük |
+| Piyasa genişliği | coinlerin %37'i 4H EMA50 üstünde · %2'i 4H aşırı satımda | zayıf, seçici piyasa |
 
-<sub>Fonlaması en yüksek (long'lar kalabalık): POWER, PIEVERSE, GOOGL, BNB, LINK · negatif fonlama (short'lar kalabalık, sıkışma adayı): INIT, BTW, MMT, FET, ONDO</sub>
+<sub>Fonlaması en yüksek (long'lar kalabalık): POWER, PIEVERSE, GOOGL, EWY, PAXG · negatif fonlama (short'lar kalabalık, sıkışma adayı): INIT, BTW, MMT, FET, TRUMP</sub>
 
 **Davranış kontrolü:** stop sonrası 1 saat yeni işlem yok (intikam işlemi) · yeşil mum kovalanmaz (FOMO) · tek coin kasanın ≤%25'i · "geri gelir" diye stop kaldırılmaz.
 <sub>Psikoloji katmanı yorum ve boyut ayarıdır; tek başına al-sat sinyali değildir. Ölçüler her taramada kaydedilip test ediliyor.</sub>
@@ -27,21 +27,19 @@ Alpha: 690 token listede, 21 tanesi eşikleri geçti (24s hacim ≥ 2M $, likidi
 
 🧠 **Psikoloji boyut çarpanı ×0.5** (😐 KARARSIZLIK) — tablodaki boyutu bununla çarp.
 
-⛔ **BTC 15m EMA50'nin altında (45,067.16) — yeni alım YOK.** Aşağıdaki seviyeler yalnızca BTC 15m EMA50 üstünde kapanırsa geçerli.
-
 **1) ŞİMDİ AL — fiyat alım bölgesinde (limit emir)** · ⚠️ stop %2'den darsa maliyet kazancı yer (GİL testi)
 
 | # | Coin | Zaman dilimi | Alım (limit) | Stop | TP1 | TP2 | Risk | Boyut | Süre sınırı | ML skor |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **HYPE** | 4H swing ⭐ | 65.1570 – 65.5700 | 63.6330 | 67.9900 | 72.2100 | %2.6 | tam | 3 gün | %38 |
-| 2 | **TAO** | 4H swing ⭐ | 164.05 – 166.20 | 160.51 | 174.36 | 183.59 | %2.8 | tam | 3 gün | %25 |
-| 3 | **UNI** | 4H swing ⭐ | 4.2249 – 4.2800 | 4.1304 | 4.4965 | 4.7406 | %2.9 | tam | 3 gün | %66 |
-| 4 | **WLD** | 4H swing ⭐ | 0.227666 – 0.232100 | 0.222487 | 0.244674 | 0.259466 | %3.2 | tam | 3 gün | %37 |
+| 1 | **HYPE** | 4H swing ⭐ | 65.1570 – 65.5700 | 63.6330 | 67.9900 | 72.2100 | %2.6 | tam | 3 gün | %39 |
+| 2 | **TAO** | 4H swing ⭐ | 164.05 – 166.20 | 160.51 | 174.36 | 183.59 | %2.8 | tam | 3 gün | %23 |
+| 3 | **UNI** | 4H swing ⭐ | 4.2249 – 4.2800 | 4.1304 | 4.4965 | 4.7406 | %2.9 | tam | 3 gün | %62 |
+| 4 | **WLD** | 4H swing ⭐ | 0.227666 – 0.232100 | 0.222487 | 0.244674 | 0.259466 | %3.2 | tam | 3 gün | %34 |
 | 5 | **EGLD** | 4H swing ⭐ | 2.2952 – 2.3630 | 2.2306 | 2.5262 | 2.7232 | %4.2 | tam | 3 gün | %91 |
 | 6 | **NOT** | 4H swing ⭐ | 0.00027252 – 0.00027700 | 0.00025813 | 0.00030801 | 0.00034127 | %6.1 | yarım | 3 gün | %98 |
 | 7 | **ENA** | 4H swing ⭐ | 0.119911 – 0.121100 | 0.112416 | 0.136686 | 0.144776 | %6.7 | yarım | 3 gün | %8 |
-| 8 | **STRK** | 4H swing ⭐ | 0.046966 – 0.048160 | 0.043182 | 0.055440 | 0.065089 | %9.2 | yarım | 3 gün | %74 |
-| 9 | **CFG** | 4H swing | 0.051970 – 0.053941 | 0.049323 | 0.060221 | 0.067486 | %6.9 | yarım | 3 gün | %62 |
+| 8 | **STRK** | 4H swing ⭐ | 0.046966 – 0.048160 | 0.043182 | 0.055440 | 0.065089 | %9.2 | yarım | 3 gün | %73 |
+| 9 | **CFG** | 4H swing | 0.051970 – 0.053941 | 0.049323 | 0.060221 | 0.067486 | %6.9 | yarım | 3 gün | %61 |
 | 10 | **ALLO** | 4H swing | 0.171288 – 0.175200 | 0.155942 | 0.190800 | 0.225151 | %10.0 | yarım | 3 gün | %95 |
 
 **2) BEKLEYEN LİMİT EMİRLER — fiyat bölgeye %0,5–3 uzaklıkta (emri koy, gelirse dolsun)**
@@ -66,16 +64,18 @@ BTC 4H rejimi şu an: **AŞAĞI ⚠️ (saklı sınavda ilk-5 ≈ 0R — bekle y
 
 Kurallar: işlem başına risk kasanın %0,5–1'i · TP1'de yarısını sat, stopu girişe çek · aynı anda en fazla 3 işlem · Alpha yarım boyut · blow-off, 4H hacim patlaması ve 24s hacim patlaması (≥3×) yaşayanlar listeden otomatik çıkarıldı (ileri testte üçü de tutarlı biçimde evrenin gerisinde).
 
-## ⚡ 15 dakika (son kapanan 15m: 01:00 TR)
+## ⚡ 15 dakika (son kapanan 15m: 01:45 TR)
 
-BTC 15m: fiyat 44,924.29 · 15m EMA20 44,865.24 / EMA50 45,067.16 · 15m RSI 51 · son 1 saat %+0.46 · son 3 saat dip 44,468.00 / tepe 44,970.60
+BTC 15m: fiyat 45,117.41 · 15m EMA20 44,910.03 / EMA50 45,059.80 · 15m RSI 60 · son 1 saat %+0.56 · son 3 saat dip 44,468.00 / tepe 45,244.76
 
 **15m EMA20'ye geri çekilme** (1H trend yukarı, 15m EMA20>EMA50, fiyat 15m EMA20'ye yakın)
 
 | Coin | Fiyat | 15m EMA20 / EMA50 | 15m RSI | Son 1s | Alım (limit) | Stop | Hedef 1 | Hedef 2 | Risk | 4H trend |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **币安人生** | 0.507400 | 0.507354 / 0.504153 | 52 | %+0.3 | 0.507354 | 0.503549 | 0.513063 | 0.518771 | %0.8 | ✅ |
-| **FOGO** | 0.001270 | 0.001273 / 0.001250 | 51 | %+0.0 | 0.001270 | 0.001232 | 0.001327 | 0.001385 | %3.0 | ✅ |
+| **KAT** | 0.002660 | 0.002659 / 0.002564 | 52 | %-3.3 | 0.002659 | 0.002533 | 0.002860 | 0.003035 | %4.7 | ✅ |
+| **CFG** | 0.054500 | 0.054649 / 0.054206 | 49 | %-1.4 | 0.054500 | 0.053658 | 0.055900 | 0.057026 | %1.5 | ✅ |
+| **FOGO** | 0.001300 | 0.001276 / 0.001253 | 59 | %+0.8 | 0.001276 | 0.001242 | 0.001328 | 0.001380 | %2.7 | ✅ |
+| **币安人生** | 0.509800 | 0.507712 / 0.504664 | 60 | %+0.2 | 0.507712 | 0.504084 | 0.513155 | 0.518597 | %0.7 | ✅ |
 
 **15m hacim patlamaları** (son 15m mum hacmi ≥ 3× son 40 mum ort., yeşil, üst %40'ta kapanış — kovalama, izle)
 
@@ -151,16 +151,6 @@ BTC 15m: fiyat 44,924.29 · 15m EMA20 44,865.24 / EMA50 45,067.16 · 15m RSI 51 
 | MMT | 0.127654 – 0.135500 | 0.125333 | 0.144066 | 0.131100 | 0.129700 / 0.138500 | DOLDU |
 | POWER·α | 0.122925 – 0.130419 | 0.109477 | 0.161062 | 0.129892 | 0.124444 / 0.136712 | DOLDU |
 | ZK | 0.005995 – 0.006050 | 0.005826 | 0.006416 | 0.005960 | 0.005850 / 0.006060 | DOLDU |
-| EGLD | 2.2942 – 2.3620 | 2.2306 | 2.5232 | 2.3630 | 2.3440 / 2.3970 | DOLDU |
-| ALLO | 0.171288 – 0.174100 | 0.155942 | 0.190800 | 0.175200 | 0.174200 / 0.178500 | banda gelmedi |
-| ENA | 0.119911 – 0.120600 | 0.112416 | 0.135936 | 0.121100 | 0.119600 / 0.121800 | DOLDU |
-| UNI | 4.2089 – 4.2640 | 4.1304 | 4.4485 | 4.2800 | 4.2250 / 4.2960 | DOLDU |
-| STRK | 0.046966 – 0.049210 | 0.043182 | 0.055440 | 0.048160 | 0.047810 / 0.049700 | DOLDU |
-| NOT | 0.00027252 – 0.00027500 | 0.00025813 | 0.00030501 | 0.00027700 | 0.00027200 / 0.00027700 | DOLDU |
-| WLD | 0.226266 – 0.230700 | 0.222487 | 0.240474 | 0.232100 | 0.228400 / 0.232600 | DOLDU |
-| TAO | 163.25 – 165.40 | 160.51 | 171.96 | 166.20 | 163.50 / 167.10 | DOLDU |
-| HYPE | 64.2387 – 65.0500 | 63.6330 | 66.6671 | 65.5700 | 64.1100 / 65.5700 | DOLDU |
-| LINK | 7.5743 – 7.6520 | 7.5111 | 7.8172 | 7.6540 | 7.5650 / 7.6630 | DOLDU |
 
 ## ⭐ Geri çekilme planları (kural: 4H EMA20>EMA50, fiyat üstünde, ADX>25, +DI>−DI; BEKLEYEN LİMİT alım)
 
