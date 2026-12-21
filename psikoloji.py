@@ -56,14 +56,17 @@ def olc(T, btc):
     if f:
         M.update(f); puan["Korku & Açgözlülük"] = np.clip((f["fng"] - 50) / 20, -2, 2)
         ac["Korku & Açgözlülük"] = (f"{f['fng']} ({f['fng_etiket']}) · dün {f['fng_dun']} · 30g ort. {f['fng_30ort']:.0f}",
-                                    "kalabalık panikte — tarihsel olarak dipler burada oluşur" if f["fng"] <= 20 else "korku hâkim — satıcılar yorgun olabilir" if f["fng"] <= 35 else
-                                    "aşırı açgözlülük — tepeler burada oluşur, FOMO tehlikesi" if f["fng"] >= 80 else "iyimserlik — kalabalık alıcı" if f["fng"] >= 65 else "kararsız / nötr")
+                                    "aşırı korku — geçmişte BTC'de tepki eğilimi (7g ort. +%1,1), altlar ise zayıf kaldı (−%1,2)" if f["fng"] <= 20 else
+                                    "korku — geçmişte BTC yatay (7g +%0,1), altlar −%0,7; trend aşağıysa en zayıf bölge" if f["fng"] <= 35 else
+                                    "aşırı açgözlülük — sanılanın aksine geçmişte yükseliş SÜRDÜ (BTC 7g +%5,2, alt +%3,5); kovalamadan geri çekilmede al, stop takip" if f["fng"] >= 80 else
+                                    "açgözlülük — geçmişte BTC 7g +%1,3 (ortalamanın biraz üstü)" if f["fng"] >= 65 else "nötr — geçmişte ortalama davranış")
+
     fn = gate_fonlama()
     if fn:
         M.update(fn); fp = fn["fon_piyasa"] * 100
         puan["Fonlama (kaldıraç yönü)"] = float(np.clip(fp / 0.015, -2, 2))
         ac["Fonlama (kaldıraç yönü)"] = (f"piyasa %{fp:+.4f} / 8s · altlar %{100*fn['fon_alt']:+.4f} · pozitif kontrat %{100*fn['fon_pozitif_pay']:.0f}",
-                                         "short'lar kalabalık — sıkışma (short squeeze) yakıtı var" if fp < -0.005 else "long'lar aşırı kaldıraçlı — aşağı iğne (long tasfiyesi) riski" if fp > 0.03 else
+                                         "negatif fonlama: short'lar kalabalık — geçmişte BTC 7g +%2,7, günlerin %59'u artıda (sıkışma yakıtı)" if fp < 0 else "long'lar aşırı kaldıraçlı — aşağı iğne (long tasfiyesi) riski" if fp > 0.03 else
                                          "long'lar hafif ağır — normal" if fp > 0.01 else "dengeli — kaldıraç ne yönde aşırı değil")
     g = gate_istatistik("BTC_USDT")
     if g is not None and len(g) > 72:
@@ -94,16 +97,17 @@ def olc(T, btc):
     isi = float(np.mean(list(puan.values()))) if puan else 0.0; M["isi"] = isi
     faz = ("😱 PANİK / TESLİMİYET" if isi <= -1.2 else "😨 KORKU" if isi <= -0.4 else "😐 KARARSIZLIK" if isi < 0.4 else "🙂 İYİMSERLİK" if isi < 1.2 else "🤑 COŞKU / AŞIRI AÇGÖZLÜLÜK")
     trend = btc["fiyat"] > btc["d20"]; M.update(faz=faz, trend_yukari=bool(trend))
-    # psikoloji × trend matrisi → davranış ve boyut çarpanı
-    if isi <= -1.2: yorum, carp = ("Trend yukarıyken panik = **en iyi dip fırsatlarından**: kademeli, küçük alım; stoplar dipte." if trend else
-                                   "Trend aşağıyken panik = **düşen bıçak**. Teslimiyet bitmeden (fonlama negatif + long tasfiyesi azalıyor + genişlik dönüyor) alma; ilk tepki genelde satılır."), (0.5 if trend else 0.25)
-    elif isi <= -0.4: yorum, carp = ("Trend içinde korku = sağlıklı geri çekilme; trend içi aşırı satım kurulumları öne çıkar." if trend else
-                                     "Düşüş trendinde korku: kalabalık haklı olabilir. Sadece en güçlü kurulumlar, yarım boyut; hızlı kâr al."), (0.75 if trend else 0.5)
-    elif isi < 0.4: yorum, carp = ("Kararsız ama trend yukarı: normal işlem, standart boyut." if trend else "Kararsız ve trend aşağı: piyasa yön arıyor; az işlem, sabır."), (1.0 if trend else 0.5)
-    elif isi < 1.2: yorum, carp = ("Trend ve iyimserlik birlikte: momentum sürer ama geç kalmış alımlar kovalamaya döner — sadece geri çekilmede al." if trend else
-                                   "Trend aşağıyken iyimserlik = boğa tuzağı riski; tepkiler satış fırsatı olabilir."), (0.75 if trend else 0.5)
-    else: yorum, carp = ("Coşku: kalabalık ve kaldıraç aynı yönde. **Yeni alım yok**, stopları sıkılaştır, kâr al. Tepeler böyle görünür." if trend else
-                         "Düşüş trendinde coşku = klasik boğa tuzağı. Alım yok."), (0.25 if trend else 0.0)
+    # boyut çarpanı ve yorum: 2018–2026 geçmiş doğrulamasına dayalı (sonuc/psikoloji_test_rapor.md)
+    fv = M.get("fng", 50); fpz = M.get("fon_piyasa", 0.0001)
+    carp = 1.0 if trend else 0.5; Y = []
+    if fv <= 20: carp = min(carp, 0.5); Y.append("Aşırı korku: geçmişte **BTC** tepki verme eğiliminde, **altcoinler ise zayıf kaldı** → alt boyutu yarıya indir; tepki oyunu oynanacaksa BTC/ETH tercih et.")
+    elif fv <= 35 and not trend: carp = min(carp, 0.25); Y.append("Düşüş trendinde korku: geçmişte **en zayıf bölge** (BTC 7g −%0,3, alt −%1,0). Alım yok ya da çeyrek boyut; sabır.")
+    elif fv >= 80 and trend: Y.append("Aşırı açgözlülük + yükseliş trendi: geçmişte yükseliş sürdü (BTC 7g +%5,2). Satma ama **kovalama** — geri çekilmede al, stopları takip et.")
+    elif fv >= 65 and not trend: Y.append("Düşüş trendinde açgözlülük: tepkiler kısa sürebilir; hızlı kâr al.")
+    if fpz < 0: Y.append("Fonlama negatif: short'lar kalabalık — geçmişte BTC 7 günde ortalama +%2,7 (sıkışma). BTC lehine bir işaret.")
+    if M.get("long_tasfiye_pay", 0.5) >= 0.7 and M.get("oi24", 0) < -0.02: Y.append("Long tasfiyesi + açık pozisyon düşüşü: zayıf eller temizleniyor; teslimiyet bitince tepki gelir — dönüş için BTC'nin 15m/1H EMA'ları geri alması beklenmeli.")
+    if not Y: Y.append("Belirgin bir psikolojik uç yok; teknik kurallar ve trend belirleyici." if trend else "Belirgin bir psikolojik uç yok; düşüş trendi nedeniyle yarım boyut.")
+    yorum = " ".join(Y)
     M["boyut_carpani"] = carp
     L = ["## 🧠 Piyasa psikolojisi", "", f"**Ruh hâli: {faz}** (ısı {isi:+.2f}; −2 panik … +2 coşku) · BTC günlük trend: **{'yukarı' if trend else 'aşağı'}** · **boyut çarpanı ×{carp:g}**", "", f"> {yorum}", "",
          "| Ölçü | Şu an | Ne söylüyor |", "|---|---|---|"] + [f"| {k} | {v[0]} | {v[1]} |" for k, v in ac.items()]
