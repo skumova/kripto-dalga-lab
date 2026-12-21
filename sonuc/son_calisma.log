@@ -1,9 +1,9 @@
-# Kripto tarama — 22.12.2026 01:10 TR
+# Kripto tarama — 22.12.2026 01:56 TR
 
 ## Özet
 
-- **Piyasa:** 😐 KARARSIZLIK · BTC 44,924.29 · günlük trend **aşağı**
-- **Alım kapısı:** ⛔ **KAPALI** — BTC 15 dakikalıkta 45,067.16 üstünde kapanırsa açılır
+- **Piyasa:** 😐 KARARSIZLIK · BTC 45,117.41 · günlük trend **aşağı**
+- **Alım kapısı:** ✅ **AÇIK**
 - **Pozisyon boyutu:** normalin **×0.5**'i (işlem başı risk kasanın %0,5'i × 0.5)
 - **Acil çıkış:** BTC 15 dakikalık kapanış 44,468.00 altına inerse açık pozisyonları kapat
 
@@ -14,16 +14,14 @@ Aşırı korku: geçmişte **BTC** tepki verme eğiliminde, **altcoinler ise zay
 | Ölçü | Şu an | Ne söylüyor |
 |---|---|---|
 | Korku & Açgözlülük | 14 (Extreme Fear) · dün 13 · 30g ort. 10 | aşırı korku — geçmişte BTC'de tepki eğilimi (7g ort. +%1,1), altlar ise zayıf kaldı (−%1,2) |
-| Fonlama (kaldıraç yönü) | piyasa %-0.0077 / 8s · altlar %-0.0172 · pozitif kontrat %22 | negatif fonlama: short'lar kalabalık — geçmişte BTC 7g +%2,7, günlerin %59'u artıda (sıkışma yakıtı) |
+| Fonlama (kaldıraç yönü) | piyasa %-0.0090 / 8s · altlar %-0.0192 · pozitif kontrat %19 | negatif fonlama: short'lar kalabalık — geçmişte BTC 7g +%2,7, günlerin %59'u artıda (sıkışma yakıtı) |
 | Açık pozisyon (BTC vadeli, 24s) | OI %+10.5 · fiyat %-2.3 | yeni short'lar açılıyor — düşüş kaldıraçla, sıkışma yakıtı birikiyor |
 | Tasfiyeler (24s) | long 3.7M$ · short 1.6M$ (long payı %70) | dengeli |
 | Kalabalık vs büyük oyuncular (BTC) | hesap L/S 1.86 (z +0.8) · büyük oyuncu pozisyon L/S 0.84 (z -0.9) | belirgin ayrışma yok |
-| Para nerede? (hakimiyet) | BTC %53.1 · stabil coin %14.0 · toplam piyasa 24s %-3.9 | para stabil coine kaçıyor — risk iştahı düşük |
-| Piyasa genişliği | coinlerin %37'i 4H EMA50 üstünde · %4'i 4H aşırı satımda | zayıf, seçici piyasa |
+| Para nerede? (hakimiyet) | BTC %53.1 · stabil coin %14.0 · toplam piyasa 24s %-3.7 | para stabil coine kaçıyor — risk iştahı düşük |
+| Piyasa genişliği | coinlerin %37'i 4H EMA50 üstünde · %2'i 4H aşırı satımda | zayıf, seçici piyasa |
 
 ## ✅ Alım listesi
-
-*Kapı kapalı: aşağıdaki seviyeler ancak kapı açılınca geçerli.*
 
 **Şimdi alınabilir** (limit emir):
 
