@@ -255,7 +255,8 @@ def main():
     for _, r in Q.iterrows() if len(Q) else []:
         AL.append(dict(coin=r.coin, zd="1H gün içi", fiyat=r.fiyat, alt=r.alt, ust=r.ust, stop=r.stop, tp1=r.tp1, tp2=r.tp2, risk=r.risk, uz=r.uz, boyut="tam", sure="12 saat", qv=r.qv, oncelik=2))
     for _, r in P.iterrows() if len(P) else []:
-        AL.append(dict(coin=r.coin, zd="4H swing", fiyat=r.fiyat, alt=r.alt, ust=r.ust, stop=r.stop, tp1=r.tp1, tp2=r.tp2, risk=r.risk_pct, uz=r.uzaklik, boyut="tam" if r.risk_pct <= 0.06 else "yarım", sure="3 gün", qv=r.qv, oncelik=1))
+        _sk = bool(T.set_index("coin").hacim4.get(r.coin, 9) < 1)   # 21.12: 4H plan + sakin hacim (ileri test 16s +1,6 puan, 5/5 gün pozitif)
+        AL.append(dict(coin=r.coin, zd="4H swing ⭐" if _sk else "4H swing", fiyat=r.fiyat, alt=r.alt, ust=r.ust, stop=r.stop, tp1=r.tp1, tp2=r.tp2, risk=r.risk_pct, uz=r.uzaklik, boyut="tam" if r.risk_pct <= 0.06 else "yarım", sure="3 gün", qv=r.qv, oncelik=0 if _sk else 1))
     # 21.12 revizyon: momentum lideri ALIM LİSTESİ'nden çıkarıldı (ileri test 16s: evrene göre −1,1 puan, 5 günün 3'ünde negatif,
     # kötü sonuç oranı %21,5 vs evren %9). Bölüm bilgi amaçlı raporda kalır.
     for _, r in (MLP.iloc[0:0] if len(MLP) else MLP).iterrows() if len(MLP) else []:
@@ -311,12 +312,34 @@ def main():
         kn = f"{OUT}/plan_karnesi.csv"; Kd = pd.read_csv(kn) if os.path.exists(kn) else pd.DataFrame()
         Y = P[["coin", "fiyat", "alt", "ust", "stop", "tp1", "tp2"]].copy(); Y.insert(0, "zaman_utc", pd.Timestamp.now("UTC").strftime("%Y-%m-%d %H:%M")); Y["kural"] = "4H_trend_geri_cekilme"; Y["durum"] = "BEKLİYOR"
         pd.concat([Kd, Y]).to_csv(kn, index=False)
+    # ---- 🔬 Alternatif taramalar (21.12): ana liste 4H plan; bunlar canlı ileri testte izlenir, kanıt birikirse terfi eder
+    ALT = {}
+    try:
+        U = T[(T.qv24 >= 2e6) & (T.coin != "BTC")].copy()
+        p4 = (U.e4_20 > U.e4_50) & (U.fiyat > U.e4_50) & (U.adx4 > 25) & (U.pdi4 > U.mdi4) & (U.uzama_atr <= 1.5) & (U.rsi1 < 72)
+        evh = U.h24.median()
+        M = {"alt_4H_sakin_hacim": (p4 & (U.hacim4 < 1), "4H plan + geri çekilme düşük hacimle (satış baskısı yok)"),
+             "alt_4H_gunluk_trend": (p4 & (U.fiyat > U.d20) & U.rsiD.between(50, 68), "4H plan + günlük EMA20 üstü, günlük RSI 50–68"),
+             "alt_4H_derin_geri": (p4 & (U.rsi1 < 45), "4H trend içinde derin geri çekilme (1H RSI < 45)"),
+             "alt_dayanikli": ((U.h24 > evh + 0.03) & (evh < 0) & (U.yapi >= 2) & (U.hacim_k < 3), "piyasa düşerken 24s'te evrenden ≥3 puan iyi, yapı sağlam"),
+             "alt_sikisma": ((U.adx4 < 18) & (U.fiyat > U.e4_50) & U.uzama_atr.between(-0.5, 0.5) & (U.hacim4 < 1), "4H sıkışma: trendsiz, EMA50 üstü, sakin hacim (kırılım adayı)"),
+             "alt_guclu_kapanis": ((U.ust_kap4 >= 0.8) & (U.mum4 > 0) & U.hacim4.between(1.2, 3) & (U.rsi1 < 72), "4H mum tepeye yakın kapandı, ılımlı hacim artışı"),
+             "alt_asiri_satim": ((U.rsi4 < 30) & (U.rsiD > 40), "4H aşırı satım, günlük yapı bozulmamış (tepki adayı)")}
+        AK = ["## 🔬 Alternatif taramalar (ileri testte — alım listesi değil)", "",
+              "Ana alım listesi **4H plan** (en tutarlı liste). Aşağıdakiler her taramada kaydedilip ileri testle ölçülüyor; birkaç gün tutarlı biçimde evreni geçen terfi eder. ⭐ = 4H plan + sakin hacim (alım listesinde öncelikli).", "",
+              "| Tarama | Mantık | Adet | Coinler (24s hacme göre) |", "|---|---|---|---|"]
+        for k, (m, ac) in M.items():
+            c = U[m].sort_values("qv24", ascending=False).coin; ALT[k] = list(c)
+            AK.append(f"| {k} | {ac} | {len(c)} | {', '.join(c.head(8)) or '—'} |")
+        L += [""] + AK
+    except Exception as e:
+        L += ["", f"(alternatif tarama hatası: {e})"]
     # ---- 🧪 Liste ileri testi: her çalışmada listeleri kaydet, 12–36 saat önceki listelerin bugüne getirisini evren medyanına göre ölç
     try:
         now = pd.Timestamp.now("UTC"); lg = f"{OUT}/liste_log.csv"
         kay = [("evren", T.coin), ("momentum_lider", MLP.coin if len(MLP) else []), ("blowoff", BO.coin), ("plan_4H", P.coin if len(P) else []),
                ("plan_1H", Q.coin if len(Q) else []), ("15m_geri_cekilme", G15.coin if "e15_20" in T.columns else []), ("kesif_4H_kesisim", X1.coin), ("kesif_4H_hacim", X2.coin),
-               ("ml_ilk5", MLU.index if len(MLU) else []), ("ml_son5", MLS.index if len(MLS) else [])]
+               ("ml_ilk5", MLU.index if len(MLU) else []), ("ml_son5", MLS.index if len(MLS) else [])] + list(ALT.items())
         fy = T.set_index("coin").fiyat
         Y = pd.DataFrame([dict(zaman_utc=now.strftime("%Y-%m-%d %H:%M"), liste=k, coin=c, fiyat=fy.get(c)) for k, cs in kay for c in cs])
         LG = pd.read_csv(lg) if os.path.exists(lg) else pd.DataFrame(columns=Y.columns)
