@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["tetik/turnuva.txt"]
+    paths: ["tetik/turnuva.txt", "tetik/turnuva_v2.txt"]
 
 permissions:
   contents: write
@@ -20,6 +20,13 @@ jobs:
     timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Sürüm
+        id: s
+        run: |
+          if git diff --name-only HEAD~1 HEAD | grep -q "tetik/turnuva_v2.txt"; then echo "py=turnuva/v2.py" >> $GITHUB_OUTPUT; echo "r=sonuc/turnuva_v2_rapor.md" >> $GITHUB_OUTPUT; echo "ad=v2 TREND_DIP" >> $GITHUB_OUTPUT;
+          else echo "py=turnuva/kos.py" >> $GITHUB_OUTPUT; echo "r=sonuc/turnuva_rapor.md" >> $GITHUB_OUTPUT; echo "ad=v1" >> $GITHUB_OUTPUT; fi
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
@@ -36,7 +43,7 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: |
           set -o pipefail
-          python turnuva/kos.py 2>&1 | tee calisma_turnuva.log
+          python ${{ steps.s.outputs.py }} 2>&1 | tee calisma_turnuva.log
       - name: Sonuçları depoya işle
         if: always()
         run: |
@@ -50,7 +57,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          R=sonuc/turnuva_rapor.md; [ -f "$R" ] || R=sonuc/turnuva_son_calisma.log
+          R=${{ steps.s.outputs.r }}; [ -f "$R" ] || R=sonuc/turnuva_son_calisma.log
           gh label create kdl --color 5319e7 --description "KDL araştırma" 2>/dev/null || true
           { head -c 60000 "$R"; echo; echo "<sub>${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} · @${{ github.repository_owner }}</sub>"; } > govde.md
-          gh issue create --title "Strateji turnuvası — $(TZ=Europe/Istanbul date +%d.%m.%Y)" --label kdl --assignee "${{ github.repository_owner }}" --body-file govde.md
+          gh issue create --title "Strateji turnuvası ${{ steps.s.outputs.ad }} — $(TZ=Europe/Istanbul date +%d.%m.%Y)" --label kdl --assignee "${{ github.repository_owner }}" --body-file govde.md
