@@ -1,5 +1,5 @@
 giris_tarihi,coin,borsa,giris,cikis_tarihi,cikis,getiri_pct,kaynak_liste,kurala_uygun,not
 2026-12-20 00:50,WLD,Binance spot,0.2600,2026-12-20 03:00,0.2620,0.77,15m_vur_kac (00:22 taraması),kısmen,tüm kasa tek coinde (kural: tek coin ≤%25); çıkış fiyatı yaklaşık — kullanıcı teyidi bekleniyor
 2026-12-20 17:20,CKB,Binance spot,0.001411,2026-12-20 21:30,~0.001388 (stop; teyit bekliyor),-1.63,1H gün içi (17:00 taraması) + ML %93,boyut kuralı aşıldı,3289912 adet ≈ 4642 USD; plan ≈15 bin TL idi; stop 0.001348 TP1 0.001513 TP2 0.001568 · stop oldu; sonrası kasa 4632 USD
-2026-12-22,ALGO,Binance spot,0.1000,,,,,boyut kuralı aşıldı,kullanıcı bildirdi 22.12 15:16; kasa ~tamamı tek coinde (kural: ≤%25); 11:00 4H hacim patlaması (3x) sonrası
-2026-12-22 15:20,RAD,Binance spot,0.126,,,,plan dışı (15m pump mumu sonrası),"hayır: ince tahta (24s 0,68M$), 4H EMA50 altı, pump fitili","adet bilinmiyor; 15:00 15m mumu 0.124→0.138 (hacim ~46x) sonra 0.126; stop önerisi 0.1215, çıkış bölgesi 0.129-0.130"
+2026-12-22,ALGO,Binance spot,0.1000,,,,,boyut kuralı aşıldı,"kullanıcı bildirdi 22.12 15:16; kasa ~tamamı tek coinde (kural: ≤%25); 11:00 4H hacim patlaması (3x) sonrası · 22.12 ~15:20 kapatıldı (RAD alımı için), çıkış fiyatı kullanıcıdan bekleniyor"
+2026-12-22 15:20,RAD,Binance spot,0.126,2026-12-22 23:08,6.23 TL,-4.01,plan dışı (15m pump mumu sonrası),"hayır: ince tahta (24s 0,68M$), 4H EMA50 altı, pump fitili","RAD/TRY giriş 6.49 TL (~0.126$), 39085 adet, çıkış 6.23 TL; brüt -10162 TL; tüm kasa tek coinde, liste dışı pump alımı"
