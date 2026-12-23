@@ -5,7 +5,7 @@ from lab.veri import al, s3_liste, ARSIV
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SPEC = json.load(open(os.path.join(KOK, "spec_gil.json"), encoding="utf-8"))
 VERI = os.path.join(KOK, "veri", "gil"); os.makedirs(VERI, exist_ok=True)
-E = SPEC["evren"]; BAS, BIT = SPEC["veri"]["bas"], SPEC["veri"]["bit"]
+E = SPEC["evren"]; BAS, BIT = SPEC["veri"]["bas"], os.environ.get("GIL_BIT") or SPEC["veri"]["bit"]
 
 def uygun(sym):
     if not sym.endswith("USDT"): return False
