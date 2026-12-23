@@ -347,7 +347,7 @@ def main():
         S += [f"| **{r.coin}** | {tur(r.zd)} | {rr(r)} | %{100*r.uz:.1f} | {f(r.stop)} (−%{100*r.risk:.1f}) | {f(r.tp1)} | {r.boyut} |" for _, r in BEK.head(5).iterrows()]
     S += ["", "<sub>⭐ = geri çekilme düşük hacimle (en tutarlı alt tür). Stop altına inerse çık · Hedef 1'de yarısını sat, stopu girişe çek · süre dolarsa çık.</sub>", ""]
     iz = []
-    if MLU is not None and len(MLU): iz.append(f"- **🤖 ML ilk 5:** {', '.join(MLU.index[:5])} — saklı sınavı geçen model; BTC 4H trendi {'yukarı ✅ (geçmişte en iyi dönem)' if btc['e4_20'] > btc['e4_50'] else 'aşağı ⚠️ (bu rejimde avantajı ≈ 0)'}")
+    if MLU is not None and len(MLU): iz.append(f"- **🤖 ML ilk 5:** {', '.join(MLU.index[:5])} — kötü coinleri ayıklıyor, tek başına kâr ettirdiği kanıtlanmadı; canlı sınav 3 Ocak'a kadar sürüyor · BTC 4H trendi {'yukarı' if btc['e4_20'] > btc['e4_50'] else 'aşağı'}")
     if iz: S += ["## 👀 Test edilen sinyaller (bilgi — alım listesi değil)", ""] + iz + [""]
     S += ["<sub>Ayrıntılı tablolar: sonuc/anlik_detay.md · Yatırım tavsiyesi değildir.</sub>"]
     md = "\n".join(S); open(f"{OUT}/anlik_rapor.md", "w").write(md); T.to_csv(f"{OUT}/anlik_tum.csv", index=False)
