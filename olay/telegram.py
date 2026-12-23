@@ -34,19 +34,41 @@ def sayfa(kanal, once=None):
     return out
 
 
-def kanal_cek(kanal, dur_id=None, dur_zaman=None, maks_sayfa=4000):
-    tum, once = [], None
-    for _ in range(maks_sayfa):
+BITIS = time.time() + 60 * float(os.environ.get("KDL_SURE_DK", "115"))   # toplama süresi tavanı (iş zaman aşımından önce ölçüme geç)
+
+
+def _ilerleme(metin):
+    print(metin, flush=True)
+    open(f"{SONUC}/telegram_ilerleme.log", "a").write(f"{pd.Timestamp.now('UTC'):%H:%M:%S} {metin}\n")
+
+
+def kanal_cek(kanal, dur_id=None, dur_zaman=None, maks_sayfa=4000, once=None):
+    """Geriye doğru sayfa sayfa; her 25 sayfada diske yazar ve ilerleme düşer (kesilirse kaldığı yerden devam).
+    Üst üste 6 hata (ör. Telegram 429 sınırı) ya da süre tavanı → kanalı bırakır."""
+    tum, hata, n = [], 0, 0
+    while n < maks_sayfa and time.time() < BITIS:
         try:
-            s = sayfa(kanal, once)
-        except Exception as e:
-            print(f"  {kanal}: {e}", flush=True); time.sleep(10); continue
+            s = sayfa(kanal, once); hata = 0
+        except Exception as e:  # noqa: BLE001
+            hata += 1
+            bekle = 10 * hata
+            ra = getattr(getattr(e, "response", None), "headers", {}) or {}
+            if "Retry-After" in ra:
+                bekle = max(bekle, min(300, int(float(ra["Retry-After"]))))
+            _ilerleme(f"{kanal}: hata {hata}/6 — {type(e).__name__}: {str(e)[:120]} · {bekle} sn bekleniyor")
+            if hata >= 6: break
+            time.sleep(bekle); continue
+        n += 1
         if not s: break
         tum += s; en_eski = min(s, key=lambda x: x["id"])
+        if n % 25 == 0:
+            kaydet(tum); tum = []
+            _ilerleme(f"{kanal}: {n} sayfa · en eski {en_eski['zaman_utc']:%Y-%m-%d}")
         if (dur_id and en_eski["id"] <= dur_id) or (dur_zaman is not None and en_eski["zaman_utc"] < dur_zaman): break
         if once == en_eski["id"]: break
         once = en_eski["id"]; time.sleep(1.0)
-    return tum
+    kaydet(tum)
+    return n
 
 
 def kaydet(satir):
@@ -202,12 +224,23 @@ def rapor(T, M):
 def gecmis():
     from elenen_kontrol import kontrol; kontrol(SP_HASH, SP["surum"])
     eski = pd.read_csv(MESAJ) if os.path.exists(MESAJ) else pd.DataFrame(columns=["kanal", "id", "zaman_utc"])
+    eksik = []
     for k in SP["kanallar"]:
-        ilk = pd.to_datetime(eski[eski.kanal == k]["zaman_utc"]).min() if len(eski) else None
+        ek = eski[eski.kanal == k] if len(eski) else eski
+        ilk = pd.to_datetime(ek["zaman_utc"]).min() if len(ek) else None
         if ilk is not None and pd.notna(ilk) and ilk <= BAS: continue
-        print(f"{k}: geçmiş indiriliyor…", flush=True)
-        open(f"{SONUC}/telegram_ilerleme.log", "a").write(f"{pd.Timestamp.now('UTC'):%H:%M:%S} {k} başladı\n")
-        print("  +", kaydet(kanal_cek(k, dur_zaman=BAS)), flush=True)
+        if time.time() >= BITIS:
+            eksik.append(k); continue
+        bas_id = int(ek["id"].min()) if len(ek) else None        # önceki koşudan kaldığı yer
+        _ilerleme(f"{k} başladı" + (f" (kaldığı yer: {ilk:%Y-%m-%d})" if bas_id else ""))
+        kanal_cek(k, dur_zaman=BAS, once=bas_id)
+        son = pd.read_csv(MESAJ) if os.path.exists(MESAJ) else eski
+        sk = pd.to_datetime(son[son.kanal == k]["zaman_utc"]).min() if len(son) else None
+        if sk is None or pd.isna(sk) or sk > BAS + pd.Timedelta(days=7):
+            eksik.append(k)
+        _ilerleme(f"{k} bitti · en eski {sk if sk is None or pd.isna(sk) else f'{sk:%Y-%m-%d}'}")
+    if eksik:
+        _ilerleme(f"eksik kanallar (dönem başına inilemedi): {eksik} — ölçüm eldeki veriyle yapılıyor, bir sonraki koşu kaldığı yerden devam eder")
     M = pd.read_csv(MESAJ); B = bazlar()
     R = olaylari_cikar(M, B); print("olaylar:", R.tur.value_counts().to_dict(), flush=True)
     X = olc_hepsi(R); X.to_csv(f"{SONUC}/telegram_olcum.csv", index=False)
