@@ -226,6 +226,11 @@ def main():
                 elif len(t1): dur = "DOLDU → TP1 ✅" + (" → TP2 ✅" if (h2.loc[t1[0]:]["h"] >= p.tp2).any() else "")
             fy = H["c"].iloc[-1]
             TK.append(f"| {p.coin} | {f(p.alt)} – {f(p.ust)} | {f(p.stop)} | {f(p.tp1)} | {f(fy)} | {f(H['l'].min())} / {f(H['h'].max())} | {dur} |")
+    try:                                                           # 23.12: plan sonuçlarını karneye GERİ YAZ (önceden hiç yazılmıyordu)
+        from karne import karne_guncelle
+        KS = karne_guncelle(kn, H1C)
+    except Exception as e:
+        print("karne güncellenemedi:", e); KS = []
     K2 = (["## 📋 Önceki planların durumu", "", "| Coin | Bant | Stop | TP1 | Şimdi | Plan sonrası dip / tepe | Durum |", "|---|---|---|---|---|---|---|"] + TK + [""]) if TK else []
     # ---- KEŞİF: yeni 4H trend dönüşleri + 4H hacim patlamaları (izleme; kırılım KOVALANMAZ, geri çekilme beklenir)
     t4 = T["t4"].max()
@@ -329,7 +334,7 @@ def main():
         (pd.concat([pd.read_csv(pl), Y]) if os.path.exists(pl) else Y).to_csv(pl, index=False)
     except Exception as e:
         PS = ["## 🧠 Piyasa psikolojisi", "", f"(veri alınamadı: {e})", ""]
-    L = L[:4] + PS + KA + K15 + K1 + KX + K2 + K + L[4:]
+    L = L[:4] + PS + KA + K15 + K1 + KX + K2 + KS + K + L[4:]
     if len(P):
         kn = f"{OUT}/plan_karnesi.csv"; Kd = pd.read_csv(kn) if os.path.exists(kn) else pd.DataFrame()
         Y = P[["coin", "fiyat", "alt", "ust", "stop", "tp1", "tp2"]].copy(); Y.insert(0, "zaman_utc", pd.Timestamp.now("UTC").strftime("%Y-%m-%d %H:%M")); Y["kural"] = "4H_trend_geri_cekilme"; Y["durum"] = "BEKLİYOR"
