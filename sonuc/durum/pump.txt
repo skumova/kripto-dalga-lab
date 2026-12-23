@@ -1,1 +1,2 @@
 2026-12-23T18:45 pump başladı (run 51410225414)
+2026-12-23T19:03 pump bitti: success
