@@ -9,6 +9,7 @@ on:
         default: gelistirme
   push:
     branches: [main]
+    paths: ["tetik/gil_v2_*.txt"]          # 23.12: yalnız GİL-v2 tetik dosyası değişince (her push'ta değil)
 
 permissions:
   contents: write
