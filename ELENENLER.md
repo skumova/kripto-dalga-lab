@@ -22,6 +22,9 @@ Bu repoda dürüst testi (ön-kayıtlı kurallar, maliyet dahil, delist olmuş c
 | 2026-12-23 | Canlı liste: Momentum lideri | `canli-liste:momentum_lideri` | Canlı karne: 9 plan, %0 kazanan, −1,05R; ileri testte evrene göre −1,1 puan, kötü sonuç oranı %21,5. |
 | 2026-12-23 | Olay: Binance spot listeleme sonrası alım | `c638f77e25d2` | 2021-26, 518 olay, giriş listelemeden 1 saat sonra: 72 saatte ort. net −%5,9, %30 kazanan, t −3,6 (anlamlı NEGATİF); BTC düşüşteyken −%5,7. Listeleme sonrası fiyat sistematik olarak düşüyor. |
 | 2026-12-23 | Olay: vadeli açılış sonrası spot alım | `c638f77e25d2` | 166 olay: 72 saatte ort. net −%2,7, %33 kazanan, t −1,3; iki dönemde de negatif. |
+| 2026-12-23 | Telegram: Lookonchain akıllı para alımı (TELEGRAM-v1.2, `65e870a7261a`) | 622 olay (2024-08→), 15 dk giriş/24 saat: ort. net +%0,54, medyan −%0,48, %45 kazanan, t 0,8 — anlamsız; 72 saatte eksi. |
+| 2026-12-23 | Telegram: Binance duyurusunda anılan coin (TELEGRAM-v1.2, `65e870a7261a`) | 2.545 olay, 15 dk/24 saat: ort. net −%1,32, t −4,6 (anlamlı NEGATİF); BTC düşüşünde −%2,1. |
+| 2026-12-23 | Telegram: haber kanallarında anılan coin (WatcherGuru, Wu Blockchain, Cointelegraph) (TELEGRAM-v1.2, `65e870a7261a`) | 4.793 olay, 15 dk/24 saat: ort. net −%1,20, t −5,2 (anlamlı NEGATİF); 5/15/60 dk girişleri arasında fark yok. |
 
 ## Canlıda olan (geçti / izlemede)
 

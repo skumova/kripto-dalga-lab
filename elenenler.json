@@ -97,6 +97,24 @@
    "spec_hash": "c638f77e25d2",
    "tarih": "2026-12-23",
    "neden": "166 olay: 72 saatte ort. net −%2,7, %33 kazanan, t −1,3; iki dönemde de negatif."
+  },
+  {
+   "ad": "Telegram: Lookonchain akıllı para alımı",
+   "spec_hash": "65e870a7261a",
+   "tarih": "2026-12-23",
+   "neden": "622 olay (2024-08→), 15 dk giriş/24 saat: ort. net +%0,54, medyan −%0,48, %45 kazanan, t 0,8 — anlamsız; 72 saatte eksi."
+  },
+  {
+   "ad": "Telegram: Binance duyurusunda anılan coin",
+   "spec_hash": "65e870a7261a",
+   "tarih": "2026-12-23",
+   "neden": "2.545 olay, 15 dk/24 saat: ort. net −%1,32, t −4,6 (anlamlı NEGATİF); BTC düşüşünde −%2,1."
+  },
+  {
+   "ad": "Telegram: haber kanallarında anılan coin (WatcherGuru, Wu Blockchain, Cointelegraph)",
+   "spec_hash": "65e870a7261a",
+   "tarih": "2026-12-23",
+   "neden": "4.793 olay, 15 dk/24 saat: ort. net −%1,20, t −5,2 (anlamlı NEGATİF); 5/15/60 dk girişleri arasında fark yok."
   }
  ]
 }
