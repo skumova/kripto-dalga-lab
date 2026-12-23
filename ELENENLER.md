@@ -20,6 +20,8 @@ Bu repoda dürüst testi (ön-kayıtlı kurallar, maliyet dahil, delist olmuş c
 | 2026-12-23 | Canlı liste: 1H gün içi | `canli-liste:1H_gun_ici` | Canlı karne: 56 plan, %20 kazanan, ort. −0,66R. |
 | 2026-12-23 | Canlı liste: 4H swing (⭐ olmayan) | `canli-liste:4H_swing` | Canlı karne: 38 plan, %37 kazanan, ort. −0,22R. (4H ⭐ alt türü +0,53R ile izlemede kalıyor.) |
 | 2026-12-23 | Canlı liste: Momentum lideri | `canli-liste:momentum_lideri` | Canlı karne: 9 plan, %0 kazanan, −1,05R; ileri testte evrene göre −1,1 puan, kötü sonuç oranı %21,5. |
+| 2026-12-23 | Olay: Binance spot listeleme sonrası alım | `c638f77e25d2` | 2021-26, 518 olay, giriş listelemeden 1 saat sonra: 72 saatte ort. net −%5,9, %30 kazanan, t −3,6 (anlamlı NEGATİF); BTC düşüşteyken −%5,7. Listeleme sonrası fiyat sistematik olarak düşüyor. |
+| 2026-12-23 | Olay: vadeli açılış sonrası spot alım | `c638f77e25d2` | 166 olay: 72 saatte ort. net −%2,7, %33 kazanan, t −1,3; iki dönemde de negatif. |
 
 ## Canlıda olan (geçti / izlemede)
 
