@@ -128,3 +128,34 @@
 16:58:51 cointelegraph: 475 sayfa · en eski 2025-09-25
 16:58:53 cointelegraph bitti · en eski 2025-09-25
 16:58:53 eksik kanallar (dönem başına inilemedi): ['lookonchainchannel', 'cointelegraph'] — ölçüm eldeki veriyle yapılıyor, bir sonraki koşu kaldığı yerden devam eder
+18:25:52 eksik kanallar (dönem başına inilemedi): ['lookonchainchannel', 'cointelegraph'] — ölçüm eldeki veriyle yapılıyor, bir sonraki koşu kaldığı yerden devam eder
+18:25:52 kanal aktifliği: WatcherGuru 482/ay son 2026-12-23 · cointelegraph 397/ay son 2026-12-23 · wublockchainenglish 322/ay son 2026-12-23 · lookonchainchannel 301/ay son 2026-12-23 · binance_announcements 109/ay son 2026-12-23 · whale_alert 0/ay son 2020-03-11 ✗
+18:25:52 testte kullanılan aktif kanallar: ['WatcherGuru', 'cointelegraph', 'wublockchainenglish', 'lookonchainchannel', 'binance_announcements']
+18:26:16 ölçüm: 9332 olay · 5084 coin-ay için saatlik veri indiriliyor (12 paralel)
+18:26:26 ölçüm: saatlik veri 200/5084
+18:26:36 ölçüm: saatlik veri 400/5084
+18:26:46 ölçüm: saatlik veri 600/5084
+18:26:56 ölçüm: saatlik veri 800/5084
+18:27:06 ölçüm: saatlik veri 1000/5084
+18:27:15 ölçüm: saatlik veri 1200/5084
+18:27:25 ölçüm: saatlik veri 1400/5084
+18:27:34 ölçüm: saatlik veri 1600/5084
+18:27:44 ölçüm: saatlik veri 1800/5084
+18:27:53 ölçüm: saatlik veri 2000/5084
+18:28:02 ölçüm: saatlik veri 2200/5084
+18:28:12 ölçüm: saatlik veri 2400/5084
+18:28:22 ölçüm: saatlik veri 2600/5084
+18:28:31 ölçüm: saatlik veri 2800/5084
+18:28:41 ölçüm: saatlik veri 3000/5084
+18:28:50 ölçüm: saatlik veri 3200/5084
+18:29:00 ölçüm: saatlik veri 3400/5084
+18:29:09 ölçüm: saatlik veri 3600/5084
+18:29:19 ölçüm: saatlik veri 3800/5084
+18:29:29 ölçüm: saatlik veri 4000/5084
+18:29:39 ölçüm: saatlik veri 4200/5084
+18:29:49 ölçüm: saatlik veri 4400/5084
+18:30:00 ölçüm: saatlik veri 4600/5084
+18:30:10 ölçüm: saatlik veri 4800/5084
+18:30:19 ölçüm: saatlik veri 5000/5084
+18:30:24 ölçüm: 8652 olay için dakikalık giriş fiyatları alınıyor
+18:34:21 ölçüm bitti: 7989 olay ölçüldü
