@@ -40,7 +40,7 @@ jobs:
         if: always()
         run: |
           echo "$(date -u +%Y-%m-%dT%H:%M) sosyal bitti: ${{ job.status }}" >> sonuc/durum/sosyal.txt
-          git add -A sonuc/durum sonuc/olay_kripto* sonuc/telegram_* sonuc/sosyal 2>/dev/null || true
+          for p in sonuc/durum sonuc/olay_kripto* sonuc/telegram_* sonuc/sosyal; do [ -e "$p" ] && git add -A "$p"; done; true
           git diff --cached --quiet && exit 0
           git commit -qm "sosyal $(date -u +%Y-%m-%d\ %H:%M)"
           for i in 1 2 3; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
