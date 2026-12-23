@@ -155,15 +155,21 @@ def dakika_fiyat(coin, t, gecikmeler):
 
 def olc_hepsi(R):
     btc = aylik_1h("spot", "BTCUSDT", [str(p) for p in pd.period_range(BAS - pd.Timedelta(days=40), BIT + pd.Timedelta(days=40), freq="M")])
-    out, onbellek = [], {}
-    for (coin, ay), g in R.groupby([R.coin, R.t.dt.to_period("M")]):
-        aylar = [str(ay), str(ay + 1)]
-        S = onbellek.get((coin, str(ay)))
-        if S is None:
-            S = aylik_1h("spot", coin, aylar); onbellek[(coin, str(ay))] = S
-        if S is None or not len(S): continue
-        for _, r in g.iterrows():
-            out.append((r, coin, S))
+    from concurrent.futures import ThreadPoolExecutor  # noqa: PLC0415
+    gruplar = list(R.groupby([R.coin, R.t.dt.to_period("M")]))
+    _ilerleme(f"ölçüm: {len(R)} olay · {len(gruplar)} coin-ay için saatlik veri indiriliyor (12 paralel)")
+    def indir(anahtar):
+        coin, ay = anahtar
+        try: return aylik_1h("spot", coin, [str(ay), str(ay + 1)])
+        except Exception: return None  # noqa: BLE001
+    out = []
+    with ThreadPoolExecutor(12) as ex:
+        for i, (((coin, ay), g), S) in enumerate(zip(gruplar, ex.map(indir, [k for k, _ in gruplar])), 1):
+            if i % 200 == 0: _ilerleme(f"ölçüm: saatlik veri {i}/{len(gruplar)}")
+            if S is None or not len(S): continue
+            for _, r in g.iterrows():
+                out.append((r, coin, S))
+    _ilerleme(f"ölçüm: {len(out)} olay için dakikalık giriş fiyatları alınıyor")
     G = SP["giris_gecikme_dk"]
     def bir(x):
         r, coin, S = x
@@ -177,8 +183,8 @@ def olc_hepsi(R):
                 sat[f"r{h}_{d}"] = s2["c"].iloc[-1] / pin - 1
                 b = btc.loc[tg.floor("h"):ct]; sat[f"b{h}_{d}"] = b["c"].iloc[-1] / b["o"].iloc[0] - 1 if len(b) else np.nan
         return sat if len(sat) > 3 else None
-    from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(12) as ex: X = [x for x in ex.map(bir, out) if x]
+    _ilerleme(f"ölçüm bitti: {len(X)} olay ölçüldü")
     return pd.DataFrame(X)
 
 

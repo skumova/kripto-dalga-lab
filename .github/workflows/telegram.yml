@@ -16,7 +16,7 @@ concurrency:
 jobs:
   kos:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -35,7 +35,7 @@ jobs:
         run: |
           set -o pipefail
           ./ilerleme.sh sonuc/olay_kripto_ilerleme.log sonuc/telegram_ilerleme.log sonuc/sosyal & IP=$!; trap "kill $IP 2>/dev/null || true" EXIT
-          KDL_SAHTE=1 python -m olay.telegram && python -m olay.telegram gecmis 2>&1 | tee calisma.log
+          KDL_SAHTE=1 python -m olay.telegram && KDL_SURE_DK=${{ vars.KDL_SURE_DK || '0' }} python -m olay.telegram gecmis 2>&1 | tee calisma.log
       - name: Sonuçları depoya işle
         if: always()
         run: |
