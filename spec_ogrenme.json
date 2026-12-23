@@ -2,18 +2,35 @@
   "surum": "OGRENME-v1",
   "tarih": "2026-12-23 11:20 TR (sonuçlar görülmeden yazıldı; o ana kadarki kaba canlı ölçüm eksik kapsamalıydı)",
   "canli_sinav": {
-    "bas": "2026-12-20", "karar_gunu": "2027-01-03",
-    "islem": {"stop_atr4": 1.5, "hedef_r": 2.0, "sure_saat": 48, "maliyet": 0.003, "min_risk_pct": 0.02, "ayni_mumda": "stop"},
+    "bas": "2026-12-20",
+    "karar_gunu": "2027-01-03",
+    "islem": {
+      "stop_atr4": 1.5,
+      "hedef_r": 2.0,
+      "sure_saat": 48,
+      "maliyet": 0.003,
+      "min_risk_pct": 0.02,
+      "ayni_mumda": "stop"
+    },
     "ornekleme": "her 4 saatlik dilimin ilk taraması (saatlik tekrarlar şişirmesin diye)",
     "olcu": "ml_ilk5 ortalama net R − aynı taramadaki evren ortalama net R; günlük ortalamalar",
-    "gecme": {"min_gun": 10, "min_kapsama": 0.9, "poz_gun": 0.6, "fark_R": 0.0, "net_R": 0.0, "kural_listesinden_iyi": "plan_4H"},
+    "gecme": {
+      "min_gun": 10,
+      "min_kapsama": 0.9,
+      "poz_gun": 0.6,
+      "fark_R": 0.0,
+      "net_R": 0.0,
+      "kural_listesinden_iyi": "plan_4H"
+    },
     "sonuc": "hepsi sağlanırsa ML birincil sıralama; fark > 0 ama net R <= 0 ise yalnız eleme/sıralama yardımcısı; fark <= 0 ise ML rapordan çıkar"
   },
   "aylik": {
     "aday": "aynı spec (gil v2), sınav ayından 2 gün öncesine kadar tüm veriyle eğitilir",
     "sinav_ayi": "son tamamlanmış takvim ayı; ne canlı model ne aday o ayı görmüştür",
-    "devreye_alma": "aday (ilk5−evren) > canlı model (ilk5−evren) VE aday farkı > 0 → sınavı geçen modelin KENDİSİ canlıya alınır (sınav ayı eğitime eklenmez)",
+    "devreye_alma": "aday sınav ayında evreni geçerse (ilk5−evren > 0) her ay canlıya alınır; sınavı geçen modelin kendisi kullanılır",
     "aski": "canlı model üst üste 2 ay fark <= 0 verirse ML askıya alınır",
-    "ambargo_gun": 2, "ilk_k": 5
+    "ambargo_gun": 2,
+    "ilk_k": 5,
+    "revizyon_2026_12_23": "İlk kural 'aday canlı modeli de geçmeli' idi. 17 aylık provada bu +0,084R, düzenli aylık güncelleme +0,106R verdi; tek aylık kıyas gürültülü. Düzenli güncelleme GİL-v2'nin saklı sınavda test edilen yöntemiyle de aynı. Canlı sınav (3 Ocak) kuralları DEĞİŞMEDİ."
   }
 }
