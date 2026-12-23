@@ -1,1 +1,2 @@
 2026-12-23T14:01 olay_kripto başladı (run 51350502328)
+2026-12-23T14:04 olay_kripto bitti: success
