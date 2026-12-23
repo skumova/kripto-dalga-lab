@@ -15,6 +15,11 @@ Bu repoda dürüst testi (ön-kayıtlı kurallar, maliyet dahil, delist olmuş c
 | 2026-12-21 | TURNUVA-v2 TREND_DIP (trendde aşırı satım alımı) | `98f19ddff5f2` | Geliştirme −0,044R, saklı sınav −0,040R; kasa simülasyonu −%35/yıl. |
 | 2026-12-11 | KGİ-Lab Faz 1 (gün içi 144 varyant: CAPIT, LEAD-LAG, XS-MOM, VOL-SQZ, FLOW, VWAP-MR, SESSION, TREND-PB) | `colab:spec_faz1` | 5 pozisyonlu portföyde 2022 ve 2023 tüm adaylarda zarar; maks. düşüş −%42…−%95. Kazanç Nisan–Mayıs 2021'e sıkışık. |
 | 2026-12-14 | KYT v1 (4H kurulum tarayıcısı: breakout-retest, sweep-reclaim) | `repo-silindi` | Backtest başarısız; repo silindi. |
+| 2026-12-23 | Canlı liste: 1H trend geri çekilme | `canli-liste:1H_trend_geri_cekilme` | Canlı karne 16-23.12: 321 plan, %34 kazanan, ort. −0,35R (maliyet dahil); 2,5 yıllık testte t −3,5. |
+| 2026-12-23 | Canlı liste: 15 dk vur-kaç | `canli-liste:15m_vur_kac` | Canlı karne: 99 plan, %28 kazanan, ort. −0,53R. |
+| 2026-12-23 | Canlı liste: 1H gün içi | `canli-liste:1H_gun_ici` | Canlı karne: 56 plan, %20 kazanan, ort. −0,66R. |
+| 2026-12-23 | Canlı liste: 4H swing (⭐ olmayan) | `canli-liste:4H_swing` | Canlı karne: 38 plan, %37 kazanan, ort. −0,22R. (4H ⭐ alt türü +0,53R ile izlemede kalıyor.) |
+| 2026-12-23 | Canlı liste: Momentum lideri | `canli-liste:momentum_lideri` | Canlı karne: 9 plan, %0 kazanan, −1,05R; ileri testte evrene göre −1,1 puan, kötü sonuç oranı %21,5. |
 
 ## Canlıda olan (geçti / izlemede)
 
@@ -22,4 +27,4 @@ Bu repoda dürüst testi (ön-kayıtlı kurallar, maliyet dahil, delist olmuş c
 |---|---|
 | **KTS-v2** (BTC/ETH trend + oynaklık + VIX) | ✅ Saklı sınavı geçti (2024-01 → 2026-11: yıllık +%15,1, maks. düşüş −%18,7). Kilitli: `kilit/trend2_kilit.json`. |
 | GİL-v2 (ML coin sıralaması) | 🧪 Gölge mod. 4 aylık saklı sınavı geçti; canlı sınav sürüyor. |
-| Canlı tarama listeleri (4H/1H plan, 15m) | 🧪 İleri test. Sonuçlar `sonuc/plan_karnesi.csv`'de; bir kural ≥30 sonuçlanmış planda ort. R > 0 göstermezse buraya eklenir. |
+| Canlı alım listesi: yalnız **4H swing ⭐** | 🧪 İleri test (canlı karne 16-23.12: 51 plan, %65 kazanan, +0,53R — tek haftalık veri). 4H trend geri çekilme planları (+0,18R) detay raporda izlemede. Bir kural ≥30 sonuçlanmış planda ort. R ≤ 0 olursa buraya eklenir. |

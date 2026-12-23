@@ -22,6 +22,8 @@ MALIYET = 0.003
 DOLMA_SAAT = 24
 SURE_SAAT = 168
 COZULMUS = ("STOP", "TP1", "TP1+TP2", "SÜRE DOLDU")
+# 23.12: elenen listeler özetten çıkarıldı (kayıt ELENENLER.md'de)
+ELENEN_KURAL = {"1H_trend_geri_cekilme", "ALIM_LISTESI_15m_vur-kaç", "ALIM_LISTESI_1H_gün_içi", "ALIM_LISTESI_4H_swing", "ALIM_LISTESI_Momentum_lideri"}
 
 
 def _coz(p: pd.Series, H: pd.DataFrame, simdi: pd.Timestamp) -> dict | None:
@@ -87,7 +89,7 @@ def karne_guncelle(yol: str, H1C: dict, simdi: pd.Timestamp | None = None) -> li
 
 
 def ozet(K: pd.DataFrame) -> list[str]:
-    tek = K.drop_duplicates(["coin", "kural", "ust"], keep="first")
+    tek = K[~K["kural"].isin(ELENEN_KURAL)].drop_duplicates(["coin", "kural", "ust"], keep="first")
     c = tek[tek["durum"].isin(COZULMUS)]
     L = ["## 🧾 Plan karnesi — önerilen planların gerçekleşen sonucu", ""]
     if not len(c):

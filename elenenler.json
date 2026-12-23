@@ -55,6 +55,36 @@
    "spec_hash": "repo-silindi",
    "tarih": "2026-12-14",
    "neden": "Backtest başarısız; repo silindi."
+  },
+  {
+   "ad": "Canlı liste: 1H trend geri çekilme",
+   "spec_hash": "canli-liste:1H_trend_geri_cekilme",
+   "tarih": "2026-12-23",
+   "neden": "Canlı karne 16-23.12: 321 plan, %34 kazanan, ort. −0,35R (maliyet dahil); 2,5 yıllık testte t −3,5."
+  },
+  {
+   "ad": "Canlı liste: 15 dk vur-kaç",
+   "spec_hash": "canli-liste:15m_vur_kac",
+   "tarih": "2026-12-23",
+   "neden": "Canlı karne: 99 plan, %28 kazanan, ort. −0,53R."
+  },
+  {
+   "ad": "Canlı liste: 1H gün içi",
+   "spec_hash": "canli-liste:1H_gun_ici",
+   "tarih": "2026-12-23",
+   "neden": "Canlı karne: 56 plan, %20 kazanan, ort. −0,66R."
+  },
+  {
+   "ad": "Canlı liste: 4H swing (⭐ olmayan)",
+   "spec_hash": "canli-liste:4H_swing",
+   "tarih": "2026-12-23",
+   "neden": "Canlı karne: 38 plan, %37 kazanan, ort. −0,22R. (4H ⭐ alt türü +0,53R ile izlemede kalıyor.)"
+  },
+  {
+   "ad": "Canlı liste: Momentum lideri",
+   "spec_hash": "canli-liste:momentum_lideri",
+   "tarih": "2026-12-23",
+   "neden": "Canlı karne: 9 plan, %0 kazanan, −1,05R; ileri testte evrene göre −1,1 puan, kötü sonuç oranı %21,5."
   }
  ]
 }

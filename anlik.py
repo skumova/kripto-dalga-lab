@@ -134,19 +134,7 @@ def main():
     # ---- 19.12 revizyonu: "uzamış" listesi ikiye ayrıldı. Blow-off (1H RSI>80 ya da 4H hacim ≥5×) → 3 günlük ileri veride evrene göre −%3,7 → GİRME.
     #      Momentum lideri (blow-off değil) → sağa çarpık getiri (büyük kazanan da kaybeden de çok) → sadece 1H EMA20 geri çekilmesinde ÇEYREK boyut, takipli stop.
     BO = T[(T.coin != "BTC") & ((T.rsi1 > 80) | ((T.hacim4 >= 5) & (T.mum4 > 0))) & ((T.uzama_atr > 1.5) | (T.h24 > 0.1))].sort_values("h24", ascending=False).head(10)
-    ML = T[(T.coin != "BTC") & (T.yapi >= 3) & (T.rs7 >= 0.15) & (T.adx4 >= 30) & (T.pdi4 - T.mdi4 >= 20) & (T.rsi1 <= 78) & (T.hacim4 < 5) & (T.qv24 >= 5e6) & ~T.coin.isin(BO.coin)].copy()
-    MLP = []
-    for _, r in ML.iterrows():
-        a = r.atr1; ust = r.e1_20 + 0.2 * a; alt = r.e1_20 - 0.3 * a; g = (alt + ust) / 2
-        stop = min(r.e1_50, r.dip12) - 0.5 * a; rk = g - stop
-        if rk <= 0 or rk / g > 0.10: continue
-        MLP.append(dict(coin=r.coin, fiyat=r.fiyat, alt=alt, ust=min(ust, r.fiyat), stop=stop, tp1=g + 2 * rk, risk=rk / g, uz=(r.fiyat - min(ust, r.fiyat)) / r.fiyat, rs7=r.rs7, adx=r.adx4, di=r.pdi4 - r.mdi4, rsi1=r.rsi1, qv=r.qv24))
-    MLP = pd.DataFrame(MLP)
-    if len(MLP): MLP = MLP.sort_values("rs7", ascending=False).head(10)
-    L += ["", "## 🏃 Momentum liderleri (deneysel — yalnızca 1H EMA20 geri çekilmesinde, ÇEYREK boyut, kalan için 1H EMA20 takipli stop)", "",
-          "Kural: yapı ≥3/4, 7g BTC'ye göre ≥ +%15, 4H ADX ≥30, +DI−−DI ≥20, 1H RSI ≤78, 4H hacim <5×, 24s hacim ≥5M, blow-off değil.", "",
-          "| Coin | Fiyat | Alım bandı (1H EMA20) | Banda uzaklık | Stop | TP1 (2R) | Risk | 7g BTC'ye göre | 4H ADX / DI farkı | 1H RSI | 24s hacim |", "|" + "---|" * 11]
-    L += [f"| **{r.coin}** | {f(r.fiyat)} | {f(r.alt)} – {f(r.ust)} | %{100*r.uz:+.1f} | {f(r.stop)} | {f(r.tp1)} | %{100*r.risk:.1f} | %{100*r.rs7:+.1f} | {r.adx:.0f} / {r.di:.0f} | {r.rsi1:.0f} | {r.qv/1e6:.1f}M |" for _, r in MLP.iterrows()] or ["| — | | | | | | | | | | |"]
+    # 23.12: Momentum lideri ELENDİ (canlı karne: 9 plan, %0 kazanan, −1,05R; ileri test −1,1 puan) → ELENENLER.md
     L += ["", "## 🚫 Blow-off — GİRME (1H RSI >80 ya da 4H hacim ≥5× ile dikey yükseliş; ilk 3 günlük veride evrene göre ort. −%3,7, evreni geçen %32)", "", "| Coin | Fiyat | 24s | 7g | RSI 1H | 4H hacim katı | 4H EMA20'den uzaklık (ATR) |", "|---|---|---|---|---|---|---|"]
     L += [f"| {r.coin} | {f(r.fiyat)} | %{100*r.h24:+.1f} | %{100*r.g7:+.1f} | {r.rsi1:.0f} | {r.hacim4:.1f}× | {r.uzama_atr:.1f} |" for _, r in BO.iterrows()] or ["| — | | | | | | |"]
     B = T.sort_values("h24", ascending=False).head(10)
@@ -174,32 +162,7 @@ def main():
     for i, (_, r) in enumerate(P.iterrows(), 1):
         K.append(f"| {i} | **{r.coin}** | {f(r.fiyat)} | {f(r.alt)} – {f(r.ust)} | %{100*r.uzaklik:+.1f} | {f(r.stop)} | {f(r.tp1)} | {f(r.tp2)} | %{100*r.risk_pct:.1f} | {r.r1:.1f}/{r.r2:.1f} | {r.adx:.0f} | %{100*r.rs7:+.1f} | {'✅' if r.d_ust else '—'} | %{100*r.atr:.1f} | {r.qv/1e6:.1f}M |")
     K += ["", f"Kurala uyan {len(G)} parite; R1 ≥ 1 ve likidite şartıyla {len(P)} plan.", ""]
-    # ---- 1H trend + geri çekilme (4H yapısı bozuk değil: fiyat 4H EMA50 üstü)
-    S1 = T[(T.e1_20 > T.e1_50) & (T.fiyat > T.e1_50) & (T.adx1 > 25) & (T.pdi1 > T.mdi1) & (T.uzama1 <= 2.0) & (T.rsi1 < 72) & (T.fiyat > T.e4_50) & (T.coin != "BTC") & (T.qv24 >= 2e6)].copy()
-    Q = []
-    for _, r in S1.iterrows():
-        a = r.atr1; ust = min(r.fiyat, r.e1_20 + 0.2 * a); alt = max(r.e1_50, r.e1_20 - 0.6 * a)
-        if alt >= ust: alt = ust - 0.5 * a
-        g = (alt + ust) / 2; stop = min(r.e1_50 - 0.6 * a, r.dip12 - 0.2 * a) if r.dip12 < g else r.e1_50 - 0.6 * a; rk = g - stop
-        if rk <= 0 or rk / g > 0.08: continue
-        tp1 = min(r.tepe24, g + 2 * rk) if r.tepe24 > g + 0.8 * rk else g + 1.5 * rk
-        tp2 = min(r.tepe7, g + 3.5 * rk) if r.tepe7 > tp1 + 0.5 * rk else g + 3 * rk
-        Q.append(dict(coin=r.coin, fiyat=r.fiyat, alt=alt, ust=ust, stop=stop, tp1=tp1, tp2=tp2, risk=rk / g, r1=(tp1 - g) / rk, r2=(tp2 - g) / rk,
-                      uz=(r.fiyat - ust) / r.fiyat, adx=r.adx1, rs7=r.rs7, rsi1=r.rsi1, atr=r.atr1 / r.fiyat, qv=r.qv24, y4=int(r.e4_20 > r.e4_50)))
-    Q = pd.DataFrame(Q)
-    if len(Q):
-        Q["skor"] = Q.rs7.rank(pct=True) + Q.adx.clip(upper=50).rank(pct=True) + Q.y4 * 0.5 - (Q.uz.clip(lower=0) / 0.03).clip(upper=1) * 0.5 + np.log10(Q.qv).rank(pct=True) * 0.5
-        Q = Q.sort_values("skor", ascending=False).head(15)
-    son1 = T["t1"].max()
-    K1 = [f"## ⏱️ 1H trend + geri çekilme (son kapanan saat: {(son1 + pd.Timedelta(hours=3)):%H:%M} TR) — 1H EMA20>EMA50, ADX1H>25, fiyat 4H EMA50 üstü", "",
-          "| # | Coin | Fiyat | Alım bandı (limit) | Banda uzaklık | Stop | TP1 | TP2 | Risk | R1/R2 | 1H ADX | 1H RSI | 4H trend | 7g BTC'ye göre | 24s hacim |", "|" + "---|" * 15]
-    for i, (_, r) in enumerate(Q.iterrows(), 1):
-        K1.append(f"| {i} | **{r.coin}** | {f(r.fiyat)} | {f(r.alt)} – {f(r.ust)} | %{100*r.uz:+.1f} | {f(r.stop)} | {f(r.tp1)} | {f(r.tp2)} | %{100*r.risk:.1f} | {r.r1:.1f}/{r.r2:.1f} | {r.adx:.0f} | {r.rsi1:.0f} | {'✅' if r.y4 else '—'} | %{100*r.rs7:+.1f} | {r.qv/1e6:.1f}M |")
-    K1 += ["", f"1H kuralına uyan {len(S1)} parite, {len(Q)} plan.", ""]
-    if len(Q):                                                     # 1H planlarını da karneye yaz (takip için)
-        kn1 = f"{OUT}/plan_karnesi.csv"; Kd1 = pd.read_csv(kn1) if os.path.exists(kn1) else pd.DataFrame()
-        Y1 = Q[["coin", "fiyat", "alt", "ust", "stop", "tp1", "tp2"]].copy(); Y1.insert(0, "zaman_utc", pd.Timestamp.now("UTC").strftime("%Y-%m-%d %H:%M"))
-        Y1["kural"] = "1H_trend_geri_cekilme"; Y1["durum"] = "BEKLİYOR"; pd.concat([Kd1, Y1]).to_csv(kn1, index=False)
+    # 23.12: 1H trend geri çekilme ELENDİ (canlı karne 321 plan, −0,35R; 2,5 yıllık test t −3,5) → ELENENLER.md
     # ---- önceki planların takibi (karnedeki BEKLİYOR satırları; plan saatinden sonraki kapanmış 1H mumlarıyla)
     kn = f"{OUT}/plan_karnesi.csv"; TK = []
     if os.path.exists(kn):
@@ -234,38 +197,12 @@ def main():
            "| Coin | Fiyat | 4H mum | Hacim katı | 4H RSI | Yapı | 4H EMA20 | 24s hacim |", "|---|---|---|---|---|---|---|---|"]
     KX += [f"| **{r.coin}** | {f(r.fiyat)} | %{100*r.mum4:+.1f} | {r.hacim4:.1f}× | {r.rsi4:.0f} | {r.yapi}/4 | {f(r.e4_20)} | {r.qv24/1e6:.1f}M |" for _, r in X2.iterrows()] or ["| — | | | | | | | |"]
     KX += [""]
-    # ---- 15 DAKİKA katmanı
-    K15 = []; AL = []
-    if "e15_20" in T.columns:
-        b = T[T.coin == "BTC"].iloc[0]; t15 = T["t15"].max()
-        K15 = [f"## ⚡ 15 dakika (son kapanan 15m: {(pd.Timestamp(t15) + pd.Timedelta(hours=3)):%H:%M} TR)", "",
-               f"BTC 15m: fiyat {f(b.fiyat15)} · 15m EMA20 {f(b.e15_20)} / EMA50 {f(b.e15_50)} · 15m RSI {b.rsi15:.0f} · son 1 saat %{100*b.ret1s:+.2f} · son 3 saat dip {f(b.dip3s)} / tepe {f(b.tepe3s)}", ""]
-        G15 = T[(T.e1_20 > T.e1_50) & (T.e15_20 > T.e15_50) & (T.fiyat15 > T.e15_50) & (T.uzama15.between(-0.5, 1.2)) & (T.rsi15.between(40, 66)) & (T.qv24 >= 2e6) & (T.coin != "BTC")].copy()
-        G15["skor"] = G15.rs7.rank(pct=True) + G15.adx1.clip(upper=50).rank(pct=True) + (G15.e4_20 > G15.e4_50) * 0.5
-        G15 = G15.sort_values("skor", ascending=False).head(12)
-        K15 += ["**15m EMA20'ye geri çekilme** (1H trend yukarı, 15m EMA20>EMA50, fiyat 15m EMA20'ye yakın)", "",
-                "| Coin | Fiyat | 15m EMA20 / EMA50 | 15m RSI | Son 1s | Alım (limit) | Stop | Hedef 1 | Hedef 2 | Risk | 4H trend |", "|---|---|---|---|---|---|---|---|---|---|---|"]
-        for _, r in G15.iterrows():
-            g = min(r.fiyat15, r.e15_20); st = min(r.e15_50, r.dip3s) - 0.3 * r.atr15; rk = g - st
-            if rk <= 0 or rk / g > 0.05: continue
-            h1_ = max(r.tepe3s, g + 1.5 * rk); h1_ = min(h1_, g + 2 * rk); h2_ = g + 3 * rk
-            K15.append(f"| **{r.coin}** | {f(r.fiyat15)} | {f(r.e15_20)} / {f(r.e15_50)} | {r.rsi15:.0f} | %{100*r.ret1s:+.1f} | {f(g)} | {f(st)} | {f(h1_)} | {f(h2_)} | %{100*rk/g:.1f} | {'✅' if r.e4_20 > r.e4_50 else '—'} |")
-            AL.append(dict(coin=r.coin, zd="15m vur-kaç", fiyat=r.fiyat15, alt=g, ust=g, stop=st, tp1=h1_, tp2=h2_, risk=rk / g, uz=max(0.0, (r.fiyat15 - g) / r.fiyat15), boyut="tam", sure="90 dk", qv=r.qv24, oncelik=3))
-        X15 = T[(T.v15 >= 3) & (T.mum15 > 0) & (T.ust15 >= 0.6) & (T.qv24 >= 2e6) & (T.coin != "BTC")].sort_values("v15", ascending=False).head(10)
-        K15 += ["", "**15m hacim patlamaları** (son 15m mum hacmi ≥ 3× son 40 mum ort., yeşil, üst %40'ta kapanış — kovalama, izle)", "",
-                "| Coin | Fiyat | 15m mum | Hacim katı | 15m RSI | 1H trend | 4H trend | 24s hacim |", "|---|---|---|---|---|---|---|---|"]
-        K15 += [f"| **{r.coin}** | {f(r.fiyat15)} | %{100*r.mum15:+.1f} | {r.v15:.1f}× | {r.rsi15:.0f} | {'✅' if r.e1_20 > r.e1_50 else '—'} | {'✅' if r.e4_20 > r.e4_50 else '—'} | {r.qv24/1e6:.1f}M |" for _, r in X15.iterrows()] or ["| — | | | | | | | |"]
-        K15 += [""]
+    # 23.12: 15 dk vur-kaç ELENDİ (canlı karne 99 plan, −0,53R) → ELENENLER.md
+    AL = []
     # ---- ✅ ALIM LİSTESİ (19.12): tüm katmanlardan şu an bantta olan net alımlar + bekleyen limit emirler
-    for _, r in Q.iterrows() if len(Q) else []:
-        AL.append(dict(coin=r.coin, zd="1H gün içi", fiyat=r.fiyat, alt=r.alt, ust=r.ust, stop=r.stop, tp1=r.tp1, tp2=r.tp2, risk=r.risk, uz=r.uz, boyut="tam", sure="12 saat", qv=r.qv, oncelik=2))
     for _, r in P.iterrows() if len(P) else []:
         _sk = bool(T.set_index("coin").hacim4.get(r.coin, 9) < 1)   # 21.12: 4H plan + sakin hacim (ileri test 16s +1,6 puan, 5/5 gün pozitif)
         AL.append(dict(coin=r.coin, zd="4H swing ⭐" if _sk else "4H swing", fiyat=r.fiyat, alt=r.alt, ust=r.ust, stop=r.stop, tp1=r.tp1, tp2=r.tp2, risk=r.risk_pct, uz=r.uzaklik, boyut="tam" if r.risk_pct <= 0.06 else "yarım", sure="3 gün", qv=r.qv, oncelik=0 if _sk else 1))
-    # 21.12 revizyon: momentum lideri ALIM LİSTESİ'nden çıkarıldı (ileri test 16s: evrene göre −1,1 puan, 5 günün 3'ünde negatif,
-    # kötü sonuç oranı %21,5 vs evren %9). Bölüm bilgi amaçlı raporda kalır.
-    for _, r in (MLP.iloc[0:0] if len(MLP) else MLP).iterrows() if len(MLP) else []:
-        AL.append(dict(coin=r.coin, zd="Momentum lideri", fiyat=r.fiyat, alt=r.alt, ust=r.ust, stop=r.stop, tp1=r.tp1, tp2=np.nan, risk=r.risk, uz=r.uz, boyut="çeyrek", sure="takipli stop", qv=r.qv, oncelik=4))
     AL = pd.DataFrame(AL); SIMDI = BEK = DAR = pd.DataFrame()
     # ---- 🤖 GİL-v2 ML skoru (GÖLGE MOD, 20.12): gösterilir + ileri test için kaydedilir; kararı tek başına vermez
     ML = None; ML_NOT = ""
@@ -287,6 +224,8 @@ def main():
         # 21.12 15:00 revizyonu: alım listesi yalnız 4H plan (6 günlük ileri test: 4H ≈0 / sakin hacimli 4H +0,5 ve 6 günün 5'i pozitif;
         # 1H −0,3 ve 15m −0,3, ikisi de 6 günün 4'ünde negatif; 2,5 yıllık testte 1H plan t −3,5). 1H/15m ayrıntı dosyasında kalır.
         AL = AL[AL.zd.str.startswith("4H")]
+        # 23.12: ⭐ olmayan 4H swing ELENDİ (canlı karne 38 plan, −0,22R) → alım listesi yalnız 4H ⭐
+        AL = AL[AL.zd == "4H swing ⭐"]
         AL["alpha"] = AL.coin.str.endswith("·α"); AL.loc[AL.alpha & (AL.boyut == "tam"), "boyut"] = "yarım"
         # 20.12 15:00 revizyonu: stop < %2 olan satırlar alım listesinden çıkarıldı (GİL-v1: dar stopta maliyet ≈ −0,2R/işlem; 15m listesi ileri testte 5 günde ≈ 0)
         DAR = AL[AL.risk < 0.02]; AL = AL[AL.risk >= 0.02]
@@ -325,7 +264,7 @@ def main():
         (pd.concat([pd.read_csv(pl), Y]) if os.path.exists(pl) else Y).to_csv(pl, index=False)
     except Exception as e:
         PS = ["## 🧠 Piyasa psikolojisi", "", f"(veri alınamadı: {e})", ""]
-    L = L[:4] + PS + KA + K15 + K1 + KX + K2 + KS + K + L[4:]
+    L = L[:4] + PS + KA + KX + K2 + KS + K + L[4:]
     if len(P):
         kn = f"{OUT}/plan_karnesi.csv"; Kd = pd.read_csv(kn) if os.path.exists(kn) else pd.DataFrame()
         Y = P[["coin", "fiyat", "alt", "ust", "stop", "tp1", "tp2"]].copy(); Y.insert(0, "zaman_utc", pd.Timestamp.now("UTC").strftime("%Y-%m-%d %H:%M")); Y["kural"] = "4H_trend_geri_cekilme"; Y["durum"] = "BEKLİYOR"
@@ -355,8 +294,8 @@ def main():
     # ---- 🧪 Liste ileri testi: her çalışmada listeleri kaydet, 12–36 saat önceki listelerin bugüne getirisini evren medyanına göre ölç
     try:
         now = pd.Timestamp.now("UTC"); lg = f"{OUT}/liste_log.csv"
-        kay = [("evren", T.coin), ("momentum_lider", MLP.coin if len(MLP) else []), ("blowoff", BO.coin), ("plan_4H", P.coin if len(P) else []),
-               ("plan_1H", Q.coin if len(Q) else []), ("15m_geri_cekilme", G15.coin if "e15_20" in T.columns else []), ("kesif_4H_kesisim", X1.coin), ("kesif_4H_hacim", X2.coin),
+        kay = [("evren", T.coin), ("blowoff", BO.coin), ("plan_4H", P.coin if len(P) else []),
+               ("kesif_4H_kesisim", X1.coin), ("kesif_4H_hacim", X2.coin),
                ("ml_ilk5", MLU.index if len(MLU) else []), ("ml_son5", MLS.index if len(MLS) else [])] + list(ALT.items())
         fy = T.set_index("coin").fiyat
         Y = pd.DataFrame([dict(zaman_utc=now.strftime("%Y-%m-%d %H:%M"), liste=k, coin=c, fiyat=fy.get(c)) for k, cs in kay for c in cs])
