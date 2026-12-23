@@ -1,6 +1,6 @@
 {
- "surum": "TELEGRAM-v1",
- "_not": "Ön-kayıt 23.12.2026 — kanal geçmişi indirilmeden ve sonuca bakılmadan yazıldı. Soru: etkili/izleme Telegram kanallarında bir coinin anılması, piyasa yönünden bağımsız yükseliş getiriyor mu?",
+ "surum": "TELEGRAM-v1.1",
+ "_not": "Ön-kayıt 23.12.2026 — kanal geçmişi indirilmeden ve sonuca bakılmadan yazıldı. Soru: etkili/izleme Telegram kanallarında bir coinin anılması, piyasa yönünden bağımsız yükseliş getiriyor mu? v1.1 (23.12.2026 13:05, sonuç görülmeden): coinlerde hareket dakikalar içinde olabileceği için giriş gecikmeleri 5/15/60 dk olarak genişletildi; birincil 15 dk (canlıda hafif bir dinleyiciyle ulaşılabilir hız).",
  "kanallar": {
   "lookonchainchannel": "AKILLI_PARA",
   "whale_alert": "BALINA",
@@ -17,14 +17,33 @@
  },
  "haric": "BTC, ETH, stablecoinler; Binance'te o anda USDT spot verisi olmayan coinler",
  "tekrar": "aynı olay türü + coin için 72 saat içindeki tekrar anmalar sayılmaz",
- "giris": "mesaj zamanından sonraki ilk 1 saatlik Binance spot mumunun açılışı",
- "ufuklar_saat": [24, 72],
+ "giris": "mesaj zamanından 5, 15 ve 60 dakika sonraki 1 dakikalık Binance spot mumunun açılışı",
+ "ufuklar_saat": [
+  24,
+  72
+ ],
  "birincil_ufuk_saat": 24,
  "maliyet_taraf": 0.002,
- "donem": ["2023-01-01", "2026-11-30"],
+ "donem": [
+  "2023-01-01",
+  "2026-11-30"
+ ],
  "rejim": "BTC günlük kapanışı SMA50 altında → DÜŞÜŞ",
- "kapilar": {"n_min": 40, "ortalama_net_pozitif": true, "t_min_gun_kumeli": 2.0, "bh_q": 0.05,
-             "dusus_rejiminde_ortalama_net_pozitif": true, "dusus_n_min": 10,
-             "iki_yari_pozitif": "2023-01→2024-12 ve 2025-01→2026-11 ortalama net > 0"},
- "karar": "Birincil ufukta tüm kapıları geçen olay türü canlı ileri teste alınır; geçemeyen ELENENLER'e yazılır. Toplayıcı ileriye dönük de çalışmaya devam eder."
+ "kapilar": {
+  "n_min": 40,
+  "ortalama_net_pozitif": true,
+  "t_min_gun_kumeli": 2.0,
+  "bh_q": 0.05,
+  "dusus_rejiminde_ortalama_net_pozitif": true,
+  "dusus_n_min": 10,
+  "iki_yari_pozitif": "2023-01→2024-12 ve 2025-01→2026-11 ortalama net > 0",
+  "_bh": "BH yalnız birincil (15 dk, 24 saat) testler arasında"
+ },
+ "karar": "Birincil ufukta tüm kapıları geçen olay türü canlı ileri teste alınır; geçemeyen ELENENLER'e yazılır. Toplayıcı ileriye dönük de çalışmaya devam eder.",
+ "giris_gecikme_dk": [
+  5,
+  15,
+  60
+ ],
+ "birincil_gecikme_dk": 15
 }

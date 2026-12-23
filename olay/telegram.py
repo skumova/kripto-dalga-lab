@@ -7,7 +7,7 @@ import numpy as np, pandas as pd, requests
 from html import unescape
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, KOK)
-from olay.kripto import aylik_1h, olcum, t_kume, rejim_btc, STABIL  # noqa: E402
+from olay.kripto import aylik_1h, t_kume, rejim_btc, STABIL  # noqa: E402
 
 SP_YOL = os.path.join(KOK, "spec_telegram.json"); SP = json.load(open(SP_YOL, encoding="utf-8"))
 SP_HASH = hashlib.sha256(open(SP_YOL, "rb").read()).hexdigest()[:12]
@@ -106,6 +106,28 @@ def olaylari_cikar(M, B):
     return R[(R.t >= BAS) & (R.t <= BIT)].reset_index(drop=True)
 
 
+def dakika_fiyat(coin, t, gecikmeler):
+    """Mesajdan d dakika sonraki 1m mumun açılışı (data.binance.vision günlük 1m dosyaları)."""
+    from lab.veri import al, ARSIV
+    import io, zipfile
+    out, gunler = {}, sorted({(t + pd.Timedelta(minutes=d)).strftime("%Y-%m-%d") for d in gecikmeler})
+    parca = []
+    for g in gunler:
+        r = al(f"{ARSIV}/data/spot/daily/klines/{coin}/1m/{coin}-1m-{g}.zip")
+        if r is None: continue
+        with zipfile.ZipFile(io.BytesIO(r.content)) as z:
+            d = pd.read_csv(z.open(z.namelist()[0]), header=None)
+        if not str(d.iat[0, 0]).strip().isdigit(): d = d.iloc[1:]
+        tt = d.iloc[:, 0].astype("int64"); tt = np.where(tt > 10 ** 14, tt // 1000, tt)
+        parca.append(pd.Series(d.iloc[:, 1].astype(float).values, index=pd.to_datetime(tt, unit="ms")))
+    if not parca: return out
+    o = pd.concat(parca).sort_index()
+    for d in gecikmeler:
+        hedef = (t + pd.Timedelta(minutes=d)).ceil("min"); i = o.index.searchsorted(hedef)
+        if i < len(o) and o.index[i] - hedef <= pd.Timedelta(minutes=5): out[d] = (o.index[i], float(o.iloc[i]))
+    return out
+
+
 def olc_hepsi(R):
     btc = aylik_1h("spot", "BTCUSDT", [str(p) for p in pd.period_range(BAS - pd.Timedelta(days=40), BIT + pd.Timedelta(days=40), freq="M")])
     out, onbellek = [], {}
@@ -116,21 +138,37 @@ def olc_hepsi(R):
             S = aylik_1h("spot", coin, aylar); onbellek[(coin, str(ay))] = S
         if S is None or not len(S): continue
         for _, r in g.iterrows():
-            m = olcum(S, r.t, btc)
-            if m: out.append({"tur": r.tur, "coin": coin, **m})
-    return pd.DataFrame(out)
+            out.append((r, coin, S))
+    G = SP["giris_gecikme_dk"]
+    def bir(x):
+        r, coin, S = x
+        try: dk = dakika_fiyat(coin, r.t, G)
+        except Exception: return None
+        sat = {"tur": r.tur, "coin": coin, "t": r.t}
+        for d, (tg, pin) in dk.items():
+            for h in SP["ufuklar_saat"]:
+                ct = tg + pd.Timedelta(hours=h); s2 = S.loc[tg.floor("h"):ct]
+                if len(s2) < h * 0.8 or s2.index[-1] < ct - pd.Timedelta(hours=2): continue
+                sat[f"r{h}_{d}"] = s2["c"].iloc[-1] / pin - 1
+                b = btc.loc[tg.floor("h"):ct]; sat[f"b{h}_{d}"] = b["c"].iloc[-1] / b["o"].iloc[0] - 1 if len(b) else np.nan
+        return sat if len(sat) > 3 else None
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(12) as ex: X = [x for x in ex.map(bir, out) if x]
+    return pd.DataFrame(X)
 
 
 def degerlendir(X, dusus):
     out = []
     for tur, g in X.groupby("tur"):
+      for dk in SP["giris_gecikme_dk"]:
         for h in SP["ufuklar_saat"]:
-            x = g.dropna(subset=[f"r{h}"]).copy()
+            if f"r{h}_{dk}" not in g: continue
+            x = g.dropna(subset=[f"r{h}_{dk}"]).copy()
             if not len(x): continue
-            c = SP["maliyet_taraf"]; x["net"] = (1 + x[f"r{h}"]) * (1 - c) / (1 + c) - 1; x["fazla"] = x.net - x[f"b{h}"].fillna(0)
+            c = SP["maliyet_taraf"]; x["net"] = (1 + x[f"r{h}_{dk}"]) * (1 - c) / (1 + c) - 1; x["fazla"] = x.net - x[f"b{h}_{dk}"].fillna(0)
             x["gun"] = pd.to_datetime(x.t).dt.floor("D"); x["dusus"] = x.gun.map(dusus).fillna(False).astype(bool)
             d = x[x.dusus]; y1, y2 = x[x.gun < "2025-01-01"], x[x.gun >= "2025-01-01"]; t = t_kume(x.net, x.gun)
-            out.append({"tur": tur, "ufuk_s": h, "birincil": h == SP["birincil_ufuk_saat"], "n": len(x), "ort_net_%": 100 * x.net.mean(),
+            out.append({"tur": tur, "gecikme_dk": dk, "ufuk_s": h, "birincil": h == SP["birincil_ufuk_saat"] and dk == SP["birincil_gecikme_dk"], "n": len(x), "ort_net_%": 100 * x.net.mean(),
                         "medyan_%": 100 * x.net.median(), "kazanan_%": 100 * (x.net > 0).mean(), "t": t, "fazla_btc_%": 100 * x.fazla.mean(),
                         "dusus_n": len(d), "dusus_ort_%": 100 * d.net.mean() if len(d) else np.nan,
                         "y1_%": 100 * y1.net.mean() if len(y1) else np.nan, "y2_%": 100 * y2.net.mean() if len(y2) else np.nan,
@@ -146,18 +184,18 @@ def degerlendir(X, dusus):
 def rapor(T, M):
     ad = {"AKILLI_PARA_ALIM": "Lookonchain akıllı para alımı", "BALINA_BORSADAN_CEKIS": "Whale Alert borsadan çekiş",
           "BINANCE_DUYURU": "Binance duyurusunda anılan coin", "HABER_ANMA": "Haber kanallarında anılan coin"}
-    L = [f"# 📣 Telegram olay testi ({SP['surum']})", "", f"Spec `{SP_HASH}` · {SP['donem'][0]} → {SP['donem'][1]} · {len(M):,} mesaj · giriş: mesajdan sonraki ilk saat · maliyet dahil", ""]
+    L = [f"# 📣 Telegram olay testi ({SP['surum']})", "", f"Spec `{SP_HASH}` · {SP['donem'][0]} → {SP['donem'][1]} · {len(M):,} mesaj · giriş: mesajdan 5 / 15 / 60 dk sonra (1 dakikalık mum) · maliyet dahil", ""]
     for tur, a in ad.items():
         g = T[T.tur == tur]
         if not len(g): L += [f"## {a} — olay yok", ""]; continue
         b = g[g.birincil].iloc[0]
         L += [f"## {a} — {'✅ GEÇTİ (canlı ileri teste)' if b.GECTI else '❌ GEÇMEDİ (ELENENLER)'}", "",
-              "| Tutma | Olay | Ort. net | Medyan | Kazanan | t | BTC'ye göre | BTC düşüşteyken (n) | 2023-24 | 2025-26 |", "|---|---|---|---|---|---|---|---|---|---|"]
+              "| Giriş | Tutma | Olay | Ort. net | Medyan | Kazanan | t | BTC'ye göre | BTC düşüşteyken (n) | 2023-24 | 2025-26 |", "|---|---|---|---|---|---|---|---|---|---|---|"]
         for _, r in g.iterrows():
             v = "**" if r.birincil else ""
-            L.append(f"| {v}{r.ufuk_s} saat{v} | {r.n} | %{r['ort_net_%']:+.2f} | %{r['medyan_%']:+.2f} | %{r['kazanan_%']:.0f} | {r.t:+.2f} | %{r['fazla_btc_%']:+.2f} | %{r['dusus_ort_%']:+.2f} ({r.dusus_n}) | %{r['y1_%']:+.2f} | %{r['y2_%']:+.2f} |")
+            L.append(f"| {v}{r.gecikme_dk} dk{v} | {v}{r.ufuk_s} saat{v} | {r.n} | %{r['ort_net_%']:+.2f} | %{r['medyan_%']:+.2f} | %{r['kazanan_%']:.0f} | {r.t:+.2f} | %{r['fazla_btc_%']:+.2f} | %{r['dusus_ort_%']:+.2f} ({r.dusus_n}) | %{r['y1_%']:+.2f} | %{r['y2_%']:+.2f} |")
         L.append("")
-    L += ["_Geçme şartı (ön-kayıt, 24 saat): ≥40 olay · ort. net > 0 · gün-kümeli t ≥ 2 · BH q ≤ 0,05 · BTC düşüşteyken de > 0 (≥10) · iki yarıda > 0._"]
+    L += ["_Geçme şartı (ön-kayıt, birincil: 15 dk sonra giriş, 24 saat tutma): ≥40 olay · ort. net > 0 · gün-kümeli t ≥ 2 · BH q ≤ 0,05 · BTC düşüşteyken de > 0 (≥10) · iki yarıda > 0._"]
     return "\n".join(L)
 
 
@@ -192,8 +230,8 @@ def oztest():
     print(R.to_string()); assert set(R.tur) == {"AKILLI_PARA_ALIM", "BALINA_BORSADAN_CEKIS"} and len(R) == 3
     rng = np.random.default_rng(1); gun = pd.date_range(BAS, BIT, freq="D"); dus = pd.Series(rng.random(len(gun)) < 0.4, index=gun)
     for etki in (0.0, 0.02):
-        X = pd.DataFrame([{"tur": "HABER_ANMA", "coin": "X", "t": gun[rng.integers(len(gun))], **{f"r{h}": rng.normal(etki * h / 24, 0.03) for h in SP["ufuklar_saat"]},
-                           **{f"b{h}": 0.0 for h in SP["ufuklar_saat"]}} for _ in range(400)])
+        X = pd.DataFrame([{"tur": "HABER_ANMA", "coin": "X", "t": gun[rng.integers(len(gun))], **{f"r{h}_{d}": rng.normal(etki * h / 24, 0.03) for h in SP["ufuklar_saat"] for d in SP["giris_gecikme_dk"]},
+                           **{f"b{h}_{d}": 0.0 for h in SP["ufuklar_saat"] for d in SP["giris_gecikme_dk"]}} for _ in range(400)])
         T = degerlendir(X, dus); print(f"etki {etki}: geçti={bool(T[T.birincil].GECTI.iloc[0])} t={T[T.birincil].t.iloc[0]:+.2f}")
     print("ÖZ TEST GEÇTİ ✓")
 
