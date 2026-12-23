@@ -1,0 +1,69 @@
+name: Pump erken yakalama testi
+
+# PUMP-ERKEN-v1 (spec_pump.json). Aylık 1m arşivi tarar; süre biterse kendini yeniden başlatır (en çok 5 zincir), e-posta yalnız sonuçta/hatada.
+on:
+  workflow_dispatch: {}
+  push:
+    paths: ["tetik/pump.txt"]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: pump-erken
+  cancel-in-progress: false
+
+jobs:
+  kos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Başladı kaydı
+        run: |
+          mkdir -p sonuc/durum; echo "$(date -u +%Y-%m-%dT%H:%M) pump başladı (run ${{ github.run_id }})" >> sonuc/durum/pump.txt
+          git config user.name "kdl-bot"; git config user.email "kdl-bot@users.noreply.github.com"
+          git add sonuc/durum && git commit -qm "pump başladı" && (git pull -q --rebase --autostash -X theirs origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}") || true
+      - name: Koş
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          set -o pipefail
+          ./ilerleme.sh sonuc/pump_ilerleme.log sonuc/pump & IP=$!; trap "kill $IP 2>/dev/null || true" EXIT
+          KDL_SAHTE=1 python -m olay.pump && python -m olay.pump 2>&1 | tee calisma.log
+      - name: Sonuçları depoya işle
+        if: always()
+        run: |
+          echo "$(date -u +%Y-%m-%dT%H:%M) pump bitti: ${{ job.status }}$([ -f devam.txt ] && echo ' (devam edecek)')" >> sonuc/durum/pump.txt
+          for p in sonuc/durum sonuc/pump sonuc/pump_*; do [ -e "$p" ] && git add -A "$p"; done; true
+          git diff --cached --quiet && exit 0
+          git commit -qm "pump $(date -u +%Y-%m-%d\ %H:%M)"
+          for i in 1 2 3; do git pull -q --rebase --autostash -X theirs origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
+      - name: Kaldığı yerden devam
+        if: success() && hashFiles('devam.txt') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(grep -c "devam edecek" sonuc/durum/pump.txt || true)
+          if [ "${n:-0}" -le 5 ]; then gh workflow run pump.yml --ref "${GITHUB_REF_NAME}"; else echo "zincir sınırı aşıldı"; exit 1; fi
+      - name: Raporu e-postala
+        if: success() && hashFiles('devam.txt') == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          { cat sonuc/pump_rapor.md; echo; echo "<sub>${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} · @${{ github.repository_owner }}</sub>"; } > govde.md
+          gh issue create --title "$(cat baslik.txt 2>/dev/null || echo 'Pump erken yakalama testi')" --assignee "${{ github.repository_owner }}" --body-file govde.md
+      - name: Hata bildirimi
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          { echo "@${{ github.repository_owner }} Pump testi hata verdi:"; echo '```'; tail -n 60 calisma.log 2>/dev/null; echo '```'; } > hata.md
+          gh issue create --title "⚠️ Pump testi hata — $(TZ=Europe/Istanbul date +%d.%m.%Y)" --assignee "${{ github.repository_owner }}" --body-file hata.md

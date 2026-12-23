@@ -1,0 +1,36 @@
+{
+ "surum": "PUMP-ERKEN-v1",
+ "_not": "Ön-kayıt 23.12.2026 21:50 — veri indirilmeden ve sonuca bakılmadan yazıldı. Soru: bir coinde pump başladığı dakikada (yalnız herkese açık Binance dakikalık verisiyle) yakalayıp hemen girmek, maliyet düştükten sonra kazandırıyor mu? Kanal/özel grup bilgisi KULLANILMAZ.",
+ "evren": "Binance spot USDT pariteleri, delist olanlar DAHİL (data.binance.vision aylık 1m arşivi); stablecoin ve kaldıraçlı tokenler hariç",
+ "donem": ["2023-01", "2026-11"],
+ "tetik": {
+  "taban": "önceki 1440 dakikanın ortalama dakikalık USDT hacmi (en az 1000 dakika veri)",
+  "hacim_kat_min": 20,
+  "dakika_getiri_min": 0.02,
+  "alici_orani_min": 0.65,
+  "kirilim": "tetik mumunun kapanışı önceki 60 dakikanın en yükseğinin üstünde",
+  "hacim_usdt_min": 20000,
+  "tekrar": "aynı coinde 24 saat içinde yalnız ilk tetik sayılır",
+  "ay_sonu": "ayın son 90 dakikasındaki tetikler ölçülmez (çıkış verisi sonraki ay dosyasında)"
+ },
+ "giris": "tetik mumu kapandıktan d dakika sonra açılan mumun açılışı; d = 0 / 1 / 5",
+ "birincil_gecikme_dk": 1,
+ "tutma_dk": [5, 15, 60],
+ "birincil_tutma_dk": 15,
+ "cikis": "giriş mumundan itibaren h. mumun kapanışı",
+ "maliyet_taraf": 0.0025,
+ "_maliyet": "komisyon %0,1 + kayma %0,15 (her yön). Duyarlılık: her yön %0,5.",
+ "maliyet_taraf_duyarlilik": 0.005,
+ "rejim": "BTC günlük kapanışı SMA50 altında → DÜŞÜŞ",
+ "kapilar": {
+  "n_min": 40,
+  "ortalama_net_pozitif": true,
+  "t_min_gun_kumeli": 2.0,
+  "dusus_rejiminde_ortalama_net_pozitif": true,
+  "dusus_n_min": 10,
+  "iki_yari_pozitif": "2023-01→2024-12 ve 2025-01→2026-11 ortalama net > 0",
+  "duyarlilik": "birincil, %0,5/yön maliyetle de ortalama net > 0"
+ },
+ "kontrol": "Büyük pump yakalama oranı (bilgi amaçlı, kapı değil): 1 saatlik mumda +%20 ve üstü yükselen saatlerin kaçında, o saatin zirvesinden önce tetik oluştu.",
+ "karar": "Birincil (1 dk gecikme, 15 dk tutma) tüm kapıları geçerse canlı kağıt teste alınır; geçmezse ELENENLER'e yazılır."
+}
