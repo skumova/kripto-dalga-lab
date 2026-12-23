@@ -1,83 +1,60 @@
-name: Olay testi + sosyal toplayıcı
+name: Olay testi (kripto)
 
-# 1) Olay testi (tek seferlik, ön-kayıtlı spec_olay.json): tetik/olay_kripto.txt değişince ya da elle.
-# 2) Sosyal toplayıcı: 2 saatte bir CoinGecko trend + Reddit anmaları → sonuc/sosyal/ (değerlendirme 2027-02-28).
 on:
-  workflow_dispatch:
-    inputs:
-      is:
-        description: "olay | sosyal | telegram"
-        required: true
-        default: olay
+  workflow_dispatch: {}
   push:
-    paths: ["tetik/olay_kripto.txt", "tetik/telegram.txt"]
-  schedule:
-    - cron: "41 */2 * * *"
+    paths: ["tetik/olay_kripto.txt"]
 
 permissions:
   contents: write
   issues: write
 
 concurrency:
-  group: olay-${{ github.event_name == 'schedule' && 'sosyal' || 'olay' }}
-  cancel-in-progress: false
+  group: olay-kripto
+  cancel-in-progress: true
 
 jobs:
   kos:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 2
-      - name: İş
-        id: is
-        run: |
-          if [ "${{ github.event_name }}" = "schedule" ]; then I=sosyal; elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then I="${{ inputs.is }}";
-          elif git diff --name-only HEAD~1 HEAD | grep -q "tetik/telegram.txt"; then I=telegram; else I=olay; fi
-          echo "is=$I" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Arşiv önbelleği
-        if: steps.is.outputs.is != 'sosyal'
-        uses: actions/cache/restore@v4
-        with:
-          path: veri/ham
-          key: kdl-veri-${{ github.run_id }}
-          restore-keys: kdl-veri-
+      - name: Başladı kaydı
+        run: |
+          mkdir -p sonuc/durum; echo "$(date -u +%Y-%m-%dT%H:%M) olay_kripto başladı (run ${{ github.run_id }})" > sonuc/durum/olay_kripto.txt
+          git config user.name "kdl-bot"; git config user.email "kdl-bot@users.noreply.github.com"
+          git add sonuc/durum && git commit -qm "olay_kripto başladı" && (git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}") || true
       - name: Koş
         env:
           PYTHONUNBUFFERED: "1"
         run: |
           set -o pipefail
-          case "${{ steps.is.outputs.is }}" in
-            olay) python -m olay.kripto 2>&1 | tee calisma.log ;;
-            telegram) KDL_SAHTE=1 python -m olay.telegram && python -m olay.telegram gecmis 2>&1 | tee calisma.log ;;
-            *) python sosyal.py 2>&1 | tee calisma.log; python -m olay.telegram topla 2>&1 | tee -a calisma.log ;;
-          esac
+          ./ilerleme.sh sonuc/olay_kripto_ilerleme.log sonuc/telegram_ilerleme.log sonuc/sosyal & IP=$!; trap "kill $IP 2>/dev/null || true" EXIT
+          python -m olay.kripto 2>&1 | tee calisma.log
       - name: Sonuçları depoya işle
         if: always()
         run: |
-          git config user.name "kdl-bot"; git config user.email "kdl-bot@users.noreply.github.com"
-          git add -A sonuc/olay_kripto* sonuc/telegram_* sonuc/sosyal 2>/dev/null || true
+          echo "$(date -u +%Y-%m-%dT%H:%M) olay_kripto bitti: ${{ job.status }}" >> sonuc/durum/olay_kripto.txt
+          git add -A sonuc/durum sonuc/olay_kripto* sonuc/telegram_* sonuc/sosyal 2>/dev/null || true
           git diff --cached --quiet && exit 0
-          git commit -qm "${{ steps.is.outputs.is }} $(date -u +%Y-%m-%d\ %H:%M)"
+          git commit -qm "olay_kripto $(date -u +%Y-%m-%d\ %H:%M)"
           for i in 1 2 3; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
       - name: Raporu e-postala
-        if: success() && steps.is.outputs.is != 'sosyal'
+        if: success()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          R=sonuc/olay_kripto_rapor.md; [ "${{ steps.is.outputs.is }}" = "telegram" ] && R=sonuc/telegram_rapor.md
-          { cat "$R"; echo; echo "<sub>${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} · @${{ github.repository_owner }}</sub>"; } > govde.md
+          { cat sonuc/olay_kripto_rapor.md; echo; echo "<sub>${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} · @${{ github.repository_owner }}</sub>"; } > govde.md
           gh issue create --title "$(cat baslik.txt 2>/dev/null || echo 'Olay testi (kripto)')" --assignee "${{ github.repository_owner }}" --body-file govde.md
       - name: Hata bildirimi
-        if: failure() && steps.is.outputs.is != 'sosyal'
+        if: failure()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          { echo "@${{ github.repository_owner }} olay testi hata verdi:"; echo '```'; tail -n 60 calisma.log 2>/dev/null; echo '```'; } > hata.md
-          gh issue create --title "⚠️ Olay testi hata — $(TZ=Europe/Istanbul date +%d.%m.%Y)" --assignee "${{ github.repository_owner }}" --body-file hata.md
+          { echo "@${{ github.repository_owner }} Olay testi (kripto) hata verdi:"; echo '```'; tail -n 60 calisma.log 2>/dev/null; echo '```'; } > hata.md
+          gh issue create --title "⚠️ Olay testi (kripto) hata — $(TZ=Europe/Istanbul date +%d.%m.%Y)" --assignee "${{ github.repository_owner }}" --body-file hata.md

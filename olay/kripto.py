@@ -100,7 +100,12 @@ def olaylar_gercek():
         except Exception as e:
             print("hata", s, e, flush=True)
         return sat
-    with ThreadPoolExecutor(12) as ex: R = [x for r in ex.map(bir, spot) for x in r]
+    R, log = [], f"{SONUC}/olay_kripto_ilerleme.log"
+    with ThreadPoolExecutor(24) as ex:
+        for i, r in enumerate(ex.map(bir, spot), 1):
+            R += r
+            if i % 50 == 0 or i == len(spot):
+                open(log, "a").write(f"{pd.Timestamp.now('UTC'):%H:%M:%S} {i}/{len(spot)} sembol · {len(R)} olay\n")
     return pd.DataFrame(R)
 
 

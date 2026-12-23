@@ -1,0 +1,46 @@
+name: Sosyal toplayıcı
+
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: "41 */2 * * *"
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: sosyal
+  cancel-in-progress: false
+
+jobs:
+  kos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Başladı kaydı
+        run: |
+          mkdir -p sonuc/durum; echo "$(date -u +%Y-%m-%dT%H:%M) sosyal başladı (run ${{ github.run_id }})" > sonuc/durum/sosyal.txt
+          git config user.name "kdl-bot"; git config user.email "kdl-bot@users.noreply.github.com"
+          git add sonuc/durum && git commit -qm "sosyal başladı" && (git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}") || true
+      - name: Koş
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          set -o pipefail
+          ./ilerleme.sh sonuc/olay_kripto_ilerleme.log sonuc/telegram_ilerleme.log sonuc/sosyal & IP=$!; trap "kill $IP 2>/dev/null || true" EXIT
+          python sosyal.py 2>&1 | tee calisma.log; python -m olay.telegram topla 2>&1 | tee -a calisma.log
+      - name: Sonuçları depoya işle
+        if: always()
+        run: |
+          echo "$(date -u +%Y-%m-%dT%H:%M) sosyal bitti: ${{ job.status }}" >> sonuc/durum/sosyal.txt
+          git add -A sonuc/durum sonuc/olay_kripto* sonuc/telegram_* sonuc/sosyal 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -qm "sosyal $(date -u +%Y-%m-%d\ %H:%M)"
+          for i in 1 2 3; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done

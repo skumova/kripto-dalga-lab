@@ -1,0 +1,60 @@
+name: Telegram olay testi
+
+on:
+  workflow_dispatch: {}
+  push:
+    paths: ["tetik/telegram.txt"]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: telegram-gecmis
+  cancel-in-progress: true
+
+jobs:
+  kos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Başladı kaydı
+        run: |
+          mkdir -p sonuc/durum; echo "$(date -u +%Y-%m-%dT%H:%M) telegram başladı (run ${{ github.run_id }})" > sonuc/durum/telegram.txt
+          git config user.name "kdl-bot"; git config user.email "kdl-bot@users.noreply.github.com"
+          git add sonuc/durum && git commit -qm "telegram başladı" && (git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}") || true
+      - name: Koş
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          set -o pipefail
+          ./ilerleme.sh sonuc/olay_kripto_ilerleme.log sonuc/telegram_ilerleme.log sonuc/sosyal & IP=$!; trap "kill $IP 2>/dev/null || true" EXIT
+          KDL_SAHTE=1 python -m olay.telegram && python -m olay.telegram gecmis 2>&1 | tee calisma.log
+      - name: Sonuçları depoya işle
+        if: always()
+        run: |
+          echo "$(date -u +%Y-%m-%dT%H:%M) telegram bitti: ${{ job.status }}" >> sonuc/durum/telegram.txt
+          git add -A sonuc/durum sonuc/olay_kripto* sonuc/telegram_* sonuc/sosyal 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -qm "telegram $(date -u +%Y-%m-%d\ %H:%M)"
+          for i in 1 2 3; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
+      - name: Raporu e-postala
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          { cat sonuc/telegram_rapor.md; echo; echo "<sub>${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} · @${{ github.repository_owner }}</sub>"; } > govde.md
+          gh issue create --title "$(cat baslik.txt 2>/dev/null || echo 'Telegram olay testi')" --assignee "${{ github.repository_owner }}" --body-file govde.md
+      - name: Hata bildirimi
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          { echo "@${{ github.repository_owner }} Telegram olay testi hata verdi:"; echo '```'; tail -n 60 calisma.log 2>/dev/null; echo '```'; } > hata.md
+          gh issue create --title "⚠️ Telegram olay testi hata — $(TZ=Europe/Istanbul date +%d.%m.%Y)" --assignee "${{ github.repository_owner }}" --body-file hata.md

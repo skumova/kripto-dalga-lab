@@ -206,6 +206,7 @@ def gecmis():
         ilk = pd.to_datetime(eski[eski.kanal == k]["zaman_utc"]).min() if len(eski) else None
         if ilk is not None and pd.notna(ilk) and ilk <= BAS: continue
         print(f"{k}: geçmiş indiriliyor…", flush=True)
+        open(f"{SONUC}/telegram_ilerleme.log", "a").write(f"{pd.Timestamp.now('UTC'):%H:%M:%S} {k} başladı\n")
         print("  +", kaydet(kanal_cek(k, dur_zaman=BAS)), flush=True)
     M = pd.read_csv(MESAJ); B = bazlar()
     R = olaylari_cikar(M, B); print("olaylar:", R.tur.value_counts().to_dict(), flush=True)
