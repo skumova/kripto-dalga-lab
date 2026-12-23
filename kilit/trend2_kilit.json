@@ -1,0 +1,11 @@
+{
+ "surum": "KTS-v2",
+ "varyant": "T3_TREND_VOL_VIX",
+ "spec_dosya": "spec_trend_v2.json",
+ "spec_hash": "5ee81cd370e9",
+ "kod_parmak": "04e49935fabc",
+ "kilitlendi": "2026-12-23",
+ "kilitleyen": "Sertan onayı (23.12.2026: 'en iyi önerimleri yap')",
+ "kanit": "Saklı sınav 2024-01-01 → 2026-11-30: yıllık bileşik %+15,1, maks. düşüş %-18,7, Sharpe 0,82 (sonuc/trend2_sakli_sinav_rapor.md)",
+ "kural": "Bu dosya ile spec veya karar kodu (hedef, bantla, simule, MAL, BANT) uyuşmazsa canlı rapor KAĞIT moda geçer ve uyarı verir. Değişiklik ancak yeni ön-kayıt + yeni saklı sınavla ve Sertan onayıyla yapılır."
+}

@@ -143,12 +143,47 @@ def sakli_sinav():
     json.dump({"spec_hash": SP_HASH, "acildi": True, "gecen": gecen, "canli": canli, "metrik": M}, open(yol, "w"), ensure_ascii=False, indent=2, default=float)
     open("baslik.txt", "w").write(f"{SP['surum']} SAKLI SINAV — {'KANITLANDI: ' + ', '.join(gecen) if gecen else 'tutmadı'}"); print(md)
 
+def kod_parmak():
+    """Kararı belirleyen kodun parmak izi (hedef + bantla + simule + maliyet/bant sabitleri)."""
+    import inspect
+    src = "".join(inspect.getsource(f) for f in (hedef, bantla, simule)) + f"|{MAL}|{BANT}"
+    return hashlib.sha256(src.encode()).hexdigest()[:12]
+
+KILIT = os.path.join(KOK, "kilit", f"{ON}_kilit.json")   # stabil sürüm kilidi: spec + kod parmak izi
+
+def kilit_kontrol():
+    """(tamam, mesaj). Kilit yoksa tamam; varsa spec hash'i ve kod parmak izi birebir tutmalı."""
+    if not os.path.exists(KILIT): return True, ""
+    k = json.load(open(KILIT, encoding="utf-8")); sorun = []
+    if k.get("spec_hash") != SP_HASH: sorun.append(f"spec {SP_HASH} ≠ kilit {k.get('spec_hash')}")
+    if k.get("kod_parmak") != kod_parmak(): sorun.append(f"kod {kod_parmak()} ≠ kilit {k.get('kod_parmak')}")
+    return (not sorun), "; ".join(sorun)
+
+def canli_karne(P, D):
+    """Canlı defterden gerçekleşen getiri. Defterdeki ağırlıklar kasanın payıdır (BTC+ETH+USDT=1).
+    d kapanışı kararı d+1 günü boyunca tutulur (kapanıştan kapanışa yaklaşık), ağırlık değişimine maliyet düşülür."""
+    D = D[D["mod"] == "AKTİF"].copy()
+    if len(D) < 2: return None
+    D["tarih"] = pd.to_datetime(D["tarih"]); D = D.set_index("tarih").sort_index()
+    c0 = P["BTCUSDT"]["c"]; idx = c0.index[c0.index > D.index[0]]
+    if not len(idx): return None
+    port = pd.Series(0.0, idx); kiyas = pd.Series(0.0, idx)
+    for s_, pay in VARL.items():
+        c = P[s_]["c"]; r = c.pct_change().reindex(idx).fillna(0.0)
+        w = D[s_[:-4]].astype(float).reindex(c.index.union(D.index)).ffill().reindex(c.index).shift(1).reindex(idx).fillna(0.0)
+        dw = w.diff().abs(); dw.iloc[0] = abs(w.iloc[0] - float(D[s_[:-4]].iloc[0]))
+        port += w * r - dw * MAL; kiyas += pay * r
+    return {"bas": D.index[0], "getiri": float((1 + port).prod() - 1), "al_tut": float((1 + kiyas).prod() - 1)}
+
 def canli():
     yol = f"{SONUC}/{ON}_sakli_sinav.json"; s = json.load(open(yol, encoding="utf-8")) if os.path.exists(yol) else {}
-    v = s.get("canli") if s.get("spec_hash") == SP_HASH else None; mod = "AKTİF" if v else "KAĞIT"; v = v or "T3_TREND_VOL_VIX"
+    v = s.get("canli") if s.get("spec_hash") == SP_HASH else None
+    kilit_ok, kilit_msg = kilit_kontrol()
+    if not kilit_ok: v = None
+    mod = "AKTİF" if v else "KAĞIT"; v = v or "T3_TREND_VOL_VIX"
     P = fiyatlar(canli=True); son = min(d.index[-1] for d in P.values())
     vx_son = vix(P["BTCUSDT"].index).iloc[-1:]
-    L = [f"## 📈 {SP['surum']} — {(son + pd.Timedelta(days=1)):%d.%m.%Y} günlük hedef ({mod}{'' if mod == 'AKTİF' else ': saklı sınav geçilmedi, gerçek işlem için değil'})", "",
+    L = [f"## 📈 {SP['surum']} — {(son + pd.Timedelta(days=1)):%d.%m.%Y} günlük hedef ({mod}{'' if mod == 'AKTİF' else (': kilit ihlali, gerçek işlem için değil' if not kilit_ok else ': saklı sınav geçilmedi, gerçek işlem için değil')})", "",
          f"Varyant **{v}** · karar {son:%d.%m.%Y} kapanışı · VIX (önceki ABD kapanışı) **{float(vx_son.iloc[0]):.1f}**", "",
          "| Varlık | Fiyat | Trend oyu | Bugünkü hedef | Dünkü hedef | Yapılacak |", "|---|---|---|---|---|---|"]
     kayit = {"tarih": str(son.date()), "mod": mod, "varyant": v}; top = 0.0
@@ -167,7 +202,16 @@ def canli():
         L.append(f"| {s_[:-4]} | {c.iloc[-1]:,.2f} | " + " | ".join(f"{'🟢' if c.iloc[-1] > sm[n] else '🔴'} {sm[n]:,.2f}" for n in SP["trend"]["pencereler"]) + " |")
     L += ["", "🟢 fiyat eşiğin üstünde (o oy pozitif) · 🔴 altında. Ek olarak: oynaklık yükselirse pay küçülür; VIX > 25 olursa yarıya, > 35 olursa sıfıra iner.", "", "<sub>Emirler ertesi gün açılışta (03:00 TR sonrası) uygulanır. Kaldıraç yok. Yatırım tavsiyesi değildir; kurallı bir sistem çıktısıdır.</sub>"]
     dy = f"{SONUC}/{ON}_canli_defter.csv"; Dd = pd.read_csv(dy) if os.path.exists(dy) else pd.DataFrame()
-    if not len(Dd) or str(Dd["tarih"].iloc[-1]) != kayit["tarih"]: pd.concat([Dd, pd.DataFrame([kayit])]).to_csv(dy, index=False)
+    if not len(Dd) or str(Dd["tarih"].iloc[-1]) != kayit["tarih"]: Dd = pd.concat([Dd, pd.DataFrame([kayit])]); Dd.to_csv(dy, index=False)
+    ek = []
+    if not kilit_ok: ek += [f"> ⛔ **KİLİT İHLALİ:** kurallar kilitli stabil sürümden farklı ({kilit_msg}). Sistem KAĞIT moda geçti; gerçek işlem için kullanma.", ""]
+    else: ek += [f"🔒 Stabil sürüm kilitli · spec `{SP_HASH}` · kod `{kod_parmak()}`", ""]
+    try:
+        kr = canli_karne(P, Dd)
+        if kr: ek += [f"**Canlı karne** (başlangıç {kr['bas']:%d.%m.%Y}): KTS **%{100 * kr['getiri']:+.1f}** · aynı dönem BTC/ETH 50/50 al-tut %{100 * kr['al_tut']:+.1f}", ""]
+    except Exception as e:
+        print("karne hesaplanamadı:", e)
+    L = L[:2] + ek + L[2:]
     md = "\n".join(L); open(f"{SONUC}/{ON}_canli_son.md", "w").write(md)
     open("baslik.txt", "w").write(f"📈 {SP['surum']} {(son + pd.Timedelta(days=1)):%d.%m} — BTC %{100 * kayit['BTC']:.0f} · ETH %{100 * kayit['ETH']:.0f} · USDT %{100 * (1 - top):.0f} ({mod})"); print(md)
 
