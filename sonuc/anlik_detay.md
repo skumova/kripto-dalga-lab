@@ -1,24 +1,24 @@
-# Anlık tarama — 23.12.2026 19:07 TR
+# Anlık tarama — 23.12.2026 21:06 TR
 
-87 likit USDT paritesi (24s hacim ≥ 2M) · 24 saatte yükselen %74 · 4H+günlük yapısı sağlam (≥3/4) %31
-Alpha: 690 token listede, 21 tanesi eşikleri geçti (24s hacim ≥ 2M $, likidite ≥ 0,5M $, spotta listeli değil) · Alpha'dan analiz edilen: 17
+90 likit USDT paritesi (24s hacim ≥ 2M) · 24 saatte yükselen %83 · 4H+günlük yapısı sağlam (≥3/4) %34
+Alpha: 690 token listede, 23 tanesi eşikleri geçti (24s hacim ≥ 2M $, likidite ≥ 0,5M $, spotta listeli değil) · Alpha'dan analiz edilen: 20
 ## 🧠 Piyasa psikolojisi
 
-**Ruh hâli: 😐 KARARSIZLIK** (ısı -0.13; −2 panik … +2 coşku) · BTC günlük trend: **aşağı** · **boyut çarpanı ×0.5**
+**Ruh hâli: 😐 KARARSIZLIK** (ısı -0.05; −2 panik … +2 coşku) · BTC günlük trend: **aşağı** · **boyut çarpanı ×0.5**
 
 > Aşırı korku: geçmişte **BTC** tepki verme eğiliminde, **altcoinler ise zayıf kaldı** → alt boyutu yarıya indir; tepki oyunu oynanacaksa BTC/ETH tercih et.
 
 | Ölçü | Şu an | Ne söylüyor |
 |---|---|---|
 | Korku & Açgözlülük | 10 (Extreme Fear) · dün 12 · 30g ort. 10 | aşırı korku — geçmişte BTC'de tepki eğilimi (7g ort. +%1,1), altlar ise zayıf kaldı (−%1,2) |
-| Fonlama (kaldıraç yönü) | piyasa %+0.0041 / 8s · altlar %+0.0033 · pozitif kontrat %60 | dengeli — kaldıraç ne yönde aşırı değil |
-| Açık pozisyon (BTC vadeli, 24s) | OI %+0.3 · fiyat %+2.9 | açık pozisyon yatay — kaldıraç hareketi yok |
-| Tasfiyeler (24s) | long 5.8M$ · short 19.0M$ (long payı %23) | short'lar süpürüldü — yükseliş zorla, kovalamak riskli |
-| Kalabalık vs büyük oyuncular (BTC) | hesap L/S 1.51 (z -0.3) · büyük oyuncu pozisyon L/S 0.96 (z +0.1) | belirgin ayrışma yok |
-| Para nerede? (hakimiyet) | BTC %53.8 · stabil coin %13.7 · toplam piyasa 24s %-1.2 | para stabil coine kaçıyor — risk iştahı düşük |
-| Piyasa genişliği | coinlerin %53'i 4H EMA50 üstünde · %3'i 4H aşırı satımda | karışık |
+| Fonlama (kaldıraç yönü) | piyasa %+0.0039 / 8s · altlar %-0.0009 · pozitif kontrat %46 | dengeli — kaldıraç ne yönde aşırı değil |
+| Açık pozisyon (BTC vadeli, 24s) | OI %+1.9 · fiyat %+3.6 | açık pozisyon yatay — kaldıraç hareketi yok |
+| Tasfiyeler (24s) | long 5.6M$ · short 18.9M$ (long payı %23) | short'lar süpürüldü — yükseliş zorla, kovalamak riskli |
+| Kalabalık vs büyük oyuncular (BTC) | hesap L/S 1.52 (z -0.2) · büyük oyuncu pozisyon L/S 0.89 (z -0.5) | belirgin ayrışma yok |
+| Para nerede? (hakimiyet) | BTC %53.8 · stabil coin %13.6 · toplam piyasa 24s %+0.2 | nötr |
+| Piyasa genişliği | coinlerin %57'i 4H EMA50 üstünde · %3'i 4H aşırı satımda | karışık |
 
-<sub>Fonlaması en yüksek (long'lar kalabalık): SKYAI, POWER, MU, INTC, NBIS · negatif fonlama (short'lar kalabalık, sıkışma adayı): DIA, BTW, INIT, O, WLFI</sub>
+<sub>Fonlaması en yüksek (long'lar kalabalık): GOOGL, MU, EWY, DRAM, NEAR · negatif fonlama (short'lar kalabalık, sıkışma adayı): DIA, INIT, BTW, WLFI, WLD</sub>
 
 **Davranış kontrolü:** stop sonrası 1 saat yeni işlem yok (intikam işlemi) · yeşil mum kovalanmaz (FOMO) · tek coin kasanın ≤%25'i · "geri gelir" diye stop kaldırılmaz.
 <sub>Psikoloji katmanı yorum ve boyut ayarıdır; tek başına al-sat sinyali değildir. Ölçüler her taramada kaydedilip test ediliyor.</sub>
@@ -27,27 +27,25 @@ Alpha: 690 token listede, 21 tanesi eşikleri geçti (24s hacim ≥ 2M $, likidi
 
 🧠 **Psikoloji boyut çarpanı ×0.5** (😐 KARARSIZLIK) — tablodaki boyutu bununla çarp.
 
-⛔ **BTC 15m EMA50'nin altında (47,000.41) — yeni alım YOK.** Aşağıdaki seviyeler yalnızca BTC 15m EMA50 üstünde kapanırsa geçerli.
+⛔ **BTC 15m EMA50'nin altında (46,956.72) — yeni alım YOK.** Aşağıdaki seviyeler yalnızca BTC 15m EMA50 üstünde kapanırsa geçerli.
 
 **1) ŞİMDİ AL — fiyat alım bölgesinde (limit emir)** · ⚠️ stop %2'den darsa maliyet kazancı yer (GİL testi)
 
 | # | Coin | Zaman dilimi | Alım (limit) | Stop | TP1 | TP2 | Risk | Boyut | Süre sınırı | ML skor |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **UNI** | 4H swing ⭐ | 4.2277 – 4.2530 | 4.1389 | 4.4432 | 4.6461 | %2.4 | tam | 3 gün | %37 |
-| 2 | **HYPE** | 4H swing ⭐ | 65.2007 – 66.4900 | 63.0687 | 69.8500 | 72.2100 | %4.2 | tam | 3 gün | %24 |
-| 3 | **FIL** | 4H swing ⭐ | 0.435207 – 0.437100 | 0.414429 | 0.479603 | 0.523052 | %5.0 | tam | 3 gün | %71 |
-| 4 | **ENA** | 4H swing ⭐ | 0.118414 – 0.121573 | 0.113857 | 0.132266 | 0.139000 | %5.1 | tam | 3 gün | %41 |
-| 5 | **牛来** | 4H swing ⭐ | 0.034756 – 0.035988 | 0.033208 | 0.039702 | 0.044031 | %6.1 | yarım | 3 gün | %66 |
-| 6 | **BMT** | 4H swing ⭐ | 0.014118 – 0.014410 | 0.012848 | 0.017096 | 0.019927 | %9.9 | yarım | 3 gün | %94 |
-| 7 | **FRAX** | 4H swing ⭐ | 0.328198 – 0.331400 | 0.291065 | 0.407266 | 0.440200 | %11.7 | yarım | 3 gün | %97 |
-| 8 | **BANK** | 4H swing ⭐ | 0.012109 – 0.012700 | 0.010710 | 0.015795 | 0.017400 | %13.7 | yarım | 3 gün | %82 |
+| 1 | **AERO** | 4H swing ⭐ | 0.377810 – 0.379200 | 0.366907 | 0.401701 | 0.424897 | %3.1 | tam | 3 gün | %44 |
+| 2 | **FIL** | 4H swing ⭐ | 0.435207 – 0.444400 | 0.414429 | 0.482700 | 0.541302 | %5.8 | tam | 3 gün | %68 |
+| 3 | **牛来** | 4H swing ⭐ | 0.034756 – 0.035980 | 0.033208 | 0.039689 | 0.044011 | %6.1 | yarım | 3 gün | %71 |
+| 4 | **FRAX** | 4H swing ⭐ | 0.311447 – 0.328100 | 0.291065 | 0.377190 | 0.434607 | %9.0 | yarım | 3 gün | %97 |
+| 5 | **BMT** | 4H swing ⭐ | 0.014118 – 0.014600 | 0.012848 | 0.017381 | 0.020402 | %10.5 | yarım | 3 gün | %93 |
+| 6 | **BANK** | 4H swing ⭐ | 0.012109 – 0.012800 | 0.010710 | 0.015900 | 0.017400 | %14.0 | yarım | 3 gün | %81 |
 
 **2) BEKLEYEN LİMİT EMİRLER — fiyat bölgeye %0,5–3 uzaklıkta (emri koy, gelirse dolsun)**
 
 | # | Coin | Zaman dilimi | Alım bandı | Uzaklık | Stop | TP1 | TP2 | Risk | Boyut | ML skor |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **MMT** | 4H swing ⭐ | 0.136546 – 0.144259 | %1.9 | 0.125141 | 0.170924 | 0.201447 | %10.9 | yarım | %85 |
-| 2 | **WLD** | 4H swing ⭐ | 0.237325 – 0.245182 | %2.7 | 0.226305 | 0.271152 | 0.286101 | %6.2 | yarım | %32 |
+| 1 | **MMT** | 4H swing ⭐ | 0.136546 – 0.144259 | %0.7 | 0.125141 | 0.170924 | 0.201447 | %10.9 | yarım | %85 |
+| 2 | **UNI** | 4H swing ⭐ | 4.2277 – 4.3180 | %1.5 | 4.1389 | 4.5407 | 4.8085 | %3.1 | tam | %69 |
 
 **3) 🤖 ML gölge listesi (GİL-v2 modeli, en yüksek skorlu 5 — deneysel; kararı tek başına vermez)**
 Modelin öğrendiği işlem: şimdiki fiyattan giriş · stop 1,5×ATR(4H) · hedef 2R · en fazla 48 saat. Geliştirme (25 ay): ilk-5 −0,025R, evreni ayların %84'ünde geçti · **Saklı sınav (Ağu–Kas 2026): ilk-5 +0,070R, 4/4 ay evrenin üstünde ✅**. Boyut: risk/stop mesafesine göre — geniş stoplu coinde küçük pozisyon.
@@ -55,11 +53,11 @@ BTC 4H rejimi şu an: **YUKARI ✅ (saklı sınavda ilk-5 +0,18R)**
 
 | # | Coin | Fiyat | Stop | Hedef (2R) | Risk | 30g getiri | 30g tepeye uzaklık | ML skor |
 |---|---|---|---|---|---|---|---|---|
-| 1 | **币安人生** | 0.545600 | 0.522219 | 0.592363 | %4.3 | %+17 | %-1.9 | %100 |
-| 2 | **HOME** | 0.008440 | 0.007046 | 0.011228 | %16.5 | %+93 | %-4.8 | %99 |
-| 3 | **FRAX** | 0.331400 | 0.281441 | 0.431318 | %15.1 | %+67 | %-24.7 | %97 |
-| 4 | **ALLO** | 0.181100 | 0.167208 | 0.208884 | %7.7 | %+35 | %-10.0 | %96 |
-| 5 | **BMT** | 0.014410 | 0.012898 | 0.017434 | %10.5 | %-29 | %-33.9 | %94 |
+| 1 | **HOME** | 0.008420 | 0.007026 | 0.011208 | %16.6 | %+93 | %-5.6 | %100 |
+| 2 | **币安人生** | 0.541000 | 0.517619 | 0.587763 | %4.3 | %+16 | %-2.7 | %99 |
+| 3 | **FRAX** | 0.328100 | 0.278141 | 0.428018 | %15.2 | %+66 | %-25.5 | %97 |
+| 4 | **ALLO** | 0.182500 | 0.168608 | 0.210284 | %7.6 | %+37 | %-9.3 | %96 |
+| 5 | **RESOLV** | 0.008120 | 0.007030 | 0.010300 | %13.4 | %-42 | %-51.9 | %94 |
 
 Kurallar: işlem başına risk kasanın %0,5–1'i · TP1'de yarısını sat, stopu girişe çek · aynı anda en fazla 3 işlem · Alpha yarım boyut · blow-off, 4H hacim patlaması ve 24s hacim patlaması (≥3×) yaşayanlar listeden otomatik çıkarıldı (ileri testte üçü de tutarlı biçimde evrenin gerisinde).
 
@@ -69,103 +67,109 @@ Kurallar: işlem başına risk kasanın %0,5–1'i · TP1'de yarısını sat, st
 
 | Coin | Fiyat | 4H EMA20 / EMA50 | 4H ADX | 1H RSI | 7g BTC'ye göre | Günlük EMA20 üstü | 24s hacim |
 |---|---|---|---|---|---|---|---|
-| **TOWNS** | 0.00070700 | 0.00062180 / 0.00061829 | 38 | 56 | %+5.5 | ✅ | 11.2M |
+| **TOWNS** | 0.00070700 | 0.00062180 / 0.00061829 | 38 | 56 | %+4.9 | ✅ | 11.4M |
 
 **4H hacim patlamaları** (kapanan 4H mumda hacim ≥ 3× son 30 mum ort., yeşil, mumun üst %40'ında kapanış) — ⚠️ ileri testte 4 günün 4'ünde de evrenin gerisinde (8s ufuk); sadece izle, kırılımda alma
 
 | Coin | Fiyat | 4H mum | Hacim katı | 4H RSI | Yapı | 4H EMA20 | 24s hacim |
 |---|---|---|---|---|---|---|---|
-| **BSB·α** | 0.066603 | %+2.7 | 7.5× | 72 | 3/4 | 0.060717 | 0.2M |
+| **BSB·α** | 0.069914 | %+2.7 | 7.5× | 72 | 3/4 | 0.060717 | 0.3M |
+| **Q·α** | 0.027515 | %+2.5 | 4.5× | 69 | 2/4 | 0.023803 | 0.3M |
 
 ## 📋 Önceki planların durumu
 
 | Coin | Bant | Stop | TP1 | Şimdi | Plan sonrası dip / tepe | Durum |
 |---|---|---|---|---|---|---|
-| ALGO | 0.102178 – 0.102915 | 0.098336 | 0.108800 | 0.105700 | 0.105100 / 0.111600 | banda gelmedi |
-| TRUMP | 0.740306 – 0.748369 | 0.733403 | 0.766207 | 0.753000 | 0.748000 / 0.778000 | DOLDU |
-| 币安人生 | 0.500213 – 0.511510 | 0.486938 | 0.543710 | 0.545600 | 0.535000 / 0.551900 | banda gelmedi |
-| FIL | 0.428638 – 0.435500 | 0.414455 | 0.467297 | 0.437100 | 0.429600 / 0.437800 | DOLDU |
-| WLD | 0.236379 – 0.244166 | 0.226323 | 0.268169 | 0.252000 | 0.243400 / 0.252700 | DOLDU |
-| ENA | 0.118270 – 0.119900 | 0.113850 | 0.129556 | 0.121700 | 0.119500 / 0.122200 | DOLDU |
-| MMT | 0.136115 – 0.143764 | 0.125071 | 0.169677 | 0.147100 | 0.146900 / 0.149900 | banda gelmedi |
-| FRAX | 0.329602 – 0.345100 | 0.290221 | 0.431612 | 0.331400 | 0.329300 / 0.345700 | DOLDU |
-| BMT | 0.014118 – 0.014290 | 0.012739 | 0.017133 | 0.014410 | 0.014190 / 0.014420 | DOLDU |
-| AERO | 0.369010 – 0.375100 | 0.366728 | 0.382709 | 0.373600 | 0.371300 / 0.377500 | DOLDU |
-| STRK | 0.048942 – 0.051649 | 0.044908 | 0.057900 | 0.055090 | 0.053390 / 0.055530 | banda gelmedi |
-| MEME | 0.00034964 – 0.00035601 | 0.00032086 | 0.00041676 | 0.00037000 | 0.00036300 / 0.00037000 | banda gelmedi |
-| BANK | 0.012076 – 0.012400 | 0.010701 | 0.015312 | 0.012700 | 0.012400 / 0.012700 | DOLDU |
-| HYPE | 65.1583 – 65.7300 | 63.0680 | 69.8500 | 66.4900 | 65.3300 / 66.5400 | DOLDU |
-| 牛来 | 0.034706 – 0.035590 | 0.033203 | 0.039038 | 0.036000 | 0.035250 / 0.036060 | DOLDU |
-| TRX | 0.280258 – 0.281627 | 0.276435 | 0.289958 | 0.282900 | 0.282400 / 0.283100 | banda gelmedi |
-| DOGE | 0.048171 – 0.048560 | 0.046434 | 0.052229 | 0.048710 | 0.048160 / 0.048810 | DOLDU |
-| DASH | 28.4142 – 28.6400 | 26.9937 | 31.1500 | 28.6000 | 28.3900 / 28.8300 | DOLDU |
+| ALGO | 0.102178 – 0.102915 | 0.098336 | 0.108800 | 0.106200 | 0.105100 / 0.111600 | banda gelmedi |
+| TRUMP | 0.738285 – 0.744260 | 0.719685 | 0.774000 | 0.762000 | 0.748000 / 0.778000 | banda gelmedi |
+| AERO | 0.369010 – 0.375100 | 0.366728 | 0.382709 | 0.379200 | 0.371300 / 0.379700 | DOLDU |
+| TRX | 0.280258 – 0.281627 | 0.276435 | 0.289958 | 0.284500 | 0.281900 / 0.284500 | banda gelmedi |
+| DASH | 28.4142 – 28.6400 | 26.9937 | 31.1500 | 28.9600 | 28.3900 / 29.0300 | DOLDU |
+| WLD | 0.237325 – 0.245182 | 0.226305 | 0.271152 | 0.265000 | 0.251500 / 0.265500 | banda gelmedi |
+| MMT | 0.136546 – 0.144259 | 0.125141 | 0.170924 | 0.145300 | 0.144600 / 0.148900 | banda gelmedi |
+| ENA | 0.118414 – 0.121573 | 0.113857 | 0.132266 | 0.127300 | 0.121700 / 0.127300 | banda gelmedi |
+| BMT | 0.014118 – 0.014410 | 0.012848 | 0.017096 | 0.014600 | 0.014340 / 0.014760 | DOLDU |
+| 牛来 | 0.034756 – 0.035988 | 0.033208 | 0.039702 | 0.035980 | 0.035590 / 0.036170 | DOLDU |
+| FRAX | 0.328198 – 0.331400 | 0.291065 | 0.407266 | 0.328100 | 0.321500 / 0.335800 | DOLDU |
+| 币安人生 | 0.503556 – 0.515247 | 0.486982 | 0.554239 | 0.541000 | 0.540000 / 0.549800 | banda gelmedi |
+| UNI | 4.2277 – 4.2530 | 4.1389 | 4.4432 | 4.3840 | 4.2500 / 4.3860 | DOLDU |
+| STRK | 0.049384 – 0.052048 | 0.044920 | 0.057900 | 0.055780 | 0.053780 / 0.056430 | banda gelmedi |
+| POWER·α | 0.133623 – 0.145012 | 0.121407 | 0.175137 | 0.148741 | 0.147602 / 0.153211 | banda gelmedi |
+| BANK | 0.012109 – 0.012700 | 0.010710 | 0.015795 | 0.012800 | 0.012500 / 0.012800 | DOLDU |
+| MEME | 0.00035044 – 0.00035761 | 0.00032104 | 0.00041999 | 0.00036600 | 0.00036100 / 0.00037000 | banda gelmedi |
+| FIL | 0.435207 – 0.437100 | 0.414429 | 0.479603 | 0.444400 | 0.435500 / 0.444400 | DOLDU |
+| HYPE | 65.2007 – 66.4900 | 63.0687 | 69.8500 | 67.9900 | 66.3300 / 68.1400 | DOLDU |
+| DOGE | 0.048192 – 0.048710 | 0.046431 | 0.052491 | 0.049000 | 0.048590 / 0.049120 | DOLDU |
 
 ## 🧾 Plan karnesi — önerilen planların gerçekleşen sonucu
 
 | Kural | Sonuçlanan | Kazanan | Ort. R (maliyet dahil) | Toplam R | Dolmayan |
 |---|---|---|---|---|---|
-| 4H_trend_geri_cekilme | 194 | %56 | +0.22 | +42.5 | 95 |
+| 4H_trend_geri_cekilme | 200 | %57 | +0.26 | +51.2 | 95 |
 | ALIM_LISTESI_4H_swing_⭐ | 52 | %65 | +0.53 | +27.7 | 2 |
 
-Toplam 246 plan sonuçlandı · ort. +0.29R. Bir kuralın ort. R'si en az 30 planda sıfırın üstünde kalmadıkça gerçek parayla kullanılmamalı.
+Toplam 252 plan sonuçlandı · ort. +0.31R. Bir kuralın ort. R'si en az 30 planda sıfırın üstünde kalmadıkça gerçek parayla kullanılmamalı.
 
 ## ⭐ Geri çekilme planları (kural: 4H EMA20>EMA50, fiyat üstünde, ADX>25, +DI>−DI; BEKLEYEN LİMİT alım)
 
 | # | Coin | Fiyat | Alım bandı | Banda uzaklık | Stop | TP1 | TP2 | Risk | R1/R2 | 4H ADX | 7g BTC'ye göre | Günlük EMA20 üstü | 4H ATR | 24s hacim |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **WLD** | 0.252000 | 0.237325 – 0.245182 | %+2.7 | 0.226305 | 0.271152 | 0.286101 | %6.2 | 2.0/3.0 | 39 | %+29.7 | ✅ | %4.2 | 13.5M |
-| 2 | **MMT** | 0.147100 | 0.136546 – 0.144259 | %+1.9 | 0.125141 | 0.170924 | 0.201447 | %10.9 | 2.0/4.0 | 37 | %+33.7 | ✅ | %7.3 | 5.4M |
-| 3 | **ENA** | 0.121700 | 0.118414 – 0.121573 | %+0.1 | 0.113857 | 0.132266 | 0.139000 | %5.1 | 2.0/3.1 | 31 | %+20.4 | ✅ | %3.5 | 30.6M |
-| 4 | **BMT** | 0.014410 | 0.014118 – 0.014410 | %+0.0 | 0.012848 | 0.017096 | 0.019927 | %9.9 | 2.0/4.0 | 35 | %+10.6 | ✅ | %7.0 | 3.4M |
-| 5 | **牛来** | 0.036000 | 0.034756 – 0.035988 | %+0.0 | 0.033208 | 0.039702 | 0.044031 | %6.1 | 2.0/4.0 | 30 | %+11.4 | ✅ | %4.8 | 2.5M |
-| 6 | **FRAX** | 0.331400 | 0.328198 – 0.331400 | %+0.0 | 0.291065 | 0.407266 | 0.440200 | %11.7 | 2.0/2.9 | 45 | %+2.7 | ✅ | %10.1 | 3.2M |
-| 7 | **币安人生** | 0.545600 | 0.503556 – 0.515247 | %+5.6 | 0.486982 | 0.554239 | 0.576658 | %4.4 | 2.0/3.0 | 34 | %+8.4 | ✅ | %2.9 | 2.2M |
-| 8 | **UNI** | 4.2530 | 4.2277 – 4.2530 | %+0.0 | 4.1389 | 4.4432 | 4.6461 | %2.4 | 2.0/4.0 | 27 | %+6.5 | ✅ | %2.8 | 15.2M |
-| 9 | **STRK** | 0.055090 | 0.049384 – 0.052048 | %+5.5 | 0.044920 | 0.057900 | 0.073000 | %11.4 | 1.2/3.8 | 31 | %+20.9 | ✅ | %6.4 | 35.1M |
-| 10 | **POWER·α** | 0.147743 | 0.133623 – 0.145012 | %+1.8 | 0.121407 | 0.175137 | 0.210957 | %12.9 | 2.0/4.0 | 38 | %+4.2 | ✅ | %10.3 | 3.0M |
-| 11 | **BANK** | 0.012700 | 0.012109 – 0.012700 | %+0.0 | 0.010710 | 0.015795 | 0.017400 | %13.7 | 2.0/2.9 | 32 | %+4.1 | ✅ | %7.5 | 4.2M |
-| 12 | **MEME** | 0.00037000 | 0.00035044 – 0.00035761 | %+3.3 | 0.00032104 | 0.00041999 | 0.00048595 | %9.3 | 2.0/4.0 | 42 | %-5.9 | ✅ | %5.3 | 4.9M |
-| 13 | **FIL** | 0.437100 | 0.435207 – 0.437100 | %+0.0 | 0.414429 | 0.479603 | 0.523052 | %5.0 | 2.0/4.0 | 27 | %+11.0 | — | %3.2 | 3.3M |
-| 14 | **HYPE** | 66.4900 | 65.2007 – 66.4900 | %+0.0 | 63.0687 | 69.8500 | 72.2100 | %4.2 | 1.4/2.3 | 26 | %+1.7 | ✅ | %2.7 | 32.8M |
-| 15 | **DOGE** | 0.048710 | 0.048192 – 0.048710 | %+0.0 | 0.046431 | 0.052491 | 0.056531 | %4.2 | 2.0/4.0 | 26 | %+4.9 | — | %2.7 | 35.9M |
+| 1 | **WLD** | 0.265000 | 0.237325 – 0.245182 | %+7.5 | 0.226305 | 0.271152 | 0.286101 | %6.2 | 2.0/3.0 | 39 | %+36.1 | ✅ | %4.0 | 14.8M |
+| 2 | **MMT** | 0.145300 | 0.136546 – 0.144259 | %+0.7 | 0.125141 | 0.170924 | 0.201447 | %10.9 | 2.0/4.0 | 37 | %+31.4 | ✅ | %7.4 | 5.3M |
+| 3 | **BMT** | 0.014600 | 0.014118 – 0.014600 | %+0.0 | 0.012848 | 0.017381 | 0.020402 | %10.5 | 2.0/4.0 | 35 | %+11.5 | ✅ | %6.9 | 3.0M |
+| 4 | **ENA** | 0.127300 | 0.118414 – 0.121573 | %+4.5 | 0.113857 | 0.132266 | 0.139000 | %5.1 | 2.0/3.1 | 31 | %+25.5 | ✅ | %3.3 | 32.7M |
+| 5 | **AERO** | 0.379200 | 0.377810 – 0.379200 | %+0.0 | 0.366907 | 0.401701 | 0.424897 | %3.1 | 2.0/4.0 | 26 | %+13.0 | ✅ | %3.1 | 3.0M |
+| 6 | **UNI** | 4.3840 | 4.2277 – 4.3180 | %+1.5 | 4.1389 | 4.5407 | 4.8085 | %3.1 | 2.0/4.0 | 27 | %+9.3 | ✅ | %2.7 | 16.1M |
+| 7 | **牛来** | 0.035980 | 0.034756 – 0.035980 | %+0.0 | 0.033208 | 0.039689 | 0.044011 | %6.1 | 2.0/4.0 | 30 | %+10.7 | ✅ | %4.8 | 2.5M |
+| 8 | **STRK** | 0.055780 | 0.049384 – 0.052048 | %+6.7 | 0.044920 | 0.057900 | 0.073000 | %11.4 | 1.2/3.8 | 31 | %+21.8 | ✅ | %6.4 | 34.2M |
+| 9 | **币安人生** | 0.541000 | 0.503556 – 0.515247 | %+4.8 | 0.486982 | 0.554239 | 0.576658 | %4.4 | 2.0/3.0 | 34 | %+6.8 | ✅ | %2.9 | 2.2M |
+| 10 | **FRAX** | 0.328100 | 0.311447 – 0.328100 | %+0.0 | 0.291065 | 0.377190 | 0.434607 | %9.0 | 2.0/4.0 | 45 | %+1.0 | ✅ | %10.2 | 3.3M |
+| 11 | **PUMP** | 0.002618 | 0.002612 – 0.002618 | %+0.0 | 0.002444 | 0.002936 | 0.003128 | %6.5 | 1.9/3.0 | 27 | %+7.5 | ✅ | %3.4 | 12.0M |
+| 12 | **BANK** | 0.012800 | 0.012109 – 0.012800 | %+0.0 | 0.010710 | 0.015900 | 0.017400 | %14.0 | 2.0/2.8 | 32 | %+4.4 | ✅ | %7.4 | 3.6M |
+| 13 | **MEME** | 0.00036600 | 0.00035044 – 0.00035761 | %+2.3 | 0.00032104 | 0.00041999 | 0.00048595 | %9.3 | 2.0/4.0 | 42 | %-7.6 | ✅ | %5.4 | 4.4M |
+| 14 | **POWER·α** | 0.148741 | 0.133623 – 0.145012 | %+2.5 | 0.121407 | 0.175137 | 0.210957 | %12.9 | 2.0/4.0 | 38 | %+4.3 | ✅ | %10.2 | 2.9M |
+| 15 | **FIL** | 0.444400 | 0.435207 – 0.444400 | %+0.0 | 0.414429 | 0.482700 | 0.541302 | %5.8 | 1.7/4.0 | 27 | %+12.3 | — | %3.1 | 3.3M |
 
-Kurala uyan 25 parite; R1 ≥ 1 ve likidite şartıyla 15 plan.
+Kurala uyan 28 parite; R1 ≥ 1 ve likidite şartıyla 15 plan.
 
-BTC 46,677.58 · 24s %+2.4 · 7g %+5.4 · yapı 2/4 · 1H RSI 49
+BTC 46,948.54 · 24s %+4.2 · 7g %+6.0 · yapı 2/4 · 1H RSI 53
 
 ## Adaylar (yapı ≥3/4, 7 günde BTC'yi geçmiş, aşırı uzamamış)
 
 | Coin | Fiyat | 24s | 7g | BTC'ye göre 7g | Yapı | RSI 1H/4H/G | Hacim (24s/ort) | 4H EMA20 | 4H EMA50 | 2g dibi | 7g tepe | 30g tepe | 4H ATR |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| STRK | 0.055090 | %+8.1 | %+26.2 | %+20.9 | 4/4 | 58/59/63 | 1.5× | 0.051160 | 0.047811 | 0.045630 | 0.057900 | 0.073000 | %6.4 |
-| ALGO | 0.105700 | %+0.8 | %+6.3 | %+1.0 | 4/4 | 47/53/58 | 1.1× | 0.104524 | 0.102771 | 0.094100 | 0.116300 | 0.140500 | %3.8 |
-| ENA | 0.121700 | %+4.2 | %+25.7 | %+20.4 | 3/4 | 56/53/57 | 1.0× | 0.120520 | 0.116657 | 0.114700 | 0.139000 | 0.139000 | %3.5 |
-| TOWNS | 0.00070700 | %+32.4 | %+10.8 | %+5.5 | 3/4 | 56/65/42 | 15.0× | 0.00062180 | 0.00061829 | 0.00052000 | 0.00082900 | 0.00096400 | %8.7 |
-| MMT | 0.147100 | %+5.5 | %+39.0 | %+33.7 | 3/4 | 58/55/53 | 0.4× | 0.141560 | 0.136546 | 0.127300 | 0.226000 | 0.328100 | %7.3 |
-| WLD | 0.252000 | %+4.8 | %+35.0 | %+29.7 | 3/4 | 60/58/55 | 0.8× | 0.242563 | 0.233442 | 0.228400 | 0.273400 | 0.273400 | %4.2 |
-| HYPE | 66.4900 | %+2.4 | %+7.0 | %+1.7 | 3/4 | 52/53/58 | 0.8× | 66.1040 | 65.1227 | 63.4300 | 69.8500 | 72.2100 | %2.7 |
+| STRK | 0.055780 | %+15.0 | %+27.8 | %+21.8 | 4/4 | 60/59/63 | 1.5× | 0.051160 | 0.047811 | 0.045630 | 0.057900 | 0.073000 | %6.4 |
+| TAO | 165.60 | %+2.4 | %+14.4 | %+8.5 | 3/4 | 56/44/51 | 1.1× | 165.55 | 163.53 | 157.70 | 182.80 | 204.40 | %2.9 |
+| ARB | 0.107000 | %+7.4 | %+11.1 | %+5.1 | 3/4 | 60/47/48 | 1.4× | 0.105102 | 0.105067 | 0.099300 | 0.117800 | 0.124400 | %3.1 |
+| MMT | 0.145300 | %+6.1 | %+37.3 | %+31.4 | 3/4 | 54/55/53 | 0.4× | 0.141560 | 0.136546 | 0.127300 | 0.226000 | 0.328100 | %7.4 |
+| TOWNS | 0.00070700 | %+31.7 | %+10.8 | %+4.9 | 3/4 | 56/65/42 | 15.0× | 0.00062180 | 0.00061829 | 0.00052000 | 0.00082900 | 0.00096400 | %8.7 |
+| ETH | 1,514.32 | %+3.6 | %+9.6 | %+3.7 | 3/4 | 52/50/50 | 1.4× | 1,505.56 | 1,492.12 | 1,446.31 | 1,589.97 | 1,845.07 | %2.5 |
+| ALGO | 0.106200 | %+1.6 | %+6.8 | %+0.9 | 4/4 | 49/53/58 | 1.1× | 0.104524 | 0.102771 | 0.094100 | 0.116300 | 0.140500 | %3.8 |
+| UNI | 4.3840 | %+5.1 | %+15.3 | %+9.3 | 3/4 | 64/48/50 | 0.9× | 4.2879 | 4.2198 | 4.1630 | 4.6200 | 5.3120 | %2.7 |
+| HYPE | 67.9900 | %+5.1 | %+9.4 | %+3.5 | 3/4 | 63/53/58 | 0.8× | 66.1040 | 65.1227 | 63.4300 | 69.8500 | 72.2100 | %2.7 |
 
 ## 🚫 Blow-off — GİRME (1H RSI >80 ya da 4H hacim ≥5× ile dikey yükseliş; ilk 3 günlük veride evrene göre ort. −%3,7, evreni geçen %32)
 
 | Coin | Fiyat | 24s | 7g | RSI 1H | 4H hacim katı | 4H EMA20'den uzaklık (ATR) |
 |---|---|---|---|---|---|---|
-| AIOT·α | 0.049655 | %+17.0 | %-30.0 | 60 | 5.1× | -0.2 |
-| BSB·α | 0.066603 | %+13.0 | %+11.2 | 74 | 7.5× | 2.7 |
+| BSB·α | 0.069914 | %+20.0 | %+16.7 | 74 | 7.5× | 4.2 |
+| Q·α | 0.027515 | %+19.3 | %+13.6 | 91 | 4.5× | 6.4 |
+| RVN | 0.00057500 | %+10.8 | %+7.1 | 53 | 95.1× | 0.9 |
 
 ## 24 saatin en çok yükselenleri (bağlam)
 
 | Coin | 24s | 7g | Yapı | RSI 1H |
 |---|---|---|---|---|
-| DIA | %+93.0 | %+104.2 | 3/4 | 57 |
-| TOWNS | %+32.4 | %+10.8 | 3/4 | 56 |
-| HOME | %+26.5 | %+175.8 | 3/4 | 69 |
-| RIVER·α | %+22.6 | %+49.4 | 4/4 | 68 |
-| AIOT·α | %+17.0 | %-30.0 | 0/4 | 60 |
-| AGT·α | %+13.8 | %+27.8 | 4/4 | 63 |
-| ZEC | %+13.5 | %+12.2 | 1/4 | 49 |
-| BSB·α | %+13.0 | %+11.2 | 3/4 | 74 |
-| WLFI | %+11.7 | %+9.8 | 1/4 | 57 |
-| 币安人生 | %+9.4 | %+13.7 | 4/4 | 67 |
+| DIA | %+86.5 | %+95.1 | 3/4 | 55 |
+| TOWNS | %+31.7 | %+10.8 | 3/4 | 56 |
+| RIVER·α | %+22.1 | %+50.9 | 4/4 | 64 |
+| HOME | %+20.1 | %+175.2 | 3/4 | 68 |
+| BSB·α | %+20.0 | %+16.7 | 3/4 | 74 |
+| Q·α | %+19.3 | %+13.6 | 2/4 | 91 |
+| ZEC | %+17.8 | %+13.7 | 1/4 | 52 |
+| STRK | %+15.0 | %+27.8 | 4/4 | 60 |
+| AGT·α | %+13.0 | %+22.2 | 4/4 | 52 |
+| WLD | %+11.9 | %+42.0 | 3/4 | 71 |
 
 ## 🔬 Alternatif taramalar (ileri testte — alım listesi değil)
 
@@ -173,9 +177,9 @@ Ana alım listesi **4H plan** (canlı testte en tutarlı liste; 2,5 yıllık ge�
 
 | Tarama | Mantık | Adet | Coinler (24s hacme göre) |
 |---|---|---|---|
-| alt_4H_sakin_hacim | 4H plan + geri çekilme düşük hacimle (satış baskısı yok) | 12 | STRK, HYPE, ENA, UNI, WLD, MMT, BANK, BMT |
-| alt_4H_gunluk_trend | 4H plan + günlük EMA20 üstü, günlük RSI 50–68 | 13 | STRK, HYPE, ENA, TRX, UNI, WLD, MMT, MEME |
-| alt_4H_derin_geri | 4H trend içinde derin geri çekilme (1H RSI < 45) | 4 | DOGE, BMT, FIL, FRAX |
+| alt_4H_sakin_hacim | 4H plan + geri çekilme düşük hacimle (satış baskısı yok) | 11 | HYPE, STRK, UNI, MMT, BANK, FRAX, FIL, BMT |
+| alt_4H_gunluk_trend | 4H plan + günlük EMA20 üstü, günlük RSI 50–68 | 11 | HYPE, STRK, UNI, MMT, MEME, BANK, BMT, AERO |
+| alt_4H_derin_geri | 4H trend içinde derin geri çekilme (1H RSI < 45) | 1 | FRAX |
 | alt_dayanikli | piyasa düşerken 24s'te evrenden ≥3 puan iyi, yapı sağlam | 0 | — |
 | alt_sikisma | 4H sıkışma: trendsiz, EMA50 üstü, sakin hacim (kırılım adayı) | 1 | LTC |
 | alt_guclu_kapanis | 4H mum tepeye yakın kapandı, ılımlı hacim artışı | 0 | — |
@@ -185,80 +189,80 @@ Ana alım listesi **4H plan** (canlı testte en tutarlı liste; 2,5 yıllık ge�
 
 | Liste | Gözlem | Ort. getiri | Evren medyanına göre | Evreni geçen % | > +%5 | < −%5 |
 |---|---|---|---|---|---|---|
-| 15m_geri_cekilme | 61 | %-0.4 | %-0.0 | %41 | %18 | %30 |
-| alt_4H_derin_geri | 37 | %+3.3 | %+1.7 | %51 | %30 | %0 |
-| alt_4H_gunluk_trend | 79 | %+3.3 | %+2.9 | %72 | %33 | %8 |
-| alt_4H_sakin_hacim | 72 | %+2.5 | %+1.8 | %61 | %29 | %6 |
-| alt_dayanikli | 42 | %-0.5 | %-2.2 | %45 | %26 | %21 |
-| alt_guclu_kapanis | 26 | %+4.4 | %+4.6 | %42 | %23 | %8 |
-| blowoff | 46 | %-6.9 | %-6.8 | %17 | %13 | %63 |
-| evren | 1104 | %+0.4 | %+0.1 | %49 | %15 | %12 |
-| kesif_4H_hacim | 60 | %-4.6 | %-4.4 | %35 | %12 | %42 |
-| kesif_4H_kesisim | 18 | %-3.1 | %-4.1 | %22 | %22 | %33 |
-| ml_ilk5 | 46 | %+4.9 | %+4.4 | %74 | %50 | %7 |
-| ml_son5 | 76 | %+0.8 | %+0.5 | %46 | %13 | %28 |
-| momentum_lider | 10 | %-1.1 | %-0.5 | %50 | %0 | %40 |
-| plan_1H | 49 | %-0.7 | %-0.2 | %43 | %16 | %22 |
-| plan_4H | 111 | %+2.1 | %+2.1 | %63 | %32 | %16 |
-| trn_rsi2_connors_4H | 15 | %+5.2 | %+3.7 | %80 | %27 | %0 |
-| trn_taker_alim_1H | 12 | %-3.1 | %-1.7 | %33 | %0 | %42 |
-| trn_trend_dip_taker | 1 | %+1.3 | %+0.1 | %100 | %0 | %0 |
-| trn_zskor_dip_1H | 4 | %+5.9 | %+4.2 | %50 | %25 | %0 |
+| 15m_geri_cekilme | 59 | %-0.4 | %-1.0 | %37 | %19 | %27 |
+| alt_4H_derin_geri | 33 | %+5.7 | %+3.2 | %73 | %55 | %0 |
+| alt_4H_gunluk_trend | 73 | %+5.5 | %+4.3 | %75 | %56 | %4 |
+| alt_4H_sakin_hacim | 65 | %+3.8 | %+2.3 | %69 | %42 | %3 |
+| alt_dayanikli | 39 | %+0.4 | %-2.3 | %46 | %36 | %18 |
+| alt_guclu_kapanis | 24 | %+5.6 | %+5.0 | %50 | %25 | %0 |
+| blowoff | 45 | %-6.7 | %-7.5 | %16 | %13 | %58 |
+| evren | 1062 | %+1.1 | %-0.1 | %50 | %20 | %12 |
+| kesif_4H_hacim | 57 | %-4.1 | %-4.9 | %35 | %12 | %35 |
+| kesif_4H_kesisim | 16 | %-3.1 | %-4.9 | %25 | %25 | %25 |
+| ml_ilk5 | 47 | %+4.0 | %+2.4 | %68 | %45 | %6 |
+| ml_son5 | 72 | %+2.0 | %+0.8 | %46 | %15 | %17 |
+| momentum_lider | 10 | %+2.6 | %+2.1 | %60 | %60 | %20 |
+| plan_1H | 48 | %-0.4 | %-1.0 | %38 | %17 | %12 |
+| plan_4H | 104 | %+3.7 | %+2.7 | %71 | %45 | %10 |
+| trn_rsi2_connors_4H | 15 | %+6.9 | %+4.3 | %80 | %60 | %0 |
+| trn_taker_alim_1H | 12 | %-2.1 | %-1.6 | %42 | %0 | %25 |
+| trn_trend_dip_taker | 1 | %+3.6 | %+1.3 | %100 | %0 | %0 |
+| trn_zskor_dip_1H | 3 | %+10.6 | %+8.1 | %100 | %67 | %0 |
 
 **Tarama saatine göre** (liste getirisi evren medyanına göre; parantez: evrenin ortalama getirisi)
 
 | Liste | Saat grubu | Gözlem | Evrene göre | Evreni geçen % |
 |---|---|---|---|---|
-| 15m_geri_cekilme | 01/05/09/13/17/21 (%+0.6) | 20 | %+1.0 | %40 |
-| 15m_geri_cekilme | 4H kapanış 03/07/11/15/19/23 (%+0.6) | 19 | %+0.6 | %37 |
-| 15m_geri_cekilme | diğer saatler (%-0.2) | 22 | %-1.4 | %45 |
-| alt_4H_derin_geri | 01/05/09/13/17/21 (%+0.6) | 18 | %+0.7 | %44 |
-| alt_4H_derin_geri | 4H kapanış 03/07/11/15/19/23 (%+0.6) | 9 | %+2.2 | %56 |
-| alt_4H_derin_geri | diğer saatler (%-0.2) | 10 | %+3.0 | %60 |
-| alt_4H_gunluk_trend | 01/05/09/13/17/21 (%+0.6) | 36 | %+2.4 | %69 |
-| alt_4H_gunluk_trend | 4H kapanış 03/07/11/15/19/23 (%+0.6) | 26 | %+2.8 | %65 |
-| alt_4H_gunluk_trend | diğer saatler (%-0.2) | 17 | %+4.2 | %88 |
-| alt_4H_sakin_hacim | 01/05/09/13/17/21 (%+0.6) | 31 | %+1.6 | %61 |
-| alt_4H_sakin_hacim | 4H kapanış 03/07/11/15/19/23 (%+0.6) | 21 | %+1.4 | %52 |
-| alt_4H_sakin_hacim | diğer saatler (%-0.2) | 20 | %+2.6 | %70 |
-| alt_dayanikli | 01/05/09/13/17/21 (%+0.6) | 19 | %-2.6 | %47 |
-| alt_dayanikli | 4H kapanış 03/07/11/15/19/23 (%+0.6) | 10 | %-1.2 | %40 |
-| alt_dayanikli | diğer saatler (%-0.2) | 13 | %-2.4 | %46 |
-| alt_guclu_kapanis | 01/05/09/13/17/21 (%+0.6) | 11 | %+3.2 | %27 |
-| alt_guclu_kapanis | 4H kapanış 03/07/11/15/19/23 (%+0.6) | 6 | %+7.1 | %100 |
-| alt_guclu_kapanis | diğer saatler (%-0.2) | 9 | %+4.7 | %22 |
-| blowoff | 01/05/09/13/17/21 (%+0.6) | 17 | %-7.1 | %18 |
-| blowoff | 4H kapanış 03/07/11/15/19/23 (%+0.6) | 12 | %-7.0 | %17 |
-| blowoff | diğer saatler (%-0.2) | 17 | %-6.2 | %18 |
-| kesif_4H_hacim | 01/05/09/13/17/21 (%+0.6) | 26 | %-4.0 | %38 |
-| kesif_4H_hacim | 4H kapanış 03/07/11/15/19/23 (%+0.6) | 19 | %-4.4 | %32 |
-| kesif_4H_hacim | diğer saatler (%-0.2) | 15 | %-5.1 | %33 |
-| kesif_4H_kesisim | 01/05/09/13/17/21 (%+0.6) | 9 | %-5.2 | %11 |
-| kesif_4H_kesisim | 4H kapanış 03/07/11/15/19/23 (%+0.6) | 5 | %-3.2 | %20 |
-| kesif_4H_kesisim | diğer saatler (%-0.2) | 4 | %-2.7 | %50 |
-| ml_ilk5 | 01/05/09/13/17/21 (%+0.6) | 19 | %+3.7 | %68 |
-| ml_ilk5 | 4H kapanış 03/07/11/15/19/23 (%+0.6) | 15 | %+5.1 | %80 |
-| ml_ilk5 | diğer saatler (%-0.2) | 12 | %+4.7 | %75 |
-| ml_son5 | 01/05/09/13/17/21 (%+0.6) | 32 | %-0.1 | %41 |
-| ml_son5 | 4H kapanış 03/07/11/15/19/23 (%+0.6) | 22 | %+1.8 | %50 |
-| ml_son5 | diğer saatler (%-0.2) | 22 | %+0.1 | %50 |
-| momentum_lider | 01/05/09/13/17/21 (%+0.6) | 2 | %+2.3 | %100 |
-| momentum_lider | 4H kapanış 03/07/11/15/19/23 (%+0.6) | 5 | %-0.6 | %40 |
-| momentum_lider | diğer saatler (%-0.2) | 3 | %-2.2 | %33 |
-| plan_1H | 01/05/09/13/17/21 (%+0.6) | 23 | %-0.5 | %39 |
-| plan_1H | 4H kapanış 03/07/11/15/19/23 (%+0.6) | 14 | %-0.2 | %36 |
-| plan_1H | diğer saatler (%-0.2) | 12 | %+0.2 | %58 |
-| plan_4H | 01/05/09/13/17/21 (%+0.6) | 48 | %+2.0 | %65 |
-| plan_4H | 4H kapanış 03/07/11/15/19/23 (%+0.6) | 33 | %+2.2 | %61 |
-| plan_4H | diğer saatler (%-0.2) | 30 | %+2.1 | %63 |
-| trn_rsi2_connors_4H | 01/05/09/13/17/21 (%+0.6) | 5 | %+3.8 | %80 |
-| trn_rsi2_connors_4H | 4H kapanış 03/07/11/15/19/23 (%+0.6) | 5 | %+4.0 | %80 |
-| trn_rsi2_connors_4H | diğer saatler (%-0.2) | 5 | %+3.3 | %80 |
-| trn_taker_alim_1H | 01/05/09/13/17/21 (%+0.6) | 5 | %-1.8 | %20 |
-| trn_taker_alim_1H | 4H kapanış 03/07/11/15/19/23 (%+0.6) | 4 | %-3.3 | %25 |
-| trn_taker_alim_1H | diğer saatler (%-0.2) | 3 | %+0.6 | %67 |
-| trn_trend_dip_taker | 01/05/09/13/17/21 (%+0.6) | 1 | %+0.1 | %100 |
-| trn_zskor_dip_1H | 01/05/09/13/17/21 (%+0.6) | 3 | %+0.5 | %33 |
-| trn_zskor_dip_1H | diğer saatler (%-0.2) | 1 | %+15.3 | %100 |
+| 15m_geri_cekilme | 01/05/09/13/17/21 (%+1.2) | 18 | %-0.1 | %33 |
+| 15m_geri_cekilme | 4H kapanış 03/07/11/15/19/23 (%+1.4) | 19 | %-0.1 | %37 |
+| 15m_geri_cekilme | diğer saatler (%+0.6) | 22 | %-2.4 | %41 |
+| alt_4H_derin_geri | 01/05/09/13/17/21 (%+1.2) | 14 | %+2.6 | %64 |
+| alt_4H_derin_geri | 4H kapanış 03/07/11/15/19/23 (%+1.4) | 9 | %+3.3 | %78 |
+| alt_4H_derin_geri | diğer saatler (%+0.6) | 10 | %+3.9 | %80 |
+| alt_4H_gunluk_trend | 01/05/09/13/17/21 (%+1.2) | 30 | %+3.7 | %67 |
+| alt_4H_gunluk_trend | 4H kapanış 03/07/11/15/19/23 (%+1.4) | 26 | %+4.0 | %73 |
+| alt_4H_gunluk_trend | diğer saatler (%+0.6) | 17 | %+5.9 | %94 |
+| alt_4H_sakin_hacim | 01/05/09/13/17/21 (%+1.2) | 24 | %+2.3 | %62 |
+| alt_4H_sakin_hacim | 4H kapanış 03/07/11/15/19/23 (%+1.4) | 21 | %+1.6 | %67 |
+| alt_4H_sakin_hacim | diğer saatler (%+0.6) | 20 | %+3.1 | %80 |
+| alt_dayanikli | 01/05/09/13/17/21 (%+1.2) | 16 | %-3.5 | %44 |
+| alt_dayanikli | 4H kapanış 03/07/11/15/19/23 (%+1.4) | 10 | %-0.8 | %50 |
+| alt_dayanikli | diğer saatler (%+0.6) | 13 | %-2.0 | %46 |
+| alt_guclu_kapanis | 01/05/09/13/17/21 (%+1.2) | 9 | %+4.1 | %56 |
+| alt_guclu_kapanis | 4H kapanış 03/07/11/15/19/23 (%+1.4) | 6 | %+6.4 | %50 |
+| alt_guclu_kapanis | diğer saatler (%+0.6) | 9 | %+4.9 | %44 |
+| blowoff | 01/05/09/13/17/21 (%+1.2) | 16 | %-7.6 | %19 |
+| blowoff | 4H kapanış 03/07/11/15/19/23 (%+1.4) | 12 | %-7.6 | %17 |
+| blowoff | diğer saatler (%+0.6) | 17 | %-7.3 | %12 |
+| kesif_4H_hacim | 01/05/09/13/17/21 (%+1.2) | 23 | %-4.5 | %39 |
+| kesif_4H_hacim | 4H kapanış 03/07/11/15/19/23 (%+1.4) | 19 | %-4.6 | %37 |
+| kesif_4H_hacim | diğer saatler (%+0.6) | 15 | %-6.0 | %27 |
+| kesif_4H_kesisim | 01/05/09/13/17/21 (%+1.2) | 7 | %-5.6 | %14 |
+| kesif_4H_kesisim | 4H kapanış 03/07/11/15/19/23 (%+1.4) | 5 | %-3.9 | %20 |
+| kesif_4H_kesisim | diğer saatler (%+0.6) | 4 | %-4.8 | %50 |
+| ml_ilk5 | 01/05/09/13/17/21 (%+1.2) | 18 | %+2.3 | %67 |
+| ml_ilk5 | 4H kapanış 03/07/11/15/19/23 (%+1.4) | 15 | %+3.2 | %73 |
+| ml_ilk5 | diğer saatler (%+0.6) | 14 | %+1.6 | %64 |
+| ml_son5 | 01/05/09/13/17/21 (%+1.2) | 28 | %+0.2 | %43 |
+| ml_son5 | 4H kapanış 03/07/11/15/19/23 (%+1.4) | 22 | %+1.9 | %50 |
+| ml_son5 | diğer saatler (%+0.6) | 22 | %+0.3 | %45 |
+| momentum_lider | 01/05/09/13/17/21 (%+1.2) | 2 | %+6.6 | %100 |
+| momentum_lider | 4H kapanış 03/07/11/15/19/23 (%+1.4) | 5 | %+2.0 | %60 |
+| momentum_lider | diğer saatler (%+0.6) | 3 | %-0.7 | %33 |
+| plan_1H | 01/05/09/13/17/21 (%+1.2) | 22 | %-1.2 | %32 |
+| plan_1H | 4H kapanış 03/07/11/15/19/23 (%+1.4) | 14 | %-0.9 | %36 |
+| plan_1H | diğer saatler (%+0.6) | 12 | %-0.6 | %50 |
+| plan_4H | 01/05/09/13/17/21 (%+1.2) | 41 | %+2.6 | %66 |
+| plan_4H | 4H kapanış 03/07/11/15/19/23 (%+1.4) | 33 | %+3.0 | %76 |
+| plan_4H | diğer saatler (%+0.6) | 30 | %+2.6 | %73 |
+| trn_rsi2_connors_4H | 01/05/09/13/17/21 (%+1.2) | 5 | %+4.5 | %80 |
+| trn_rsi2_connors_4H | 4H kapanış 03/07/11/15/19/23 (%+1.4) | 5 | %+4.6 | %80 |
+| trn_rsi2_connors_4H | diğer saatler (%+0.6) | 5 | %+3.9 | %80 |
+| trn_taker_alim_1H | 01/05/09/13/17/21 (%+1.2) | 5 | %-1.2 | %40 |
+| trn_taker_alim_1H | 4H kapanış 03/07/11/15/19/23 (%+1.4) | 4 | %-3.6 | %25 |
+| trn_taker_alim_1H | diğer saatler (%+0.6) | 3 | %+0.5 | %67 |
+| trn_trend_dip_taker | 01/05/09/13/17/21 (%+1.2) | 1 | %+1.3 | %100 |
+| trn_zskor_dip_1H | 01/05/09/13/17/21 (%+1.2) | 2 | %+4.3 | %100 |
+| trn_zskor_dip_1H | diğer saatler (%+0.6) | 1 | %+15.8 | %100 |
 
 <sub>Az gözlemde sonuçlar gürültülüdür; kural değişikliği için en az 1–2 haftalık veri beklenir.</sub>
