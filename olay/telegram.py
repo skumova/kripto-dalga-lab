@@ -1,0 +1,203 @@
+"""TELEGRAM-v1: etkili/izleme Telegram kanallarındaki coin anmalarının getirisi.
+python -m olay.telegram topla     # son mesajlar (2 saatte bir, ileriye dönük)
+python -m olay.telegram gecmis    # 2023'ten bugüne geçmiş + olay testi
+KDL_SAHTE=1 python -m olay.telegram   # öz test (ayrıştırma + değerlendirme)"""
+import os, sys, re, json, time, hashlib, math
+import numpy as np, pandas as pd, requests
+from html import unescape
+
+KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, KOK)
+from olay.kripto import aylik_1h, olcum, t_kume, rejim_btc, STABIL  # noqa: E402
+
+SP_YOL = os.path.join(KOK, "spec_telegram.json"); SP = json.load(open(SP_YOL, encoding="utf-8"))
+SP_HASH = hashlib.sha256(open(SP_YOL, "rb").read()).hexdigest()[:12]
+SONUC = os.environ.get("KDL_SONUC", os.path.join(KOK, "sonuc")); OUT = f"{SONUC}/sosyal"; os.makedirs(OUT, exist_ok=True)
+MESAJ = f"{OUT}/telegram_mesaj.csv"
+BAS, BIT = (pd.Timestamp(x) for x in SP["donem"])
+UA = {"User-Agent": "Mozilla/5.0 (kdl telegram arşivi)"}
+ALIM = re.compile(r"\b(buy|bought|buying|accumulat\w*|withdr\w*|long(ed)?|added|adds)\b", re.I)
+SATIS = re.compile(r"\b(sold|sell\w*|dump\w*|deposit\w*|short\w*|loss)\b", re.I)
+BORSA = re.compile(r"from #?(binance|coinbase|okx|okex|bybit|kraken|bitfinex|kucoin|htx|huobi|gate\.?io|bitget)\b.*?to (an )?unknown", re.I)
+MSG = re.compile(r'data-post="[^/]+/(\d+)".*?<time datetime="([^"]+)"', re.S)
+
+
+def sayfa(kanal, once=None):
+    r = requests.get(f"https://t.me/s/{kanal}", params={"before": once} if once else None, headers=UA, timeout=30)
+    r.raise_for_status(); html = r.text; out = []
+    for blok in html.split('class="tgme_widget_message_wrap')[1:]:
+        m = MSG.search(blok)
+        if not m: continue
+        tm = re.search(r'class="tgme_widget_message_text[^"]*"[^>]*>(.*?)</div>', blok, re.S)
+        metin = unescape(re.sub(r"<[^>]+>", " ", tm.group(1))) if tm else ""
+        out.append({"kanal": kanal, "id": int(m.group(1)), "zaman_utc": pd.Timestamp(m.group(2)).tz_convert("UTC").tz_localize(None),
+                    "metin": re.sub(r"\s+", " ", metin).strip()[:300]})
+    return out
+
+
+def kanal_cek(kanal, dur_id=None, dur_zaman=None, maks_sayfa=4000):
+    tum, once = [], None
+    for _ in range(maks_sayfa):
+        try:
+            s = sayfa(kanal, once)
+        except Exception as e:
+            print(f"  {kanal}: {e}", flush=True); time.sleep(10); continue
+        if not s: break
+        tum += s; en_eski = min(s, key=lambda x: x["id"])
+        if (dur_id and en_eski["id"] <= dur_id) or (dur_zaman is not None and en_eski["zaman_utc"] < dur_zaman): break
+        if once == en_eski["id"]: break
+        once = en_eski["id"]; time.sleep(1.0)
+    return tum
+
+
+def kaydet(satir):
+    if not satir: return 0
+    yeni = pd.DataFrame(satir); eski = pd.read_csv(MESAJ) if os.path.exists(MESAJ) else pd.DataFrame()
+    d = pd.concat([eski, yeni]).drop_duplicates(["kanal", "id"]).sort_values(["kanal", "id"])
+    d.to_csv(MESAJ, index=False); return len(d) - len(eski)
+
+
+def topla():
+    eski = pd.read_csv(MESAJ) if os.path.exists(MESAJ) else pd.DataFrame(columns=["kanal", "id"])
+    son = eski.groupby("kanal")["id"].max().to_dict() if len(eski) else {}
+    n = sum(kaydet(kanal_cek(k, dur_id=son.get(k), maks_sayfa=5 if son.get(k) else 1)) for k in SP["kanallar"])
+    print("yeni telegram mesajı:", n)
+
+
+def bazlar():
+    yol = f"{OUT}/binance_bazlar.csv"
+    if os.path.exists(yol): return set(pd.read_csv(yol)["baz"])
+    from lab.veri import s3_liste
+    on, _ = s3_liste("data/spot/monthly/klines/")
+    B = sorted({p.split("/")[-2][:-4] for p in on if p.split("/")[-2].endswith("USDT")} - STABIL - {"BTC", "ETH", ""})
+    pd.DataFrame({"baz": B}).to_csv(yol, index=False); return set(B)
+
+
+YAYGIN = {"THE", "FOR", "AND", "ARE", "YOU", "ALL", "NOT", "NEW", "NOW", "ONE", "CAN", "GET", "BUY", "OUT", "HOT", "TOP", "BIG", "USD", "WHY",
+          "HOW", "WHO", "ANY", "OWN", "DAY", "WIN", "PAY", "GAS", "LOW", "HIGH", "FREE", "JUST", "LIKE", "MOON", "HOLD", "SELL", "AI", "IT", "IS",
+          "ON", "UP", "GO", "OR", "SO", "TA", "ME", "BE", "US", "UK", "EU", "CEO", "SEC", "ETF", "FED", "CPI", "GDP", "IN", "AT", "TO", "OF", "BY",
+          "AN", "AS", "IF", "NO", "WE", "MY", "DO", "WILL", "LIST", "OPEN", "LIVE", "NEWS", "TRUMP", "API", "VIP", "APR", "APY", "NFT", "DEX", "CEX"}
+
+
+def semboller(metin, B):
+    etiket = set(re.findall(r"[$#]([A-Za-z][A-Za-z0-9]{1,11})\b", metin))
+    buyuk = set(re.findall(r"\b([A-Z][A-Z0-9]{2,9})\b", metin))
+    return sorted(({e.upper() for e in etiket} | buyuk) & B - YAYGIN)
+
+
+def olaylari_cikar(M, B):
+    R = []
+    for _, m in M.iterrows():
+        grup = SP["kanallar"].get(m.kanal); metin = str(m.metin)
+        for s in semboller(metin, B):
+            if grup == "AKILLI_PARA" and ALIM.search(metin) and not SATIS.search(metin): tur = "AKILLI_PARA_ALIM"
+            elif grup == "BALINA" and BORSA.search(metin): tur = "BALINA_BORSADAN_CEKIS"
+            elif grup == "BINANCE_DUYURU": tur = "BINANCE_DUYURU"
+            elif grup == "HABER": tur = "HABER_ANMA"
+            else: continue
+            R.append({"tur": tur, "coin": s + "USDT", "t": pd.Timestamp(m.zaman_utc)})
+    R = pd.DataFrame(R)
+    if not len(R): return R
+    R = R.sort_values("t"); keep, son = [], {}
+    for i, r in R.iterrows():
+        k = (r.tur, r.coin)
+        if k not in son or (r.t - son[k]) > pd.Timedelta(hours=72): keep.append(i)
+        son[k] = r.t if k not in son or (r.t - son[k]) > pd.Timedelta(hours=72) else son[k]
+    R = R.loc[keep]
+    return R[(R.t >= BAS) & (R.t <= BIT)].reset_index(drop=True)
+
+
+def olc_hepsi(R):
+    btc = aylik_1h("spot", "BTCUSDT", [str(p) for p in pd.period_range(BAS - pd.Timedelta(days=40), BIT + pd.Timedelta(days=40), freq="M")])
+    out, onbellek = [], {}
+    for (coin, ay), g in R.groupby([R.coin, R.t.dt.to_period("M")]):
+        aylar = [str(ay), str(ay + 1)]
+        S = onbellek.get((coin, str(ay)))
+        if S is None:
+            S = aylik_1h("spot", coin, aylar); onbellek[(coin, str(ay))] = S
+        if S is None or not len(S): continue
+        for _, r in g.iterrows():
+            m = olcum(S, r.t, btc)
+            if m: out.append({"tur": r.tur, "coin": coin, **m})
+    return pd.DataFrame(out)
+
+
+def degerlendir(X, dusus):
+    out = []
+    for tur, g in X.groupby("tur"):
+        for h in SP["ufuklar_saat"]:
+            x = g.dropna(subset=[f"r{h}"]).copy()
+            if not len(x): continue
+            c = SP["maliyet_taraf"]; x["net"] = (1 + x[f"r{h}"]) * (1 - c) / (1 + c) - 1; x["fazla"] = x.net - x[f"b{h}"].fillna(0)
+            x["gun"] = pd.to_datetime(x.t).dt.floor("D"); x["dusus"] = x.gun.map(dusus).fillna(False).astype(bool)
+            d = x[x.dusus]; y1, y2 = x[x.gun < "2025-01-01"], x[x.gun >= "2025-01-01"]; t = t_kume(x.net, x.gun)
+            out.append({"tur": tur, "ufuk_s": h, "birincil": h == SP["birincil_ufuk_saat"], "n": len(x), "ort_net_%": 100 * x.net.mean(),
+                        "medyan_%": 100 * x.net.median(), "kazanan_%": 100 * (x.net > 0).mean(), "t": t, "fazla_btc_%": 100 * x.fazla.mean(),
+                        "dusus_n": len(d), "dusus_ort_%": 100 * d.net.mean() if len(d) else np.nan,
+                        "y1_%": 100 * y1.net.mean() if len(y1) else np.nan, "y2_%": 100 * y2.net.mean() if len(y2) else np.nan,
+                        "p": 0.5 * math.erfc(t / np.sqrt(2)) if np.isfinite(t) else 1.0})
+    T = pd.DataFrame(out); B = T[T.birincil].copy(); p = B.p.to_numpy(); o = np.argsort(p)
+    q = np.minimum.accumulate((p[o] * len(p) / (np.arange(len(p)) + 1))[::-1])[::-1]; B.loc[B.index[o], "q"] = np.minimum(q, 1); T["q"] = B["q"]
+    K = SP["kapilar"]
+    T["GECTI"] = (T.birincil & (T.n >= K["n_min"]) & (T["ort_net_%"] > 0) & (T.t >= K["t_min_gun_kumeli"]) & (T.q <= K["bh_q"])
+                  & (T.dusus_n >= K["dusus_n_min"]) & (T["dusus_ort_%"] > 0) & (T["y1_%"] > 0) & (T["y2_%"] > 0))
+    return T
+
+
+def rapor(T, M):
+    ad = {"AKILLI_PARA_ALIM": "Lookonchain akıllı para alımı", "BALINA_BORSADAN_CEKIS": "Whale Alert borsadan çekiş",
+          "BINANCE_DUYURU": "Binance duyurusunda anılan coin", "HABER_ANMA": "Haber kanallarında anılan coin"}
+    L = [f"# 📣 Telegram olay testi ({SP['surum']})", "", f"Spec `{SP_HASH}` · {SP['donem'][0]} → {SP['donem'][1]} · {len(M):,} mesaj · giriş: mesajdan sonraki ilk saat · maliyet dahil", ""]
+    for tur, a in ad.items():
+        g = T[T.tur == tur]
+        if not len(g): L += [f"## {a} — olay yok", ""]; continue
+        b = g[g.birincil].iloc[0]
+        L += [f"## {a} — {'✅ GEÇTİ (canlı ileri teste)' if b.GECTI else '❌ GEÇMEDİ (ELENENLER)'}", "",
+              "| Tutma | Olay | Ort. net | Medyan | Kazanan | t | BTC'ye göre | BTC düşüşteyken (n) | 2023-24 | 2025-26 |", "|---|---|---|---|---|---|---|---|---|---|"]
+        for _, r in g.iterrows():
+            v = "**" if r.birincil else ""
+            L.append(f"| {v}{r.ufuk_s} saat{v} | {r.n} | %{r['ort_net_%']:+.2f} | %{r['medyan_%']:+.2f} | %{r['kazanan_%']:.0f} | {r.t:+.2f} | %{r['fazla_btc_%']:+.2f} | %{r['dusus_ort_%']:+.2f} ({r.dusus_n}) | %{r['y1_%']:+.2f} | %{r['y2_%']:+.2f} |")
+        L.append("")
+    L += ["_Geçme şartı (ön-kayıt, 24 saat): ≥40 olay · ort. net > 0 · gün-kümeli t ≥ 2 · BH q ≤ 0,05 · BTC düşüşteyken de > 0 (≥10) · iki yarıda > 0._"]
+    return "\n".join(L)
+
+
+def gecmis():
+    from elenen_kontrol import kontrol; kontrol(SP_HASH, SP["surum"])
+    eski = pd.read_csv(MESAJ) if os.path.exists(MESAJ) else pd.DataFrame(columns=["kanal", "id", "zaman_utc"])
+    for k in SP["kanallar"]:
+        ilk = pd.to_datetime(eski[eski.kanal == k]["zaman_utc"]).min() if len(eski) else None
+        if ilk is not None and pd.notna(ilk) and ilk <= BAS: continue
+        print(f"{k}: geçmiş indiriliyor…", flush=True)
+        print("  +", kaydet(kanal_cek(k, dur_zaman=BAS)), flush=True)
+    M = pd.read_csv(MESAJ); B = bazlar()
+    R = olaylari_cikar(M, B); print("olaylar:", R.tur.value_counts().to_dict(), flush=True)
+    X = olc_hepsi(R); X.to_csv(f"{SONUC}/telegram_olcum.csv", index=False)
+    T = degerlendir(X, rejim_btc()); T.to_csv(f"{SONUC}/telegram_sonuc.csv", index=False)
+    md = rapor(T, M); open(f"{SONUC}/telegram_rapor.md", "w").write(md); print(md)
+    open("baslik.txt", "w").write("📣 Telegram olay testi: " + ", ".join(f"{t} {'✅' if g else '❌'}" for t, g in T[T.birincil][["tur", "GECTI"]].values))
+
+
+def oztest():
+    html = ('<div class="tgme_widget_message_wrap"><div data-post="lookonchainchannel/10">'
+            '<div class="tgme_widget_message_text js-message_text">A smart trader bought 2M <b>$PEPE</b> and $WIF</div>'
+            '<time datetime="2024-05-01T10:15:00+00:00">10:15</time></div>'
+            '<div class="tgme_widget_message_wrap"><div data-post="whale_alert/11"><div class="tgme_widget_message_text">'
+            '🚨 1,000,000 #SOL transferred from #Binance to unknown wallet</div><time datetime="2024-05-02T08:00:00+00:00">08:00</time></div>')
+    s = []
+    for blok in html.split('class="tgme_widget_message_wrap')[1:]:
+        m = MSG.search(blok); tm = re.search(r'class="tgme_widget_message_text[^"]*"[^>]*>(.*?)</div>', blok, re.S)
+        s.append({"kanal": "lookonchainchannel" if "lookon" in blok else "whale_alert", "id": int(m.group(1)),
+                  "zaman_utc": pd.Timestamp(m.group(2)).tz_convert("UTC").tz_localize(None), "metin": unescape(re.sub(r"<[^>]+>", " ", tm.group(1)))})
+    R = olaylari_cikar(pd.DataFrame(s), {"PEPE", "WIF", "SOL", "ABC"})
+    print(R.to_string()); assert set(R.tur) == {"AKILLI_PARA_ALIM", "BALINA_BORSADAN_CEKIS"} and len(R) == 3
+    rng = np.random.default_rng(1); gun = pd.date_range(BAS, BIT, freq="D"); dus = pd.Series(rng.random(len(gun)) < 0.4, index=gun)
+    for etki in (0.0, 0.02):
+        X = pd.DataFrame([{"tur": "HABER_ANMA", "coin": "X", "t": gun[rng.integers(len(gun))], **{f"r{h}": rng.normal(etki * h / 24, 0.03) for h in SP["ufuklar_saat"]},
+                           **{f"b{h}": 0.0 for h in SP["ufuklar_saat"]}} for _ in range(400)])
+        T = degerlendir(X, dus); print(f"etki {etki}: geçti={bool(T[T.birincil].GECTI.iloc[0])} t={T[T.birincil].t.iloc[0]:+.2f}")
+    print("ÖZ TEST GEÇTİ ✓")
+
+
+if __name__ == "__main__":
+    if os.environ.get("KDL_SAHTE"): oztest()
+    else: {"topla": topla, "gecmis": gecmis}[sys.argv[1] if len(sys.argv) > 1 else "topla"]()

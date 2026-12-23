@@ -6,11 +6,11 @@ on:
   workflow_dispatch:
     inputs:
       is:
-        description: "olay | sosyal"
+        description: "olay | sosyal | telegram"
         required: true
         default: olay
   push:
-    paths: ["tetik/olay_kripto.txt"]
+    paths: ["tetik/olay_kripto.txt", "tetik/telegram.txt"]
   schedule:
     - cron: "41 */2 * * *"
 
@@ -28,10 +28,13 @@ jobs:
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - name: İş
         id: is
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ]; then I=sosyal; elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then I="${{ inputs.is }}"; else I=olay; fi
+          if [ "${{ github.event_name }}" = "schedule" ]; then I=sosyal; elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then I="${{ inputs.is }}";
+          elif git diff --name-only HEAD~1 HEAD | grep -q "tetik/telegram.txt"; then I=telegram; else I=olay; fi
           echo "is=$I" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         with:
@@ -39,7 +42,7 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: Arşiv önbelleği
-        if: steps.is.outputs.is == 'olay'
+        if: steps.is.outputs.is != 'sosyal'
         uses: actions/cache/restore@v4
         with:
           path: veri/ham
@@ -50,24 +53,29 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: |
           set -o pipefail
-          if [ "${{ steps.is.outputs.is }}" = "olay" ]; then python -m olay.kripto 2>&1 | tee calisma.log; else python sosyal.py 2>&1 | tee calisma.log; fi
+          case "${{ steps.is.outputs.is }}" in
+            olay) python -m olay.kripto 2>&1 | tee calisma.log ;;
+            telegram) KDL_SAHTE=1 python -m olay.telegram && python -m olay.telegram gecmis 2>&1 | tee calisma.log ;;
+            *) python sosyal.py 2>&1 | tee calisma.log; python -m olay.telegram topla 2>&1 | tee -a calisma.log ;;
+          esac
       - name: Sonuçları depoya işle
         if: always()
         run: |
           git config user.name "kdl-bot"; git config user.email "kdl-bot@users.noreply.github.com"
-          git add -A sonuc/olay_kripto* sonuc/sosyal 2>/dev/null || true
+          git add -A sonuc/olay_kripto* sonuc/telegram_* sonuc/sosyal 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -qm "${{ steps.is.outputs.is }} $(date -u +%Y-%m-%d\ %H:%M)"
           for i in 1 2 3; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
       - name: Raporu e-postala
-        if: success() && steps.is.outputs.is == 'olay'
+        if: success() && steps.is.outputs.is != 'sosyal'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          { cat sonuc/olay_kripto_rapor.md; echo; echo "<sub>${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} · @${{ github.repository_owner }}</sub>"; } > govde.md
+          R=sonuc/olay_kripto_rapor.md; [ "${{ steps.is.outputs.is }}" = "telegram" ] && R=sonuc/telegram_rapor.md
+          { cat "$R"; echo; echo "<sub>${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} · @${{ github.repository_owner }}</sub>"; } > govde.md
           gh issue create --title "$(cat baslik.txt 2>/dev/null || echo 'Olay testi (kripto)')" --assignee "${{ github.repository_owner }}" --body-file govde.md
       - name: Hata bildirimi
-        if: failure() && steps.is.outputs.is == 'olay'
+        if: failure() && steps.is.outputs.is != 'sosyal'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

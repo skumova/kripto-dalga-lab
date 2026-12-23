@@ -1,0 +1,30 @@
+{
+ "surum": "TELEGRAM-v1",
+ "_not": "Ön-kayıt 23.12.2026 — kanal geçmişi indirilmeden ve sonuca bakılmadan yazıldı. Soru: etkili/izleme Telegram kanallarında bir coinin anılması, piyasa yönünden bağımsız yükseliş getiriyor mu?",
+ "kanallar": {
+  "lookonchainchannel": "AKILLI_PARA",
+  "whale_alert": "BALINA",
+  "binance_announcements": "BINANCE_DUYURU",
+  "WatcherGuru": "HABER",
+  "wublockchainenglish": "HABER",
+  "cointelegraph": "HABER"
+ },
+ "olaylar": {
+  "AKILLI_PARA_ALIM": "Lookonchain mesajı bir coin anıyor, alım sözcüğü içeriyor (buy/bought/accumulat/withdr/long/added), satış sözcüğü içermiyor (sold/sell/dump/deposit/short/loss)",
+  "BALINA_BORSADAN_CEKIS": "Whale Alert: stablecoin olmayan bir coin bir borsadan (#Binance, #Coinbase, #OKX, #Bybit, #Kraken ...) 'unknown wallet'a çekiliyor",
+  "BINANCE_DUYURU": "Binance Announcements mesajı, Binance'te zaten USDT spot paritesi olan bir coini anıyor (vadeli/marj/earn/kampanya eklemeleri vb.)",
+  "HABER_ANMA": "Haber kanallarından birinde coin anılması ($TICKER, #TICKER ya da BÜYÜK HARF sembol)"
+ },
+ "haric": "BTC, ETH, stablecoinler; Binance'te o anda USDT spot verisi olmayan coinler",
+ "tekrar": "aynı olay türü + coin için 72 saat içindeki tekrar anmalar sayılmaz",
+ "giris": "mesaj zamanından sonraki ilk 1 saatlik Binance spot mumunun açılışı",
+ "ufuklar_saat": [24, 72],
+ "birincil_ufuk_saat": 24,
+ "maliyet_taraf": 0.002,
+ "donem": ["2023-01-01", "2026-11-30"],
+ "rejim": "BTC günlük kapanışı SMA50 altında → DÜŞÜŞ",
+ "kapilar": {"n_min": 40, "ortalama_net_pozitif": true, "t_min_gun_kumeli": 2.0, "bh_q": 0.05,
+             "dusus_rejiminde_ortalama_net_pozitif": true, "dusus_n_min": 10,
+             "iki_yari_pozitif": "2023-01→2024-12 ve 2025-01→2026-11 ortalama net > 0"},
+ "karar": "Birincil ufukta tüm kapıları geçen olay türü canlı ileri teste alınır; geçemeyen ELENENLER'e yazılır. Toplayıcı ileriye dönük de çalışmaya devam eder."
+}
