@@ -25,6 +25,7 @@ Bu repoda dürüst testi (ön-kayıtlı kurallar, maliyet dahil, delist olmuş c
 | 2026-12-23 | Telegram: Lookonchain akıllı para alımı | `65e870a7261a` | 622 olay (2024-08→), 15 dk giriş/24 saat: ort. net +%0,54, medyan −%0,48, %45 kazanan, t 0,8 — anlamsız; 72 saatte eksi. |
 | 2026-12-23 | Telegram: Binance duyurusunda anılan coin | `65e870a7261a` | 2.545 olay, 15 dk/24 saat: ort. net −%1,32, t −4,6 (anlamlı NEGATİF); BTC düşüşünde −%2,1. |
 | 2026-12-23 | Telegram: haber kanallarında anılan coin (WatcherGuru, Wu Blockchain, Cointelegraph) | `65e870a7261a` | 4.793 olay, 15 dk/24 saat: ort. net −%1,20, t −5,2 (anlamlı NEGATİF); 5/15/60 dk girişleri arasında fark yok. |
+| 2026-12-23 | Pump erken yakalama (1m hacim patlaması + kırılım, herkese açık veri) | `7502812d290a` | 17.421 tetik, 590 coin (delist dahil), 1 dk giriş/15 dk tutma: ort. net −%0,62, %31 kazanan, t −13,2; hiçbir giriş/tutma kombinasyonu artıda değil, BTC düşüşünde daha kötü. |
 
 ## Canlıda olan (geçti / izlemede)
 

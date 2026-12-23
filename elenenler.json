@@ -115,6 +115,12 @@
    "spec_hash": "65e870a7261a",
    "tarih": "2026-12-23",
    "neden": "4.793 olay, 15 dk/24 saat: ort. net −%1,20, t −5,2 (anlamlı NEGATİF); 5/15/60 dk girişleri arasında fark yok."
+  },
+  {
+   "ad": "Pump erken yakalama (1m hacim patlaması + kırılım, herkese açık veri)",
+   "spec_hash": "7502812d290a",
+   "tarih": "2026-12-23",
+   "neden": "17.421 tetik, 590 coin (delist dahil), 1 dk giriş/15 dk tutma: ort. net −%0,62, %31 kazanan, t −13,2; hiçbir giriş/tutma kombinasyonu artıda değil, BTC düşüşünde daha kötü."
   }
  ]
 }
