@@ -1,1 +1,1 @@
-2026-12-23T14:42 yeniden: ara kayıt + 429 beklemesi + süre tavanı (önceki koşu iptal)
+2026-12-23T15:03 yeniden: User-Agent ASCII düzeltmesi (neden yerelde doğrulandı)

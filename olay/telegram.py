@@ -14,7 +14,7 @@ SP_HASH = hashlib.sha256(open(SP_YOL, "rb").read()).hexdigest()[:12]
 SONUC = os.environ.get("KDL_SONUC", os.path.join(KOK, "sonuc")); OUT = f"{SONUC}/sosyal"; os.makedirs(OUT, exist_ok=True)
 MESAJ = f"{OUT}/telegram_mesaj.csv"
 BAS, BIT = (pd.Timestamp(x) for x in SP["donem"])
-UA = {"User-Agent": "Mozilla/5.0 (kdl telegram arşivi)"}
+UA = {"User-Agent": "Mozilla/5.0 (kdl telegram arsivi)"}
 ALIM = re.compile(r"\b(buy|bought|buying|accumulat\w*|withdr\w*|long(ed)?|added|adds)\b", re.I)
 SATIS = re.compile(r"\b(sold|sell\w*|dump\w*|deposit\w*|short\w*|loss)\b", re.I)
 BORSA = re.compile(r"from #?(binance|coinbase|okx|okex|bybit|kraken|bitfinex|kucoin|htx|huobi|gate\.?io|bitget)\b.*?to (an )?unknown", re.I)
@@ -49,6 +49,9 @@ def kanal_cek(kanal, dur_id=None, dur_zaman=None, maks_sayfa=4000, once=None):
     while n < maks_sayfa and time.time() < BITIS:
         try:
             s = sayfa(kanal, once); hata = 0
+        except (UnicodeError, TypeError, ValueError, KeyError, AttributeError) as e:
+            _ilerleme(f"{kanal}: kod hatası, kanal bırakıldı — {type(e).__name__}: {str(e)[:120]}")   # ağ dışı hata: beklemek çözmez
+            break
         except Exception as e:  # noqa: BLE001
             hata += 1
             bekle = 10 * hata
@@ -241,6 +244,8 @@ def gecmis():
         _ilerleme(f"{k} bitti · en eski {sk if sk is None or pd.isna(sk) else f'{sk:%Y-%m-%d}'}")
     if eksik:
         _ilerleme(f"eksik kanallar (dönem başına inilemedi): {eksik} — ölçüm eldeki veriyle yapılıyor, bir sonraki koşu kaldığı yerden devam eder")
+    if not os.path.exists(MESAJ):
+        raise SystemExit("⛔ Telegram'dan hiç mesaj alınamadı (sonuc/sosyal/telegram_mesaj.csv oluşmadı) — ayrıntı: sonuc/telegram_ilerleme.log")
     M = pd.read_csv(MESAJ); B = bazlar()
     R = olaylari_cikar(M, B); print("olaylar:", R.tur.value_counts().to_dict(), flush=True)
     X = olc_hepsi(R); X.to_csv(f"{SONUC}/telegram_olcum.csv", index=False)
