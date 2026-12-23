@@ -6,7 +6,7 @@ on:
     - cron: "47 5 5,9 * *"    # ayın 5'i (yedek 9'u): aylık aday model yarışı
   push:
     branches: [main]
-    paths: ["tetik/ml_sinav.txt", "tetik/ml_aylik.txt", "tetik/ml_prova.txt"]
+    paths: ["tetik/ml_sinav.txt", "tetik/ml_aylik.txt", "tetik/ml_prova.txt", "tetik/ml_rejim.txt"]
 
 permissions:
   contents: write
@@ -29,7 +29,7 @@ jobs:
         run: |
           D=$(git diff --name-only HEAD~1 HEAD)
           if [ "${{ github.event.schedule }}" = "47 5 5,9 * *" ]; then M=aylik; elif [ "${{ github.event_name }}" = "schedule" ]; then M=sinav;
-          elif echo "$D" | grep -q ml_prova; then M=prova; elif echo "$D" | grep -q ml_aylik; then M=aylik; else M=sinav; fi
+          elif echo "$D" | grep -q ml_prova; then M=prova; elif echo "$D" | grep -q ml_rejim; then M=rejim; elif echo "$D" | grep -q ml_aylik; then M=aylik; else M=sinav; fi
           echo "mod=$M" >> $GITHUB_OUTPUT
       - uses: actions/setup-python@v5
         with:
@@ -51,6 +51,7 @@ jobs:
           case "${{ steps.m.outputs.mod }}" in
             sinav) python -m gil.canli_sinav 2>&1 | tee calisma.log;;
             aylik) python -m gil.aylik 2>&1 | tee calisma.log;;
+            rejim) python -m gil.rejim 2>&1 | tee calisma.log;;
             prova) python -m gil.aylik prova 2>&1 | tee calisma.log;;
           esac
       - name: Önbelleği kaydet

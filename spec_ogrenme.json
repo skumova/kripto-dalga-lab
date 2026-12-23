@@ -32,5 +32,15 @@
     "ambargo_gun": 2,
     "ilk_k": 5,
     "revizyon_2026_12_23": "İlk kural 'aday canlı modeli de geçmeli' idi. 17 aylık provada bu +0,084R, düzenli aylık güncelleme +0,106R verdi; tek aylık kıyas gürültülü. Düzenli güncelleme GİL-v2'nin saklı sınavda test edilen yöntemiyle de aynı. Canlı sınav (3 Ocak) kuralları DEĞİŞMEDİ."
+  },
+  "rejim_testi": {
+    "tarih": "2026-12-23 15:06 TR (sonuç görülmeden yazıldı)",
+    "hipotez": "Aylık güncellenen modelin ilk 5'i YALNIZ BTC 4H EMA20 > EMA50 iken alınırsa işlem başı net R > 0",
+    "karar_donemi": [
+      "2025-07",
+      "2026-07"
+    ],
+    "neden": "fikir 2026-08..11 sınavındaki rejim kırılımından geldi; o aylar bağımsız kanıt sayılmaz",
+    "gecme": "net R > 0 VE t (2 günlük bloklar) >= 2 VE işlem olan ayların >= %60'ı pozitif"
   }
 }
