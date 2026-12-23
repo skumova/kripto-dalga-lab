@@ -1,0 +1,51 @@
+{
+ "havuz": {
+  "lookonchainchannel": "AKILLI_PARA",
+  "whale_alert": "BALINA",
+  "binance_announcements": "BINANCE_DUYURU",
+  "WatcherGuru": "HABER",
+  "wublockchainenglish": "HABER",
+  "cointelegraph": "HABER"
+ },
+ "reddedilen": [],
+ "takip": [
+  "lookonchainchannel",
+  "binance_announcements",
+  "WatcherGuru",
+  "wublockchainenglish",
+  "cointelegraph"
+ ],
+ "guncelleme": "2026-12-23T20:11Z",
+ "durum": {
+  "WatcherGuru": {
+   "son": "2026-12-23 19:29",
+   "ay": 486,
+   "aktif": true
+  },
+  "cointelegraph": {
+   "son": "2026-12-23 18:01",
+   "ay": 398,
+   "aktif": true
+  },
+  "wublockchainenglish": {
+   "son": "2026-12-23 15:45",
+   "ay": 322,
+   "aktif": true
+  },
+  "lookonchainchannel": {
+   "son": "2026-12-23 13:35",
+   "ay": 301,
+   "aktif": true
+  },
+  "binance_announcements": {
+   "son": "2026-12-23 11:02",
+   "ay": 109,
+   "aktif": true
+  },
+  "whale_alert": {
+   "son": "2020-03-11 08:19",
+   "ay": 0,
+   "aktif": false
+  }
+ }
+}
