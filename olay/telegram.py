@@ -13,11 +13,14 @@ SP_YOL = os.path.join(KOK, "spec_telegram.json"); SP = json.load(open(SP_YOL, en
 SP_HASH = hashlib.sha256(open(SP_YOL, "rb").read()).hexdigest()[:12]
 SONUC = os.environ.get("KDL_SONUC", os.path.join(KOK, "sonuc")); OUT = f"{SONUC}/sosyal"; os.makedirs(OUT, exist_ok=True)
 MESAJ = f"{OUT}/telegram_mesaj.csv"
+KANAL_YOL = f"{OUT}/telegram_kanallar.json"   # dinamik kanal havuzu (canlı)
 BAS, BIT = (pd.Timestamp(x) for x in SP["donem"])
 UA = {"User-Agent": "Mozilla/5.0 (kdl telegram arsivi)"}
 ALIM = re.compile(r"\b(buy|bought|buying|accumulat\w*|withdr\w*|long(ed)?|added|adds)\b", re.I)
 SATIS = re.compile(r"\b(sold|sell\w*|dump\w*|deposit\w*|short\w*|loss)\b", re.I)
 BORSA = re.compile(r"from #?(binance|coinbase|okx|okex|bybit|kraken|bitfinex|kucoin|htx|huobi|gate\.?io|bitget)\b.*?to (an )?unknown", re.I)
+BAG = re.compile(r'https?://t\.me/(?:s/)?([A-Za-z][A-Za-z0-9_]{4,31})(?=[/"?])')   # yönlendirme kaynağı ve kanal bağlantıları
+BAG_HARIC = {"share", "joinchat", "addstickers", "proxy", "iv", "setlanguage", "login", "socks", "addlist", "boost", "contact"}
 MSG = re.compile(r'data-post="[^/]+/(\d+)".*?<time datetime="([^"]+)"', re.S)
 
 
@@ -29,8 +32,9 @@ def sayfa(kanal, once=None):
         if not m: continue
         tm = re.search(r'class="tgme_widget_message_text[^"]*"[^>]*>(.*?)</div>', blok, re.S)
         metin = unescape(re.sub(r"<[^>]+>", " ", tm.group(1))) if tm else ""
+        bag = sorted({h for h in BAG.findall(blok) if h.lower() != kanal.lower() and h.lower() not in BAG_HARIC})
         out.append({"kanal": kanal, "id": int(m.group(1)), "zaman_utc": pd.Timestamp(m.group(2)).tz_convert("UTC").tz_localize(None),
-                    "metin": re.sub(r"\s+", " ", metin).strip()[:300]})
+                    "metin": re.sub(r"\s+", " ", metin).strip()[:300], "bag": ",".join(bag[:5])})
     return out
 
 
@@ -81,11 +85,75 @@ def kaydet(satir):
     d.to_csv(MESAJ, index=False); return len(d) - len(eski)
 
 
+AK = SP["aktiflik"]
+
+
+def aktiflik(M, simdi=None):
+    """Kanal başına: son mesaj, son 30 günde mesaj sayısı, aktif mi (spec kuralı)."""
+    simdi = simdi or pd.Timestamp.now("UTC").tz_localize(None)
+    if not len(M): return pd.DataFrame(columns=["son", "ay", "aktif"])
+    z = pd.to_datetime(M["zaman_utc"], format="mixed")
+    T = pd.DataFrame({"son": z.groupby(M["kanal"]).max(), "ay": (z >= simdi - pd.Timedelta(days=30)).groupby(M["kanal"]).sum()})
+    T["aktif"] = (T.son >= simdi - pd.Timedelta(days=AK["son_mesaj_gun"])) & (T.ay >= AK["ay_mesaj_min"])
+    return T.sort_values("ay", ascending=False)
+
+
+def havuz_oku():
+    H = json.load(open(KANAL_YOL, encoding="utf-8")) if os.path.exists(KANAL_YOL) else {}
+    H.setdefault("havuz", {}); H.setdefault("reddedilen", []); H.setdefault("takip", [])
+    for k, g in SP["kanallar"].items():
+        H["havuz"].setdefault(k, g)
+    return H
+
+
+def aday_degerlendir(kanal, B):
+    """Aday kanal: herkese açık önizleme + ilk sayfada coin anma oranı + 30 günlük tahmini mesaj hızı."""
+    try:
+        s = sayfa(kanal)
+    except Exception:  # noqa: BLE001
+        return None
+    if len(s) < 5: return None
+    oran = np.mean([bool(semboller(x["metin"], B)) for x in s])
+    z = sorted(x["zaman_utc"] for x in s); gun = max((z[-1] - z[0]).total_seconds() / 86400, 0.05)
+    yeni = (pd.Timestamp.now("UTC").tz_localize(None) - z[-1]) <= pd.Timedelta(days=AK["son_mesaj_gun"])
+    return {"oran": float(oran), "ay_tahmin": len(s) / gun * 30, "yeni": bool(yeni), "mesaj": s}
+
+
 def topla():
-    eski = pd.read_csv(MESAJ) if os.path.exists(MESAJ) else pd.DataFrame(columns=["kanal", "id"])
-    son = eski.groupby("kanal")["id"].max().to_dict() if len(eski) else {}
-    n = sum(kaydet(kanal_cek(k, dur_id=son.get(k), maks_sayfa=5 if son.get(k) else 1)) for k in SP["kanallar"])
-    print("yeni telegram mesajı:", n)
+    """Canlı toplayıcı (2 saatte bir): havuz → aday keşfi → en aktif kanalları seç → yeni mesajları indir."""
+    eski = pd.read_csv(MESAJ) if os.path.exists(MESAJ) else pd.DataFrame(columns=["kanal", "id", "zaman_utc", "metin", "bag"])
+    H = havuz_oku(); B = bazlar()
+    # 1) keşif: takip edilen kanalların yönlendirme/bağlantılarından en sık geçen yeni adaylar
+    if "bag" in eski.columns and len(eski):
+        son = eski[pd.to_datetime(eski.zaman_utc, format="mixed") >= pd.Timestamp.now("UTC").tz_localize(None) - pd.Timedelta(days=60)]
+        sayac = pd.Series([h for b in son["bag"].dropna() for h in str(b).split(",") if h]).value_counts()
+        bilinen = {k.lower() for k in H["havuz"]} | {k.lower() for k in H["reddedilen"]}
+        adaylar = [h for h in sayac.index if h.lower() not in bilinen][: AK["aday_kontrol_kosu_basina"]]
+        for h in adaylar:
+            d = aday_degerlendir(h, B)
+            if d and d["oran"] >= AK["coin_orani_min"] and d["yeni"]:
+                H["havuz"][h] = "HABER"; kaydet(d["mesaj"])
+                print(f"  yeni aday kanal havuza girdi: {h} (coin oranı %{d['oran'] * 100:.0f}, ~{d['ay_tahmin']:.0f} mesaj/ay)")
+            else:
+                H["reddedilen"].append(h)
+            time.sleep(1.0)
+    # 2) havuzdaki her kanaldan yeni mesajlar (takipte olmayanlar yalnız 1 sayfa: aktiflik ölçümü için)
+    eski = pd.read_csv(MESAJ) if os.path.exists(MESAJ) else eski
+    son_id = eski.groupby("kanal")["id"].max().to_dict() if len(eski) else {}
+    takip = set(H["takip"]) or set(SP["kanallar"])
+    n = 0
+    for k in H["havuz"]:
+        n += kanal_cek(k, dur_id=son_id.get(k), maks_sayfa=(5 if son_id.get(k) else 1) if k in takip else 1)
+    # 3) seçim: aktif kanallar, 30 günlük mesaja göre en aktif N (aktif çekirdek kanallar her zaman içeride)
+    M = pd.read_csv(MESAJ); A = aktiflik(M[M.kanal.isin(H["havuz"])]); aktif = A[A.aktif]
+    cekirdek = [k for k in SP["kanallar"] if k in aktif.index]
+    digerleri = [k for k in aktif.index if k not in cekirdek]
+    H["takip"] = (cekirdek + digerleri)[: max(AK["takip_sayisi"], len(cekirdek))]
+    H["guncelleme"] = f"{pd.Timestamp.now('UTC'):%Y-%m-%dT%H:%M}Z"
+    H["durum"] = {k: {"son": f"{r.son:%Y-%m-%d %H:%M}", "ay": int(r.ay), "aktif": bool(r.aktif)} for k, r in A.iterrows()}
+    H["reddedilen"] = sorted(set(H["reddedilen"]))[-500:]
+    json.dump(H, open(KANAL_YOL, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("telegram: indirilen sayfa", n, "· takip:", H["takip"])
 
 
 def bazlar():
@@ -109,10 +177,13 @@ def semboller(metin, B):
     return sorted(({e.upper() for e in etiket} | buyuk) & B - YAYGIN)
 
 
+GRUP = dict(SP["kanallar"])   # gecmis()/topla() havuzdaki yeni kanalları (HABER) buna ekler
+
+
 def olaylari_cikar(M, B):
     R = []
     for _, m in M.iterrows():
-        grup = SP["kanallar"].get(m.kanal); metin = str(m.metin)
+        grup = GRUP.get(m.kanal); metin = str(m.metin)
         for s in semboller(metin, B):
             if grup == "AKILLI_PARA" and ALIM.search(metin) and not SATIS.search(metin): tur = "AKILLI_PARA_ALIM"
             elif grup == "BALINA" and BORSA.search(metin): tur = "BALINA_BORSADAN_CEKIS"
@@ -215,7 +286,8 @@ def degerlendir(X, dusus):
 def rapor(T, M):
     ad = {"AKILLI_PARA_ALIM": "Lookonchain akıllı para alımı", "BALINA_BORSADAN_CEKIS": "Whale Alert borsadan çekiş",
           "BINANCE_DUYURU": "Binance duyurusunda anılan coin", "HABER_ANMA": "Haber kanallarında anılan coin"}
-    L = [f"# 📣 Telegram olay testi ({SP['surum']})", "", f"Spec `{SP_HASH}` · {SP['donem'][0]} → {SP['donem'][1]} · {len(M):,} mesaj · giriş: mesajdan 5 / 15 / 60 dk sonra (1 dakikalık mum) · maliyet dahil", ""]
+    L = [f"# 📣 Telegram olay testi ({SP['surum']})", "", f"Spec `{SP_HASH}` · {SP['donem'][0]} → {SP['donem'][1]} · {len(M):,} mesaj · giriş: mesajdan 5 / 15 / 60 dk sonra (1 dakikalık mum) · maliyet dahil", "",
+         "Kullanılan aktif kanallar (veri başlangıcı): " + " · ".join(f"{k} ({pd.to_datetime(g.zaman_utc, format="mixed").min():%Y-%m})" for k, g in M.groupby("kanal")), ""]
     for tur, a in ad.items():
         g = T[T.tur == tur]
         if not len(g): L += [f"## {a} — olay yok", ""]; continue
@@ -253,6 +325,11 @@ def gecmis():
     if not os.path.exists(MESAJ):
         raise SystemExit("⛔ Telegram'dan hiç mesaj alınamadı (sonuc/sosyal/telegram_mesaj.csv oluşmadı) — ayrıntı: sonuc/telegram_ilerleme.log")
     M = pd.read_csv(MESAJ); B = bazlar()
+    A = aktiflik(M); aktif = list(A[A.aktif].index)
+    _ilerleme("kanal aktifliği: " + " · ".join(f"{k} {int(r.ay)}/ay son {r.son:%Y-%m-%d}{'' if r.aktif else ' ✗'}" for k, r in A.iterrows()))
+    _ilerleme(f"testte kullanılan aktif kanallar: {aktif}")
+    for k in aktif: GRUP.setdefault(k, "HABER")
+    M = M[M.kanal.isin(aktif)]
     R = olaylari_cikar(M, B); print("olaylar:", R.tur.value_counts().to_dict(), flush=True)
     X = olc_hepsi(R); X.to_csv(f"{SONUC}/telegram_olcum.csv", index=False)
     T = degerlendir(X, rejim_btc()); T.to_csv(f"{SONUC}/telegram_sonuc.csv", index=False)

@@ -1,1 +1,1 @@
-2026-12-23T15:03 yeniden: User-Agent ASCII düzeltmesi (neden yerelde doğrulandı)
+2026-12-23T18:25 TELEGRAM-v1.2 ölçüm: yalnız aktif kanallar (Sertan onayı)

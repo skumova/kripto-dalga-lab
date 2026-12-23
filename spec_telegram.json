@@ -1,6 +1,6 @@
 {
- "surum": "TELEGRAM-v1.1",
- "_not": "Ön-kayıt 23.12.2026 — kanal geçmişi indirilmeden ve sonuca bakılmadan yazıldı. Soru: etkili/izleme Telegram kanallarında bir coinin anılması, piyasa yönünden bağımsız yükseliş getiriyor mu? v1.1 (23.12.2026 13:05, sonuç görülmeden): coinlerde hareket dakikalar içinde olabileceği için giriş gecikmeleri 5/15/60 dk olarak genişletildi; birincil 15 dk (canlıda hafif bir dinleyiciyle ulaşılabilir hız).",
+ "surum": "TELEGRAM-v1.2",
+ "_not": "Ön-kayıt 23.12.2026 — kanal geçmişi indirilmeden ve sonuca bakılmadan yazıldı. Soru: etkili/izleme Telegram kanallarında bir coinin anılması, piyasa yönünden bağımsız yükseliş getiriyor mu? v1.1 (23.12.2026 13:05, sonuç görülmeden): coinlerde hareket dakikalar içinde olabileceği için giriş gecikmeleri 5/15/60 dk olarak genişletildi; birincil 15 dk (canlıda hafif bir dinleyiciyle ulaşılabilir hız). v1.2 (23.12.2026 21:30, ölçüm sonucu görülmeden; Sertan'ın isteği): test yalnız AKTİF kanallarla yapılır; canlıda kanal seti sabit değil, aşağıdaki kurala göre en aktif kanallar otomatik seçilir (kapanan kanal düşer, yeni aktif kanal girer).",
  "kanallar": {
   "lookonchainchannel": "AKILLI_PARA",
   "whale_alert": "BALINA",
@@ -45,5 +45,17 @@
   15,
   60
  ],
- "birincil_gecikme_dk": 15
+ "birincil_gecikme_dk": 15,
+ "aktiflik": {
+  "kural": "Son mesajı 7 günden yeni VE son 30 günde ≥30 mesajı olan kanal aktiftir.",
+  "son_mesaj_gun": 7,
+  "ay_mesaj_min": 30,
+  "test_kanallari": "Geçmiş testte yalnız ölçüm anında aktif olan kanalların mesajları kullanılır (kanal seçimi getiriye değil yalnız yayın sıklığına bakar).",
+  "kesif": "Takip edilen kanallardaki yönlendirmeler (forward) ve t.me bağlantılarından aday kanallar toplanır; aday, herkese açık önizlemesi olan ve ilk sayfasındaki mesajların ≥%30'u Binance'te işlem gören bir coini anan kanal ise havuza girer.",
+  "secim": "Havuzdaki aktif kanallar 30 günlük mesaj sayısına göre sıralanır; en aktif 10 kanal takip edilir. Spec'teki çekirdek kanallar aktifse her zaman takipte kalır.",
+  "yeni_kanal_grubu": "HABER (olay türü HABER_ANMA)",
+  "takip_sayisi": 10,
+  "aday_kontrol_kosu_basina": 8,
+  "coin_orani_min": 0.3
+ }
 }
