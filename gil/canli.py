@@ -21,6 +21,8 @@ def kl1h(sym, n=1000):
 def skorla(coins, surum="gilv2"):
     yol = os.path.join(KOK, "model", f"{surum}.txt")
     if not os.path.exists(yol): return None, "model dosyası yok"
+    dr = os.path.join(KOK, "model", "durum.json")
+    if os.path.exists(dr) and json.load(open(dr)).get("aski"): return None, "ML askıda (canlı model üst üste 2 ay evreni geçemedi)"
     meta = json.load(open(os.path.join(KOK, "model", f"{surum}_meta.json"), encoding="utf-8")); GO.ETIKET.update(meta["etiket"])
     m = lgb.Booster(model_file=yol)
     cs = list(dict.fromkeys(["BTC"] + [c for c in coins if "·" not in c]))

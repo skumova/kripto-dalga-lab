@@ -1,0 +1,77 @@
+name: Öğrenme döngüsü (canlı sınav + aylık eğitim)
+
+on:
+  schedule:
+    - cron: "37 4 * * *"      # her gün: ML canlı sınavı
+    - cron: "47 5 5,9 * *"    # ayın 5'i (yedek 9'u): aylık aday model yarışı
+  push:
+    branches: [main]
+    paths: ["tetik/ml_sinav.txt", "tetik/ml_aylik.txt", "tetik/ml_prova.txt"]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: ogrenme
+  cancel-in-progress: false
+
+jobs:
+  kos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Mod
+        id: m
+        run: |
+          D=$(git diff --name-only HEAD~1 HEAD)
+          if [ "${{ github.event.schedule }}" = "47 5 5,9 * *" ]; then M=aylik; elif [ "${{ github.event_name }}" = "schedule" ]; then M=sinav;
+          elif echo "$D" | grep -q ml_prova; then M=prova; elif echo "$D" | grep -q ml_aylik; then M=aylik; else M=sinav; fi
+          echo "mod=$M" >> $GITHUB_OUTPUT
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Arşiv önbelleği
+        if: steps.m.outputs.mod != 'sinav'
+        uses: actions/cache/restore@v4
+        with:
+          path: veri/gil
+          key: gil-veri-${{ github.run_id }}
+          restore-keys: gil-veri-
+      - name: Koş
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          set -o pipefail; mkdir -p sonuc
+          case "${{ steps.m.outputs.mod }}" in
+            sinav) python -m gil.canli_sinav 2>&1 | tee calisma.log;;
+            aylik) python -m gil.aylik 2>&1 | tee calisma.log;;
+            prova) python -m gil.aylik prova 2>&1 | tee calisma.log;;
+          esac
+      - name: Önbelleği kaydet
+        if: steps.m.outputs.mod == 'aylik'
+        uses: actions/cache/save@v4
+        with:
+          path: veri/gil
+          key: gil-veri-${{ github.run_id }}
+      - name: Depoya işle
+        if: always()
+        run: |
+          tail -n 120 calisma.log > sonuc/ogrenme_${{ steps.m.outputs.mod }}.log || true
+          git config user.name "kdl-bot"; git config user.email "kdl-bot@users.noreply.github.com"
+          git add -A sonuc model
+          git diff --cached --quiet || git commit -m "Öğrenme ${{ steps.m.outputs.mod }} $(date -u +%Y-%m-%d)"
+          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push && break; sleep 5; done
+      - name: Aylık raporu e-postala
+        if: always() && steps.m.outputs.mod == 'aylik'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          R=sonuc/ogrenme_aylik_rapor.md; [ -f "$R" ] || R=sonuc/ogrenme_aylik.log
+          { cat "$R"; echo; echo "<sub>@${{ github.repository_owner }}</sub>"; } > govde.md
+          gh issue create --title "Aylık ML öğrenme — $(TZ=Europe/Istanbul date +%d.%m.%Y)" --label kdl --assignee "${{ github.repository_owner }}" --body-file govde.md
