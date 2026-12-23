@@ -1,0 +1,60 @@
+{
+ "_aciklama": "KESİN ELENENLER — dürüst testte (ön-kayıtlı, maliyetli, delist dahil) başarısız olan stratejiler. Bu spec hash'leriyle araştırma koşusu BAŞLATILAMAZ (elenen_kontrol.py). Aynı fikri yeniden denemeden önce ELENENLER.md'deki gerekçe okunmalı ve yeni bir ön-kayıt yazılmalı.",
+ "guncelleme": "2026-12-23",
+ "elenenler": [
+  {
+   "ad": "KDL-v1 (H1 BANKER-K, H2 RS-BTC, H3 KAPİTÜLASYON)",
+   "spec_hash": "94326708a2de",
+   "tarih": "2026-12-14",
+   "neden": "Geliştirme 2021-23: hiçbir hipotez excess>0 & BH q≤0,05 kapısını geçemedi."
+  },
+  {
+   "ad": "KDL-v2 (fonlama: H4 FUNDING_NEGATIF, H5, H6)",
+   "spec_hash": "b3a85daaa8d3",
+   "tarih": "2026-12-14",
+   "neden": "Geliştirme 2021-23: kümülatif BH q≈0,95; net R negatif."
+  },
+  {
+   "ad": "KTS-v1 (T1/T2/T3, hedef oynaklık %40)",
+   "spec_hash": "ff0b97ffa396",
+   "tarih": "2026-12-14",
+   "neden": "Geliştirme: en kötü yıl −%20,1 (kapı −%20). Yerine KTS-v2 (risk %30) geçti ve saklı sınavı geçti."
+  },
+  {
+   "ad": "GİL-v1 (ML coin sıralaması)",
+   "spec_hash": "570873bd9e53",
+   "tarih": "2026-12-20",
+   "neden": "İlk-5 işlem başı net −0,10R (kapı ≥ +0,05R). Sıralama evrenden iyi ama mutlak kâr yok."
+  },
+  {
+   "ad": "GİL-v3",
+   "spec_hash": "5cd761930dce",
+   "tarih": "2026-12-20",
+   "neden": "İlk-5 net −0,063R (kapı ≥ +0,05R)."
+  },
+  {
+   "ad": "TURNUVA-v1 (78 teknik/order-flow/faktör sinyali)",
+   "spec_hash": "3b04cb73ac4c",
+   "tarih": "2026-12-21",
+   "neden": "Geliştirmeyi geçen sinyal yok (t ≥ 3,3 çoklu test kapısı)."
+  },
+  {
+   "ad": "TURNUVA-v2 TREND_DIP (trendde aşırı satım alımı)",
+   "spec_hash": "98f19ddff5f2",
+   "tarih": "2026-12-21",
+   "neden": "Geliştirme −0,044R, saklı sınav −0,040R; kasa simülasyonu −%35/yıl."
+  },
+  {
+   "ad": "KGİ-Lab Faz 1 (gün içi 144 varyant: CAPIT, LEAD-LAG, XS-MOM, VOL-SQZ, FLOW, VWAP-MR, SESSION, TREND-PB)",
+   "spec_hash": "colab:spec_faz1",
+   "tarih": "2026-12-11",
+   "neden": "5 pozisyonlu portföyde 2022 ve 2023 tüm adaylarda zarar; maks. düşüş −%42…−%95. Kazanç Nisan–Mayıs 2021'e sıkışık."
+  },
+  {
+   "ad": "KYT v1 (4H kurulum tarayıcısı: breakout-retest, sweep-reclaim)",
+   "spec_hash": "repo-silindi",
+   "tarih": "2026-12-14",
+   "neden": "Backtest başarısız; repo silindi."
+  }
+ ]
+}

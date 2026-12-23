@@ -9,7 +9,6 @@ on:
         default: gelistirme
   push:
     branches: [main]
-    paths: ["tetik/gil_gelistirme.txt", "tetik/gil_sakli_sinav.txt", "tetik/gil_v2_gelistirme.txt", "tetik/gil_v2_sakli_sinav.txt", "tetik/gil_v3_gelistirme.txt", "tetik/gil_v3_sakli_sinav.txt", "tetik/gil_v2_final.txt"]
 
 permissions:
   contents: write
@@ -34,7 +33,6 @@ jobs:
           elif git diff --name-only HEAD~1 HEAD | grep -q "tetik/gil_sakli_sinav.txt"; then F=sakli_sinav; else F=gelistirme; fi
           SP=spec_gil.json; PRE=gil
           if git diff --name-only HEAD~1 HEAD | grep -q "tetik/gil_v2_"; then SP=spec_gil_v2.json; PRE=gilv2; git diff --name-only HEAD~1 HEAD | grep -q "gil_v2_sakli_sinav" && F=sakli_sinav; fi
-          if git diff --name-only HEAD~1 HEAD | grep -q "tetik/gil_v3_"; then SP=spec_gil_v3.json; PRE=gilv3; git diff --name-only HEAD~1 HEAD | grep -q "gil_v3_sakli_sinav" && F=sakli_sinav; fi
           if git diff --name-only HEAD~1 HEAD | grep -q "tetik/gil_v2_final.txt"; then SP=spec_gil_v2.json; PRE=gilv2; F=final; fi
           echo "faz=$F" >> $GITHUB_OUTPUT; echo "spec=$SP" >> $GITHUB_OUTPUT; echo "pre=$PRE" >> $GITHUB_OUTPUT
       - uses: actions/setup-python@v5

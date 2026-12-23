@@ -9,6 +9,7 @@ faz = sys.argv[1] if len(sys.argv) > 1 else "gelistirme"
 OUT = os.path.join(KOK, "sonuc"); os.makedirs(OUT, exist_ok=True)
 SP = os.environ.get("GIL_SPEC", "spec_gil.json"); SPEC = json.load(open(os.path.join(KOK, SP), encoding="utf-8"))
 h = hashlib.sha256(open(os.path.join(KOK, SP), "rb").read()).hexdigest()[:12]; SURUM = SPEC["surum"]
+from elenen_kontrol import kontrol; kontrol(h, SURUM)
 if "etiket_param" in SPEC: GO.ETIKET.update(SPEC["etiket_param"])
 t0 = time.time(); P = panel(); T = tablo(P, SPEC["evren"].get("min_risk_pct", 0.0)); del P
 print(f"[tablo] {len(T):,} karar satırı · {T.coin.nunique()} coin · {T.t.min()} – {T.t.max()} ({time.time()-t0:.0f} sn)", flush=True)

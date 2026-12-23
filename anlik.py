@@ -98,16 +98,7 @@ def analiz(s):
         h1d = dict(**m15, e1_20=e1_20, e1_50=e1_50, atr1=a1, adx1=x1, pdi1=p1, mdi1=m1, uzama1=(c - e1_20) / a1,
                    kesisim4=kesisim, hacim4=hacim4, ust_kap4=ust_kapanis, mum4=mum4, t4=pd.to_datetime(H4["t"].iloc[-1] + 14_400_000, unit="ms"),
                    dip12=H1["l"].iloc[-12:].min(), tepe24=H1["h"].iloc[-24:].max(), t1=pd.to_datetime(H1["t"].iloc[-1] + 3_600_000, unit="ms"))
-        # 21.12 turnuva adayları (geçmişte hem geliştirme hem saklı sınavda evrenin üstünde, ön-kayıt eşiğini geçemeyenler) — canlı ileri test
-        tv = {}
-        try:
-            from turnuva.gosterge import sinyaller
-            S4 = sinyaller(H4[["o", "h", "l", "c", "qv", "n", "tbq"]].astype("float64")).iloc[-1]; S1 = sinyaller(H1[["o", "h", "l", "c", "qv", "n", "tbq"]].astype("float64")).iloc[-1]
-            dr = np.log(D["c"]).diff().iloc[-30:]
-            tv = dict(tv_rsi2_4H=bool(S4.rsi2_connors), tv_bb_alt_4H=bool(S4.bb_alt_trendde), tv_zskor_dip_1H=bool(S1.zskor_dip_trendde), tv_bb_alt_1H=bool(S1.bb_alt_trendde),
-                      tv_taker_1H=bool(S1.taker_alim_baskisi), tv_taker_4H=bool(S4.taker_alim_baskisi), vol30=float(dr.std()), r30=float(c / D["c"].iloc[-31] - 1) if len(D) > 31 else np.nan)
-        except Exception: pass
-        return dict(coin=s[:-4], fiyat=c, **tv, h24=ret24, g7=ret7, yapi=yapi, rsi1=r1, rsi4=r4, rsiD=rd, hacim_k=vol_k, uzama_atr=uzama,
+        return dict(coin=s[:-4], fiyat=c, h24=ret24, g7=ret7, yapi=yapi, rsi1=r1, rsi4=r4, rsiD=rd, hacim_k=vol_k, uzama_atr=uzama,
                     e4_20=e4_20, e4_50=e4_50, d20=d20, atr4=a4 / c, dip2g=dip, tepe7=D["h"].iloc[-7:].max(), tepe30=D["h"].iloc[-30:].max(), qv24=H1["qv"].iloc[-24:].sum(),
                     adx4=ax, pdi4=pdi, mdi4=mdi, atr4_abs=a4, d_ust=int(c > d20), **h1d)
     except Exception: return None
@@ -294,7 +285,7 @@ def main():
         # 20.12 revizyonu: 24s hacim patlaması (hacim_k ≥3) da çıkarıldı — ileri testte 16s ufukta 4 günün 4'ünde evrenin gerisinde (ort. −%4,6)
         AL = AL[~AL.coin.isin(BO.coin) & ~AL.coin.isin(T[(T.hacim4 >= 3) & (T.mum4 > 0)].coin) & ~AL.coin.isin(T[T.hacim_k >= 3].coin) & (AL.qv >= 2e6)]
         # 21.12 15:00 revizyonu: alım listesi yalnız 4H plan (6 günlük ileri test: 4H ≈0 / sakin hacimli 4H +0,5 ve 6 günün 5'i pozitif;
-        # 1H −0,3 ve 15m −0,3, ikisi de 6 günün 4'ünde negatif; 2,5 yıllık turnuvada 1H plan t −3,5). 1H/15m ayrıntı dosyasında kalır.
+        # 1H −0,3 ve 15m −0,3, ikisi de 6 günün 4'ünde negatif; 2,5 yıllık testte 1H plan t −3,5). 1H/15m ayrıntı dosyasında kalır.
         AL = AL[AL.zd.str.startswith("4H")]
         AL["alpha"] = AL.coin.str.endswith("·α"); AL.loc[AL.alpha & (AL.boyut == "tam"), "boyut"] = "yarım"
         # 20.12 15:00 revizyonu: stop < %2 olan satırlar alım listesinden çıkarıldı (GİL-v1: dar stopta maliyet ≈ −0,2R/işlem; 15m listesi ileri testte 5 günde ≈ 0)
@@ -352,17 +343,8 @@ def main():
              "alt_sikisma": ((U.adx4 < 18) & (U.fiyat > U.e4_50) & U.uzama_atr.between(-0.5, 0.5) & (U.hacim4 < 1), "4H sıkışma: trendsiz, EMA50 üstü, sakin hacim (kırılım adayı)"),
              "alt_guclu_kapanis": ((U.ust_kap4 >= 0.8) & (U.mum4 > 0) & U.hacim4.between(1.2, 3) & (U.rsi1 < 72), "4H mum tepeye yakın kapandı, ılımlı hacim artışı"),
              "alt_asiri_satim": ((U.rsi4 < 30) & (U.rsiD > 40), "4H aşırı satım, günlük yapı bozulmamış (tepki adayı)")}
-        if "tv_rsi2_4H" in U.columns:   # 🏁 strateji turnuvası adayları (2,5 yıl geçmiş + saklı sınavda pozitif; canlıda doğrulanıyor)
-            vr = U.vol30.rank(pct=True)
-            M.update({"trn_rsi2_connors_4H": (U.tv_rsi2_4H == True, "🏁 4H RSI(2) < 10 + 4H SMA200 üstü (Connors; geçmiş +0,25, saklı +0,23, 3/4 ay)"),
-                      "trn_zskor_dip_1H": (U.tv_zskor_dip_1H == True, "🏁 1H z-skor < −2 + 1H EMA200 üstü (geçmiş +0,22, saklı +0,28, 3/4 ay)"),
-                      "trn_bb_alt_trendde_1H": (U.tv_bb_alt_1H == True, "🏁 1H alt Bollinger altı + SMA100 üstü (geçmiş +0,17, saklı +0,34, 4/4 ay)"),
-                      "trn_taker_alim_1H": (U.tv_taker_1H == True, "🏁 1H alıcı baskısı (taker ≥%58, hacim ılımlı) (saklı +0,32, 4/4 ay)"),
-                      "trn_dusuk_oynaklik": ((vr <= 0.1) & (U.r30 > 0), "🏁 en düşük oynaklık dilimi + 30g artıda (geçmiş t 3,1, %77 ay pozitif)"),
-                      "trn_trend_dip_taker": (((U.tv_rsi2_4H == True) | (U.tv_zskor_dip_1H == True) | (U.tv_bb_alt_1H == True)) & (U.tv_taker_1H == True),
-                                              "🏁⭐ trend içi aşırı satım + 1H alıcı baskısı (v2 işlem testi: geçmiş +0,20R 18/28 ay, saklı +0,31R 3/4 ay; nadir — ayda ~8)")})
         AK = ["## 🔬 Alternatif taramalar (ileri testte — alım listesi değil)", "",
-              "Ana alım listesi **4H plan** (canlı testte en tutarlı liste; 2,5 yıllık geçmişte evrene göre ≈0). 🏁 = strateji turnuvası adayları (evrene göre pozitif; tek başına işlem sistemi olarak v2'de geçmedi — TREND_DIP net −0,04R). 🏁⭐ = v2'de iki dönemde de kârlı kalan tek varyant. Aşağıdakiler her taramada kaydedilip ileri testle ölçülüyor; birkaç gün tutarlı biçimde evreni geçen terfi eder. ⭐ = 4H plan + sakin hacim (alım listesinde öncelikli).", "",
+              "Ana alım listesi **4H plan** (canlı testte en tutarlı liste; 2,5 yıllık geçmişte evrene göre ≈0). Aşağıdakiler her taramada kaydedilip ileri testle ölçülüyor; birkaç gün tutarlı biçimde evreni geçen terfi eder. ⭐ = 4H plan + sakin hacim (alım listesinde öncelikli).", "",
               "| Tarama | Mantık | Adet | Coinler (24s hacme göre) |", "|---|---|---|---|"]
         for k, (m, ac) in M.items():
             c = U[m].sort_values("qv24", ascending=False).coin; ALT[k] = list(c)
@@ -426,8 +408,6 @@ def main():
         S += [f"| **{r.coin}** | {tur(r.zd)} | {rr(r)} | %{100*r.uz:.1f} | {f(r.stop)} (−%{100*r.risk:.1f}) | {f(r.tp1)} | {r.boyut} |" for _, r in BEK.head(5).iterrows()]
     S += ["", "<sub>⭐ = geri çekilme düşük hacimle (en tutarlı alt tür). Stop altına inerse çık · Hedef 1'de yarısını sat, stopu girişe çek · süre dolarsa çık.</sub>", ""]
     iz = []
-    td = ALT.get("trn_trend_dip_taker", []) if "ALT" in locals() else []
-    if len(td): iz.append(f"- **🏁⭐ Trend içi dip + alıcı baskısı:** {', '.join(td[:6])} — geçmişte iki dönemde de kârlı kalan tek varyant; nadir çıkar, küçük boyut")
     if MLU is not None and len(MLU): iz.append(f"- **🤖 ML ilk 5:** {', '.join(MLU.index[:5])} — saklı sınavı geçen model; BTC 4H trendi {'yukarı ✅ (geçmişte en iyi dönem)' if btc['e4_20'] > btc['e4_50'] else 'aşağı ⚠️ (bu rejimde avantajı ≈ 0)'}")
     if iz: S += ["## 👀 Test edilen sinyaller (bilgi — alım listesi değil)", ""] + iz + [""]
     S += ["<sub>Ayrıntılı tablolar: sonuc/anlik_detay.md · Yatırım tavsiyesi değildir.</sub>"]

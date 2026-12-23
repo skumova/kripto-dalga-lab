@@ -5,7 +5,7 @@ import os, sys, io, json, time, hashlib, requests, numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 KOK = os.path.dirname(os.path.abspath(__file__)); SONUC = os.environ.get("KDL_SONUC", os.path.join(KOK, "sonuc")); os.makedirs(SONUC, exist_ok=True)
-SP_YOL = os.path.join(KOK, os.environ.get("KTS_SPEC", "spec_trend.json")); SP = json.load(open(SP_YOL, encoding="utf-8"))
+SP_YOL = os.path.join(KOK, os.environ.get("KTS_SPEC", "spec_trend_v2.json")); SP = json.load(open(SP_YOL, encoding="utf-8"))
 ON = "trend" if SP["surum"] == "KTS-v1" else "trend" + SP["surum"].split("-v")[-1]      # dosya öneki: trend (v1), trend2 (v2)
 SP_HASH = hashlib.sha256(open(SP_YOL, "rb").read()).hexdigest()[:12]
 VAR = list(SP["varyantlar"]); VARL = SP["varliklar"]; MAL = 0.0015; BANT = 0.05
@@ -216,4 +216,6 @@ def canli():
     open("baslik.txt", "w").write(f"📈 {SP['surum']} {(son + pd.Timedelta(days=1)):%d.%m} — BTC %{100 * kayit['BTC']:.0f} · ETH %{100 * kayit['ETH']:.0f} · USDT %{100 * (1 - top):.0f} ({mod})"); print(md)
 
 if __name__ == "__main__":
+    if (sys.argv[1] if len(sys.argv) > 1 else "gelistirme") != "canli":
+        from elenen_kontrol import kontrol; kontrol(SP_HASH, SP["surum"])
     {"gelistirme": gelistirme, "sakli_sinav": sakli_sinav, "canli": canli}[sys.argv[1] if len(sys.argv) > 1 else "gelistirme"]()
