@@ -1,0 +1,24 @@
+{
+ "surum": "OLAY-KRIPTO-v1",
+ "_not": "Ön-kayıt 23.12.2026 — sonuca bakılmadan yazıldı. Soru: piyasa yönünden bağımsız yükseliş getiren Binance olayları var mı?",
+ "olaylar": {
+  "SPOT_LISTELEME": "USDT paritesinin Binance spot'ta ilk 1 saatlik mumu (arşivdeki ilk işlem). Yeni talep/likidite.",
+  "VADELI_ACILIS": "Spot'ta en az 30 gündür işlem gören coine USDⓈ-M vadeli açılması (vadeli arşivindeki ilk mum). Spot fiyatına etkisi ölçülür."
+ },
+ "giris": "olay mumundan 1 saat sonra açılan mumun açılışı (ilk çılgınlık atlanır; gerçekçi dolum)",
+ "ufuklar_saat": [24, 72, 168],
+ "birincil_ufuk_saat": 72,
+ "maliyet_taraf": {"SPOT_LISTELEME": 0.003, "VADELI_ACILIS": 0.002},
+ "donem": ["2021-01-01", "2026-11-30"],
+ "rejim": "BTC günlük kapanışı SMA50 altında → DÜŞÜŞ",
+ "kapilar": {
+  "n_min": 40,
+  "ortalama_net_pozitif": true,
+  "t_min_gun_kumeli": 2.0,
+  "dusus_rejiminde_ortalama_net_pozitif": true,
+  "dusus_n_min": 10,
+  "iki_yari_pozitif": "2021-2023 ve 2024-2026 ortalama net > 0",
+  "bh_q": 0.05
+ },
+ "karar": "Birincil (72s) testi kapıların tümünü geçen olay türü canlı ileri teste alınır; geçemeyen ELENENLER'e yazılır."
+}

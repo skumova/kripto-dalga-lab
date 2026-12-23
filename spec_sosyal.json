@@ -1,0 +1,19 @@
+{
+ "surum": "SOSYAL-KRIPTO-v1",
+ "_not": "Ön-kayıt 23.12.2026. Ücretsiz sosyal medya verisinin geçmişi yok → ileriye dönük toplanır, karar tarihinde tek seferlik değerlendirilir. Kurallar şimdiden sabit.",
+ "kaynaklar": {
+  "coingecko_trend": "api.coingecko.com /search/trending — en çok aranan 15 coin (2 saatte bir anlık görüntü)",
+  "reddit": "r/CryptoCurrency, r/CryptoMarkets, r/altcoin, r/SatoshiStreetBets sıcak gönderi başlıklarında Binance USDT spot sembol anma sayısı (erişilebilirse)"
+ },
+ "olaylar": {
+  "YENI_TREND": "CoinGecko trend listesine giren, önceki 24 saatte listede olmayan ve Binance'te USDT spot paritesi olan coin",
+  "ANMA_PATLAMASI": "Son 2 saatteki Reddit anma sayısı ≥ 5 ve önceki 7 günün 2 saatlik ortalamasının ≥ 3 katı"
+ },
+ "giris": "tespit anından sonraki ilk 1 saatlik Binance spot mumunun açılışı",
+ "ufuklar_saat": [24, 72],
+ "birincil_ufuk_saat": 24,
+ "maliyet_taraf": 0.002,
+ "karar_tarihi": "2027-02-28",
+ "kapilar": {"n_min": 40, "ortalama_net_pozitif": true, "t_min_gun_kumeli": 2.0, "dusus_rejiminde_ortalama_net_pozitif": true, "dusus_n_min": 10, "bh_q": 0.05},
+ "rejim": "BTC günlük kapanışı SMA50 altında → DÜŞÜŞ"
+}
