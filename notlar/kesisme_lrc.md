@@ -17,3 +17,15 @@
 ## WLFI 1G — kötü örnek (Sertan, 24.12.2026; etiket tarihleri grafikten okundu)
 - Yeşil 28.10, turuncu 30.10 (kapanış 0,0502, mum KIRMIZI). En yüksek 0,0522 (03.11, +%4); 27.11'de haberden önce 0,0357 (−%29); 28.11 kredi/tasfiye haberiyle 0,0169; 24.12: 0,0069 (−%86).
 - Dersler: turuncu mumu kırmızıydı (yön şartı elerdi); yeşil yalnız 2 gün sürdü; %8 stop 05.11'de çalışırdı. "Özel durum" diye testten ÇIKARILMAZ.
+
+## TIA 1G — kötü örnek 2 (etiket tarihleri grafikten okundu)
+- Yeşil 15.09.2025, turuncu 19.09.2025 (1,811 → 1,698, KIRMIZI mum, hacim 15,7M$). En yüksek 1,748 (+%3); 22.09 kapanış 1,501 (−%12); 10.10 kapanış 0,927 (−%45); bugün 0,2457 (−%86). %8 stop 22.09'da çalışırdı.
+
+## Örnek tablosu (n=4, kanıt DEĞİL, hipotez)
+| coin | turuncu günü hacim | turuncu mumu | sonuç |
+|---|---|---|---|
+| STRK 1G | ~2,0M$ | yeşil | iyi |
+| STRAX 4S | ~0,11M$/gün | yatay | iyi (önce −%6,5) |
+| WLFI 1G | 7,3M$ | kırmızı | kötü |
+| TIA 1G | 15,7M$ | kırmızı | kötü |
+- H1 (Sertan): düşük hacimli (≤2M$) coinlerde çalışır. H2: turuncu mumu kırmızıysa girme.
