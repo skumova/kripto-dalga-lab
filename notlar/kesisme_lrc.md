@@ -13,3 +13,7 @@
 - Turuncunun sebebi: 21.06'daki dev pump mumunun (363 tik) 300 mum sonra pencereden çıkması. STRK 1G ile AYNI mekanizma. Yani STRK/STRAX turuncusu ≈ "eski büyük pump'tan tam 300 mum sonra, arada uykuya yatmış coin".
 - Sonuç: giriş 0,00862 → dip 0,00806 (14.08, −%6,5) → tepe 0,0133 (13-14.09, +%54) → 24.12: 0,00576 (−%33). Günlük hacim ~110 bin $.
 - Teste ek: tip A (yeni büyük mum) ve tip B (eski pump'ın çıkışı) AYRI raporlanacak; kontrol grubu: etiket yok ama aynı ölçüde sıkışmış coinler.
+
+## WLFI 1G — kötü örnek (Sertan, 24.12.2026; etiket tarihleri grafikten okundu)
+- Yeşil 28.10, turuncu 30.10 (kapanış 0,0502, mum KIRMIZI). En yüksek 0,0522 (03.11, +%4); 27.11'de haberden önce 0,0357 (−%29); 28.11 kredi/tasfiye haberiyle 0,0169; 24.12: 0,0069 (−%86).
+- Dersler: turuncu mumu kırmızıydı (yön şartı elerdi); yeşil yalnız 2 gün sürdü; %8 stop 05.11'de çalışırdı. "Özel durum" diye testten ÇIKARILMAZ.
