@@ -35,3 +35,19 @@
 - T2 06.08.2026: 0,314 (0,17M$). 16.08 dip 0,285 → %8 stop çalışırdı; 18.08 0,282 (−%10); 22.08 0,378 (+%20); 12.10 0,42 (+%34); 24.12 0,162.
 - Ders: H1+H2'yi geçen sinyal de büyük kazanç garantisi değil; sabit %8 stop dipte atıyor → stop oynaklığa göre ayarlanmalı, boyut küçülmeli.
 - Haber riski: 21.11.2026 köprü istismarı (5,21M CYBER basıldı), Upbit/Bithumb transferleri durdurdu.
+
+## PUMP 1G (turuncu 29.07.2026) — H1 ve H2'yi BOZAN iyi örnek
+- 0,001865, hacim 12,3M$, KIRMIZI mum (−%5). Sonraki en düşük 0,001859; 23.08 0,005447 (+%192); 04.10 tepe 0,006806 (+%265); 24.12 0,002974 (+%59).
+- H1 (düşük hacim) ve H2 (kırmızı mum) tek başına geçerli değil → testte yalnız gruplama değişkeni.
+
+## H3 (7 örnekten çıkarıldı, bağımsız veride sınanacak): turuncu günü SMA20 > SMA50
+| örnek | SMA20/SMA50 | sonuç |
+|---|---|---|
+| PUMP 29.07 | +%11,3 | iyi |
+| STRK 17.09 | +%7,5 | iyi |
+| STRAX 10.08 (4S) | +%0,3 | iyi (sınırda) |
+| TIA 19.09.25 | −%1,1 | kötü |
+| WLFI 30.10 | −%2,2 | kötü |
+| CYBER 06.08 | −%6,3 | karışık |
+| CYBER 14.06 | −%16,1 | karışık |
+- Bu 7 coin-tarih testte AYRI raporlanır; H3 kararı onlar hariç verilir.
