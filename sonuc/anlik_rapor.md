@@ -1,4 +1,4 @@
-# Kripto tarama — 24.12.2026 03:09 TR
+# Kripto tarama — 24.12.2026 03:11 TR
 
 ## Özet
 
@@ -9,12 +9,12 @@
 
 ## 🧠 Piyasa psikolojisi
 
-Aşırı korku: geçmişte **BTC** tepki verme eğiliminde, **altcoinler ise zayıf kaldı** → alt boyutu yarıya indir; tepki oyunu oynanacaksa BTC/ETH tercih et. Fonlama negatif: short'lar kalabalık — geçmişte BTC 7 günde ortalama +%2,7 (sıkışma). BTC lehine bir işaret.
+Aşırı korku: geçmişte **BTC** tepki verme eğiliminde, **altcoinler ise zayıf kaldı** → alt boyutu yarıya indir; tepki oyunu oynanacaksa BTC/ETH tercih et.
 
 | Ölçü | Şu an | Ne söylüyor |
 |---|---|---|
 | Korku & Açgözlülük | 13 (Extreme Fear) · dün 10 · 30g ort. 10 | aşırı korku — geçmişte BTC'de tepki eğilimi (7g ort. +%1,1), altlar ise zayıf kaldı (−%1,2) |
-| Fonlama (kaldıraç yönü) | piyasa %-0.0048 / 8s · altlar %-0.0077 · pozitif kontrat %29 | negatif fonlama: short'lar kalabalık — geçmişte BTC 7g +%2,7, günlerin %59'u artıda (sıkışma yakıtı) |
+| Fonlama (kaldıraç yönü) | piyasa %+0.0010 / 8s · altlar %-0.0060 · pozitif kontrat %31 | dengeli — kaldıraç ne yönde aşırı değil |
 | Açık pozisyon (BTC vadeli, 24s) | OI %+6.4 · fiyat %-1.0 | yeni short'lar açılıyor — düşüş kaldıraçla, sıkışma yakıtı birikiyor |
 | Tasfiyeler (24s) | long 4.2M$ · short 1.2M$ (long payı %78) | long'lar süpürüldü — zayıf eller çıktı, tepki ihtimali artar |
 | Kalabalık vs büyük oyuncular (BTC) | hesap L/S 1.48 (z -0.4) · büyük oyuncu pozisyon L/S 0.82 (z -1.0) | belirgin ayrışma yok |

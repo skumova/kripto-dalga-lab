@@ -1,24 +1,24 @@
-# Anlık tarama — 24.12.2026 03:09 TR
+# Anlık tarama — 24.12.2026 03:11 TR
 
 77 likit USDT paritesi (24s hacim ≥ 2M) · 24 saatte yükselen %39 · 4H+günlük yapısı sağlam (≥3/4) %43
 Alpha: 690 token listede, 19 tanesi eşikleri geçti (24s hacim ≥ 2M $, likidite ≥ 0,5M $, spotta listeli değil) · Alpha'dan analiz edilen: 16
 ## 🧠 Piyasa psikolojisi
 
-**Ruh hâli: 😐 KARARSIZLIK** (ısı -0.35; −2 panik … +2 coşku) · BTC günlük trend: **aşağı** · **boyut çarpanı ×0.5**
+**Ruh hâli: 😐 KARARSIZLIK** (ısı -0.29; −2 panik … +2 coşku) · BTC günlük trend: **aşağı** · **boyut çarpanı ×0.5**
 
-> Aşırı korku: geçmişte **BTC** tepki verme eğiliminde, **altcoinler ise zayıf kaldı** → alt boyutu yarıya indir; tepki oyunu oynanacaksa BTC/ETH tercih et. Fonlama negatif: short'lar kalabalık — geçmişte BTC 7 günde ortalama +%2,7 (sıkışma). BTC lehine bir işaret.
+> Aşırı korku: geçmişte **BTC** tepki verme eğiliminde, **altcoinler ise zayıf kaldı** → alt boyutu yarıya indir; tepki oyunu oynanacaksa BTC/ETH tercih et.
 
 | Ölçü | Şu an | Ne söylüyor |
 |---|---|---|
 | Korku & Açgözlülük | 13 (Extreme Fear) · dün 10 · 30g ort. 10 | aşırı korku — geçmişte BTC'de tepki eğilimi (7g ort. +%1,1), altlar ise zayıf kaldı (−%1,2) |
-| Fonlama (kaldıraç yönü) | piyasa %-0.0048 / 8s · altlar %-0.0077 · pozitif kontrat %29 | negatif fonlama: short'lar kalabalık — geçmişte BTC 7g +%2,7, günlerin %59'u artıda (sıkışma yakıtı) |
+| Fonlama (kaldıraç yönü) | piyasa %+0.0010 / 8s · altlar %-0.0060 · pozitif kontrat %31 | dengeli — kaldıraç ne yönde aşırı değil |
 | Açık pozisyon (BTC vadeli, 24s) | OI %+6.4 · fiyat %-1.0 | yeni short'lar açılıyor — düşüş kaldıraçla, sıkışma yakıtı birikiyor |
 | Tasfiyeler (24s) | long 4.2M$ · short 1.2M$ (long payı %78) | long'lar süpürüldü — zayıf eller çıktı, tepki ihtimali artar |
 | Kalabalık vs büyük oyuncular (BTC) | hesap L/S 1.48 (z -0.4) · büyük oyuncu pozisyon L/S 0.82 (z -1.0) | belirgin ayrışma yok |
 | Para nerede? (hakimiyet) | BTC %53.7 · stabil coin %13.5 · toplam piyasa 24s %-4.3 | para stabil coine kaçıyor — risk iştahı düşük |
 | Piyasa genişliği | coinlerin %71'i 4H EMA50 üstünde · %1'i 4H aşırı satımda | geniş katılım — sağlıklı yükseliş |
 
-<sub>Fonlaması en yüksek (long'lar kalabalık): EWY, DRAM, PAXG, ZEC, SOL · negatif fonlama (short'lar kalabalık, sıkışma adayı): DIA, INIT, BTW, OP, O</sub>
+<sub>Fonlaması en yüksek (long'lar kalabalık): EWY, DRAM, SKHYNIX, POWER, BNB · negatif fonlama (short'lar kalabalık, sıkışma adayı): DIA, INIT, BTW, OP, HBAR</sub>
 
 **Davranış kontrolü:** stop sonrası 1 saat yeni işlem yok (intikam işlemi) · yeşil mum kovalanmaz (FOMO) · tek coin kasanın ≤%25'i · "geri gelir" diye stop kaldırılmaz.
 <sub>Psikoloji katmanı yorum ve boyut ayarıdır; tek başına al-sat sinyali değildir. Ölçüler her taramada kaydedilip test ediliyor.</sub>
@@ -80,27 +80,14 @@ Kurallar: işlem başına risk kasanın %0,5–1'i · TP1'de yarısını sat, st
 |---|---|---|---|---|---|---|
 | TRUMP | 0.738285 – 0.744260 | 0.719685 | 0.774000 | 0.765000 | 0.748000 / 0.778000 | banda gelmedi |
 | TRX | 0.280258 – 0.281627 | 0.276435 | 0.289958 | 0.284600 | 0.281900 / 0.284900 | banda gelmedi |
-| DOGE | 0.048171 – 0.048560 | 0.046434 | 0.052229 | 0.049800 | 0.048160 / 0.049990 | DOLDU |
 | DASH | 28.4142 – 28.6400 | 26.9937 | 31.1500 | 29.0000 | 28.3900 / 29.2000 | DOLDU |
-| WLD | 0.238429 – 0.246507 | 0.226246 | 0.273400 | 0.258000 | 0.255500 / 0.259100 | banda gelmedi |
-| RIVER·α | 1.0693 – 1.1350 | 0.968813 | 1.3688 | 1.2092 | 1.1973 / 1.2379 | banda gelmedi |
-| MMT | 0.136963 – 0.144691 | 0.125225 | 0.172030 | 0.150700 | 0.148500 / 0.152200 | banda gelmedi |
-| ENA | 0.118802 – 0.122405 | 0.113739 | 0.134332 | 0.126100 | 0.125300 / 0.128500 | banda gelmedi |
-| 币安人生 | 0.506697 – 0.518126 | 0.487052 | 0.556000 | 0.535300 | 0.531000 / 0.538900 | banda gelmedi |
-| BMT | 0.014123 – 0.014320 | 0.012867 | 0.016931 | 0.014640 | 0.014310 / 0.014670 | DOLDU |
-| PUMP | 0.002621 – 0.002674 | 0.002442 | 0.002936 | 0.002794 | 0.002711 / 0.002809 | banda gelmedi |
-| UNI | 4.2334 – 4.3274 | 4.1379 | 4.5654 | 4.3550 | 4.3180 / 4.3910 | DOLDU |
 | STRK | 0.049845 – 0.052461 | 0.044932 | 0.057900 | 0.055080 | 0.054790 / 0.056100 | banda gelmedi |
-| MEME | 0.00035105 – 0.00035873 | 0.00032517 | 0.00041432 | 0.00037200 | 0.00036600 / 0.00037200 | banda gelmedi |
-| FRAX | 0.296326 – 0.312300 | 0.292388 | 0.328163 | 0.315000 | 0.312600 / 0.327200 | banda gelmedi |
-| POWER·α | 0.134591 – 0.145614 | 0.121505 | 0.177297 | 0.146861 | 0.143493 / 0.150727 | DOLDU |
-| HYPE | 65.3812 – 66.8134 | 63.0481 | 69.8500 | 68.2100 | 67.7600 / 68.6800 | banda gelmedi |
 
 ## 🧾 Plan karnesi — önerilen planların gerçekleşen sonucu
 
 | Kural | Sonuçlanan | Kazanan | Ort. R (maliyet dahil) | Toplam R | Dolmayan |
 |---|---|---|---|---|---|
-| 4H_trend_geri_cekilme | 206 | %58 | +0.29 | +60.3 | 101 |
+| 4H_trend_geri_cekilme | 206 | %58 | +0.29 | +60.3 | 102 |
 | ALIM_LISTESI_4H_swing_⭐ | 56 | %68 | +0.61 | +34.3 | 6 |
 
 Toplam 262 plan sonuçlandı · ort. +0.36R. Bir kuralın ort. R'si en az 30 planda sıfırın üstünde kalmadıkça gerçek parayla kullanılmamalı.
