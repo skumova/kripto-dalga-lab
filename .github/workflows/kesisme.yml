@@ -1,0 +1,58 @@
+name: KESİŞME öğrenen sistem
+
+# Her gün canlı defteri günceller; pazar günü şartları yeniden öğrenir ve e-posta atar. Kurallar: kesisme/spec_kesisme_v2.json
+on:
+  schedule:
+    - cron: "9 2 * * *"      # 05:09 TR
+  push:
+    branches: [main]
+    paths: ["tetik/kesisme.txt"]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: kesisme
+  cancel-in-progress: false
+
+jobs:
+  kos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Koş
+        env:
+          PYTHONUNBUFFERED: "1"
+          KESISME_OGREN: ${{ github.event_name == 'push' && '1' || '' }}
+        run: |
+          set -o pipefail
+          python kesisme/ogren.py 2>&1 | tee calisma.log
+      - name: Sonuçları depoya işle
+        run: |
+          git config user.name "kdl-bot"; git config user.email "kdl-bot@users.noreply.github.com"
+          git add -A sonuc/kesisme
+          git diff --cached --quiet && exit 0
+          git commit -qm "KESİŞME öğrenen sistem $(date -u +%Y-%m-%d\ %H:%M)"
+          for i in 1 2 3; do git pull -q --rebase --autostash -X theirs origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep 5; done
+          exit 1
+      - name: Raporu e-postala
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f baslik.txt ] || exit 0
+          { cat sonuc/kesisme/ogren_rapor.md; echo; echo "<sub>@${{ github.repository_owner }}</sub>"; } > govde.md
+          gh issue create --title "$(cat baslik.txt)" --assignee "${{ github.repository_owner }}" --body-file govde.md
+      - name: Hata bildirimi
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          { echo "@${{ github.repository_owner }} KESİŞME sistemi hata verdi:"; echo '```'; tail -n 40 calisma.log 2>/dev/null; echo '```'; } > hata.md
+          gh issue create --title "⚠️ KESİŞME sistemi hata — $(TZ=Europe/Istanbul date +%d.%m.%Y)" --assignee "${{ github.repository_owner }}" --body-file hata.md

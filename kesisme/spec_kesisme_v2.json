@@ -1,0 +1,13 @@
+{"surum":"KESISME-OGREN-v2","tarih":"2026-12-24","sonuc_gorulmeden_yazildi":true,
+"onay":"Sertan 24.12.2026 18:59: 1S/4S/1G, mum yapisi + formasyon + piyasa kosulu, kendini gelistiren",
+"dilimler":{"1h":"2024-01-01","4h":"2022-01-01","1d":"2020-01-01"},
+"sinyal":"mavi=linreg(high,300), kirmizi=linreg(low,300); turuncu: fark <=0 -> >0, kapanmis mum; gosterge cizilmeye basladiktan sonraki ilk 10 mum sayilmaz",
+"giris":{"E0":"turuncu mumunun kapanisi","E1":"turuncudan sonraki 30 mumda (yeni yesil girmeden) SMA20 ustunde ilk kapanis"},
+"islem":"sonraki mum acilisi; stop 3xATR14 (%5-%25); 1R'de yarisi, stop girise; kalan 3ATR izleyen stop; en cok 90 mum; yon basina %0,25",
+"kontrol":"ayni anda, hacmi en yakin 5 baska coin, ayni islem kurali",
+"ogrenme":"evet/hayir kosullari (kesisme, mum yapisi, formasyon, gosterge, hacim, piyasa); en cok 3 kosul; puan=min(t_net,t_fark) haftalik kumelenmis; en az 40 islem ve 12 hafta; puan<1,5 ise kural yok (islem yok)",
+"yuruyen_sinav":"ilk %40 yalniz ogrenme; sonra her 91 gunde yeniden secim, yalniz sonucu O GUNE KADAR kapanmis olaylarla; sonraki 91 gun gorulmemis sinav",
+"kapi_gecmis":"dilim basina: gorulmemis n>=60, net>0, fark>0, t_fark>=2,4 (3 test), iki yarida da net>0",
+"kapi_ileri":"kilitli kuralin kilitten SONRA gelen sinyalleri: n>=30, net>0, fark>0, t_fark>=2,0. Iki kapi da gecilmeden AL denmez; veri v1'de goruldugu icin gecmis tek basina yetmez",
+"guncelleme":"defter her gun; kural yeniden secimi pazar gunu; iki kapiyi gecen dilimin kurali dondurulur",
+"olcut_taslak":"TASLAK = E1 + piyasa_genis (coinlerin >%50'si kendi SMA50 ustunde), yalniz karsilastirma icin raporlanir"}
