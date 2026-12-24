@@ -7,7 +7,10 @@
   "wublockchainenglish": "HABER",
   "cointelegraph": "HABER"
  },
- "reddedilen": [],
+ "reddedilen": [
+  "ButterNetworkio",
+  "KyleSamani"
+ ],
  "takip": [
   "lookonchainchannel",
   "binance_announcements",
@@ -15,16 +18,16 @@
   "wublockchainenglish",
   "cointelegraph"
  ],
- "guncelleme": "2026-12-24T19:39Z",
+ "guncelleme": "2026-12-24T23:47Z",
  "durum": {
   "WatcherGuru": {
-   "son": "2026-12-24 17:51",
+   "son": "2026-12-24 22:33",
    "ay": 477,
    "aktif": true
   },
   "cointelegraph": {
    "son": "2026-12-24 19:34",
-   "ay": 392,
+   "ay": 390,
    "aktif": true
   },
   "wublockchainenglish": {
