@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0
       - name: Mod
         id: m
         run: |
@@ -52,7 +52,7 @@ jobs:
         run: |
           set -o pipefail; mkdir -p sonuc
           case "${{ steps.m.outputs.mod }}" in
-            sinav) python -m gil.canli_sinav 2>&1 | tee calisma.log; mkdir -p sonuc/durum; TZ=Europe/Istanbul date +%F > sonuc/durum/ml_sinav_tarih.txt;;
+            sinav) python -m gil.canli_sinav 2>&1 | tee calisma.log; mkdir -p sonuc/durum; TZ=Europe/Istanbul date +%F > sonuc/durum/ml_sinav_tarih.txt; (python analiz/yayin_karnesi.py 2026-12-25; echo "--- tüm kayıt"; python analiz/yayin_karnesi.py) > sonuc/yayin_karnesi.txt 2>&1 || true;;
             aylik) python -m gil.aylik 2>&1 | tee calisma.log;;
             rejim) python -m gil.rejim 2>&1 | tee calisma.log;;
             prova) python -m gil.aylik prova 2>&1 | tee calisma.log;;

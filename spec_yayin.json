@@ -1,0 +1,4 @@
+{"ad":"YAYIN-LISTESI-v1 canli sinavi","yazildi":"2026-12-24 (sinav verisi gorulmeden)","baslangic_utc":"2026-12-25","karar":"60 kapanmis+acik islem dolunca, en erken 2027-01-10",
+"olcum":"analiz/yayin_karnesi.py 2026-12-25","kollar":{"A":"raporda yayinlanan 4 saatlik liste (bugunku kural, degismez)","B":"A icinden yayin anindaki ML skor_pct >= 0.5 olanlar"},
+"kapi":"islem basi net > 0 VE ayni suredeki ortanca coine fark > 0 ve gun kumeli t >= 2; B yalniz A'dan iyi ve kendi kapisini gecerse listeye filtre olur",
+"baslangic_notu":"21-24.12: 36 islem, net +%1,74, fark +%1,67 — fikir verdi, sinava DAHIL DEGIL"}
