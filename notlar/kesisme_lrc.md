@@ -75,3 +75,8 @@ Tam metin: sonuc/kesisme/kesisme_sonuc.txt. Hücreler: işlem başı net / rastg
 - DÖNEME bağlı: 143 işlemin 88'i Oca-Şub 2023 ve Ağu-Eyl 2026'da; toplam kazancın tamamı oradan. Kalan 55 işlem (16 ay): net −%0,67, fark +%0,94 (t 0,3).
 - Yükseliş olmayan ayda koruma yok: Mayıs 2026, 20 işlem, ortalama −%14,0 (rastgele −%10,7).
 - Eksik: kontrol hacme göre eşlenmedi; küçük coin etkisi sinyalden ayrılamadı.
+
+## Düzeltme ve ek okuma (24.12.2026, ana sohbetteki örnekler yeniden incelendi)
+- Eksik: teste konacağı yazılan tip A (yeni büyük mum) / tip B (eski pump'ın pencereden çıkışı) ayrımı ve "aynı ölçüde sıkışmış ama etiketsiz coin" kontrolü spec'e ve koda GİRMEMİŞ. İkisi de sınanmadı.
+- Eksik bildirim: kapanış teşhisi yalnız T1 <2M$ içindi. Daha geniş grup 1G T0 <2M$: n=502, 290 coin, net +%4,54, fark +%3,61, t 2,8; Oca-Şub 2023 ve Ağu-Eyl 2026 hariç n=323, net −%1,67, fark +%2,44, t 2,0. Rastgeleye göre iz var, o aylar dışında kâr yok. Sonradan bakılmış alt grup, kontrol hacme göre eşlenmemiş: KANIT DEĞİL.
+- Yeniden sınama ancak yeni spec + Sertan onayıyla.
