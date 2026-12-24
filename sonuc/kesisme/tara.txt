@@ -1,0 +1,2 @@
+tarama 2026-12-24 20:18:36 UTC | spot 522 | alpha 18 | dilim: (okunan, 300 mumu olmayan/okunamayan) {'1h': [531, 9], '4h': [507, 33]} | Alpha: 690 token listede, 18 tanesi eşikleri geçti (24s hacim ≥ 2M $, likidite ≥ 0,5M $, spotta listeli değil)
+{('1h', 'turuncu'): 525, ('1h', 'yeşil'): 6, ('4h', 'turuncu'): 504, ('4h', 'yeşil'): 3}
