@@ -1,0 +1,32 @@
+name: KESİŞME etiket taraması
+
+# Yalnız istenince çalışır (tetik/kesisme_tara.txt). E-posta atmaz.
+on:
+  push:
+    branches: [main]
+    paths: ["tetik/kesisme_tara.txt"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kesisme-tara
+
+jobs:
+  tara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: |
+          set -o pipefail
+          mkdir -p sonuc/kesisme; python kesisme/tara.py 2>&1 | tee sonuc/kesisme/tara.txt
+      - run: |
+          git config user.name "kdl-bot"; git config user.email "kdl-bot@users.noreply.github.com"
+          git add sonuc/kesisme/tara.csv sonuc/kesisme/tara.txt; git commit -qm "KESİŞME taraması $(date -u +%Y-%m-%d\ %H:%M)" || exit 0
+          for i in 1 2 3; do git pull -q --rebase --autostash -X theirs origin main && git push -q origin HEAD:main && exit 0; sleep 5; done; exit 1
