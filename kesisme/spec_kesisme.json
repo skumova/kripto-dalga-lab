@@ -1,0 +1,9 @@
+{"ad":"KESISME-v1","tarih":"2026-12-24","sonuc_gorulmeden_yazildi":true,
+"sinyal":"mavi=linreg(high,300), kirmizi=linreg(low,300); turuncu: mavi-kirmizi <=0 -> >0 (kapanmis mum)",
+"varyantlar":{"T0":"turuncu, filtresiz","T1":"turuncu mumunda SMA20>SMA50","T2":"turuncudan sonraki 30 mum icinde SMA20>SMA50 ilk oldugunda (turuncu mumunda zaten oyleyse o an); araya yeni yesil girerse iptal"},
+"dilimler":{"1h":"2024-01-01","4h":"2022-01-01","1d":"2020-01-01"},
+"islem":"giris sonraki mum acilisi; stop 3xATR14 (%5-%25 arasi); TP1=1R'de yarisi, stop girise; kalan en yuksek kapanis-3ATR ile izlenir; en cok 90 mum; maliyet yon basina %0,25",
+"kontrol":"ayni anda ayni trend kosulundaki (T0: tum) rastgele 3 coin, ayni islem kurali",
+"kapi":"iki donemde de (ilk %60 / son %40) net ort>0 VE kontrole fark>0; tum donem haftalik kumelenmis t>=2,8 (9 test); n>=100",
+"haric_ornekler":["STRK 1d","STRAX 4h","WLFI 1d","TIA 1d","CYBER 1d","CYBER 4h","PUMP 1d","MAGIC 1d"],
+"ek_soru":"H4 (Sertan): coin ayni dilimde hareketini tekrarlar mi? P(basari|onceki basari) - P(basari|onceki basarisiz); basari=90 mumda +%30"}

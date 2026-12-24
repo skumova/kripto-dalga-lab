@@ -51,3 +51,9 @@
 | CYBER 06.08 | −%6,3 | karışık |
 | CYBER 14.06 | −%16,1 | karışık |
 - Bu 7 coin-tarih testte AYRI raporlanır; H3 kararı onlar hariç verilir.
+
+## MAGIC 1G — H3'ün ilk örnek-dışı sınavı (kural önceden sabitti): 3 sinyalde 1 doğru, 2 yanlış/zayıf
+- 04.05: SMA20/50 +%5,4 → AL dedi; +%14 (13.05) sonra −%34 (06.06). Zayıf.
+- 04.06: −%7,0 → GİRME dedi; −%23 (01.07). Doğru.
+- 09.08: −%1,8 → GİRME dedi; +%293 (10.10). KAÇIRDI. Trend ~26.08'de yukarı döndü → T2 varyantı (turuncu sonrası 30 mum içinde trend dönünce gir).
+- Test: kesisme/spec_kesisme.json (sonuç görülmeden yazıldı), kod kesisme/kesisme_test.py, Colab: kesisme/Kesisme_Testi.ipynb
