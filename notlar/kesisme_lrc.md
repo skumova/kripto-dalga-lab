@@ -1,4 +1,4 @@
-# KESİŞME sinyali (ULUDAG LRC) — FORMÜL ÇÖZÜLDÜ (24.12.2026), performansı HENÜZ TEST EDİLMEDİ
+# KESİŞME sinyali (ULUDAG LRC) — FORMÜL ÇÖZÜLDÜ (24.12.2026), test edildi: GEÇMEDİ (sonuç en altta)
 - Mavi = linreg(high, 300, 0) · Kırmızı = linreg(low, 300, 0) (grafiğin kendi zaman dilimindeki 300 mum)
 - Doğrulama: STRK 1G 24.12 16:23 → mavi 0,04547 / kırmızı 0,03830 (grafikle birebir). Turuncu 17.09.2026 formülle aynı gün.
 - Doğrusal olduğu için: mavi − kırmızı = linreg(high − low, 300). Yani sinyal FİYAT YÖNÜ değil, MUM BOYU (oynaklık) trendi.
@@ -57,3 +57,14 @@
 - 04.06: −%7,0 → GİRME dedi; −%23 (01.07). Doğru.
 - 09.08: −%1,8 → GİRME dedi; +%293 (10.10). KAÇIRDI. Trend ~26.08'de yukarı döndü → T2 varyantı (turuncu sonrası 30 mum içinde trend dönünce gir).
 - Test: kesisme/spec_kesisme.json (sonuç görülmeden yazıldı), kod kesisme/kesisme_test.py, Colab: kesisme/Kesisme_Testi.ipynb
+
+## SONUÇ — KESISME-v1 gerçek veri (Colab, 24.12.2026): GEÇMEDİ
+Tam metin: sonuc/kesisme/kesisme_sonuc.txt. Hücreler: işlem başı net / rastgele coine fark / t (kapı: t ≥ 2,8 ve iki dönem de artı).
+| | T0 filtresiz | T1 trend yukarı | T2 trend dönünce |
+|---|---|---|---|
+| 1G | +0,62 / +0,71 / 0,8 | +0,72 / −0,35 / −0,3 | +2,84 / +1,01 / 1,1 |
+| 4S | −0,36 / −0,41 / −1,1 | −0,29 / −1,15 / −1,6 | −0,56 / −1,32 / −2,6 |
+| 1S | −0,46 / +0,19 / 0,7 | −0,42 / +0,30 / 0,7 | −0,49 / +0,08 / 0,2 |
+- H3 (SMA20>SMA50) bağımsız veride doğrulanmadı: T1'in farkı 1G ve 4S'te eksi, 1S'te anlamsız.
+- H1 (düşük hacim): 1G T1 hacim<2M$ n=143, net +%11,29, fark +%6,49; hacim≥2M$ n=231, net −%5,82, fark −%4,59. 4S (fark −%0,18) ve 1S (+%0,19) desteklemiyor. KANIT DEĞİL: 12 alt gruptan biri, t'si basılmadı, kontrol coinleri hacme göre eşlenmedi (fark sinyalden değil küçük coin olmaktan gelebilir).
+- H4 (tekrar): 1G %73/%51, 4S %44/%16, 1S %20/%6. Kanıt sayılmaz: içinde hiç kenar olmayan sahte veride de 4S'te %39/%10 çıktı; oynak coin +%30'a zaten daha sık ulaşır.

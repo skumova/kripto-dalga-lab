@@ -26,6 +26,7 @@ Bu repoda dürüst testi (ön-kayıtlı kurallar, maliyet dahil, delist olmuş c
 | 2026-12-23 | Telegram: Binance duyurusunda anılan coin | `65e870a7261a` | 2.545 olay, 15 dk/24 saat: ort. net −%1,32, t −4,6 (anlamlı NEGATİF); BTC düşüşünde −%2,1. |
 | 2026-12-23 | Telegram: haber kanallarında anılan coin (WatcherGuru, Wu Blockchain, Cointelegraph) | `65e870a7261a` | 4.793 olay, 15 dk/24 saat: ort. net −%1,20, t −5,2 (anlamlı NEGATİF); 5/15/60 dk girişleri arasında fark yok. |
 | 2026-12-23 | Pump erken yakalama (1m hacim patlaması + kırılım, herkese açık veri) | `7502812d290a` | 17.421 tetik, 590 coin (delist dahil), 1 dk giriş/15 dk tutma: ort. net −%0,62, %31 kazanan, t −13,2; hiçbir giriş/tutma kombinasyonu artıda değil, BTC düşüşünde daha kötü. |
+| 2026-12-24 | KESİŞME-v1 (ULUDAG LRC yeşil→turuncu; 1S/4S/1G; T0, T1, T2) | `363202655eee` | 9 testin 9'u kapıyı geçemedi (727 coin, delist dahil). Kontrole farkın en iyi t'si 1,1 (gereken 2,8). 1G T2: net +%2,84, rastgele +%1,82. 4S T2 rastgeleden anlamlı KÖTÜ (fark −%1,32, t −2,6). 1S her varyant net eksi. |
 
 ## Canlıda olan (geçti / izlemede)
 
