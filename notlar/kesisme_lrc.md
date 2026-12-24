@@ -4,7 +4,7 @@
 - Doğrusal olduğu için: mavi − kırmızı = linreg(high − low, 300). Yani sinyal FİYAT YÖNÜ değil, MUM BOYU (oynaklık) trendi.
 - 🟢 yeşil: fark < 0 → mum boyları 300 muma göre aşırı daralmış. 🟠 turuncu: fark yeniden > 0 → daralma bitti.
 - Dikkat: turuncu iki sebeple gelir: (a) yeni büyük mum, (b) 300 mum önceki büyük mumların pencereden çıkması. STRK 17.09'da (b) baskın.
-- CYBER 1G (24.12): mavi 0,1898 > kırmızı 0,1676, yeşil evre yok → günlük sinyal yok.
+- CYBER 1G (24.12): mavi 0,190 > kırmızı 0,168 (grafikle aynı). DÜZELTME: 'yeşil evre hiç yok' yanlıştı, veri yalnız 20.12 sonrasını kapsıyordu; son turuncu 06.08.2026.
 - Sertan'ın kuralı: 1S / 4S / 1G ayrı ayrı taranacak; etiket hangi zaman dilimindeyse işlem o dilimde. Düşük hacimli coinler DAHİL (2M$ filtresi uygulanmaz; boyut tahtaya göre).
 - Teste girecek değişkenler: yeşil süresi, en derin fark/fiyat, turuncu (a)/(b) türü, turuncu mumunun yönü, hacim, giriş = kapanıştan sonra, çıkış kuralları.
 
@@ -29,3 +29,9 @@
 | WLFI 1G | 7,3M$ | kırmızı | kötü |
 | TIA 1G | 15,7M$ | kırmızı | kötü |
 - H1 (Sertan): düşük hacimli (≤2M$) coinlerde çalışır. H2: turuncu mumu kırmızıysa girme.
+
+## CYBER 1G — iki turuncu, ikisi de düşük hacim + yeşil mum, sonuç KARIŞIK
+- T1 14.06.2026: 0,356 (0,45M$). En yüksek 0,395 (23.06, +%11); 24.06 dip 0,325 → %8 stop çalışırdı.
+- T2 06.08.2026: 0,314 (0,17M$). 16.08 dip 0,285 → %8 stop çalışırdı; 18.08 0,282 (−%10); 22.08 0,378 (+%20); 12.10 0,42 (+%34); 24.12 0,162.
+- Ders: H1+H2'yi geçen sinyal de büyük kazanç garantisi değil; sabit %8 stop dipte atıyor → stop oynaklığa göre ayarlanmalı, boyut küçülmeli.
+- Haber riski: 21.11.2026 köprü istismarı (5,21M CYBER basıldı), Upbit/Bithumb transferleri durdurdu.
