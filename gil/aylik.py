@@ -55,7 +55,7 @@ def dongu(T):
     if eb >= b: return f"# Aylık öğrenme — {M}\n\nCanlı model bu ayı eğitimde görmüş (son veri {eb:%d.%m.%Y}); adil sınav yapılamaz. Model değişmedi."
     canli = lgb.Booster(model_file=f"{MD}/gilv2.txt"); sc = sinav(canli, D); gy = f"{MD}/gecmis.csv"
     aday, n, son = egit(T, b); sa = sinav(aday, D); ayni = (son - eb) < pd.Timedelta(days=7)
-    dg = (not ayni) and sa["fark"] > 0          # 23.12 revizyon: her ay güncelle, tek şart adayın o ay evreni geçmesi (bkz. spec_ogrenme.json)
+    dg = sa["fark"] > 0          # 24.12: tarif sınav ayını geçerse, o ay da eklenip eğitilen TAZE model canlıya alınır (provada ölçülen yöntem)
     G = pd.read_csv(gy) if os.path.exists(gy) else pd.DataFrame(); G = G[G.ay != M] if len(G) else G
     G = pd.concat([G, pd.DataFrame([dict(ay=M, canli_bit=str(eb), canli_fark=sc["fark"], canli_net=sc["ilk5"], aday_fark=sa["fark"], aday_net=sa["ilk5"], evren=sc["evren"], degisti=dg)])]); G.to_csv(gy, index=False)
     aski = len(G) >= 2 and bool((G.sort_values("ay").canli_fark.tail(2) <= 0).all()) and not dg
@@ -63,9 +63,9 @@ def dongu(T):
     if dg:
         os.makedirs(f"{MD}/arsiv", exist_ok=True); e = eb.strftime("%Y%m%d")
         for x in ("gilv2.txt", "gilv2_meta.json"): shutil.copy(f"{MD}/{x}", f"{MD}/arsiv/{e}_{x}")
-        aday.save_model(f"{MD}/gilv2.txt"); meta.update(ozellikler=OZ, egitim_satir=int(n), egitim_bit=str(son), olusturma=time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), sinav_ayi=M)
+        taze, n, son2 = egit(T, b + pd.offsets.MonthBegin(1)); taze.save_model(f"{MD}/gilv2.txt"); meta.update(ozellikler=OZ, egitim_satir=int(n), egitim_bit=str(son2), olusturma=time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), sinav_ayi=M)
         json.dump(meta, open(f"{MD}/gilv2_meta.json", "w"), ensure_ascii=False, indent=2)
-    kr = "✅ Yeni model devreye alındı" if dg else ("ℹ️ Aday ile canlı model aynı veriyle eğitilmiş; bu ay yalnız sağlık kontrolü" if ayni else "Eski model kaldı; aday sınav ayında evreni geçemedi")
+    kr = f"✅ Yeni model devreye alındı (veri {son2:%d.%m.%Y}'e kadar)" if dg else "Eski model kaldı; aday sınav ayında evreni geçemedi"
     return "\n".join([f"# Aylık öğrenme — {M}", "", f"**{kr}.**" + (" ⛔ ML askıya alındı: canlı model üst üste 2 ay evreni geçemedi." if aski else ""), "", "| Model | Evrene göre fark | t | İşlem başı net |", "|---|---|---|---|",
         f"| Canlı model (veri {eb:%d.%m.%Y}'e kadar) | {r(sc['fark'])} | {sc['t']:.1f} | {r(sc['ilk5'])} |", f"| Aday (veri {son:%d.%m.%Y}'e kadar) | {r(sa['fark'])} | {sa['t']:.1f} | {r(sa['ilk5'])} |", "", f"Evren: {r(sc['evren'])}. Yatırım tavsiyesi değildir."])
 

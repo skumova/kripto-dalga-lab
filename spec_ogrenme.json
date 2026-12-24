@@ -27,11 +27,12 @@
   "aylik": {
     "aday": "aynı spec (gil v2), sınav ayından 2 gün öncesine kadar tüm veriyle eğitilir",
     "sinav_ayi": "son tamamlanmış takvim ayı; ne canlı model ne aday o ayı görmüştür",
-    "devreye_alma": "aday sınav ayında evreni geçerse (ilk5−evren > 0) her ay canlıya alınır; sınavı geçen modelin kendisi kullanılır",
+    "devreye_alma": "son tamamlanan ayda, o ayı görmeden eğitilen model evreni geçerse (ilk5−evren > 0) aynı tarif o ay da eklenerek eğitilir ve canlıya alınır; geçemezse eski model kalır",
     "aski": "canlı model üst üste 2 ay fark <= 0 verirse ML askıya alınır",
     "ambargo_gun": 2,
     "ilk_k": 5,
-    "revizyon_2026_12_23": "İlk kural 'aday canlı modeli de geçmeli' idi. 17 aylık provada bu +0,084R, düzenli aylık güncelleme +0,106R verdi; tek aylık kıyas gürültülü. Düzenli güncelleme GİL-v2'nin saklı sınavda test edilen yöntemiyle de aynı. Canlı sınav (3 Ocak) kuralları DEĞİŞMEDİ."
+    "revizyon_2026_12_23": "İlk kural 'aday canlı modeli de geçmeli' idi. 17 aylık provada bu +0,084R, düzenli aylık güncelleme +0,106R verdi; tek aylık kıyas gürültülü. Düzenli güncelleme GİL-v2'nin saklı sınavda test edilen yöntemiyle de aynı. Canlı sınav (3 Ocak) kuralları DEĞİŞMEDİ.",
+    "revizyon_2026_12_24": "Önceki kural sınanan modelin kendisini canlıya alıyordu; bu, modeli provadakine göre bir ay geriden getiriyordu. Provada ölçülen yöntem (ay başına kadar tüm veri) ile eşitlendi."
   },
   "rejim_testi": {
     "tarih": "2026-12-23 15:06 TR (sonuç görülmeden yazıldı)",
