@@ -126,7 +126,7 @@
    "ad": "KESİŞME-v1 (ULUDAG LRC yeşil→turuncu; 1S/4S/1G; T0, T1, T2)",
    "spec_hash": "363202655eee",
    "tarih": "2026-12-24",
-   "neden": "9 testin 9'u kapıyı geçemedi (727 coin, delist dahil). Kontrole farkın en iyi t'si 1,1 (gereken 2,8). 1G T2: net +%2,84, rastgele +%1,82. 4S T2 rastgeleden anlamlı KÖTÜ (fark −%1,32, t −2,6). 1S her varyant net eksi."
+   "neden": "9 testin 9'u kapıyı geçemedi (727 coin, delist dahil). Kontrole farkın en iyi t'si 1,1 (gereken 2,8). 1G T2: net +%2,84, rastgele +%1,82. 4S T2 rastgeleden anlamlı KÖTÜ (fark −%1,32, t −2,6). 1S her varyant net eksi. Düşük hacim alt grubu (1G T1 <2M$) da kapandı: kazancın tamamı 4 aydan, kalan 55 işlem net −%0,67."
   }
  ]
 }

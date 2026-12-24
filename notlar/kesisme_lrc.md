@@ -56,7 +56,7 @@
 - 04.05: SMA20/50 +%5,4 → AL dedi; +%14 (13.05) sonra −%34 (06.06). Zayıf.
 - 04.06: −%7,0 → GİRME dedi; −%23 (01.07). Doğru.
 - 09.08: −%1,8 → GİRME dedi; +%293 (10.10). KAÇIRDI. Trend ~26.08'de yukarı döndü → T2 varyantı (turuncu sonrası 30 mum içinde trend dönünce gir).
-- Test: kesisme/spec_kesisme.json (sonuç görülmeden yazıldı), kod kesisme/kesisme_test.py, Colab: kesisme/Kesisme_Testi.ipynb
+- Test: kesisme/spec_kesisme.json (sonuç görülmeden yazıldı), kod ve Colab defteri elendiği için silindi, git geçmişinde: c03f833
 
 ## SONUÇ — KESISME-v1 gerçek veri (Colab, 24.12.2026): GEÇMEDİ
 Tam metin: sonuc/kesisme/kesisme_sonuc.txt. Hücreler: işlem başı net / rastgele coine fark / t (kapı: t ≥ 2,8 ve iki dönem de artı).
@@ -68,3 +68,10 @@ Tam metin: sonuc/kesisme/kesisme_sonuc.txt. Hücreler: işlem başı net / rastg
 - H3 (SMA20>SMA50) bağımsız veride doğrulanmadı: T1'in farkı 1G ve 4S'te eksi, 1S'te anlamsız.
 - H1 (düşük hacim): 1G T1 hacim<2M$ n=143, net +%11,29, fark +%6,49; hacim≥2M$ n=231, net −%5,82, fark −%4,59. 4S (fark −%0,18) ve 1S (+%0,19) desteklemiyor. KANIT DEĞİL: 12 alt gruptan biri, t'si basılmadı, kontrol coinleri hacme göre eşlenmedi (fark sinyalden değil küçük coin olmaktan gelebilir).
 - H4 (tekrar): 1G %73/%51, 4S %44/%16, 1S %20/%6. Kanıt sayılmaz: içinde hiç kenar olmayan sahte veride de 4S'te %39/%10 çıktı; oynak coin +%30'a zaten daha sık ulaşır.
+
+## Teşhis — 1G + trend yukarı + hacim<2M$ alt grubu (kesisme_olaylar.csv, 24.12.2026): KAPANDI
+- n=143, 119 coin, net +%11,29, fark +%6,49, haftalık t 2,2 (kapı 2,8; ayrıca sonradan seçilmiş alt grup).
+- Birkaç coine bağlı değil: en iyi 10 işlem çıkınca net +%7,18, fark +%3,52 (t 1,7).
+- DÖNEME bağlı: 143 işlemin 88'i Oca-Şub 2023 ve Ağu-Eyl 2026'da; toplam kazancın tamamı oradan. Kalan 55 işlem (16 ay): net −%0,67, fark +%0,94 (t 0,3).
+- Yükseliş olmayan ayda koruma yok: Mayıs 2026, 20 işlem, ortalama −%14,0 (rastgele −%10,7).
+- Eksik: kontrol hacme göre eşlenmedi; küçük coin etkisi sinyalden ayrılamadı.
