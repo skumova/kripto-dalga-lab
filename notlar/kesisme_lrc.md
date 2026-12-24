@@ -7,3 +7,9 @@
 - CYBER 1G (24.12): mavi 0,1898 > kırmızı 0,1676, yeşil evre yok → günlük sinyal yok.
 - Sertan'ın kuralı: 1S / 4S / 1G ayrı ayrı taranacak; etiket hangi zaman dilimindeyse işlem o dilimde. Düşük hacimli coinler DAHİL (2M$ filtresi uygulanmaz; boyut tahtaya göre).
 - Teste girecek değişkenler: yeşil süresi, en derin fark/fiyat, turuncu (a)/(b) türü, turuncu mumunun yönü, hacim, giriş = kapanıştan sonra, çıkış kuralları.
+
+## STRAX 4S doğrulaması (24.12.2026)
+- Formül: yeşil 09.08 19:00 TR, turuncu 10.08 07:00 TR → grafikteki etiketlerle aynı mumlar (4S'te de formül doğru).
+- Turuncunun sebebi: 21.06'daki dev pump mumunun (363 tik) 300 mum sonra pencereden çıkması. STRK 1G ile AYNI mekanizma. Yani STRK/STRAX turuncusu ≈ "eski büyük pump'tan tam 300 mum sonra, arada uykuya yatmış coin".
+- Sonuç: giriş 0,00862 → dip 0,00806 (14.08, −%6,5) → tepe 0,0133 (13-14.09, +%54) → 24.12: 0,00576 (−%33). Günlük hacim ~110 bin $.
+- Teste ek: tip A (yeni büyük mum) ve tip B (eski pump'ın çıkışı) AYRI raporlanacak; kontrol grubu: etiket yok ama aynı ölçüde sıkışmış coinler.
