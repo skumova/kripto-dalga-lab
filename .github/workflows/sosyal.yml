@@ -3,7 +3,7 @@ name: Sosyal toplayıcı
 on:
   workflow_dispatch: {}
   schedule:
-    - cron: "41 */2 * * *"
+    - cron: "41 1,7,13,19 * * *"   # 24.12: 2 saatte birden 6 saatte bire (Actions dakikası tasarrufu)
 
 permissions:
   contents: write

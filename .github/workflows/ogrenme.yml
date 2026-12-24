@@ -28,28 +28,31 @@ jobs:
         id: m
         run: |
           D=$(git diff --name-only HEAD~1 HEAD)
-          if [ "${{ github.event.schedule }}" = "47 5 5,9 * *" ]; then M=aylik; elif [ "${{ github.event_name }}" = "schedule" ]; then M=sinav;
+          if [ "${{ github.event.schedule }}" = "47 5 5,9 * *" ]; then M=aylik; elif [ "${{ github.event_name }}" = "schedule" ]; then M=sinav; if TZ=Europe/Istanbul python3 .github/taze.py sinav; then M=atla; fi;
           elif echo "$D" | grep -q ml_prova; then M=prova; elif echo "$D" | grep -q ml_rejim; then M=rejim; elif echo "$D" | grep -q ml_aylik; then M=aylik; else M=sinav; fi
           echo "mod=$M" >> $GITHUB_OUTPUT
       - uses: actions/setup-python@v5
+        if: steps.m.outputs.mod != 'atla'
         with:
           python-version: "3.13"
           cache: pip
       - run: pip install -r requirements.txt
+        if: steps.m.outputs.mod != 'atla'
       - name: Arşiv önbelleği
-        if: steps.m.outputs.mod != 'sinav'
+        if: steps.m.outputs.mod != 'sinav' && steps.m.outputs.mod != 'atla'
         uses: actions/cache/restore@v4
         with:
           path: veri/gil
           key: gil-veri-${{ github.run_id }}
           restore-keys: gil-veri-
       - name: Koş
+        if: steps.m.outputs.mod != 'atla'
         env:
           PYTHONUNBUFFERED: "1"
         run: |
           set -o pipefail; mkdir -p sonuc
           case "${{ steps.m.outputs.mod }}" in
-            sinav) python -m gil.canli_sinav 2>&1 | tee calisma.log;;
+            sinav) python -m gil.canli_sinav 2>&1 | tee calisma.log; mkdir -p sonuc/durum; TZ=Europe/Istanbul date +%F > sonuc/durum/ml_sinav_tarih.txt;;
             aylik) python -m gil.aylik 2>&1 | tee calisma.log;;
             rejim) python -m gil.rejim 2>&1 | tee calisma.log;;
             prova) python -m gil.aylik prova 2>&1 | tee calisma.log;;
@@ -61,7 +64,7 @@ jobs:
           path: veri/gil
           key: gil-veri-${{ github.run_id }}
       - name: Depoya işle
-        if: always()
+        if: always() && steps.m.outputs.mod != 'atla'
         run: |
           tail -n 120 calisma.log > sonuc/ogrenme_${{ steps.m.outputs.mod }}.log || true
           git config user.name "kdl-bot"; git config user.email "kdl-bot@users.noreply.github.com"
