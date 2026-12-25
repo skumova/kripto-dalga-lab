@@ -1,0 +1,32 @@
+name: KESİŞME haritası
+
+# Tek seferlik araştırma: hangi dilimde, hangi şartta (spec_kesisme_v3.json). Yalnız istenince: tetik/kesisme_harita.txt
+on:
+  push:
+    branches: [main]
+    paths: ["tetik/kesisme_harita.txt"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kesisme-harita
+
+jobs:
+  harita:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: |
+          set -o pipefail
+          mkdir -p sonuc/kesisme; PYTHONUNBUFFERED=1 python kesisme/harita.py 2>&1 | tee sonuc/kesisme/harita.txt
+      - run: |
+          git config user.name "kdl-bot"; git config user.email "kdl-bot@users.noreply.github.com"
+          git add sonuc/kesisme/harita*; git commit -qm "KESİŞME haritası $(date -u +%Y-%m-%d\ %H:%M)" || exit 0
+          for i in 1 2 3; do git pull -q --rebase --autostash -X theirs origin main && git push -q origin HEAD:main && exit 0; sleep 5; done; exit 1
