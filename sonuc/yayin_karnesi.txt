@@ -1,0 +1,13 @@
+YAYINLANAN LİSTE işlem yok
+  ⭐ olanlar işlem yok
+  ⭐ olmayanlar işlem yok
+TÜM 4S PLANLAR işlem yok
+--- tüm kayıt
+YAYINLANAN LİSTE: işlem 36 (18 açık) · coin 28 · kazanan %56 · işlem başı net %+1.74 = +0.15R · aynı sürede ortanca coin %+0.07 · FARK %+1.67
+   gün: 21.12 n=18 +0.04R · 22.12 n=6 +0.35R · 23.12 n=9 +0.30R · 24.12 n=3 +0.01R
+  ⭐ olanlar: işlem 36 (18 açık) · coin 28 · kazanan %58 · işlem başı net %+2.08 = +0.18R · aynı sürede ortanca coin %+0.16 · FARK %+1.91
+   gün: 21.12 n=18 +0.13R · 22.12 n=5 +0.30R · 23.12 n=9 +0.42R · 24.12 n=4 -0.26R
+  ⭐ olmayanlar: işlem 11 (5 açık) · coin 10 · kazanan %55 · işlem başı net %+1.62 = +0.39R · aynı sürede ortanca coin %+0.45 · FARK %+1.17
+   gün: 21.12 n=3 +0.61R · 22.12 n=2 +1.03R · 23.12 n=6 +0.06R
+TÜM 4S PLANLAR: işlem 60 (26 açık) · coin 46 · kazanan %53 · işlem başı net %+1.93 = +0.11R · aynı sürede ortanca coin %-0.70 · FARK %+2.63
+   gün: 16.12 n=4 +0.66R · 17.12 n=1 -1.05R · 18.12 n=3 +0.34R · 19.12 n=7 -0.64R · 20.12 n=17 +0.17R · 21.12 n=8 -0.08R · 22.12 n=6 +0.61R · 23.12 n=8 +0.32R · 24.12 n=6 +0.04R
