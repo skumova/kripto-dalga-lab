@@ -1,61 +1,45 @@
-# PNUT  (25.12 14:13 TR)
-Spot: fiyat 0.00820000 · 24s %-57.949 · tepe 0.01990000 · dip 0.00600000 · hacim 6,210,593$
+# Kripto tarama — 25.12.2026 15:07 TR
 
-## 4h — son kapanış 16.12 11:00 TR · c 0.0082 · EMA20 0.017790831 · EMA50 0.020507856 · RSI 6 · ATR 0.00168554 · dip/tepe(son 61) 0.006/0.025 · ort hacim 185,472
-zaman | o | h | l | c | hacim
-13.12 23:00 | 0.0223 | 0.0225 | 0.0221 | 0.0223 | 43,505
-14.12 03:00 | 0.0222 | 0.0231 | 0.0222 | 0.0228 | 169,467
-14.12 07:00 | 0.0229 | 0.0233 | 0.0228 | 0.0229 | 43,926
-14.12 11:00 | 0.0229 | 0.0229 | 0.0223 | 0.0224 | 82,480
-14.12 15:00 | 0.0224 | 0.0229 | 0.0223 | 0.0227 | 106,004
-14.12 19:00 | 0.0227 | 0.0227 | 0.022 | 0.0222 | 129,192
-14.12 23:00 | 0.0222 | 0.0222 | 0.0213 | 0.0215 | 103,517
-15.12 03:00 | 0.0215 | 0.0216 | 0.0212 | 0.0212 | 72,842
-15.12 07:00 | 0.0212 | 0.0213 | 0.0209 | 0.0211 | 92,765
-15.12 11:00 | 0.0211 | 0.0215 | 0.0186 | 0.0194 | 778,422
-15.12 15:00 | 0.0195 | 0.0199 | 0.0184 | 0.0186 | 429,276
-15.12 19:00 | 0.0187 | 0.0193 | 0.014 | 0.014 | 1,692,566
-15.12 23:00 | 0.0141 | 0.0156 | 0.0128 | 0.014 | 1,064,103
-16.12 03:00 | 0.014 | 0.0142 | 0.0128 | 0.0134 | 603,219
-16.12 07:00 | 0.0134 | 0.0136 | 0.01 | 0.0107 | 1,130,054
-16.12 11:00 | 0.0106 | 0.0114 | 0.006 | 0.0082 | 1,291,375
+## Özet
 
-## 1h — son kapanış 16.12 14:00 TR · c 0.0082 · EMA20 0.012693655 · EMA50 0.016370747 · RSI 21 · ATR 0.00144303 · dip/tepe(son 73) 0.006/0.0233 · ort hacim 108,166
-zaman | o | h | l | c | hacim
-15.12 23:00 | 0.0141 | 0.0143 | 0.0128 | 0.0134 | 357,087
-16.12 00:00 | 0.0134 | 0.0142 | 0.0131 | 0.0133 | 233,488
-16.12 01:00 | 0.0133 | 0.0156 | 0.0131 | 0.0148 | 250,003
-16.12 02:00 | 0.0148 | 0.0149 | 0.0138 | 0.014 | 223,525
-16.12 03:00 | 0.014 | 0.0142 | 0.0128 | 0.0139 | 273,204
-16.12 04:00 | 0.0139 | 0.0142 | 0.013 | 0.0133 | 186,897
-16.12 05:00 | 0.0133 | 0.0136 | 0.0131 | 0.0134 | 67,582
-16.12 06:00 | 0.0133 | 0.0135 | 0.0131 | 0.0134 | 75,536
-16.12 07:00 | 0.0134 | 0.0136 | 0.0122 | 0.0127 | 250,028
-16.12 08:00 | 0.0126 | 0.0129 | 0.0118 | 0.0119 | 219,224
-16.12 09:00 | 0.0119 | 0.012 | 0.0104 | 0.011 | 365,641
-16.12 10:00 | 0.011 | 0.0111 | 0.01 | 0.0107 | 295,162
-16.12 11:00 | 0.0106 | 0.0107 | 0.0097 | 0.0099 | 264,996
-16.12 12:00 | 0.0099 | 0.01 | 0.006 | 0.0083 | 430,776
-16.12 13:00 | 0.0081 | 0.0114 | 0.0081 | 0.0098 | 323,687
-16.12 14:00 | 0.0099 | 0.01 | 0.008 | 0.0082 | 271,916
+- **Piyasa:** 😐 KARARSIZLIK · BTC 50,343.18 · günlük trend **yukarı**
+- **Alım kapısı:** ✅ **AÇIK**
+- **Pozisyon boyutu:** normalin **×0.5**'i (işlem başı risk kasanın %0,5'i × 0.5)
+- **Acil çıkış:** BTC 15 dakikalık kapanış 49,943.60 altına inerse açık pozisyonları kapat
 
-## 15m — son kapanış 16.12 14:45 TR · c 0.0082 · EMA20 0.0095591139 · EMA50 0.011023797 · RSI 34 · ATR 0.00102942 · dip/tepe(son 65) 0.006/0.0156 · ort hacim 63,878
-zaman | o | h | l | c | hacim
-16.12 11:00 | 0.0106 | 0.0107 | 0.0099 | 0.0101 | 142,877
-16.12 11:15 | 0.0101 | 0.0104 | 0.0099 | 0.0104 | 42,470
-16.12 11:30 | 0.0104 | 0.0104 | 0.0097 | 0.01 | 39,089
-16.12 11:45 | 0.0099 | 0.0102 | 0.0097 | 0.0099 | 40,560
-16.12 12:00 | 0.0099 | 0.0099 | 0.0091 | 0.0094 | 56,781
-16.12 12:15 | 0.0092 | 0.01 | 0.0092 | 0.0092 | 31,655
-16.12 12:30 | 0.0093 | 0.0093 | 0.0063 | 0.0076 | 83,765
-16.12 12:45 | 0.0076 | 0.0094 | 0.006 | 0.0083 | 258,575
-16.12 13:00 | 0.0081 | 0.0114 | 0.0081 | 0.0095 | 202,212
-16.12 13:15 | 0.0095 | 0.0097 | 0.0091 | 0.0094 | 44,833
-16.12 13:30 | 0.0094 | 0.0099 | 0.0091 | 0.0093 | 46,288
-16.12 13:45 | 0.0092 | 0.0099 | 0.0088 | 0.0098 | 30,354
-16.12 14:00 | 0.0099 | 0.01 | 0.009 | 0.0091 | 74,876
-16.12 14:15 | 0.0091 | 0.0092 | 0.0085 | 0.0087 | 60,996
-16.12 14:30 | 0.0087 | 0.0089 | 0.0081 | 0.0081 | 59,689
-16.12 14:45 | 0.0081 | 0.0087 | 0.008 | 0.0082 | 76,356
+## 🧠 Piyasa psikolojisi
 
+Aşırı korku: geçmişte **BTC** tepki verme eğiliminde, **altcoinler ise zayıf kaldı** → alt boyutu yarıya indir; tepki oyunu oynanacaksa BTC/ETH tercih et. Fonlama negatif: short'lar kalabalık — geçmişte BTC 7 günde ortalama +%2,7 (sıkışma). BTC lehine bir işaret.
 
+| Ölçü | Şu an | Ne söylüyor |
+|---|---|---|
+| Korku & Açgözlülük | 15 (Extreme Fear) · dün 13 · 30g ort. 10 | aşırı korku — geçmişte BTC'de tepki eğilimi (7g ort. +%1,1), altlar ise zayıf kaldı (−%1,2) |
+| Fonlama (kaldıraç yönü) | piyasa %-0.0016 / 8s · altlar %-0.0022 · pozitif kontrat %42 | negatif fonlama: short'lar kalabalık — geçmişte BTC 7g +%2,7, günlerin %59'u artıda (sıkışma yakıtı) |
+| Açık pozisyon (BTC vadeli, 24s) | OI %-3.9 · fiyat %+3.7 | short'lar kapanıyor — yükseliş zayıf, kalıcılığı şüpheli |
+| Tasfiyeler (24s) | long 3.9M$ · short 11.1M$ (long payı %26) | short'lar süpürüldü — yükseliş zorla, kovalamak riskli |
+| Kalabalık vs büyük oyuncular (BTC) | hesap L/S 1.10 (z -1.4) · büyük oyuncu pozisyon L/S 1.24 (z +2.3) | büyükler long ekliyor, kalabalık korkuyor — sağlıklı birikim işareti |
+| Para nerede? (hakimiyet) | BTC %55.5 · stabil coin %13.1 · toplam piyasa 24s %-1.3 | para stabil coine kaçıyor — risk iştahı düşük |
+| Piyasa genişliği | coinlerin %85'i 4H EMA50 üstünde · %0'i 4H aşırı satımda | geniş katılım — sağlıklı yükseliş |
+
+## ✅ Alım listesi
+
+**Şimdi alınabilir** (limit emir):
+
+| Coin | Tür (süre) | Alım | Stop | Hedef 1 | Hedef 2 | Boyut |
+|---|---|---|---|---|---|---|
+| **MMT** | 4 saatlik ⭐ (3 gün) | 0.145149 – 0.151300 | 0.137388 (−%7.3) | 0.169897 | 0.191570 | yarım |
+
+**Bekleyen emir** (fiyat %0,5–3 uzakta; gelirse dolsun):
+
+| Coin | Tür (süre) | Alım | Uzaklık | Stop | Hedef 1 | Boyut |
+|---|---|---|---|---|---|---|
+| **牛来** | 4 saatlik ⭐ (3 gün) | 0.035399 – 0.036480 | %1.3 | 0.034465 (−%4.1) | 0.038888 | tam |
+| **WLD** | 4 saatlik ⭐ (3 gün) | 0.250214 – 0.257367 | %2.4 | 0.237457 (−%6.4) | 0.273400 | yarım |
+
+<sub>⭐ = geri çekilme düşük hacimle (en tutarlı alt tür). Stop altına inerse çık · Hedef 1'de yarısını sat, stopu girişe çek · süre dolarsa çık.</sub>
+
+## 👀 Test edilen sinyaller (bilgi — alım listesi değil)
+
+- **🤖 ML ilk 5:** DIA, HOME, MMT, RED, 牛来 — kötü coinleri ayıklıyor, tek başına kâr ettirdiği kanıtlanmadı; canlı sınav 3 Ocak'a kadar sürüyor · BTC 4H trendi yukarı
+
+<sub>Ayrıntılı tablolar: sonuc/anlik_detay.md · Yatırım tavsiyesi değildir.</sub>
