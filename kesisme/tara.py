@@ -1,14 +1,12 @@
-"""KESİŞME taraması (spec_kesisme_v4.json): ana liste 12 saatlik + düşük hacim; diğer dilimler bilgi. Çıktı: sonuc/kesisme/tara.md, tara.csv, defter_12s.csv"""
+"""KESİŞME taraması (spec_kesisme_v4.json): yalnız 12 saatlik + düşük hacim. Çıktı: sonuc/kesisme/tara.md, tara.csv, defter_12s.csv"""
 import os, sys, json, time
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0] = [KOK, os.path.join(KOK, "kesisme")]
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np, pandas as pd, ogren as K, harita as M
 CIK = K.CIK; SPEC = json.load(open(os.path.join(KOK, "kesisme", "spec_kesisme_v4.json"), encoding="utf-8")); KILIT = SPEC["kilit_ms"]
-DIL = {"1h": 24, "2h": 12, "4h": 12, "6h": 12, "12h": 10, "1d": 10}          # kaç mum geriye kadar listelenir
-AD = {"1h": "1 saat", "2h": "2 saat", "4h": "4 saat", "6h": "6 saat", "12h": "12 saat", "1d": "Günlük"}
-KARNE = {"1h": "zayıf (−%0,3)", "2h": "zayıf (−%0,9)", "4h": "zayıf (−%0,4)", "6h": "farksız (+%1,6; benzer coin +%1,3)", "12h": "en iyi dilim (+%1,6; benzer coin −%0,2)", "1d": "farksız (+%0,3; benzer coin +%0,2)"}
 tr = lambda ms: pd.Timestamp(int(ms), unit="ms") + pd.Timedelta(hours=3)
 sy = lambda v, b=2: f"{v:.{b}f}".replace(".", ",")
+def yz(v, b=1): return ("+" if v >= 0 else "−") + "%" + sy(abs(v), b)
 def fy(v): return f"{v:.4g}".replace(".", ",") if v >= 1e-3 else np.format_float_positional(v, precision=4, fractional=False, trim="-").replace(".", ",")
 def cek(c, tf):
     k = K.al("klines", dict(symbol=c + "USDT", interval=tf, limit=1000))
@@ -16,25 +14,29 @@ def cek(c, tf):
     a = np.array([(x[0], x[1], x[2], x[3], x[4], x[7]) for x in k], float); a = a[:-1] if a[-1, 0] + M.SN[tf] * 1000 > time.time() * 1000 else a
     return K.hazirla(a) if len(a) >= 60 else None
 def yeni_mum(d, i): r = d["h"] - d["l"]; return K.W[-1] * (r[i] - r[max(0, i-20):i].mean()) >= -K.W[0] * (r[i-K.N] - r[i-K.N+1:i].mean())
+def tahmin(d):
+    """Yeşil evredeki coinde turuncuya kaç mum kaldı: yeni mumların son 20 mum kadar olacağı varsayılır (en çok 14 mum = 7 gün)"""
+    r = d["h"] - d["l"]; g = np.r_[r, np.full(14, r[-20:].mean())]; n = len(r)
+    return next((j for j in range(1, 15) if g[n + j - K.N:n + j] @ K.W > 0), None)
 def main():
-    S = K.al("exchangeInfo", {})["symbols"]; canli = {s["baseAsset"] for s in S if s["quoteAsset"] == "USDT" and s["status"] == "TRADING"}; C = K.coinler(); L = []; ana = []; bek = []; V12 = {}; simdi = time.time() * 1000
-    for tf in DIL:
-        sn = M.SN[tf] * 1000; ev = C if tf == "12h" else [c for c in C if c in canli]
-        with ThreadPoolExecutor(12) as ex: V = {c: d for c, d in zip(ev, ex.map(lambda c: cek(c, tf), ev)) if d}
-        if tf == "12h": V12 = V
-        for c, d in V.items():
-            n = len(d["c"])
-            if c not in canli or simdi - d["t"][-1] > 3 * sn: continue
-            O = [x for x in M.olaylar(d) if x[2] in ("T0", "Y0")]
-            if not O: continue
-            i, y, e, _ = O[-1]; yas = n - 1 - i; g = d["q20"][-1] * K.GUN / sn; r = dict(dilim=tf, coin=c, etiket="turuncu" if e == "T0" else "yeşil", saat=tr(d["t"][i]).strftime("%d.%m %H:%M"), mum=yas, etiket_fiyat=d["c"][i], fiyat=d["c"][-1], hacim=g, evre=y)
-            if yas <= DIL[tf]: L.append(r)
-            if tf == "12h" and e == "T0" and g < 2e6 and not yeni_mum(d, i):
-                ust = [k for k in range(i, min(i + 30, n - 1) + 1) if d["c"][k] > d["s20"][k]]; m = min(max(3 * d["atr"][-1] / d["c"][-1], .05), .25); r.update(stop=d["c"][-1] * (1 - m), hedef=d["c"][-1] * (1 + m), s20=d["s20"][-1])
-                if ust and n - 1 - ust[0] <= 2: ana.append(r)
-                elif not ust and yas < 30: bek.append(r)
+    S = K.al("exchangeInfo", {})["symbols"]; canli = {s["baseAsset"] for s in S if s["quoteAsset"] == "USDT" and s["status"] == "TRADING"}; C = K.coinler(); ana = []; bek = []; yak = []; simdi = time.time() * 1000; sn = M.SN["12h"] * 1000
+    with ThreadPoolExecutor(12) as ex: V12 = {c: d for c, d in zip(C, ex.map(lambda c: cek(c, "12h"), C)) if d}
+    for c, d in V12.items():
+        n = len(d["c"]); g = d["q20"][-1] * 2
+        if c not in canli or simdi - d["t"][-1] > 3 * sn or g >= 2e6 or n < K.N + 12: continue
+        f = d["c"][-1]; m = min(max(3 * d["atr"][-1] / f, .05), .25); r = dict(coin=c, fiyat=f, hacim=g, s20=d["s20"][-1], stop=f * (1 - m), hedef=f * (1 + m), risk=m)
+        if d["f"][-1] <= 0:
+            j = tahmin(d)
+            if j: yak.append(dict(r, durum="yaklaşıyor", kalan=j))
+            continue
+        O = [x for x in M.olaylar(d) if x[2] == "T0"]
+        if not O or n - 1 - O[-1][0] >= 32 or yeni_mum(d, O[-1][0]): continue
+        i = O[-1][0]; r["turuncu"] = tr(d["t"][i]).strftime("%d.%m %H:%M"); ust = next((k for k in range(i, min(i + 30, n - 1) + 1) if d["c"][k] > d["s20"][k]), None)
+        if ust is None and n - 1 - i < 30: bek.append(dict(r, durum="bekliyor", kalan=30 - (n - 1 - i)))
+        elif ust is not None and n - 1 - ust <= 1: ana.append(dict(r, durum="hazır", kalan=0))
+    sira = lambda r: (r["hacim"] < 5e5, r["kalan"] if r["durum"] == "yaklaşıyor" else abs(r["fiyat"] / r["s20"] - 1)); ana.sort(key=sira); bek.sort(key=sira); yak.sort(key=lambda r: r["kalan"])
     # canlı defter: kilitten sonraki 12 saatlik sinyaller (koşu atlansa da mumlardan tamamlanır)
-    p = os.path.join(CIK, "defter_12s.csv"); DF = pd.read_csv(p) if os.path.exists(p) else pd.DataFrame(columns="coin turuncu karar fiyat net kon risk tepe".split()); yeni = []; sn = M.SN["12h"] * 1000; son = max(d["t"][-1] for d in V12.values())
+    p = os.path.join(CIK, "defter_12s.csv"); DF = pd.read_csv(p) if os.path.exists(p) else pd.DataFrame(columns="coin turuncu karar fiyat net kon risk tepe".split()); yeni = []; son = max(d["t"][-1] for d in V12.values())
     for d in V12.values(): d["bitti"] = d["t"][-1] < son - 3 * K.GUN
     for c, d in V12.items():
         for i, y, e, k in M.olaylar(d):
@@ -53,15 +55,25 @@ def main():
                 if len(kon) >= 3: DF.loc[q[0], ["net", "kon", "risk", "tepe"]] = [r[0], np.mean(kon), min(max(3 * d["atr"][k] / d["o"][k+1], .05), .25), r[1]]
     DF.to_csv(p, index=False); B = DF[DF.net.notna()].astype({z: float for z in ("net", "kon", "risk", "tepe")}); ok = False; ds = f"{len(DF)} sinyal, {len(B)} sonuçlandı (karar için 30 gerekir)"
     if len(B):
-        _, ha = np.unique(B.karar.astype("int64").values // (7 * K.GUN), return_inverse=True); t = K.kt(((B.net - B.kon) / B.risk).values, ha); ok = bool(len(B) >= 30 and B.net.mean() > 0 and B.net.mean() > B.kon.mean() and t >= 2); ds += f"; işlem başı %{sy(B.net.mean()*100)}, benzer coin %{sy(B.kon.mean()*100)}, güven {sy(t, 1)}"
-    T = pd.DataFrame(L).sort_values(["dilim", "etiket", "mum"]) if L else pd.DataFrame(); T.to_csv(os.path.join(CIK, "tara.csv"), index=False)
-    Y = [f"# KESİŞME taraması — {tr(simdi):%d.%m.%Y %H:%M}", "", f"Binance spot, {len(canli & set(C))} coin, kapanmış mumlar.", "", "**" + ("12 saatlik kural canlı sınavı geçti." if ok else "Canlı sınav sürüyor: aşağıdakiler izleme listesidir, alım önerisi değildir.") + f"** Defter: {ds}.", "", "## ⭐ Ana liste: 12 saatlik, düşük hacim, giriş şartı yeni oluştu", ""]
-    Y += (["| Coin | Turuncu | Fiyat | Stop | İlk hedef | Günlük hacim |", "|---|---|---|---|---|---|"] + [f"| **{r['coin']}** | {r['saat']} | {fy(r['fiyat'])} | {fy(r['stop'])} | {fy(r['hedef'])} | {sy(r['hacim']/1e6)}M $ |" for r in ana]) if ana else ["Şu an yok."]
-    Y += ["", "## ⏳ Bekleyen: 12 saatlik turuncu geldi, fiyatın 20'lik ortalamanın üstünde kapanması bekleniyor", ""] + ((["| Coin | Turuncu | Fiyat | Beklenen seviye | Günlük hacim |", "|---|---|---|---|---|"] + [f"| **{r['coin']}** | {r['saat']} | {fy(r['fiyat'])} | {fy(r['s20'])} üstü | {sy(r['hacim']/1e6)}M $ |" for r in bek]) if bek else ["Şu an yok."])
-    Y += ["", "## Diğer yeni etiketler (bilgi)", ""]
-    for tf in ("12h", "1d", "6h", "4h", "2h", "1h"):
-        x = [r for r in sorted(L, key=lambda r: r["mum"]) if r["dilim"] == tf]; b = lambda e: ", ".join(f"{r['coin']} ({r['saat']})" for r in x if r["etiket"] == e) or "yok"; Y += [f"- **{AD[tf]}** — geçmişi {KARNE[tf]}  ", f"  🟠 {b('turuncu')}  ", f"  🟢 {b('yeşil')}"]
-    Y += ["", "_Yatırım tavsiyesi değildir. Otomatik işlem yapılmaz._"]; open(os.path.join(CIK, "tara.md"), "w", encoding="utf-8").write("\n".join(Y)); print("\n".join(Y))
+        _, ha = np.unique(B.karar.astype("int64").values // (7 * K.GUN), return_inverse=True); t = K.kt(((B.net - B.kon) / B.risk).values, ha); ok = bool(len(B) >= 30 and B.net.mean() > 0 and B.net.mean() > B.kon.mean() and t >= 2); ds += f"; işlem başı {yz(B.net.mean()*100)}, benzer coin {yz(B.kon.mean()*100)}, güven {sy(t, 1)} (gereken 2,0)"
+    pd.DataFrame(ana + bek + yak).to_csv(os.path.join(CIK, "tara.csv"), index=False); az = lambda r: " ⚠️ çok ince tahta" if r["hacim"] < 5e5 else ""; h = lambda r: f"{sy(r['hacim']/1e6)}M $"
+    Y = [f"# KESİŞME 12 saat — {tr(simdi):%d.%m.%Y %H:%M}", ""]
+    if ana:
+        r = ana[0]; Y += [f"## 🟢 En uygun coin: {r['coin']}", "", "Bütün şartlar tamam." if ok else "Bütün şartlar tamam, ama kural canlı sınavda: **izle, henüz alım önerisi değil.**", "", f"- **Fiyat:** {fy(r['fiyat'])}", f"- **Stop:** {fy(r['stop'])} (−%{r['risk']*100:.0f})", f"- **İlk hedef:** {fy(r['hedef'])} (+%{r['risk']*100:.0f}); burada yarısı satılır, stop girişe çekilir", f"- **Günlük hacim:** {h(r)}{az(r)}", f"- **Süre:** en çok 45 gün"]
+    elif bek:
+        r = bek[0]; Y += [f"## 🟡 Şu an hazır coin yok. En yakın aday: {r['coin']}", "", f"**{fy(r['s20'])} üstünde 12 saatlik kapanış gelirse şartlar tamamlanır.** Şu an {fy(r['fiyat'])}, yani %{sy(abs(r['s20']/r['fiyat']-1)*100, 1)} uzakta. Günlük hacim {h(r)}{az(r)}."]
+    else: Y += ["## ⚪ Şu an uygun coin yok", "", "Beklemek de bir karardır; şart oluşunca e-posta gelir."]
+    Y += ["", "## Bütün adaylar", ""]
+    if ana + bek + yak:
+        Y += ["| | Coin | Turuncu geldi mi | 20'lik ortalamanın üstünde mi | Düşük hacim | Ne bekleniyor |", "|---|---|---|---|---|---|"]
+        for r in ana: Y.append(f"| 🟢 | **{r['coin']}** | ✅ {r['turuncu']} | ✅ | ✅ {h(r)}{az(r)} | Hazır · stop {fy(r['stop'])} · hedef {fy(r['hedef'])} |")
+        for r in bek: Y.append(f"| 🟡 | **{r['coin']}** | ✅ {r['turuncu']} | ❌ | ✅ {h(r)}{az(r)} | {fy(r['s20'])} üstünde kapanış ({r['kalan']} mum içinde) |")
+        for r in yak: Y.append(f"| ⚪ | {r['coin']} | ❌ tahminen {sy(r['kalan']/2, 1)} gün | {'✅' if r['fiyat'] > r['s20'] else '❌'} | ✅ {h(r)}{az(r)} | Turuncu etiket |")
+    else: Y.append("Aday yok.")
+    A = DF[DF.net.isna()]
+    if len(A): Y += ["", "## Takipteki sinyaller", "", "| Coin | Sinyal | Sinyal fiyatı | Şimdi | Değişim |", "|---|---|---|---|---|"] + [f"| {x.coin} | {tr(x.karar):%d.%m %H:%M} | {fy(x.fiyat)} | {fy(V12[x.coin]['c'][-1])} | {yz((V12[x.coin]['c'][-1]/x.fiyat-1)*100)} |" for x in A.itertuples() if x.coin in V12]
+    Y += ["", f"**Canlı sınav:** {ds}.", "", "**Renkler:** 🟢 şartlar tamam · 🟡 turuncu geldi, fiyat bekleniyor · ⚪ turuncu yaklaşıyor", "", "_Geçmişte bu kural 269 işlemin %70'inde kazandırdı (işlem başı +%5,2; benzer coin +%1,2). Yatırım tavsiyesi değildir._"]
+    open(os.path.join(CIK, "tara.md"), "w", encoding="utf-8").write("\n".join(Y)); print("\n".join(Y))
     pazar = pd.Timestamp(simdi, unit="ms", tz="Europe/Istanbul").weekday() == 6 and pd.Timestamp(simdi, unit="ms", tz="Europe/Istanbul").hour >= 12
     if yeni or pazar: open(os.path.join(KOK, "baslik.txt"), "w", encoding="utf-8").write("KESİŞME 12 saat — " + ("yeni sinyal: " + ", ".join(yeni) + " (izle)" if yeni and not ok else "yeni sinyal: " + ", ".join(yeni) if yeni else "haftalık durum"))
 if __name__ == "__main__": main()
