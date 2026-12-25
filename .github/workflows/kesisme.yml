@@ -1,9 +1,9 @@
 name: KESİŞME öğrenen sistem
 
-# Her gün canlı defteri günceller; pazar günü şartları yeniden öğrenir ve e-posta atar. Kurallar: kesisme/spec_kesisme_v2.json
+# Pazar günü şartları yeniden öğrenir, defteri günceller ve e-posta atar. Kurallar: kesisme/spec_kesisme_v2.json
 on:
   schedule:
-    - cron: "9 2 * * *"      # 05:09 TR
+    - cron: "9 2 * * 0"      # pazar 05:09 TR
   push:
     branches: [main]
     paths: ["tetik/kesisme.txt"]

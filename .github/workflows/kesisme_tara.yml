@@ -1,13 +1,16 @@
-name: KESİŞME etiket taraması
+name: KESİŞME taraması
 
-# Yalnız istenince çalışır (tetik/kesisme_tara.txt). E-posta atmaz.
+# 12 saatlik mum kapanışlarından sonra (03:07 ve 15:07 TR) ve istenince (tetik/kesisme_tara.txt). E-posta yalnız yeni 12 saatlik sinyalde ve pazar günü.
 on:
+  schedule:
+    - cron: "7 0,12 * * *"
   push:
     branches: [main]
     paths: ["tetik/kesisme_tara.txt"]
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: kesisme-tara
@@ -15,7 +18,7 @@ concurrency:
 jobs:
   tara:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,10 +26,15 @@ jobs:
           python-version: "3.13"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: |
-          set -o pipefail
-          mkdir -p sonuc/kesisme; python kesisme/tara.py 2>&1 | tee sonuc/kesisme/tara.txt
+      - run: python kesisme/tara.py
       - run: |
           git config user.name "kdl-bot"; git config user.email "kdl-bot@users.noreply.github.com"
-          git add sonuc/kesisme/tara.csv sonuc/kesisme/tara.txt; git commit -qm "KESİŞME taraması $(date -u +%Y-%m-%d\ %H:%M)" || exit 0
+          git add sonuc/kesisme/tara.md sonuc/kesisme/tara.csv sonuc/kesisme/defter_12s.csv; git diff --cached --quiet && exit 0
+          git commit -qm "KESİŞME taraması $(date -u +%Y-%m-%d\ %H:%M)"
           for i in 1 2 3; do git pull -q --rebase --autostash -X theirs origin main && git push -q origin HEAD:main && exit 0; sleep 5; done; exit 1
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f baslik.txt ] || exit 0
+          { cat sonuc/kesisme/tara.md; echo; echo "<sub>@${{ github.repository_owner }}</sub>"; } > govde.md
+          gh issue create --title "$(cat baslik.txt)" --assignee "${{ github.repository_owner }}" --body-file govde.md
