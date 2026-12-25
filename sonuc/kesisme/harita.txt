@@ -1,0 +1,138 @@
+veri: 727 coin · 7.7 dk
+etiketler: 7.9 dk
+1h: 5460 olay · 8.6 dk
+2h: 2987 olay · 8.9 dk
+3h: 2265 olay · 9.2 dk
+4h: 2012 olay · 9.4 dk
+6h: 1734 olay · 9.6 dk
+8h: 1509 olay · 9.8 dk
+12h: 1993 olay · 10.0 dk
+1d: 3085 olay · 10.3 dk
+3d: 1112 olay · 10.5 dk
+
+=== DİLİM × GİRİŞ (net / benzer coin / t_fark · +%10 gören/kontrol · +%30 gören/kontrol · zirveden önce ortanca düşüş · zirve mumu)
+ 1h T0 n= 1553 coin=445 kaz%50 net-0.27 kon-0.42 t+0.4 | 31/29 | 8/5 | -1.9 | 32
+ 1h T1 n= 1430 coin=439 kaz%51 net-0.21 kon-0.31 t-0.2 | 32/28 | 7/5 | -1.8 | 30
+ 1h T2 n=  935 coin=393 kaz%50 net-0.32 kon-0.51 t+0.5 | 30/29 | 7/5 | -1.8 | 32
+ 1h Y0 n= 1542 coin=444 kaz%49 net-0.36 kon-0.47 t+0.1 | 31/28 | 7/5 | -1.9 | 33
+ 2h T0 n=  855 coin=372 kaz%49 net-0.89 kon-0.81 t+0.3 | 44/41 | 11/9 | -2.9 | 29
+ 2h T1 n=  784 coin=365 kaz%50 net-0.85 kon-0.84 t+0.5 | 43/42 | 11/10 | -2.7 | 29
+ 2h T2 n=  498 coin=293 kaz%50 net-0.94 kon-0.77 t+0.2 | 44/40 | 11/9 | -2.7 | 30
+ 2h Y0 n=  850 coin=371 kaz%51 net-0.77 kon-0.96 t+1.5 | 46/38 | 10/9 | -2.9 | 30
+ 3h T0 n=  657 coin=334 kaz%50 net-0.71 kon-0.73 t+0.7 | 56/49 | 17/14 | -3.3 | 30
+ 3h T1 n=  596 coin=327 kaz%53 net-0.14 kon-0.16 t+0.1 | 57/50 | 18/14 | -3.4 | 30
+ 3h T2 n=  370 coin=240 kaz%49 net-0.68 kon-0.45 t-0.2 | 54/50 | 17/15 | -3.2 | 28
+ 3h Y0 n=  642 coin=327 kaz%49 net-0.58 kon-1.04 t+1.9 | 52/47 | 15/12 | -2.9 | 28
+ 4h T0 n=  583 coin=312 kaz%52 net-0.35 kon+0.10 t-1.0 | 64/60 | 21/20 | -4.3 | 35
+ 4h T1 n=  529 coin=304 kaz%53 net-0.60 kon+0.12 t-1.3 | 62/60 | 22/21 | -4.0 | 33
+ 4h T2 n=  334 coin=236 kaz%54 net-0.05 kon-0.22 t+0.1 | 63/60 | 22/21 | -3.5 | 31
+ 4h Y0 n=  566 coin=306 kaz%51 net-0.66 kon-0.29 t-1.2 | 59/59 | 20/20 | -4.2 | 34
+ 6h T0 n=  513 coin=289 kaz%58 net+1.56 kon+1.30 t-0.2 | 74/70 | 40/34 | -5.1 | 37
+ 6h T1 n=  458 coin=281 kaz%61 net+1.72 kon+1.56 t+0.4 | 75/69 | 38/35 | -4.7 | 34
+ 6h T2 n=  276 coin=209 kaz%60 net+1.73 kon+0.92 t+0.8 | 75/68 | 38/30 | -5.3 | 34
+ 6h Y0 n=  487 coin=278 kaz%57 net+0.93 kon+0.21 t+0.9 | 73/69 | 39/33 | -4.6 | 40
+ 8h T0 n=  447 coin=271 kaz%47 net-1.71 kon-1.35 t-0.3 | 71/65 | 37/31 | -6.7 | 25
+ 8h T1 n=  398 coin=261 kaz%54 net-0.52 kon-0.81 t+0.5 | 74/66 | 37/32 | -6.0 | 24
+ 8h T2 n=  245 coin=190 kaz%53 net-0.03 kon-0.62 t+0.5 | 75/70 | 40/35 | -6.0 | 27
+ 8h Y0 n=  419 coin=251 kaz%50 net-0.61 kon-0.46 t-0.4 | 73/70 | 38/34 | -5.4 | 31
+12h T0 n=  594 coin=326 kaz%59 net+1.55 kon-0.20 t+2.1 | 81/78 | 45/39 | -7.3 | 28
+12h T1 n=  521 coin=312 kaz%63 net+2.60 kon+0.44 t+2.1 | 83/79 | 45/40 | -7.3 | 28
+12h T2 n=  317 coin=236 kaz%57 net+0.67 kon-1.04 t+1.8 | 79/75 | 44/37 | -6.5 | 24
+12h Y0 n=  561 coin=305 kaz%55 net+0.59 kon-0.45 t+1.3 | 80/76 | 47/42 | -7.2 | 33
+ 1d T0 n=  952 coin=412 kaz%56 net+0.30 kon+0.20 t-0.0 | 83/83 | 58/55 | -9.3 | 26
+ 1d T1 n=  788 coin=400 kaz%55 net-0.13 kon+0.18 t-0.5 | 82/82 | 58/55 | -9.5 | 25
+ 1d T2 n=  489 coin=321 kaz%58 net+0.71 kon-0.38 t+1.1 | 83/82 | 58/54 | -9.5 | 24
+ 1d Y0 n=  856 coin=373 kaz%55 net+0.56 kon+0.13 t+0.1 | 83/82 | 60/55 | -8.5 | 30
+ 3d T0 n=  328 coin=254 kaz%49 net-0.94 kon+0.46 t-1.1 | 87/87 | 72/70 | -16.9 | 23
+ 3d T1 n=  283 coin=240 kaz%47 net-0.33 kon+0.06 t-0.4 | 86/87 | 69/69 | -17.0 | 20
+ 3d T2 n=  168 coin=155 kaz%51 net+2.69 kon+2.75 t-0.1 | 92/91 | 75/75 | -17.2 | 23
+ 3d Y0 n=  333 coin=226 kaz%46 net-2.73 kon-2.23 t-0.3 | 87/87 | 70/71 | -17.7 | 35
+
+=== kısa (1-3 saat): görülmemiş sınav {'n': 79, 'coin': 67, 'kazanan': np.float64(41.77), 'net': np.float64(-1.57), 'kon': np.float64(-0.09), 'fark': np.float64(-1.48), 't': np.float64(-2.04), 't_net': np.float64(-1.47), 'y10': np.float64(40.51), 'k10': np.float64(40.51), 'y30': np.float64(12.66), 'k30': np.float64(9.11), 'once_dusus': np.float64(-2.98), 'tepe_mum': np.float64(37.0), 'gecti': False}
+şimdiki kural: T2: fiyat 50 mumluk aralığın alt üçte birinde + TSI sıfırın üstünde + 1h dilimi
+   2024-01-08 T1: TSI sıfırın üstünde + hacim kurumuş (ortalamanın yarısından az)
+   2024-04-08 T0: üst fitil kısa + hacim kurumuş (ortalamanın yarısından az) + BTC 50 günlük ortalamasının üstünde
+   2024-07-08 T0: üst fitil kısa + hacim kurumuş (ortalamanın yarısından az) + BTC 50 günlük ortalamasının üstünde
+   2024-10-07 T0: üst fitil kısa + hacim kurumuş (ortalamanın yarısından az) + BTC 50 günlük ortalamasının üstünde
+   2025-01-06 T1: yeşil evre en az 20 mum sürmüş + son 3 mumun hepsi yükselmiş + günlük hacim 2 milyon $ altında
+   2025-04-07 T1: yeşil evre en az 20 mum sürmüş + son 3 mumun hepsi yükselmiş + günlük hacim 2 milyon $ altında
+   2025-07-07 T1: yeşil evre en az 20 mum sürmüş + son 3 mumun hepsi yükselmiş + günlük hacim 2 milyon $ altında
+   2025-10-06 T0: dip süpürülüp geri alınmış + günlük hacim 2 milyon $ altında + BTC son 7 günde artıda
+   2026-01-05 T1: üst fitil kısa + BTC 50 günlük ortalamasının üstünde + hesaptan çıkan eski mum dev bir pump (10 ATR üstü)
+   2026-04-06 T1: fiyat 50 mumluk aralığın alt üçte birinde + SAR fiyatın altında + 2h dilimi
+   2026-07-06 T2: yutan yeşil mum + fiyat 50 mumluk aralığın alt üçte birinde + BTC 200 günlük ortalamasının üstünde
+   2026-10-05 T0: hacim kurumuş (ortalamanın yarısından az) + BTC 200 günlük ortalamasının üstünde + 3h dilimi
+     kirilim            n=167 net var/yok -2.46/-0.43 farkR -0.209 t-2.6 q=0.25 ilk/son -0.18/-0.22
+     tepe_bolgesi       n=543 net var/yok -1.18/-0.40 farkR -0.113 t-2.4 q=0.25 ilk/son -0.09/-0.12
+     ust_bant           n=539 net var/yok -0.72/-0.50 farkR -0.119 t-2.4 q=0.25 ilk/son -0.08/-0.16
+     piyasa_dipte       n=1861 net var/yok -0.54/-0.54 farkR +0.088 t+2.3 q=0.25 ilk/son +0.03/+0.15
+     uc_yesil           n=284 net var/yok -1.51/-0.44 farkR -0.144 t-2.2 q=0.25 ilk/son -0.13/-0.16
+     eski_pump          n=2796 net var/yok -0.44/-1.52 farkR +0.114 t+2.0 q=0.29 ilk/son +0.14/+0.09
+     yeni_mum           n=269 net var/yok -1.52/-0.44 farkR -0.114 t-2.0 q=0.29 ilk/son -0.14/-0.09
+     ust_lrc            n=2312 net var/yok -0.74/+0.08 farkR -0.075 t-1.8 q=0.29 ilk/son -0.09/-0.06
+     sar_birlesik       n=542 net var/yok -1.06/-0.43 farkR -0.088 t-1.8 q=0.29 ilk/son -0.07/-0.10
+     guclu_govde        n=451 net var/yok -1.26/-0.41 farkR -0.085 t-1.8 q=0.29 ilk/son -0.10/-0.07
+     btc_ust50          n=1273 net var/yok -0.25/-0.74 farkR -0.071 t-1.8 q=0.29 ilk/son +0.00/-0.13
+     yutan              n=248 net var/yok +0.54/-0.63 farkR +0.144 t+1.8 q=0.29 ilk/son +0.13/+0.16
+     piyasa_genis       n=730 net var/yok -0.59/-0.52 farkR -0.083 t-1.7 q=0.34 ilk/son -0.03/-0.16
+     hacim_artis        n=581 net var/yok -1.05/-0.42 farkR -0.064 t-1.6 q=0.34 ilk/son -0.10/-0.03
+
+=== orta (4-12 saat): görülmemiş sınav {'n': 198, 'coin': 137, 'kazanan': np.float64(55.05), 'net': np.float64(0.79), 'kon': np.float64(-0.4), 'fark': np.float64(1.19), 't': np.float64(1.23), 't_net': np.float64(0.09), 'y10': np.float64(68.18), 'k10': np.float64(66.77), 'y30': np.float64(32.83), 'k30': np.float64(30.91), 'once_dusus': np.float64(-4.62), 'tepe_mum': np.float64(21.0), 'gecti': False}
+şimdiki kural: T2: günlük hacim 2 milyon $ altında + hacim kurumuş (ortalamanın yarısından az) + hesaptan çıkan eski mum dev bir pump (10 ATR üstü)
+   2024-02-03 T1: fiyat 50'lik ortalamanın üstünde + TSI eksiden yukarı dönüyor + fiyat LRC çizgisinin üstünde
+   2024-05-04 T1: fiyat 50'lik ortalamanın üstünde + TSI eksiden yukarı dönüyor + fiyat LRC çizgisinin üstünde
+   2024-08-03 T0: turuncu, eski büyük mumun hesaptan çıkmasıyla gelmiş + karar mumu yeşil + günlük hacim 2 milyon $ altında
+   2024-11-02 T0: turuncu, eski büyük mumun hesaptan çıkmasıyla gelmiş + karar mumu yeşil + günlük hacim 2 milyon $ altında
+   2025-02-01 T0: turuncu, eski büyük mumun hesaptan çıkmasıyla gelmiş + karar mumu yeşil + günlük hacim 2 milyon $ altında
+   2025-05-03 T0: karar mumu yeşil + günlük hacim 2 milyon $ altında
+   2025-08-02 T0: karar mumu yeşil + günlük hacim 2 milyon $ altında
+   2025-11-01 T0: karar mumu yeşil + günlük hacim 2 milyon $ altında
+   2026-01-31 T2: yeşil evre 5 mumdan kısa + turuncu, eski büyük mumun hesaptan çıkmasıyla gelmiş + fiyat 50'lik ortalamanın üstünde
+   2026-05-02 T1: fiyat 50 mumluk aralığın alt üçte birinde + TSI sıfırın üstünde + 12h dilimi
+   2026-08-01 T1: fiyat 50 mumluk aralığın alt üçte birinde + TSI sıfırın üstünde + 12h dilimi
+   2026-10-31 T1: fiyat 50 mumluk aralığın alt üçte birinde + TSI sıfırın üstünde + 12h dilimi
+     eski_pump          n=1956 net var/yok +0.56/-1.93 farkR +0.226 t+2.7 q=0.15 ilk/son +0.32/+0.14
+     yeni_mum           n=181 net var/yok -1.93/+0.56 farkR -0.226 t-2.7 q=0.15 ilk/son -0.32/-0.14
+     d_12h              n=594 net var/yok +1.55/-0.11 farkR +0.151 t+2.6 q=0.15 ilk/son +0.11/+0.18
+     tepe_bolgesi       n=404 net var/yok -1.26/+0.73 farkR -0.100 t-1.8 q=0.63 ilk/son -0.17/-0.05
+     dev_pump           n=1450 net var/yok +0.55/-0.06 farkR +0.070 t+1.6 q=0.63 ilk/son +0.10/+0.05
+     d_4h               n=583 net var/yok -0.35/+0.62 farkR -0.086 t-1.6 q=0.63 ilk/son +0.04/-0.18
+     btc_hafta_arti     n=1158 net var/yok -0.05/+0.84 farkR -0.075 t-1.6 q=0.63 ilk/son -0.16/-0.02
+     yukselen_dip       n=1276 net var/yok +0.03/+0.83 farkR -0.079 t-1.5 q=0.63 ilk/son -0.19/-0.00
+     yesil_uzun         n=1081 net var/yok -0.29/+1.01 farkR -0.068 t-1.5 q=0.63 ilk/son -0.17/+0.00
+     tsi_arti           n=1011 net var/yok +0.34/+0.36 farkR -0.070 t-1.5 q=0.63 ilk/son -0.23/+0.04
+     mum_yesil          n=1027 net var/yok +0.82/-0.07 farkR +0.071 t+1.4 q=0.65 ilk/son +0.08/+0.07
+     sar_birlesik       n=406 net var/yok +0.10/+0.41 farkR -0.078 t-1.4 q=0.65 ilk/son -0.13/-0.05
+     ust_fitil_yok      n=642 net var/yok +0.25/+0.40 farkR +0.059 t+1.2 q=0.67 ilk/son +0.06/+0.06
+     silver             n=242 net var/yok -0.63/+0.48 farkR -0.087 t-1.2 q=0.67 ilk/son -0.10/-0.08
+
+=== uzun (1-3 gün): görülmemiş sınav {'n': 48, 'coin': 44, 'kazanan': np.float64(58.33), 'net': np.float64(3.11), 'kon': np.float64(1.01), 'fark': np.float64(2.1), 't': np.float64(0.59), 't_net': np.float64(0.68), 'y10': np.float64(85.42), 'k10': np.float64(78.33), 'y30': np.float64(66.67), 'k30': np.float64(60.0), 'once_dusus': np.float64(-10.42), 'tepe_mum': np.float64(19.0), 'gecti': False}
+şimdiki kural: T1: fiyat 50 mumluk aralığın üst üçte birinde + günlük hacim 2 milyon $ altında
+   2023-11-13 T0: fiyat 50'lik ortalamanın üstünde + günlük hacim 2 milyon $ altında
+   2024-02-12 T0: fiyat 50'lik ortalamanın üstünde + günlük hacim 2 milyon $ altında
+   2024-05-13 T0: fiyat 50'lik ortalamanın üstünde + günlük hacim 2 milyon $ altında
+   2024-08-12 T0: fiyat 50'lik ortalamanın üstünde + günlük hacim 2 milyon $ altında
+   2024-11-11 T0: fiyat 50'lik ortalamanın üstünde + günlük hacim 2 milyon $ altında
+   2025-02-10 T1: yeşil evre en az 20 mum sürmüş + günlük hacim 2 milyon $ altında + coinlerin yarısından fazlası 50 günlük ortalamasının üstünde
+   2025-05-12 T1: yeşil evre en az 20 mum sürmüş + günlük hacim 2 milyon $ altında + coinlerin yarısından fazlası 50 günlük ortalamasının üstünde
+   2025-08-11 T1: yeşil evre en az 20 mum sürmüş + günlük hacim 2 milyon $ altında + coinlerin yarısından fazlası 50 günlük ortalamasının üstünde
+   2025-11-10 T1: yeşil evre en az 20 mum sürmüş + günlük hacim 2 milyon $ altında + coinlerin yarısından fazlası 50 günlük ortalamasının üstünde
+   2026-02-09 T1: yeşil evre en az 20 mum sürmüş + günlük hacim 2 milyon $ altında + coinlerin yarısından fazlası 50 günlük ortalamasının üstünde
+   2026-05-11 T1: yeşil evre en az 20 mum sürmüş + günlük hacim 2 milyon $ altında + coinlerin yarısından fazlası 50 günlük ortalamasının üstünde
+   2026-08-10 T0: 20'lik ortalama 50'liğin üstünde + TSI sıfırın üstünde + günlük hacim 2 milyon $ altında
+   2026-11-09 T0: dipler yükseliyor + fiyat 50'lik ortalamanın üstünde + günlük hacim 2 milyon $ altında
+     cift_dip           n=183 net var/yok -2.89/+0.46 farkR -0.189 t-2.6 q=0.34 ilk/son -0.22/-0.18
+     uc_yesil           n=143 net var/yok -1.63/+0.18 farkR -0.244 t-2.4 q=0.34 ilk/son -0.34/-0.11
+     yesil_kisa         n=246 net var/yok +3.12/-0.77 farkR +0.198 t+2.2 q=0.34 ilk/son +0.26/+0.13
+     btc_ust200         n=655 net var/yok -1.91/+1.96 farkR +0.123 t+2.1 q=0.34 ilk/son +0.08/+0.18
+     tsi_donus          n=349 net var/yok -1.58/+0.57 farkR -0.130 t-1.9 q=0.35 ilk/son -0.14/-0.12
+     btc_ust50          n=775 net var/yok +1.58/-2.47 farkR +0.121 t+1.9 q=0.35 ilk/son +0.11/+0.12
+     trend              n=558 net var/yok -0.53/+0.38 farkR +0.111 t+1.8 q=0.35 ilk/son +0.04/+0.23
+     btc_hafta_arti     n=622 net var/yok +0.43/-0.44 farkR +0.102 t+1.8 q=0.35 ilk/son +0.04/+0.21
+     hacim_artis        n=258 net var/yok -2.86/+0.70 farkR -0.125 t-1.8 q=0.36 ilk/son -0.18/-0.06
+     ust_bant           n=326 net var/yok -1.26/+0.41 farkR +0.096 t+1.7 q=0.36 ilk/son +0.08/+0.25
+     sikisma            n=312 net var/yok +5.13/-1.68 farkR +0.112 t+1.6 q=0.36 ilk/son +0.24/-0.04
+     hacim_dusuk        n=603 net var/yok +3.48/-3.14 farkR +0.094 t+1.5 q=0.36 ilk/son +0.20/-0.05
+     ust50              n=548 net var/yok +1.02/-0.79 farkR +0.086 t+1.5 q=0.36 ilk/son +0.07/+0.13
+     yukselen_dip       n=755 net var/yok +0.64/-0.96 farkR +0.096 t+1.5 q=0.36 ilk/son +0.18/+0.03
+süre 10.6 dk
