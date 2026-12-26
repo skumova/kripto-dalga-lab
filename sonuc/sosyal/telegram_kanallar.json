@@ -19,16 +19,16 @@
   "wublockchainenglish",
   "cointelegraph"
  ],
- "guncelleme": "2026-12-26T18:20Z",
+ "guncelleme": "2026-12-26T23:00Z",
  "durum": {
   "WatcherGuru": {
    "son": "2026-12-26 16:16",
-   "ay": 458,
+   "ay": 457,
    "aktif": true
   },
   "cointelegraph": {
-   "son": "2026-12-26 18:04",
-   "ay": 378,
+   "son": "2026-12-26 22:01",
+   "ay": 382,
    "aktif": true
   },
   "wublockchainenglish": {
@@ -43,7 +43,7 @@
   },
   "binance_announcements": {
    "son": "2026-12-24 10:31",
-   "ay": 102,
+   "ay": 101,
    "aktif": true
   },
   "whale_alert": {
