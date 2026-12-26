@@ -1,0 +1,9 @@
+{"surum": "SEPET-TREND-v1", "yazildi": "2026-12-27",
+ "soru": "KTS tarzı günlük trend + oynaklık kontrolü, piyasanın geneline (en likit altcoinler) yayılınca kazandırır mı?",
+ "evren": "Binance spot USDT, delist dahil; her pazartesi son 30 gün ort. hacme göre en büyük N coin (>=60 gün geçmiş, sabit coin hariç)",
+ "varyantlar": {"T10": "N=10, trendde olan hepsi", "T30": "N=30, trendde olan hepsi", "M10": "N=30 içinden trendde olan ve 30 günlük getirisi en yüksek 10", "M5": "N=30 içinden aynı, en yüksek 5"},
+ "trend": "günlük kapanış>EMA50 ve EMA20>EMA50 (coin) VE BTC için aynı koşul; koşul bozulursa ertesi gün çık",
+ "agirlik": "ters oynaklık (30g), coin başı en çok %20, portföy hedef oynaklığı yıllık %30 (tavan %100), kalan USDT; ağırlık hafta başı yenilenir, çıkış günlük",
+ "maliyet": "yön başına %0,30", "uygulama": "sinyal gün kapanışında, işlem ertesi günün getirisinden başlar",
+ "donem": {"gelistirme": ["2024-04-01", "2026-02-28"], "sakli": ["2026-03-01", "2026-11-30"]},
+ "gecme": "gelistirme: yıllık>=%15, Sharpe>=0.9, maks düşüş>=-%25; sakli: getiri>0, maks düşüş>=-%20. 4 deneme.", "kiyas": "BTC al-tut, aynı N eşit ağırlık al-tut", "tek_atis": true}
