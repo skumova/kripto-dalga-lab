@@ -1,0 +1,46 @@
+name: Hacim grubu testi
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ["tetik/hacim.txt"]
+permissions:
+  contents: write
+concurrency:
+  group: gil
+  cancel-in-progress: false
+jobs:
+  kos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/cache/restore@v4
+        with:
+          path: veri/gil
+          key: gil-veri-${{ github.run_id }}
+          restore-keys: gil-veri-
+      - name: Koş
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          set -o pipefail
+          KDL_SAHTE=1 python -m hacim.test && python -m hacim.test 2>&1 | tee calisma.log
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: veri/gil
+          key: gil-veri-${{ github.run_id }}
+      - name: Sonuç
+        if: always()
+        run: |
+          tail -n 80 calisma.log > sonuc/hacim_son.log 2>/dev/null || true
+          git config user.name "kdl-bot"; git config user.email "kdl-bot@users.noreply.github.com"
+          git add -A sonuc/hacim_*; git diff --cached --quiet && exit 0
+          git commit -qm "Hacim grubu testi $(date -u +%Y-%m-%d)"
+          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push && break; sleep 5; done

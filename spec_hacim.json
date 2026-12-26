@@ -1,0 +1,12 @@
+{"surum": "HACIM-GRUP-v1", "yazildi": "2026-12-26",
+ "soru": "Canlı 4H geri çekilme kuralı (⭐: son 4H mum hacmi < son 30 mum ortalaması) düşük hacimli coinlerde de çalışıyor mu?",
+ "evren": "Binance spot USDT, delist dahil, en az 60 gün geçmiş; 1h arşiv 2024-01..2026-11",
+ "gruplar_24s_hacim_usd": {"A": [1e7, 1e15], "B": [2e6, 1e7], "C": [5e5, 2e6], "D": [1e5, 5e5]},
+ "maliyet_yon_basi": {"A": 0.0022, "B": 0.0025, "C": 0.0035, "D": 0.0055},
+ "maliyet_notu": "0,20% komisyon + gruba göre kayma varsayımı",
+ "kural": "anlik.py plan kuralı aynen (4H EMA20>EMA50, fiyat>EMA50, ADX>25, +DI>-DI, uzama<=2.5 ATR, RSI1h<75, R1>=1, uzaklık<=%3, hacim patlaması yok) + sakin hacim",
+ "islem": "limit = alım bandı üstü, 8 saat geçerli; stop; TP1'de yarısı, stop girişe; TP2; en fazla 72 saat; aynı mumda stop önce; coin başına tek açık işlem; BTC 1h kapanış > 1h EMA12 kapısı",
+ "kontrol": "aynı an, aynı gruptan rastgele 5 coin; aynı yüzde stop/hedef/süre/maliyet, anında giriş",
+ "donem": {"gelistirme": ["2024-03", "2026-05"], "sakli": ["2026-06", "2026-11"]},
+ "gecme": "gelistirme: islem>=200, ort net%>0, kontrole fark t (aylık küme)>=2.5, pozitif ay>=%55; sakli: ort net%>0 ve fark>0. Grup listeye ancak ikisini birden geçerse girer.",
+ "tek_atis": true}
