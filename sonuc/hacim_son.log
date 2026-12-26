@@ -1,39 +1,31 @@
 [veri] 718 USDT parite taranıyor…
 [veri] 642 parite yüklendi (26 sn), hata 0
-# Hacim gruplarına göre 4 saatlik ⭐ kuralı
+# Piyasa durumu ve çıkış denemesi (4 saatlik ⭐ kural)
 
-Spec `031cce451d30` · 550 coin (listeden çıkanlar dahil) · 19,296 işlem · 48 sn
+Spec `e46933218895` · 550 coin · 6 deneme · hacim ≥2M $
 
-## Geliştirme 2024-03–2026-05
+| Piyasa | Çıkış | Dönem | İşlem | Kazanan | Net/işlem | Medyan | Rastgele | Fark | t net | t fark | Artı ay |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| BTC | HEDEF | gelistirme | 6134 | %45 | %-0.53 | %-1.82 | %-1.17 | %+0.64 | -3.0 | 3.2 | %19 (21) |
+| BTC | HEDEF | sakli | 772 | %43 | %-0.01 | %-1.22 | %-0.69 | %+0.68 | -0.6 | 1.2 | %33 (3) |
+| BTC | IZ | gelistirme | 5100 | %27 | %-0.99 | %-4.57 | %-1.65 | %+0.66 | -2.8 | 2.1 | %15 (20) |
+| BTC | IZ | sakli | 638 | %29 | %-0.22 | %-4.76 | %-0.44 | %+0.22 | -0.6 | 0.5 | %33 (3) |
+| GENIS | HEDEF | gelistirme | 6902 | %46 | %-0.39 | %-1.45 | %-1.08 | %+0.68 | -3.8 | 5.9 | %15 (27) |
+| GENIS | HEDEF | sakli | 706 | %44 | %-0.08 | %-1.36 | %-0.61 | %+0.53 | -1.3 | 0.6 | %20 (5) |
+| GENIS | IZ | gelistirme | 5934 | %28 | %-0.90 | %-4.47 | %-1.67 | %+0.77 | -3.8 | 2.0 | %15 (27) |
+| GENIS | IZ | sakli | 628 | %27 | %-0.85 | %-4.30 | %-1.02 | %+0.16 | -1.9 | -0.1 | %20 (5) |
+| IKISI | HEDEF | gelistirme | 4578 | %48 | %-0.16 | %-0.79 | %-0.98 | %+0.82 | -2.7 | 5.1 | %16 (19) |
+| IKISI | HEDEF | sakli | 538 | %47 | %+0.34 | %-0.59 | %-0.61 | %+0.96 | -0.3 | 1.4 | %33 (3) |
+| IKISI | IZ | gelistirme | 3941 | %29 | %-0.51 | %-4.44 | %-1.15 | %+0.64 | -2.9 | 2.0 | %11 (19) |
+| IKISI | IZ | sakli | 465 | %31 | %+0.07 | %-4.39 | %-1.49 | %+1.57 | -0.5 | 9.0 | %67 (3) |
 
-| Grup | İşlem | Coin | Kazanan | Net/işlem | Medyan | Net R | Rastgele | Fark | t | Artı ay | ≥%10 kazanç | ≤−%5 kayıp |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 10M $ üstü | 3605 | 431 | %41 | %-1.30 | %-3.02 | -0.20 | %-1.63 | %+0.33 | 1.8 | %19 | %10 | %40 |
-| 2–10M $ | 6028 | 491 | %44 | %-0.46 | %-1.95 | -0.08 | %-1.05 | %+0.59 | 4.7 | %22 | %10 | %34 |
-| 0,5–2M $ | 4365 | 446 | %47 | %-0.34 | %-0.99 | -0.08 | %-0.83 | %+0.49 | 3.3 | %19 | %4 | %23 |
-| 0,1–0,5M $ | 1268 | 264 | %44 | %-0.86 | %-1.74 | -0.24 | %-1.16 | %+0.30 | 5.5 | %13 | %1 | %17 |
+## Karar
 
-## Saklı sınav 2026-06–2026-11
+- BTC + HEDEF: geliştirme ❌ · saklı ❌ → geçmedi
+- BTC + IZ: geliştirme ❌ · saklı ❌ → geçmedi
+- GENIS + HEDEF: geliştirme ❌ · saklı ❌ → geçmedi
+- GENIS + IZ: geliştirme ❌ · saklı ❌ → geçmedi
+- IKISI + HEDEF: geliştirme ❌ · saklı ✅ → geçmedi
+- IKISI + IZ: geliştirme ❌ · saklı ✅ → geçmedi
 
-| Grup | İşlem | Coin | Kazanan | Net/işlem | Medyan | Net R | Rastgele | Fark | t | Artı ay | ≥%10 kazanç | ≤−%5 kayıp |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 10M $ üstü | 372 | 106 | %40 | %-0.48 | %-1.06 | -0.68 | %-1.04 | %+0.56 | 0.3 | %17 | %9 | %29 |
-| 2–10M $ | 915 | 290 | %42 | %-0.59 | %-2.06 | -0.08 | %-0.62 | %+0.03 | -0.4 | %17 | %12 | %37 |
-| 0,5–2M $ | 1468 | 347 | %46 | %-0.26 | %-1.26 | -0.07 | %-0.83 | %+0.57 | 8.5 | %17 | %6 | %25 |
-| 0,1–0,5M $ | 1275 | 263 | %41 | %-0.93 | %-2.28 | -0.35 | %-1.35 | %+0.41 | 5.6 | %17 | %2 | %22 |
-
-## Yalnız Midas listesi (bilgi; bugünün listesi, yanlı)
-
-| Grup | İşlem | Coin | Kazanan | Net/işlem | Medyan | Net R | Rastgele | Fark | t | Artı ay | ≥%10 kazanç | ≤−%5 kayıp |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 10M $ üstü | 2789 | 206 | %42 | %-1.11 | %-2.53 | -0.15 | %-1.55 | %+0.44 | 1.9 | %15 | %8 | %36 |
-| 2–10M $ | 3337 | 221 | %45 | %-0.43 | %-1.69 | -0.07 | %-1.00 | %+0.57 | 4.0 | %24 | %8 | %33 |
-| 0,5–2M $ | 2414 | 189 | %46 | %-0.43 | %-1.31 | -0.12 | %-0.94 | %+0.51 | 3.6 | %18 | %4 | %21 |
-| 0,1–0,5M $ | 900 | 128 | %43 | %-0.87 | %-2.05 | -0.27 | %-1.20 | %+0.34 | 2.2 | %35 | %1 | %16 |
-
-## Karar (önceden yazılan ölçüt)
-
-- 10M $ üstü: geliştirme ❌ · saklı ❌ → girmez
-- 2–10M $: geliştirme ❌ · saklı ❌ → girmez
-- 0,5–2M $: geliştirme ❌ · saklı ❌ → girmez
-- 0,1–0,5M $: geliştirme ❌ · saklı ❌ → girmez
+49 sn
