@@ -1,0 +1,13 @@
+1h taranan 536 alpha 14 okunamayan/kısa 2 2026-12-26 10:32:12 UTC
+ coin  alfa  etiket        saat  mum  evre  etiket_fiyat     fiyat    degisim        hacim  ust20       s20  yeni_mum  uc_yesil  tepede      stop     hedef  kalan
+  CFX     0 turuncu 26.12 02:00   10     2      0.030030  0.029490  -1.798202 2.331987e+05  False  0.029733     False     False    True  0.028015  0.030964      0
+   AT     0 turuncu 25.12 22:00   14    99      0.051700  0.051300  -0.773694 1.691788e+07  False  0.052950     False     False    True  0.041721  0.060879      0
+PORTO     0 turuncu 25.12 22:00   14    56      0.297000  0.300000   1.010101 5.141610e+05   True  0.299550     False     False   False  0.285000  0.315000      0
+  JOE     0 turuncu 25.12 00:00   36    29      0.017800  0.015800 -11.235955 4.813315e+05  False  0.016385     False     False   False  0.014771  0.016829      0
+ CITY     0 turuncu 24.12 23:00   37     1      0.196000  0.190000  -3.061224 2.309190e+05  False  0.190500      True     False    True  0.180500  0.199500      0
+ BABY     0 turuncu 23.12 22:00   62    27      0.004620  0.004900   6.060606 8.592513e+05  False  0.004964     False     False    True  0.004655  0.005145      0
+quq·α     1   yeşil 26.12 10:00    2     4      0.001637  0.001637   0.000000 3.052619e+02  False  0.001638     False     False   False  0.001555  0.001718     99
+ EWTB     0   yeşil 26.12 09:00    3   606     75.330000 75.240000  -0.119474 1.586833e+03  False 75.313000     False     False   False 71.478000 79.002000     99
+  ARK     0   yeşil 25.12 08:00   28   671      0.133200  0.126000  -5.405405 3.553764e+05  False  0.128955     False     False   False  0.119700  0.132300     99
+  ACT     0   yeşil 24.12 13:00   47    14      0.007230  0.007120  -1.521438 1.632401e+05  False  0.007236     False     False    True  0.006764  0.007476     99
+ EDEN     0   yeşil 24.12 03:00   57   642      0.057820  0.054040  -6.537530 2.410766e+06  False  0.055314     False     False   False  0.051338  0.056742     99
