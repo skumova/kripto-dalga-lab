@@ -1,0 +1,10 @@
+{"surum": "REJIM-CIKIS-v1", "yazildi": "2026-12-27",
+ "soru": "4H ⭐ kuralı yalnız uygun piyasada ve/veya kazananı daha uzun taşıyarak masraftan sonra kazandırır mı?",
+ "evren": "HACIM-GRUP-v1 ile aynı arşiv; yalnız 24s hacim >= 2M $ (A+B); maliyetler aynı",
+ "rejimler": {"BTC": "BTC günlük kapanış > EMA50 ve EMA20 > EMA50 (kapanmış gün)", "GENIS": "evrendeki coinlerin en az %60'ı 4H EMA50 üstünde", "IKISI": "ikisi birden"},
+ "cikislar": {"HEDEF": "canlı kural (TP1 yarı, stop girişe, TP2, 72 saat)", "IZ": "hedef yok; stop, en yüksek 1h kapanıştan 3 x ATR(4H) aşağıda izler (yalnız yukarı), en fazla 14 gün"},
+ "deneme_sayisi": 6,
+ "kontrol": "aynı an, aynı gruptan rastgele 5 coin, aynı yüzde stop/çıkış",
+ "donem": {"gelistirme": ["2024-03", "2026-05"], "sakli": ["2026-06", "2026-11"]},
+ "gecme": "gelistirme: islem>=200, ort net%>0 ve aylık net t>=2.6, kontrole fark t>=2.6, pozitif ay>=%50 (işlem olan aylar); sakli: ort net%>0 ve fark>0 ve islem>=30",
+ "not": "Saklı dönem temel kural için HACIM-GRUP-v1'de görüldü; bu varyantlar için ilk kez açılıyor. Geçen varyant önce kağıt üstünde izlenir.", "tek_atis": true}
