@@ -8,7 +8,7 @@ on:
         required: true
         default: trend2_canli
   push:
-    paths: ["tetik/trend2_gelistirme.txt", "tetik/trend2_sakli_sinav.txt", "tetik/trend2_canli.txt", "tetik/anlik.txt", "tetik/tek.txt"]
+    paths: ["tetik/trend2_gelistirme.txt", "tetik/trend2_sakli_sinav.txt", "tetik/trend2_canli.txt", "tetik/anlik.txt", "tetik/tek.txt", "tetik/midas.txt"]
   schedule:
     - cron: "23 0 * * *"      # KTS günlük hedef (03:23 TR; günlük mum 00:00 UTC'de kapanır)
     - cron: "41 0,12 * * *"   # anlik YEDEĞİ (03:41 ve 15:41 TR): son tarama 3 saatten yeniyse atlar. Asıl taramalar tetik/anlik.txt ile (24.12: Actions dakikası tasarrufu)
@@ -36,6 +36,7 @@ jobs:
             if TZ=Europe/Istanbul python3 .github/taze.py "$F"; then F=atla; fi;
           elif git diff --name-only HEAD~1 HEAD | grep -q "tetik/tek.txt"; then F=tek;
           elif git diff --name-only HEAD~1 HEAD | grep -q "tetik/anlik.txt"; then F=anlik;
+          elif git diff --name-only HEAD~1 HEAD | grep -q "tetik/midas.txt"; then F=midas;
           elif git diff --name-only HEAD~1 HEAD | grep -q "tetik/trend2"; then F=$(git diff --name-only HEAD~1 HEAD | grep "tetik/trend2" | head -1 | sed 's#tetik/##; s#.txt##');
           else F=trend2_canli; fi
           echo "faz=$F" >> "$GITHUB_OUTPUT"; echo "::notice::faz = $F"
@@ -63,7 +64,7 @@ jobs:
         run: |
           set -o pipefail
           F=${{ steps.faz.outputs.faz }}
-          case "$F" in anlik|anlik_oto) python anlik.py ;; tek) python tek.py ;; trend2_*) KTS_SPEC=spec_trend_v2.json python trend.py "${F#trend2_}" ;; *) echo "⛔ bilinmeyen/elenmiş faz: $F (elenenler.json)"; exit 3 ;; esac 2>&1 | tee calisma.log
+          case "$F" in anlik|anlik_oto) python anlik.py ;; tek) python tek.py ;; midas) python midas.py ;; trend2_*) KTS_SPEC=spec_trend_v2.json python trend.py "${F#trend2_}" ;; *) echo "⛔ bilinmeyen/elenmiş faz: $F (elenenler.json)"; exit 3 ;; esac 2>&1 | tee calisma.log
       - name: Arşiv önbelleğini kaydet
         if: always() && steps.faz.outputs.faz != 'atla'
         uses: actions/cache/save@v4
