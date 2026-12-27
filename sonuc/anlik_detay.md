@@ -1,4 +1,4 @@
-# Anlık tarama — 27.12.2026 08:52 TR
+# Anlık tarama — 27.12.2026 08:54 TR
 
 67 likit USDT paritesi (24s hacim ≥ 2M) · 24 saatte yükselen %48 · 4H+günlük yapısı sağlam (≥3/4) %49
 Alpha: 690 token listede, 15 tanesi eşikleri geçti (24s hacim ≥ 2M $, likidite ≥ 0,5M $, spotta listeli değil) · Alpha'dan analiz edilen: 11
@@ -11,14 +11,14 @@ Alpha: 690 token listede, 15 tanesi eşikleri geçti (24s hacim ≥ 2M $, likidi
 | Ölçü | Şu an | Ne söylüyor |
 |---|---|---|
 | Korku & Açgözlülük | 16 (Extreme Fear) · dün 15 · 30g ort. 10 | aşırı korku — geçmişte BTC'de tepki eğilimi (7g ort. +%1,1), altlar ise zayıf kaldı (−%1,2) |
-| Fonlama (kaldıraç yönü) | piyasa %-0.0016 / 8s · altlar %-0.0172 · pozitif kontrat %30 | negatif fonlama: short'lar kalabalık — geçmişte BTC 7g +%2,7, günlerin %59'u artıda (sıkışma yakıtı) |
+| Fonlama (kaldıraç yönü) | piyasa %-0.0015 / 8s · altlar %-0.0172 · pozitif kontrat %30 | negatif fonlama: short'lar kalabalık — geçmişte BTC 7g +%2,7, günlerin %59'u artıda (sıkışma yakıtı) |
 | Açık pozisyon (BTC vadeli, 24s) | OI %-9.9 · fiyat %+0.4 | short'lar kapanıyor — yükseliş zayıf, kalıcılığı şüpheli |
 | Tasfiyeler (24s) | long 0.7M$ · short 1.2M$ (long payı %38) | dengeli |
 | Kalabalık vs büyük oyuncular (BTC) | hesap L/S 1.15 (z -1.1) · büyük oyuncu pozisyon L/S 1.14 (z +1.3) | büyükler long ekliyor, kalabalık korkuyor — sağlıklı birikim işareti |
 | Para nerede? (hakimiyet) | BTC %55.3 · stabil coin %13.3 · toplam piyasa 24s %-2.5 | para stabil coine kaçıyor — risk iştahı düşük |
 | Piyasa genişliği | coinlerin %72'i 4H EMA50 üstünde · %1'i 4H aşırı satımda | geniş katılım — sağlıklı yükseliş |
 
-<sub>Fonlaması en yüksek (long'lar kalabalık): PIEVERSE, HBAR, BNB, STRK, BTC · negatif fonlama (short'lar kalabalık, sıkışma adayı): BIGTIME, BTW, INIT, MOVE, PEPE</sub>
+<sub>Fonlaması en yüksek (long'lar kalabalık): HBAR, BNB, PIEVERSE, STRK, BTC · negatif fonlama (short'lar kalabalık, sıkışma adayı): BIGTIME, BTW, INIT, MOVE, PEPE</sub>
 
 **Davranış kontrolü:** stop sonrası 1 saat yeni işlem yok (intikam işlemi) · yeşil mum kovalanmaz (FOMO) · tek coin kasanın ≤%25'i · "geri gelir" diye stop kaldırılmaz.
 <sub>Psikoloji katmanı yorum ve boyut ayarıdır; tek başına al-sat sinyali değildir. Ölçüler her taramada kaydedilip test ediliyor.</sub>
@@ -81,24 +81,9 @@ Kurallar: işlem başına risk kasanın %0,5–1'i · TP1'de yarısını sat, st
 
 | Coin | Bant | Stop | TP1 | Şimdi | Plan sonrası dip / tepe | Durum |
 |---|---|---|---|---|---|---|
-| CFG | 0.052182 – 0.052200 | 0.049280 | 0.058012 | 0.061000 | 0.051000 / 0.070100 | DOLDU → TP1 ✅ → TP2 ✅ |
 | ORCA | 0.985583 – 1.0104 | 0.941756 | 1.1105 | 1.0210 | 1.0180 / 1.0920 | banda gelmedi |
-| PIXEL | 0.002354 – 0.002412 | 0.002302 | 0.002547 | 0.002590 | 0.002400 / 0.002720 | DOLDU → TP1 ✅ |
-| MOVE | 0.004024 – 0.004250 | 0.003530 | 0.005352 | 0.004318 | 0.004219 / 0.004900 | DOLDU |
-| COW | 0.107943 – 0.111381 | 0.101025 | 0.126935 | 0.110100 | 0.108200 / 0.113000 | DOLDU |
-| CATI | 0.042082 – 0.044110 | 0.039457 | 0.050375 | 0.043800 | 0.042860 / 0.044450 | DOLDU |
-| ZEC | 765.47 – 786.24 | 719.61 | 845.00 | 807.20 | 798.30 / 811.20 | banda gelmedi |
-| AIGENSYN | 0.011439 – 0.011850 | 0.010963 | 0.013007 | 0.012430 | 0.011750 / 0.012460 | DOLDU |
-| CHIP | 0.018624 – 0.019172 | 0.017951 | 0.020792 | 0.019720 | 0.019440 / 0.020170 | banda gelmedi |
-| PUMP | 0.002971 – 0.003043 | 0.002801 | 0.003275 | 0.003109 | 0.003098 / 0.003151 | banda gelmedi |
-| ZKC | 0.018164 – 0.018870 | 0.017520 | 0.020511 | 0.018310 | 0.018130 / 0.018870 | DOLDU |
-| ME | 0.029625 – 0.030976 | 0.028258 | 0.034385 | 0.030240 | 0.030030 / 0.032940 | DOLDU |
-| STRK | 0.058681 – 0.060799 | 0.053546 | 0.068410 | 0.061430 | 0.060180 / 0.062200 | DOLDU |
-| SAHARA | 0.003783 – 0.003896 | 0.003680 | 0.004158 | 0.004160 | 0.003890 / 0.005000 | DOLDU → TP1 ✅ → TP2 ✅ |
-| FOGO | 0.001295 – 0.001300 | 0.001236 | 0.001421 | 0.001270 | 0.001250 / 0.001300 | DOLDU |
-| XRP | 0.793923 – 0.804403 | 0.780090 | 0.832900 | 0.802300 | 0.797400 / 0.806500 | DOLDU |
+| MOVE | 0.003963 – 0.004186 | 0.003531 | 0.005162 | 0.004318 | 0.004219 / 0.004908 | banda gelmedi |
 | BNB | 459.46 – 464.33 | 452.36 | 476.00 | 467.60 | 465.10 / 468.70 | banda gelmedi |
-| VANA | 0.622367 – 0.632000 | 0.607386 | 0.666778 | 0.624000 | 0.614000 / 0.652000 | DOLDU |
 
 ## 🧾 Plan karnesi — önerilen planların gerçekleşen sonucu
 
