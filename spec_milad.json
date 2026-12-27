@@ -1,0 +1,5 @@
+{"surum": "MILAD-v1", "yazildi": "2026-12-27", "amac": "IPUCU-v1 'fırtına' izlerini canlıda aramak ve ileriye dönük doğrulamak; ALIM kuralı değildir",
+ "karar_ani": "her 4 saatlik kapanış (TR 03,07,11,15,19,23)", "liste": "puanı en yüksek 6 coin", "kontrol": "aynı an rastgele 6 coin (tohum = zaman damgası)",
+ "olcum": "sonraki saat açılışından 6 saat: en yüksek >=+%12 mi, en düşük <=-%6 mı; ayrıca 24 saat; işlem sonucu stop -%6 / hedef +%12 / 6 saat / yön başı %0,40",
+ "beklenti": "saklı geçmişte ilk 3'te +%12 yapan %28,5, taban %1,4, net -%1,53", "karar_tarihi": "2027-01-10, en az 60 karar anı",
+ "dogrulama": "ilk 3'te +%12 yapan oranı >=%15 ve kontrolün en az 5 katı ise 'iz gerçek'", "alima_donme": "yalnız ilk 3 net ort>0 ve günlük t>=2 ise yeni ön-kayıtla", "degistirilemez": true}
