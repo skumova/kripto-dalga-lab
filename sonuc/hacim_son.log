@@ -1,80 +1,77 @@
-Son 14 saat:
-- 27.12 05:00 | 0.0203 0.0205 0.0203 0.0204 | 0.01M$
-- 27.12 06:00 | 0.0204 0.0204 0.0203 0.0203 | 0.00M$
-- 27.12 07:00 | 0.0204 0.0205 0.0204 0.0204 | 0.00M$
-- 27.12 08:00 | 0.0204 0.0205 0.0204 0.0205 | 0.00M$
-- 27.12 09:00 | 0.0205 0.0205 0.0205 0.0205 | 0.00M$
-- 27.12 10:00 | 0.0204 0.0205 0.0204 0.0205 | 0.00M$
-- 27.12 11:00 | 0.0204 0.0205 0.0203 0.0205 | 0.01M$
-- 27.12 12:00 | 0.0205 0.0205 0.0204 0.0204 | 0.00M$
-- 27.12 13:00 | 0.0204 0.0205 0.0204 0.0205 | 0.01M$
-- 27.12 14:00 | 0.0204 0.0204 0.0203 0.0204 | 0.00M$
-- 27.12 15:00 | 0.0204 0.0204 0.0203 0.0203 | 0.00M$
-- 27.12 16:00 | 0.0203 0.0204 0.0201 0.0204 | 0.01M$
-- 27.12 17:00 | 0.0204 0.0205 0.0204 0.0205 | 0.00M$
-- 27.12 18:00 | 0.0205 0.0205 0.0205 0.0205 | 0.00M$
+[veri] 718 USDT parite taranıyor…
+[veri] 642 parite yüklendi (22 sn), hata 0
+2,320,782 an, 30,379 patlama (%1.31) · 31 sn
+# Ani patlamalardan önceki saatlerde ipucu araması
 
-## Yükselişten hemen önceki hâli
+Spec `71f386d59dcd` · 547 coin · 2,320,782 an · 30,379 patlama (6 saatte +%12; anların %1.31'i)
 
-- 24s getiri: -0.49
-- 7g getiri: -3.35
-- son 6s hacim / 7g ort.: 0.38
-- son 24s hacim / 7g ort.: 0.85
-- daralma (24s/7g mum boyu): 0.81
-- 7g tepeye uzaklık: -4.27
-- 7g dipten yükseklik: 4.12
-- alıcı payı 6s: 33.40
-- RSI 1s: 35.63
-- 24s hacim M$: 0.11
-
-## THE geçmişteki sıçramalar (6 saatte %15+, 11.2024–11.2026): 23 kez
-
-| Tarih | 6s tepe | Tepeden 24s sonra | Girişten 72s sonra | Önce 24s hacim/7g | Önce daralma | Önce 7g getiri |
-|---|---|---|---|---|---|---|
-| 26.12.2024 | %+16 | %-5 | %+29 | 0.63 | 0.73 | %-3 |
-| 31.12.2024 | %+22 | %-7 | %+5 | 0.60 | 0.80 | %+8 |
-| 03.02.2025 | %+19 | %+7 | %+28 | 2.26 | 2.07 | %-40 |
-| 08.02.2025 | %+25 | %-12 | %+15 | 0.71 | 0.82 | %-32 |
-| 12.02.2025 | %+30 | %+2 | %+33 | 1.06 | 0.90 | %-3 |
-| 09.05.2025 | %+18 | %-11 | %+3 | 2.55 | 1.53 | %+13 |
-| 15.07.2025 | %+22 | %+18 | %+29 | 2.82 | 1.95 | %+40 |
-| 23.07.2025 | %+21 | %-26 | %-9 | 0.45 | 0.83 | %-13 |
-| 17.09.2025 | %+37 | %-13 | %+9 | 0.98 | 1.12 | %+0 |
-| 21.09.2025 | %+16 | %+3 | %+5 | 1.17 | 1.21 | %+19 |
-| 27.09.2025 | %+20 | %-12 | %+8 | 0.23 | 0.58 | %+2 |
-| 11.10.2025 | %+18 | %-4 | %+49 | 0.71 | 3.89 | %-49 |
-| 06.12.2025 | %+19 | %-18 | %-5 | 2.87 | 1.80 | %+11 |
-| 12.01.2026 | %+17 | %-7 | %+16 | 0.68 | 0.82 | %+8 |
-| 05.02.2026 | %+16 | %-4 | %+29 | 0.48 | 0.81 | %-24 |
-| 15.03.2026 | %+117 | %-68 | %-46 | 0.42 | 0.58 | %+6 |
-| 19.03.2026 | %+20 | %-12 | %-0 | 0.39 | 0.93 | %-47 |
-| 29.03.2026 | %+18 | %-2 | %+1 | 0.92 | 0.89 | %-27 |
-| 04.04.2026 | %+16 | %-15 | %-6 | 1.51 | 1.25 | %-2 |
-| 01.07.2026 | %+44 | %-29 | %+36 | 0.94 | 0.93 | %-25 |
-| 09.07.2026 | %+34 | %-20 | %+1 | 0.20 | 0.50 | %+11 |
-| 14.07.2026 | %+17 | %-14 | %+2 | 0.62 | 0.82 | %-6 |
-| 09.08.2026 | %+16 | %-13 | %-7 | 3.73 | 2.22 | %+24 |
-
-Ortanca: 6s tepe %+19 · tepeden 24s sonra %-12 · 72s sonra %+5 · önce hacim ×0.71 · daralma 0.90
-
-## Aynı hâle gelmiş 200 geçmiş grafikte sonraki 24 saat
-
-%10+ yükselen %3 · %5+ yükselen %14 · %5+ düşen %18 · %10+ düşen %0 · masraf sonrası kazanan %38 · ortalama %+0.26
-(Tüm grafiklerde: %10+ yükselen %10 · %5+ yükselen %30 · %5+ düşen %30)
-
-## Şu an Binance'te THE'nin yükseliş öncesi hâline en çok benzeyenler (145 coin içinde)
-
-| Coin | Fiyat | Benzerlik (yakınlık yüzdeliği) | 7g % | Hacim M$ | Midas | Kendi benzerlerinde %10+ yükselen | %10+ düşen | Kazanan |
+| Dönem | AUC | Taban | İlk 3 yakalama | İşlem | Kazanan | Net/işlem | Evren ort. | Aylık t |
 |---|---|---|---|---|---|---|---|---|
-| KITE | 0.0656 | ilk %0.0 | +4.8 | 0.5 | ✅ | %5 | %0 | %42 |
-| HBAR | 0.04747 | ilk %0.0 | -0.4 | 2.2 | ✅ | %5 | %4 | %43 |
-| SUI | 0.5738 | ilk %0.0 | -3.3 | 6.5 | ✅ | %4 | %2 | %50 |
-| TIA | 0.2422 | ilk %0.0 | -3.4 | 1.0 | ✅ | %4 | %2 | %44 |
-| PENGU | 0.003274 | ilk %0.1 | -2.9 | 0.7 | ✅ | %2 | %3 | %57 |
-| LDO | 0.2201 | ilk %0.1 | +0.1 | 0.8 | ✅ | %8 | %2 | %54 |
-| LINK | 7.886 | ilk %0.1 | -0.8 | 5.4 | ✅ | %4 | %2 | %40 |
-| API3 | 0.1486 | ilk %0.1 | +1.4 | 2.3 | ✅ | %8 | %4 | %40 |
-| NEAR | 2.193 | ilk %0.1 | -6.3 | 16.9 | ✅ | %4 | %2 | %48 |
-| XRP | 0.8042 | ilk %0.1 | +2.0 | 32.4 | ✅ | %9 | %5 | %50 |
-| RENDER | 1.024 | ilk %0.1 | -4.5 | 1.3 | ✅ | %2 | %0 | %54 |
-| ETH | 1599.3 | ilk %0.2 | +2.8 | 241.0 | ✅ | %7 | %2 | %56 |
+| geliştirme | 0.844 | %1.28 | %24.1 | 3261 | %29 | %-1.64 | %-0.80 | -14.2 |
+| saklı | 0.876 | %1.38 | %28.5 | 3279 | %30 | %-1.53 | %-0.81 | -16.3 |
+
+Puan yükseldikçe (saklı dönem, ilk 3 içinde beşte birlik dilimler): yakalama %16, net %-1.23 · yakalama %24, net %-1.52 · yakalama %28, net %-1.71 · yakalama %30, net %-2.04 · yakalama %44, net %-1.15
+
+## İzler: patlayacak coin, aynı anda diğer coinlere göre nerede duruyordu? (0,50 = sıradan)
+
+- kaç saattir %3'ten az oynuyor: 0.13
+- son patlamadan beri saat: 0.13
+- 7g dipten yükseklik: 0.86
+- 7 günlük oynaklık: 0.84
+- son 24 saat getirisi: 0.83
+- son 7 gün getirisi: 0.79
+- mum daralması (6s/7g): 0.79
+- mum daralması (24s/7g): 0.79
+- son 6 saat getirisi: 0.77
+- son 90 günde ani patlama sayısı: 0.76
+- son 3 saatin hacmi: 0.76
+- son 6 saatin hacmi: 0.75
+- son 1 saatin hacmi (7g ort. göre): 0.75
+- son 24 saatin hacmi: 0.75
+- işlem sayısı artışı 3s: 0.75
+- son 6 saatte en büyük saatlik hacim sıçraması: 0.74
+- günlük hacim büyüklüğü: 0.72
+- son 3 saat getirisi: 0.72
+- 7g tepeye uzaklık: 0.34
+- son 1 saat getirisi: 0.64
+- alıcı payı 24s: 0.62
+- ortalama işlem büyüklüğü artışı 3s: 0.59
+- birim fiyat (log): 0.43
+- alıcı payı 3s: 0.57
+- 30g tepeye uzaklık: 0.44
+- listede geçen süre: 0.55
+- alıcı payı farkı (6s-7g): 0.54
+- alıcı payı 1s: 0.54
+
+## Sessizlikten gelen patlamalar (son 24 saatte hiç %3'lük saatlik mum yok): 3515 patlama / 1,003,951 an (%0.35)
+
+- son 90 günde ani patlama sayısı: fark +0.21
+- son patlamadan beri saat: fark -0.16
+- son 6 saat getirisi: fark +0.15
+- 7 günlük oynaklık: fark +0.13
+- son 3 saat getirisi: fark +0.13
+- son 24 saat getirisi: fark +0.13
+- 30g tepeye uzaklık: fark -0.10
+- son 1 saat getirisi: fark +0.10
+
+## Saat ve gün
+
+Karar saatine göre (TR), sonraki 6 saatte patlama: 03:00 %1.16 · 07:00 %1.37 · 11:00 %1.35 · 15:00 %1.69 · 19:00 %1.22 · 23:00 %1.07
+Güne göre: Pzt %1.33 · Sal %1.24 · Çar %1.25 · Per %1.20 · Cum %1.49 · Cmt %1.28 · Paz %1.38
+
+## Modelin en çok kullandığı
+
+- kaç saattir %3'ten az oynuyor: %21
+- son patlamadan beri saat: %17
+- 7 günlük oynaklık: %11
+- son 24 saat getirisi: %5
+- BTC 24 saat: %4
+- piyasada son 6 saatte patlayan payı: %3
+- son 90 günde ani patlama sayısı: %3
+- BTC 6 saat: %3
+- mum daralması (24s/7g): %3
+- son 1 saatin hacmi (7g ort. göre): %3
+
+## Karar: geçmedi
+
+65 sn
