@@ -3,7 +3,7 @@ on:
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ["tetik/hacim.txt", "tetik/rejim.txt", "tetik/sepet.txt"]
+    paths: ["tetik/hacim.txt", "tetik/rejim.txt", "tetik/sepet.txt", "tetik/benzer.txt"]
 permissions:
   contents: write
 concurrency:
@@ -32,7 +32,7 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: |
           set -o pipefail
-          M=hacim.test; git diff --name-only HEAD~1 HEAD | grep -q "tetik/rejim.txt" && M=hacim.rejim; git diff --name-only HEAD~1 HEAD | grep -q "tetik/sepet.txt" && M=hacim.sepet
+          M=hacim.test; git diff --name-only HEAD~1 HEAD | grep -q "tetik/rejim.txt" && M=hacim.rejim; git diff --name-only HEAD~1 HEAD | grep -q "tetik/sepet.txt" && M=hacim.sepet; git diff --name-only HEAD~1 HEAD | grep -q "tetik/benzer.txt" && M=hacim.benzer
           KDL_SAHTE=1 python -m $M && python -m $M 2>&1 | tee calisma.log
       - uses: actions/cache/save@v4
         if: always()

@@ -1,0 +1,10 @@
+{"surum": "BENZERLIK-v1", "yazildi": "2026-12-27",
+ "soru": "Henüz yükselmemiş coinlerden, 72 saat içinde %20+ yükselecek olanlar önceki benzerliklerinden seçilebilir mi ve masraftan sonra kazandırır mı?",
+ "evren": "Binance spot USDT, delist dahil, 24s hacim>=1M $, >=60 gün geçmiş; HENÜZ YÜKSELMEMİŞ: 24s getiri<%5 ve 7g getiri<%10. Günde bir karar (00:00 UTC).",
+ "etiket": "sonraki 72 saatte en yüksek >= giriş x 1,20",
+ "ozellik": "yalnız karar anına kadar: getiriler, oynaklık daralması, hacim birikimi, alıcı payı, işlem sayısı, tepe/dip uzaklığı, trend, BTC'ye göre güç, yaş, piyasa durumu, geçmişte patlama sıklığı",
+ "denemeler": {"ML": "LightGBM, aylık ileri yürüyen eğitim, 3 gün ara", "KOMSU": "geçmiş patlamalara en yakın 200 komşu (sıra ile ölçeklenmiş özellikler)"},
+ "islem": "her gün en yüksek puanlı 5; ertesi saat açılışı giriş; stop -%8; hedef +%20; en çok 72 saat; yön başı %0,30; aynı mumda stop önce",
+ "kontrol": "aynı gün evrendeki tüm coinlerin aynı işlemi",
+ "donem": {"gelistirme": ["2024-10", "2026-05"], "sakli": ["2026-06", "2026-11"]},
+ "gecme": "gelistirme: ort net>0 ve aylık t>=2, kontrole fark t>=2,3; sakli: ort net>0 ve fark>0", "tek_atis": true}
