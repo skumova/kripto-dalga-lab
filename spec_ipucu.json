@@ -1,0 +1,6 @@
+{"surum": "IPUCU-v1", "yazildi": "2026-12-27", "soru": "Ani patlamaların (6 saatte +%12) öncesindeki SAATLERDE ölçülebilir bir ipucu var mı ve masraftan sonra kazandırır mı?",
+ "fark": "Önceki testler günlük/4 saatlik grafiğe bakıyordu; bu, saatlik mikro izlere (alıcı payı, işlem sayısı, ortalama işlem büyüklüğü, sessizlik süresi, saat/gün) bakar",
+ "evren": "Binance spot USDT, delist dahil, 24s hacim>=100 bin $, her 4 saatte bir karar", "etiket": "sonraki 6 saatte en yüksek >= kapanış x 1,12",
+ "model": "LightGBM; egitim 2024-02..2025-11, gelistirme 2025-12..2026-05, sakli 2026-06..2026-11 (tek model, ayar yok)",
+ "islem": "her karar anında en yüksek puanlı 3 coin; sonraki saat açılışı; stop -%6, hedef +%12, en çok 6 saat; yön başı %0,40", "kontrol": "aynı an evren ortalaması",
+ "gecme": "gelistirme ve sakli: ort net>0; gelistirme aylık t>=2", "deneme_sayisi": 1, "tek_atis": true}
