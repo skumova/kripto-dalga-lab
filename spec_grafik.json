@@ -1,0 +1,4 @@
+{"surum": "GRAFIK-BENZER-v1", "yazildi": "2026-12-27", "soru": "Son 7 günün grafiği geçmişteki en benzer 200 grafikle eşleştirilince sonraki 24 saat tahmin edilebilir mi?",
+ "vektor": "son 42 adet 4H kapanış (log, standartlaştırılmış) + son 14 yarım günün hacmi (log, standartlaştırılmış, ağırlık 0,5) + 7g oynaklık (ağırlık)", "kutuphane": "2024-01..2026-05, tüm coinler (delist dahil), 24s hacim>=1M $, 12 saatte bir",
+ "sinav": "2026-06..2026-11, 24s hacim>=2M $, günde bir (16:00 UTC); her gün komşu ortalaması en yüksek 5 coin, 24 saat tut", "maliyet": "yön başı %0,20 + %0,05",
+ "gecme": "ilk 5 net ort>0 ve evrene fark aylık t>=2; sıra korelasyonu>0", "deneme_sayisi": 1, "tek_atis": true}
