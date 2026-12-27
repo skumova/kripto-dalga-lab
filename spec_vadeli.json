@@ -1,0 +1,5 @@
+{"surum": "VADELI-YON-v1", "yazildi": "2026-12-27", "soru": "IPUCU-v1'in 'fırtına geliyor' dediği coinlerde, vadeli pozisyon verisi (açık pozisyon, long/short, agresif alıcı) YÖNÜ ayırt eder mi?",
+ "ornek": "her 4 saatte bir IPUCU puanı en yüksek 6 coin, 2025-12..2026-11; vadelisi olanlar", "veri": "data.binance.vision futures/um/daily/metrics (5 dk), yalnız karar anından önceki kayıtlar",
+ "ozellik": "açık pozisyon değişimi 1s/4s/24s, fiyat-OI uyumu, büyük hesap ve kalabalık long/short seviyesi ve 4s/24s değişimi, taker oranı 1s/4s, OI/hacim, ayrıca spot 1s/6s/24s getiri ve ipucu puanı",
+ "islem": "IPUCU-v1 ile aynı (sonraki saat açılışı, stop -%6, hedef +%12, 6 saat, yön başı %0,40)", "model": "LightGBM regresyon (net getiri), tek ayar; egitim 2025-12..2026-05, sakli sınav 2026-06..2026-11",
+ "gecme": "sakli: tahmini en yüksek %20'nin net ort>0 ve aylık t>=2; sıra korelasyonu>0,03", "deneme_sayisi": 1, "tek_atis": true}
