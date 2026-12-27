@@ -1,0 +1,32 @@
+{
+ "surum": "BENZERLIK-v3",
+ "yazildi": "2026-12-27",
+ "soru": "İzleme listesindeki coinler kırılımda değil, ani düşüşte (iğnede) limit emirle alınırsa kazandırır mı?",
+ "temel": "BENZERLIK-v1 ML puanı aynen (aylık ileri yürüyen eğitim, 3 gün ara); evren ve özellikler aynı",
+ "liste": "her gün en yüksek ML puanlı 10 coin; 24 saat geçerli",
+ "tetik": {
+  "IGNE6": "limit = karar fiyatı x 0,94, 24 saat geçerli",
+  "IGNE10": "limit = karar fiyatı x 0,90, 24 saat geçerli"
+ },
+ "giris": "limit fiyatı (açılış daha düşükse açılış)",
+ "cikis": {
+  "DONUS": "hedef = karar fiyatı; stop girişten -%8; en çok 72 saat; dolma mumunda hedef sayılmaz"
+ },
+ "maliyet": "yön başı %0,30; aynı mumda stop önce",
+ "deneme_sayisi": 2,
+ "kontrol": "aynı gün, listede olmayan evren coinlerinde aynı tetik ve çıkış",
+ "donem": {
+  "gelistirme": [
+   "2024-10",
+   "2026-05"
+  ],
+  "sakli": [
+   "2026-06",
+   "2026-11"
+  ]
+ },
+ "gecme": "gelistirme: islem>=300, ort net>0, aylık net t>=2.5, kontrole fark t>=2; sakli: islem>=60, ort net>0, fark>0",
+ "tek_atis": true,
+ "gerekce": "v2'de kırılımların geri verildiği görüldü (liste içinde dışındakinden kötü); tersi yönün tek denemesi",
+ "not_": "Bu veri üzerinde bu fikrin son denemesi; geçmezse yeni veri birikmeden aynı aileden test yok."
+}
