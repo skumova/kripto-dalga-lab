@@ -2,7 +2,7 @@
 import json, time, hashlib, numpy as np, pandas as pd
 import anlik as A, hacim.test as HT
 from elenen_kontrol import kontrol
-HAM = open(f"{HT.KOK}/spec_rejim.json", "rb").read(); S = json.loads(HAM); H = hashlib.sha256(HAM).hexdigest()[:12]; kontrol(H, S["surum"]); RNG = np.random.default_rng(27122026)
+HAM = open(f"{HT.KOK}/spec_rejim.json", "rb").read(); S = json.loads(HAM); H = hashlib.sha256(HAM).hexdigest()[:12]; RNG = np.random.default_rng(27122026)
 def iz(o, h, l, c, i, gir, stop, ap, limit, m, son=336, bekle=8):
     n = len(c); j = i
     if limit:
@@ -24,6 +24,7 @@ def ozet(X):
     a = X.groupby("ay").agg(net=("net", "mean"), fark=("fark", "mean"), n=("net", "size")); a = a[a.n >= 3]; t = lambda s: s.mean() / (s.std(ddof=1) / np.sqrt(len(s))) if len(s) > 2 else np.nan
     return dict(n=len(X), ay=len(a), kaz=(X.net > 0).mean(), net=X.net.mean(), med=X.net.median(), kon=X.kontrol.mean(), fark=X.fark.mean(), tn=t(a.net), tf=t(a.fark), pay=(a.net > 0).mean())
 def main():
+    kontrol(H, S["surum"])
     t0 = time.time()
     if HT.SAHTE: P = HT.sahte()
     else:

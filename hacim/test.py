@@ -3,7 +3,7 @@ import os, json, time, hashlib, numpy as np, pandas as pd
 import anlik as A
 from elenen_kontrol import kontrol
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = f"{KOK}/sonuc"; SAHTE = os.environ.get("KDL_SAHTE") == "1"
-HAM = open(f"{KOK}/spec_hacim.json", "rb").read(); S = json.loads(HAM); H = hashlib.sha256(HAM).hexdigest()[:12]; kontrol(H, S["surum"])
+HAM = open(f"{KOK}/spec_hacim.json", "rb").read(); S = json.loads(HAM); H = hashlib.sha256(HAM).hexdigest()[:12]
 GR = S["gruplar_24s_hacim_usd"]; MAL = S["maliyet_yon_basi"]; RNG = np.random.default_rng(26122026)
 MIDAS = set(open(f"{KOK}/midas_liste.txt").read().split())
 
@@ -79,6 +79,7 @@ def ozet(X):
     return dict(n=len(X), coin=X.coin.nunique(), kaz=(X.net > 0).mean(), net=X.net.mean(), med=X.net.median(), R=X.R.mean(), kon=X.kontrol.mean(), fark=X.fark.mean(), t=t, pay=(netay > 0).mean(), b10=(X.net >= 0.10).mean(), k5=(X.net <= -0.05).mean())
 
 def main():
+    kontrol(H, S["surum"])
     t0 = time.time()
     if SAHTE: P = sahte()
     else:

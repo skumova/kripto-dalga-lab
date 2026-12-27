@@ -1,0 +1,12 @@
+{"surum": "BENZERLIK-v2", "yazildi": "2026-12-27",
+ "soru": "Benzerlik modelinin izleme listesindeki coinler, yön yukarı onaylanınca alınırsa masraftan sonra kazandırır mı?",
+ "temel": "BENZERLIK-v1 ML puanı aynen (aylık ileri yürüyen eğitim, 3 gün ara); evren ve özellikler aynı",
+ "liste": "her gün en yüksek ML puanlı 10 coin; 24 saat geçerli",
+ "tetik": {"KIRILIM": "ilk 1 saatlik kapanış > karar anındaki son 24 saatin tepesi", "KIRILIM_HACIM": "aynı mumda ayrıca hacim >= önceki 24 saatin saatlik ortalamasının 3 katı"},
+ "giris": "tetik mumundan sonraki saatin açılışı; karar fiyatının %10'dan fazla üstündeyse alma; coin başına tek açık işlem",
+ "cikis": {"SABIT": "stop -%8, hedef +%20, en çok 72 saat", "IZ": "stop -%8; en yüksek 1 saatlik kapanışın %8 altını izler; en çok 7 gün"},
+ "maliyet": "yön başı %0,30; aynı mumda stop önce", "deneme_sayisi": 4,
+ "kontrol": "aynı gün, listede olmayan evren coinlerinde aynı tetik ve çıkış",
+ "donem": {"gelistirme": ["2024-10", "2026-05"], "sakli": ["2026-06", "2026-11"]},
+ "gecme": "gelistirme: islem>=300, ort net>0, aylık net t>=2.5, kontrole fark t>=2; sakli: islem>=60, ort net>0, fark>0",
+ "not": "Saklı dönem temel model için v1'de görüldü; tetikli girişler ilk kez ölçülüyor. Geçerse yine önce küçük deneme.", "tek_atis": true}

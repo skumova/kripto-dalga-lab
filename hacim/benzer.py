@@ -2,7 +2,7 @@
 import json, time, hashlib, numpy as np, pandas as pd
 import anlik as A, hacim.test as HT
 from elenen_kontrol import kontrol
-HAM = open(f"{HT.KOK}/spec_benzer.json", "rb").read(); S = json.loads(HAM); H = hashlib.sha256(HAM).hexdigest()[:12]; kontrol(H, S["surum"]); M = 0.003
+HAM = open(f"{HT.KOK}/spec_benzer.json", "rb").read(); S = json.loads(HAM); H = hashlib.sha256(HAM).hexdigest()[:12]; M = 0.003
 AD = dict(g1="son 24 saat getirisi", g3="son 3 gün getirisi", g7="son 7 gün getirisi", g30="son 30 gün getirisi", oyn="günlük oynaklık (14g)", dar="oynaklık daralması (3g/30g)", h1="hacim artışı (1g/20g)", h3="hacim artışı (3g/20g)", hbir="fiyat yatayken hacim birikimi", tb1="alıcı payı (1g)", tb3="alıcı payı farkı (3g-30g)", n3="işlem sayısı artışı (3g/30g)", tepe30="30 günlük tepeye uzaklık", dip30="30 günlük dipten yükseklik", tepe90="90 günlük tepeye uzaklık", e20="EMA20'ye uzaklık", e50="EMA50'ye uzaklık", rs7="BTC'ye göre güç (7g)", fit="son günün üst fitili", yas="kaç gündür listede", lq="işlem hacmi (log)", pat="son 90 günde %20'lik sıçrama sayısı", songun="son sıçramadan beri gün", btc7="BTC 7 günlük getirisi", btct="BTC trendi", gen="piyasada yükselen payı")
 def tablo(P):
     T = []; b = P["BTC"].c.resample("1D").last(); bt = (b > A.ema(b, 50)).astype(float)
@@ -27,6 +27,7 @@ def tablo(P):
     T = pd.concat(T, ignore_index=True); T["gen"] = T.groupby("t").g7.transform(lambda z: (z > 0).mean())
     return T[(T.qv >= 1e6) & (T.g1 < .05) & (T.g7 < .10) & T.y.notna()].reset_index(drop=True)
 def main():
+    kontrol(H, S["surum"])
     t0 = time.time()
     if HT.SAHTE:
         P = HT.sahte()

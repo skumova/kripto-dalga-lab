@@ -2,11 +2,12 @@
 import json, time, hashlib, numpy as np, pandas as pd
 import anlik as A, hacim.test as HT
 from elenen_kontrol import kontrol
-HAM = open(f"{HT.KOK}/spec_sepet.json", "rb").read(); S = json.loads(HAM); H = hashlib.sha256(HAM).hexdigest()[:12]; kontrol(H, S["surum"]); M = 0.003
+HAM = open(f"{HT.KOK}/spec_sepet.json", "rb").read(); S = json.loads(HAM); H = hashlib.sha256(HAM).hexdigest()[:12]; M = 0.003
 def olc(r):
     if len(r) < 20: return None
     k = (1 + r).cumprod(); return dict(top=k.iloc[-1] - 1, yil=k.iloc[-1] ** (365 / len(r)) - 1, sh=r.mean() / r.std() * 365 ** .5 if r.std() > 0 else 0, dd=(k / k.cummax().clip(lower=1) - 1).min())
 def main():
+    kontrol(H, S["surum"])
     if HT.SAHTE: P = HT.sahte()
     else:
         from gil.veri import panel

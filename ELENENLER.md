@@ -27,6 +27,10 @@ Bu repoda dürüst testi (ön-kayıtlı kurallar, maliyet dahil, delist olmuş c
 | 2026-12-23 | Telegram: haber kanallarında anılan coin (WatcherGuru, Wu Blockchain, Cointelegraph) | `65e870a7261a` | 4.793 olay, 15 dk/24 saat: ort. net −%1,20, t −5,2 (anlamlı NEGATİF); 5/15/60 dk girişleri arasında fark yok. |
 | 2026-12-23 | Pump erken yakalama (1m hacim patlaması + kırılım, herkese açık veri) | `7502812d290a` | 17.421 tetik, 590 coin (delist dahil), 1 dk giriş/15 dk tutma: ort. net −%0,62, %31 kazanan, t −13,2; hiçbir giriş/tutma kombinasyonu artıda değil, BTC düşüşünde daha kötü. |
 | 2026-12-24 | KESİŞME-v1 (ULUDAG LRC yeşil→turuncu; 1S/4S/1G; T0, T1, T2) | `363202655eee` | 9 testin 9'u kapıyı geçemedi (727 coin, delist dahil). Kontrole farkın en iyi t'si 1,1 (gereken 2,8). 1G T2: net +%2,84, rastgele +%1,82. 4S T2 rastgeleden anlamlı KÖTÜ (fark −%1,32, t −2,6). 1S her varyant net eksi. Düşük hacim alt grubu (1G T1 <2M$) da kapandı: kazancın tamamı 4 aydan, kalan 55 işlem net −%0,67. |
+| 2026-12-27 | HACIM-GRUP-v1 (4H ⭐ kuralı, dört hacim grubu) | `031cce451d30` | 19.296 işlem, 550 coin: her hacim grubunda net eksi (≥10M −%1,30; 2–10M −%0,46; 0,5–2M −%0,34; 0,1–0,5M −%0,86). Rastgeleden iyi ama masrafı yenemiyor. |
+| 2026-12-27 | REJIM-CIKIS-v1 (4H ⭐ + BTC trendi/piyasa genişliği, iz süren çıkış; 6 deneme) | `e46933218895` | Hiçbiri geliştirmeyi geçemedi. En iyisi iki koşul birden + hedefli çıkış: −%0,16 (t −2,7); saklı +%0,34 (t −0,3). |
+| 2026-12-27 | SEPET-TREND-v1 (en likit 10/30 coin günlük trend sepeti; 4 deneme) | `fa501f412b62` | Geliştirme −%8…−%27, saklı −%5…+%1. Aynı dönemde 30 coin al-tut −%84. |
+| 2026-12-27 | BENZERLIK-v1 (patlama öncesi benzerlik, hemen alım; 2 deneme) | `60c1e936ccc8` | %20+ yükseleni yakalama 4 kat (saklı %27 / taban %7) ama net −%1,06…−%1,37: aynı coinler düşüşte de sert. Yönü bilmiyor. Puan izleme listesi olarak v2'de denendi. |
 
 ## Canlıda olan (geçti / izlemede)
 
