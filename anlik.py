@@ -106,7 +106,7 @@ def analiz(s):
 def zemin(T, b):
     """Genel piyasa zemini. 2,5 yıllık testte (REJIM-CIKIS-v1) iki koşul birden varken 4S planların kaybı belirgin azaldı; bilgi satırıdır, listeyi değiştirmez."""
     g = float((T.fiyat > T.e4_50).mean()); t = b["fiyat"] > b["d50"] and b["d20"] > b["d50"]; k = int(t) + int(g >= .60)
-    return f"{['🔴 **ZAYIF** — yeni alım önerilmez', '🟡 **ORTA** — en fazla tek küçük işlem', '🟢 **GÜÇLÜ**'][k]} · BTC 50 günlük ortalamanın {'üstünde' if t else 'altında'} ({f(b['d50'])}) · coinlerin %{100*g:.0f}'i yükseliş yapısında"
+    return f"{['🔴 **ZAYIF** — yeni alım önerilmez', '🟡 **ORTA** — en fazla tek küçük işlem', '🟢 **GÜÇLÜ**'][k]} · BTC 50 günlük ortalamanın {'üstünde' if t else 'altında'} ({b['d50']:,.0f} $) · coinlerin %{100*g:.0f}'i yükseliş yapısında"
 
 
 def main():
