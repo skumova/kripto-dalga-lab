@@ -1,42 +1,28 @@
 [veri] 718 USDT parite taranıyor…
-[veri] 642 parite yüklendi (27 sn), hata 0
-174,264 satır, taban %6.8
-# Yükselmeden önce benzerlik testi
+[veri] 642 parite yüklendi (24 sn), hata 0
+129,156 coin-gün, 789 gün · 56 sn
+# Benzerlik + yön onayı
 
-Spec `60c1e936ccc8` · 514 coin · 129,156 coin-gün · 105 sn
+Spec `4f3accd60aac` · 514 coin · 4 deneme
 
-| Seçim | Dönem | İşlem | %20 yakalama | Taban | Kazanan | Net/işlem | Medyan | Kontrol | t net | t fark | Artı ay |
+| Tetik | Çıkış | Dönem | İşlem | Kazanan | Net/işlem | Medyan | Liste dışı | Fark | t net | t fark | Artı ay |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| ML | gelistirme | 3040 | %18.8 | %7.0 | %32 | %-1.37 | %-8.60 | %-0.92 | -4.8 | -2.8 | %20 (20) |
-| ML | sakli | 905 | %27.1 | %6.9 | %31 | %-1.06 | %-8.60 | %-1.05 | -2.1 | 0.1 | %17 (6) |
-| KOMSU | gelistirme | 3040 | %15.9 | %7.0 | %33 | %-1.21 | %-5.96 | %-0.92 | -3.7 | -1.7 | %15 (20) |
-| KOMSU | sakli | 905 | %24.8 | %6.9 | %32 | %-0.70 | %-8.60 | %-1.05 | -0.8 | 1.0 | %33 (6) |
+| KIRILIM | SABIT | gelistirme | 800 | %32 | %-1.42 | %-7.07 | %-0.83 | %-0.59 | -3.4 | -2.0 | %20 (20) |
+| KIRILIM | SABIT | sakli | 194 | %29 | %-2.10 | %-8.60 | %-1.32 | %-0.78 | -2.6 | -1.2 | %17 (6) |
+| KIRILIM | IZ | gelistirme | 806 | %24 | %-2.20 | %-5.03 | %-1.00 | %-1.20 | -5.8 | -4.1 | %15 (20) |
+| KIRILIM | IZ | sakli | 193 | %30 | %-2.30 | %-4.07 | %-1.22 | %-1.07 | -4.7 | -1.2 | %0 (6) |
+| KIRILIM_HACIM | SABIT | gelistirme | 501 | %32 | %-1.09 | %-6.89 | %-0.87 | %-0.22 | -2.2 | -0.7 | %35 (20) |
+| KIRILIM_HACIM | SABIT | sakli | 131 | %27 | %-2.53 | %-8.60 | %-1.39 | %-1.13 | -3.2 | -1.5 | %17 (6) |
+| KIRILIM_HACIM | IZ | gelistirme | 508 | %27 | %-1.72 | %-4.80 | %-0.83 | %-0.89 | -3.7 | -2.3 | %25 (20) |
+| KIRILIM_HACIM | IZ | sakli | 131 | %26 | %-2.71 | %-4.20 | %-1.23 | %-1.48 | -6.8 | -1.4 | %0 (6) |
 
-## Patlayanların önceki ortak özellikleri (aynı gündeki diğer coinlere göre sıra farkı, geliştirme)
-
-- günlük oynaklık (14g): daha yüksek (+13 puan)
-- son 90 günde %20'lik sıçrama sayısı: daha yüksek (+9 puan)
-- son sıçramadan beri gün: daha düşük (-9 puan)
-- 30 günlük tepeye uzaklık: daha düşük (-9 puan)
-- 90 günlük tepeye uzaklık: daha düşük (-7 puan)
-- 30 günlük dipten yükseklik: daha yüksek (+6 puan)
-- kaç gündür listede: daha düşük (-4 puan)
-- son 24 saat getirisi: daha düşük (-3 puan)
-- oynaklık daralması (3g/30g): daha yüksek (+3 puan)
-- EMA50'ye uzaklık: daha düşük (-3 puan)
-
-## ML'in en çok kullandığı
-
-- BTC 7 günlük getirisi: %21
-- piyasada yükselen payı: %20
-- günlük oynaklık (14g): %14
-- kaç gündür listede: %14
-- son 90 günde %20'lik sıçrama sayısı: %7
-- son sıçramadan beri gün: %3
-- hacim artışı (1g/20g): %2
-- işlem hacmi (log): %2
+Tetiklenme oranı (liste / liste dışı): KIRILIM %20 / %28 · KIRILIM_HACIM %14 / %14
 
 ## Karar
 
-- ML: geliştirme ❌ · saklı ❌ → geçmedi
-- KOMSU: geliştirme ❌ · saklı ❌ → geçmedi
+- KIRILIM + SABIT: geliştirme ❌ · saklı ❌ → geçmedi
+- KIRILIM + IZ: geliştirme ❌ · saklı ❌ → geçmedi
+- KIRILIM_HACIM + SABIT: geliştirme ❌ · saklı ❌ → geçmedi
+- KIRILIM_HACIM + IZ: geliştirme ❌ · saklı ❌ → geçmedi
+
+64 sn
