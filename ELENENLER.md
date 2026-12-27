@@ -36,6 +36,7 @@ Bu repoda dürüst testi (ön-kayıtlı kurallar, maliyet dahil, delist olmuş c
 | 2026-12-27 | GRAFIK-BENZER-v1 (geçmiş grafik eşleştirme, ilk 5) | `c8039147f174` | 24 saat net −%0,78, %40 kazanan. Hareketin büyüklüğünü söylüyor, yönünü söylemiyor. |
 | 2026-12-27 | IPUCU-v1 (ani patlama öncesi saatlik izler, ilk 3 alım) | `71f386d59dcd` | Patlamayı yakalama saklıda %28,5 (taban %1,4) ama net −%1,53, %30 kazanan. Alım değil, oynaklık uyarısı olarak kullanılabilir. |
 | 2026-12-27 | VADELI-YON-v1 (vadeli pozisyonla yön ayırma) | `4c865017322a` | 5.195 saklı sinyal: en iyi dilim net −%0,91, aylık t −3,1, artı ay 1/6. Sıra korelasyonu +0,038 zayıf; masrafı karşılamıyor. |
+| 2026-12-27 | PARITE-IZ-v1 (TRY/USDC/BTC/FDUSD paritelerinde ayak izi) | `311e27d4f9cc` | 503 coin, 1183 ek parite: yakalama artmadı (saklı %28,6→%28,1; sessizlikte %1,8→%1,7). Yön: en iyi dilim net −%0,58, artı ay 0/6. Pariteler aynı dakikada birlikte hareket ediyor. |
 
 ## Canlıda olan (geçti / izlemede)
 
