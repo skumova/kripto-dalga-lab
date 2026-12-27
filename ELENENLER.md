@@ -33,6 +33,9 @@ Bu repoda dürüst testi (ön-kayıtlı kurallar, maliyet dahil, delist olmuş c
 | 2026-12-27 | BENZERLIK-v1 (patlama öncesi benzerlik, hemen alım; 2 deneme) | `60c1e936ccc8` | %20+ yükseleni yakalama 4 kat (saklı %27 / taban %7) ama net −%1,06…−%1,37: aynı coinler düşüşte de sert. Yönü bilmiyor. Puan izleme listesi olarak v2'de denendi. |
 | 2026-12-27 | BENZERLIK-v2 (izleme listesi + yukarı kırılım onayı; 4 deneme) | `4f3accd60aac` | Kırılımla alım daha KÖTÜ: net −%1,1…−%2,7, liste dışındakinden de geri. Bu coinlerde kırılımlar geri veriliyor. |
 | 2026-12-27 | BENZERLIK-v3 (izleme listesi + ani düşüşte limit alım; 2 deneme) | `df6025e8a349` | −%6 limit: %55 kazanan ama net −%0,51; saklı −%0,52. −%10 limit: −%0,58; saklı −%0,05. Yeni veri birikmeden bu aileden test yok. |
+| 2026-12-27 | GRAFIK-BENZER-v1 (geçmiş grafik eşleştirme, ilk 5) | `c8039147f174` | 24 saat net −%0,78, %40 kazanan. Hareketin büyüklüğünü söylüyor, yönünü söylemiyor. |
+| 2026-12-27 | IPUCU-v1 (ani patlama öncesi saatlik izler, ilk 3 alım) | `71f386d59dcd` | Patlamayı yakalama saklıda %28,5 (taban %1,4) ama net −%1,53, %30 kazanan. Alım değil, oynaklık uyarısı olarak kullanılabilir. |
+| 2026-12-27 | VADELI-YON-v1 (vadeli pozisyonla yön ayırma) | `4c865017322a` | 5.195 saklı sinyal: en iyi dilim net −%0,91, aylık t −3,1, artı ay 1/6. Sıra korelasyonu +0,038 zayıf; masrafı karşılamıyor. |
 
 ## Canlıda olan (geçti / izlemede)
 

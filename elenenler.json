@@ -163,6 +163,24 @@
    "spec_hash": "df6025e8a349",
    "tarih": "2026-12-27",
    "neden": "−%6 limit: %55 kazanan ama net −%0,51; saklı −%0,52. −%10 limit: −%0,58; saklı −%0,05. Yeni veri birikmeden bu aileden test yok."
+  },
+  {
+   "ad": "GRAFIK-BENZER-v1 (geçmiş grafik eşleştirme, ilk 5)",
+   "spec_hash": "c8039147f174",
+   "tarih": "2026-12-27",
+   "neden": "24 saat net −%0,78, %40 kazanan. Hareketin büyüklüğünü söylüyor, yönünü söylemiyor."
+  },
+  {
+   "ad": "IPUCU-v1 (ani patlama öncesi saatlik izler, ilk 3 alım)",
+   "spec_hash": "71f386d59dcd",
+   "tarih": "2026-12-27",
+   "neden": "Patlamayı yakalama saklıda %28,5 (taban %1,4) ama net −%1,53, %30 kazanan. Alım değil, oynaklık uyarısı olarak kullanılabilir."
+  },
+  {
+   "ad": "VADELI-YON-v1 (vadeli pozisyonla yön ayırma)",
+   "spec_hash": "4c865017322a",
+   "tarih": "2026-12-27",
+   "neden": "5.195 saklı sinyal: en iyi dilim net −%0,91, aylık t −3,1, artı ay 1/6. Sıra korelasyonu +0,038 zayıf; masrafı karşılamıyor."
   }
  ]
 }
