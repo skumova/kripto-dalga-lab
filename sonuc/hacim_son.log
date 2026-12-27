@@ -1,45 +1,58 @@
-[veri] 718 USDT parite taranıyor…
-[veri] 642 parite yüklendi (26 sn), hata 0
-13,110 sinyal · 421 coin · 43 sn
-vadelisi olan 367 coin · 7,930 dosya
-indirilen 7,893 · 241 sn
-# Vadeli pozisyonlar yönü söylüyor mu?
+# Zincir verisi erişim yoklaması
 
-Spec `4c865017322a` · 10,208 'fırtına' sinyali (366 coin) · eğitim 4,983 · saklı sınav 5,195
-
-## Saklı sınav (2026-06..11), tahmine göre beşte birlik dilimler
-
-| Dilim | İşlem | +%12 yapan | Kazanan | Net/işlem |
-|---|---|---|---|---|
-| en kötü | 1039 | %29 | %30 | %-1.51 |
-| 2 | 1039 | %24 | %34 | %-0.99 |
-| 3 | 1039 | %21 | %32 | %-1.05 |
-| 4 | 1039 | %22 | %34 | %-1.00 |
-| en iyi | 1039 | %26 | %34 | %-0.91 |
-
-Tümü: net %-1.09 · sıra korelasyonu +0.038 · en iyi dilim aylık t -3.1, artı ay 1/6
-
-## Tek tek izler (sıra korelasyonu: eğitim / saklı; + = yükselince sonuç iyi)
-
-- ipucu puanı: -0.118 / -0.104  ← iki dönemde aynı yön
-- spot getiri 24s: -0.096 / -0.091  ← iki dönemde aynı yön
-- açık pozisyon değişimi 24s: -0.093 / -0.055  ← iki dönemde aynı yön
-- açık pozisyon / günlük hacim: +0.070 / +0.099  ← iki dönemde aynı yön
-- büyük hesapların long ağırlığı: +0.064 / +0.026
-- vadelide agresif alıcı 4s: +0.055 / +0.040  ← iki dönemde aynı yön
-- büyük hesap long değişimi 24s: +0.051 / +0.024
-- açık pozisyon değişimi 1s: -0.047 / -0.035  ← iki dönemde aynı yön
-- açık pozisyon değişimi 4s: -0.044 / -0.042  ← iki dönemde aynı yön
-- büyük hesap - kalabalık farkı: +0.043 / +0.023
-- spot getiri 6s: -0.036 / -0.040  ← iki dönemde aynı yön
-- fiyat çıkarken pozisyon artışı (4s): -0.025 / -0.017
-- spot getiri 1s: -0.024 / -0.010
-- vadelide agresif alıcı 1s: +0.022 / +0.022
-- kalabalık long değişimi 4s: -0.020 / -0.002
-- kalabalık long değişimi 24s: +0.015 / +0.019
-- büyük hesap long değişimi 4s: +0.015 / +0.024
-- kalabalığın long ağırlığı: -0.002 / -0.001
-
-## Karar: geçmedi
-
-256 sn
+- https://ethereum-rpc.publicnode.com: blok 26722990
+  - 100000 blok geri, aralık 50000: {'code': -32602, 'message': 'Archive requests require a personal token. Get one at: https://www.allnodes.com/publicnode'} (0.1 sn)
+  - 100000 blok geri, aralık 10000: {'code': -32602, 'message': 'Archive requests require a personal token. Get one at: https://www.allnodes.com/publicnode'} (0.1 sn)
+  - 100000 blok geri, aralık 1000: {'code': -32602, 'message': 'Archive requests require a personal token. Get one at: https://www.allnodes.com/publicnode'} (0.1 sn)
+  - 1500000 blok geri, aralık 50000: {'code': -32602, 'message': 'Archive requests require a personal token. Get one at: https://www.allnodes.com/publicnode'} (0.1 sn)
+  - 1500000 blok geri, aralık 10000: {'code': -32602, 'message': 'Archive requests require a personal token. Get one at: https://www.allnodes.com/publicnode'} (0.1 sn)
+  - 1500000 blok geri, aralık 1000: {'code': -32602, 'message': 'Archive requests require a personal token. Get one at: https://www.allnodes.com/publicnode'} (0.1 sn)
+- https://eth.drpc.org: blok 26722990
+  - 100000 blok geri, aralık 50000: {'message': 'ranges over 100 blocks are not supported on free plan', 'code': 35} (0.1 sn)
+  - 100000 blok geri, aralık 10000: {'message': 'ranges over 100 blocks are not supported on free plan', 'code': 35} (0.1 sn)
+  - 100000 blok geri, aralık 1000: {'message': 'ranges over 100 blocks are not supported on free plan', 'code': 35} (0.1 sn)
+  - 1500000 blok geri, aralık 50000: {'message': 'ranges over 100 blocks are not supported on free plan', 'code': 35} (0.1 sn)
+  - 1500000 blok geri, aralık 10000: {'message': 'ranges over 100 blocks are not supported on free plan', 'code': 35} (0.1 sn)
+  - 1500000 blok geri, aralık 1000: {'message': 'ranges over 100 blocks are not supported on free plan', 'code': 35} (0.1 sn)
+- https://eth.llamarpc.com: blok JSONDecodeError
+- https://1rpc.io/eth: blok JSONDecodeError
+- https://rpc.mevblocker.io: blok 26722990
+  - 100000 blok geri, aralık 50000: {'code': -32602, 'message': 'range 49999 exceeds limit of 10000'} (0.2 sn)
+  - 100000 blok geri, aralık 10000: 0 (0.4 sn)
+  - 1500000 blok geri, aralık 50000: {'code': -32602, 'message': 'range 49999 exceeds limit of 10000'} (0.2 sn)
+  - 1500000 blok geri, aralık 10000: 303 (1.0 sn)
+- https://eth.merkle.io: blok {'code': -32005, 'message': 'Rate limit exceeded'}
+- https://rpc.flashbots.net: blok 26722990
+  - 100000 blok geri, aralık 50000: {'code': -32602, 'message': 'block range greater than 2000 max'} (0.2 sn)
+  - 100000 blok geri, aralık 10000: {'code': -32602, 'message': 'block range greater than 2000 max'} (0.2 sn)
+  - 100000 blok geri, aralık 1000: 0 (0.2 sn)
+  - 1500000 blok geri, aralık 50000: {'code': -32602, 'message': 'block range greater than 2000 max'} (0.2 sn)
+  - 1500000 blok geri, aralık 10000: {'code': -32602, 'message': 'block range greater than 2000 max'} (0.2 sn)
+  - 1500000 blok geri, aralık 1000: 39 (0.3 sn)
+- https://eth-mainnet.public.blastapi.io: blok 26722990
+  - 100000 blok geri, aralık 50000: {'code': -32600, 'message': 'You can make eth_getLogs requests with up to a 10 block range. Based on your parameters, this block range shoul (0.1 sn)
+  - 100000 blok geri, aralık 10000: {'code': -32600, 'message': 'You can make eth_getLogs requests with up to a 10 block range. Based on your parameters, this block range shoul (0.1 sn)
+  - 100000 blok geri, aralık 1000: {'code': -32600, 'message': 'You can make eth_getLogs requests with up to a 10 block range. Based on your parameters, this block range shoul (0.1 sn)
+  - 1500000 blok geri, aralık 50000: {'code': 429, 'message': 'Your app has exceeded its compute units per second capacity. If you have retries enabled, you can safely ignore th (0.1 sn)
+  - 1500000 blok geri, aralık 10000: {'code': -32600, 'message': 'You can make eth_getLogs requests with up to a 10 block range. Based on your parameters, this block range shoul (0.1 sn)
+  - 1500000 blok geri, aralık 1000: {'code': -32600, 'message': 'You can make eth_getLogs requests with up to a 10 block range. Based on your parameters, this block range shoul (0.1 sn)
+- https://ethereum.public.blockpi.network/v1/rpc/public: blok 26722990
+  - 100000 blok geri, aralık 50000: {'code': -32602, 'message': 'eth_getLogs is limited to 5000 block range. Please check the parameter requirements at  https://docs.blockpi.io (0.2 sn)
+  - 100000 blok geri, aralık 10000: {'code': -32602, 'message': 'eth_getLogs is limited to 5000 block range. Please check the parameter requirements at  https://docs.blockpi.io (0.2 sn)
+  - 100000 blok geri, aralık 1000: 0 (4.2 sn)
+  - 1500000 blok geri, aralık 50000: {'code': -32602, 'message': 'eth_getLogs is limited to 5000 block range. Please check the parameter requirements at  https://docs.blockpi.io (0.2 sn)
+  - 1500000 blok geri, aralık 10000: {'code': -32602, 'message': 'eth_getLogs is limited to 5000 block range. Please check the parameter requirements at  https://docs.blockpi.io (0.2 sn)
+  - 1500000 blok geri, aralık 1000: 39 (3.0 sn)
+- https://bsc-rpc.publicnode.com: blok 141827948
+  - 5000 geri: 0
+  - 200000 geri: {'code': -32602, 'message': 'Archive requests require a personal token. Get one at: https://www.allnodes.com/publicnode'}
+  - 20000000 geri: {'code': -32602, 'message': 'Archive requests require a personal token. Get one at: https://www.allnodes.com/publicnode'}
+- https://bsc-dataseed.bnbchain.org: blok 141827949
+  - 5000 geri: {'code': -32005, 'message': 'limit exceeded'}
+  - 200000 geri: {'code': -32005, 'message': 'limit exceeded'}
+  - 20000000 geri: {'code': -32005, 'message': 'limit exceeded'}
+- https://bsc.drpc.org: blok 141827951
+  - 5000 geri: {'message': 'ranges over 100 blocks are not supported on free plan', 'code': 35}
+  - 200000 geri: {'message': 'ranges over 100 blocks are not supported on free plan', 'code': 35}
+  - 20000000 geri: {'message': 'ranges over 100 blocks are not supported on free plan', 'code': 35}
+- https://tokens.uniswap.org: 2190 token
