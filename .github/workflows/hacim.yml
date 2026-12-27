@@ -3,7 +3,7 @@ on:
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ["tetik/hacim.txt", "tetik/rejim.txt", "tetik/sepet.txt", "tetik/benzer.txt", "tetik/benzer2.txt", "tetik/benzer3.txt", "tetik/izleme.txt", "tetik/grafik.txt", "tetik/ornek.txt", "tetik/ipucu.txt", "tetik/vadeli.txt", "tetik/zincir_yokla.txt", "tetik/zincir.txt"]
+    paths: ["tetik/hacim.txt", "tetik/rejim.txt", "tetik/sepet.txt", "tetik/benzer.txt", "tetik/benzer2.txt", "tetik/benzer3.txt", "tetik/izleme.txt", "tetik/grafik.txt", "tetik/ornek.txt", "tetik/ipucu.txt", "tetik/vadeli.txt", "tetik/zincir_yokla.txt", "tetik/zincir.txt", "tetik/parite.txt"]
 permissions:
   contents: write
 concurrency:
@@ -32,7 +32,7 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: |
           set -o pipefail
-          M=hacim.test; git diff --name-only HEAD~1 HEAD | grep -q "tetik/rejim.txt" && M=hacim.rejim; git diff --name-only HEAD~1 HEAD | grep -q "tetik/sepet.txt" && M=hacim.sepet; git diff --name-only HEAD~1 HEAD | grep -q "tetik/benzer.txt" && M=hacim.benzer; git diff --name-only HEAD~1 HEAD | grep -q "tetik/benzer2.txt" && M=hacim.benzer2; git diff --name-only HEAD~1 HEAD | grep -q "tetik/benzer3.txt" && M=hacim.benzer3; git diff --name-only HEAD~1 HEAD | grep -q "tetik/izleme.txt" && M=hacim.izleme; git diff --name-only HEAD~1 HEAD | grep -q "tetik/grafik.txt" && M=hacim.grafik; git diff --name-only HEAD~1 HEAD | grep -q "tetik/ornek.txt" && M=hacim.ornek; git diff --name-only HEAD~1 HEAD | grep -q "tetik/ipucu.txt" && M=hacim.ipucu; git diff --name-only HEAD~1 HEAD | grep -q "tetik/vadeli.txt" && M=hacim.vadeli; git diff --name-only HEAD~1 HEAD | grep -q "tetik/zincir_yokla.txt" && M=hacim.zincir_yokla; git diff --name-only HEAD~1 HEAD | grep -q "tetik/zincir.txt" && M=hacim.zincir
+          M=hacim.test; git diff --name-only HEAD~1 HEAD | grep -q "tetik/rejim.txt" && M=hacim.rejim; git diff --name-only HEAD~1 HEAD | grep -q "tetik/sepet.txt" && M=hacim.sepet; git diff --name-only HEAD~1 HEAD | grep -q "tetik/benzer.txt" && M=hacim.benzer; git diff --name-only HEAD~1 HEAD | grep -q "tetik/benzer2.txt" && M=hacim.benzer2; git diff --name-only HEAD~1 HEAD | grep -q "tetik/benzer3.txt" && M=hacim.benzer3; git diff --name-only HEAD~1 HEAD | grep -q "tetik/izleme.txt" && M=hacim.izleme; git diff --name-only HEAD~1 HEAD | grep -q "tetik/grafik.txt" && M=hacim.grafik; git diff --name-only HEAD~1 HEAD | grep -q "tetik/ornek.txt" && M=hacim.ornek; git diff --name-only HEAD~1 HEAD | grep -q "tetik/ipucu.txt" && M=hacim.ipucu; git diff --name-only HEAD~1 HEAD | grep -q "tetik/vadeli.txt" && M=hacim.vadeli; git diff --name-only HEAD~1 HEAD | grep -q "tetik/zincir_yokla.txt" && M=hacim.zincir_yokla; git diff --name-only HEAD~1 HEAD | grep -q "tetik/zincir.txt" && M=hacim.zincir; git diff --name-only HEAD~1 HEAD | grep -q "tetik/parite.txt" && M=hacim.parite
           { [ $M = hacim.izleme ] || [ $M = hacim.ornek ] || [ $M = hacim.vadeli ] || [ $M = hacim.zincir_yokla ] || [ $M = hacim.zincir ] || KDL_SAHTE=1 python -m $M; } && python -m $M 2>&1 | tee calisma.log
       - uses: actions/cache/save@v4
         if: always()

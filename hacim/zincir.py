@@ -39,8 +39,15 @@ def akis(coinler, yol):
             say[0] += 1; say[1] += len(r)
             if say[0] % 100 == 0: print(f"{say[0]} parça · {say[1]:,} transfer · {time.time()-t0:.0f} sn", flush=True)
         return r
-    parca = [(a, min(a + 9999, son), y) for a in range(bas, son, 10000) for y in (1, -1)]
-    with ThreadPoolExecutor(4) as ex: R = [z for r in ex.map(is_, parca) for z in r]
+    ara = yol + ".ara"; K0 = pd.read_pickle(ara) if os.path.exists(ara) else dict(bas=bas, son=son, biten={}); bas, son = K0["bas"], K0["son"]; biten = K0["biten"]
+    parca = [(a, min(a + 9999, son), y) for a in range(bas, son, 10000) for y in (1, -1)]; kalan = [p for p in parca if p not in biten]; print(f"{len(kalan)}/{len(parca)} parça kaldı", flush=True)
+    with ThreadPoolExecutor(4) as ex:
+        for i in range(0, len(kalan), 40):
+            if time.time() - t0 > 5700: break
+            for p, r in zip(kalan[i:i + 40], ex.map(is_, kalan[i:i + 40])): biten[p] = r
+            pd.to_pickle(K0, ara)
+    if len(biten) < len(parca): print(f"süre doldu: {len(biten)}/{len(parca)} parça hazır; yeniden tetikle", flush=True); raise SystemExit(0)
+    R = [z for p in parca for z in biten[p]]; nk = np.unique(np.r_[np.arange(bas, son, 100000), son]); tz = [ts(int(b)) for b in nk]
     D = pd.DataFrame(R, columns=["b", "coin", "v", "w"]); D["t"] = pd.to_datetime(np.interp(D.b, nk, tz), unit="s"); print(f"{len(D):,} transfer · eksik parça {len(eksik)}", flush=True); D.to_pickle(yol); return D
 def islem(P, U_, N):
     R = []
