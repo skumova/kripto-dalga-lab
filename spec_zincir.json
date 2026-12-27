@@ -1,0 +1,6 @@
+{"surum": "ZINCIR-AKIS-v1", "yazildi": "2026-12-27", "soru": "Binance cüzdanlarından büyük coin çıkışı (çekim) yükselişten önce iz bırakıyor mu?",
+ "veri": "Ethereum ERC-20 transferleri (halka açık RPC, eth_getLogs), bilinen Binance cüzdanları, cüzdanlar arası iç transfer hariç, 2024-07..2026-11",
+ "evren": "Binance spot USDT'de olan, ayda ort. >=30 Binance transferi yapan ERC-20 coinler, 24s hacim>=100 bin $; her 4 saatte bir karar, zincir verisi 1 saat gecikmeli",
+ "sinyal": "son 24s net akış / son 24s hacim, kendi 30 günlük dağılımına göre z<=-3 ve net çıkış hacmin >=%2'si", "islem": "sonraki saat açılışı, stop -%6, hedef +%12, yön başı %0,40; aynı coinde 24 saatte bir sinyal",
+ "denemeler": ["tutma 24s", "tutma 72s"], "kontrol": "aynı an evrendeki diğer coinler", "gelistirme": "2024-08..2025-12", "sakli": "2026-01..2026-11",
+ "gecme": "iki dönemde net ort>0, kontrolden iyi; gelistirme aylık t>=2,4 (2 deneme düzeltmesi)", "deneme_sayisi": 2, "tek_atis": true}
