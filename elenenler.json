@@ -151,6 +151,18 @@
    "spec_hash": "60c1e936ccc8",
    "tarih": "2026-12-27",
    "neden": "%20+ yükseleni yakalama 4 kat (saklı %27 / taban %7) ama net −%1,06…−%1,37: aynı coinler düşüşte de sert. Yönü bilmiyor. Puan izleme listesi olarak v2'de denendi."
+  },
+  {
+   "ad": "BENZERLIK-v2 (izleme listesi + yukarı kırılım onayı; 4 deneme)",
+   "spec_hash": "4f3accd60aac",
+   "tarih": "2026-12-27",
+   "neden": "Kırılımla alım daha KÖTÜ: net −%1,1…−%2,7, liste dışındakinden de geri. Bu coinlerde kırılımlar geri veriliyor."
+  },
+  {
+   "ad": "BENZERLIK-v3 (izleme listesi + ani düşüşte limit alım; 2 deneme)",
+   "spec_hash": "df6025e8a349",
+   "tarih": "2026-12-27",
+   "neden": "−%6 limit: %55 kazanan ama net −%0,51; saklı −%0,52. −%10 limit: −%0,58; saklı −%0,05. Yeni veri birikmeden bu aileden test yok."
   }
  ]
 }

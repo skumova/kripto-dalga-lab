@@ -99,9 +99,15 @@ def analiz(s):
                    kesisim4=kesisim, hacim4=hacim4, ust_kap4=ust_kapanis, mum4=mum4, t4=pd.to_datetime(H4["t"].iloc[-1] + 14_400_000, unit="ms"),
                    dip12=H1["l"].iloc[-12:].min(), tepe24=H1["h"].iloc[-24:].max(), t1=pd.to_datetime(H1["t"].iloc[-1] + 3_600_000, unit="ms"))
         return dict(coin=s[:-4], fiyat=c, h24=ret24, g7=ret7, yapi=yapi, rsi1=r1, rsi4=r4, rsiD=rd, hacim_k=vol_k, uzama_atr=uzama,
-                    e4_20=e4_20, e4_50=e4_50, d20=d20, atr4=a4 / c, dip2g=dip, tepe7=D["h"].iloc[-7:].max(), tepe30=D["h"].iloc[-30:].max(), qv24=H1["qv"].iloc[-24:].sum(),
+                    e4_20=e4_20, e4_50=e4_50, d20=d20, d50=d50, atr4=a4 / c, dip2g=dip, tepe7=D["h"].iloc[-7:].max(), tepe30=D["h"].iloc[-30:].max(), qv24=H1["qv"].iloc[-24:].sum(),
                     adx4=ax, pdi4=pdi, mdi4=mdi, atr4_abs=a4, d_ust=int(c > d20), **h1d)
     except Exception: return None
+
+def zemin(T, b):
+    """Genel piyasa zemini. 2,5 yıllık testte (REJIM-CIKIS-v1) iki koşul birden varken 4S planların kaybı belirgin azaldı; bilgi satırıdır, listeyi değiştirmez."""
+    g = float((T.fiyat > T.e4_50).mean()); t = b["fiyat"] > b["d50"] and b["d20"] > b["d50"]; k = int(t) + int(g >= .60)
+    return f"{['🔴 **ZAYIF** — yeni alım önerilmez', '🟡 **ORTA** — en fazla tek küçük işlem', '🟢 **GÜÇLÜ**'][k]} · BTC 50 günlük ortalamanın {'üstünde' if t else 'altında'} ({f(b['d50'])}) · coinlerin %{100*g:.0f}'i yükseliş yapısında"
+
 
 def main():
     info = get("exchangeInfo", {"permissions": "SPOT"}); tk = {d["symbol"]: float(d["quoteVolume"]) for d in get("ticker/24hr", {"type": "MINI"})}
@@ -328,6 +334,7 @@ def main():
     carp = PMx.get("boyut_carpani", 1.0); e50 = btc.get("e15_50", np.nan); dip = btc.get("dip3s", np.nan)
     S += ["## Özet", "",
           f"- **Piyasa:** {PMx.get('faz', '—')} · BTC {f(btc.get('fiyat15', btc['fiyat']))} · günlük trend **{'yukarı' if btc['fiyat'] > btc['d20'] else 'aşağı'}**",
+          "- **Zemin:** " + zemin(T, btc),
           f"- **Alım kapısı:** " + (f"⛔ **KAPALI** — BTC 15 dakikalıkta {f(e50)} üstünde kapanırsa açılır" if BTCZ else "✅ **AÇIK**"),
           f"- **Pozisyon boyutu:** normalin **×{carp:g}**'i (işlem başı risk kasanın %0,5'i × {carp:g})",
           f"- **Acil çıkış:** BTC 15 dakikalık kapanış {f(dip)} altına inerse açık pozisyonları kapat", ""]

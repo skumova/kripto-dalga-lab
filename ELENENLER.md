@@ -31,6 +31,8 @@ Bu repoda dürüst testi (ön-kayıtlı kurallar, maliyet dahil, delist olmuş c
 | 2026-12-27 | REJIM-CIKIS-v1 (4H ⭐ + BTC trendi/piyasa genişliği, iz süren çıkış; 6 deneme) | `e46933218895` | Hiçbiri geliştirmeyi geçemedi. En iyisi iki koşul birden + hedefli çıkış: −%0,16 (t −2,7); saklı +%0,34 (t −0,3). |
 | 2026-12-27 | SEPET-TREND-v1 (en likit 10/30 coin günlük trend sepeti; 4 deneme) | `fa501f412b62` | Geliştirme −%8…−%27, saklı −%5…+%1. Aynı dönemde 30 coin al-tut −%84. |
 | 2026-12-27 | BENZERLIK-v1 (patlama öncesi benzerlik, hemen alım; 2 deneme) | `60c1e936ccc8` | %20+ yükseleni yakalama 4 kat (saklı %27 / taban %7) ama net −%1,06…−%1,37: aynı coinler düşüşte de sert. Yönü bilmiyor. Puan izleme listesi olarak v2'de denendi. |
+| 2026-12-27 | BENZERLIK-v2 (izleme listesi + yukarı kırılım onayı; 4 deneme) | `4f3accd60aac` | Kırılımla alım daha KÖTÜ: net −%1,1…−%2,7, liste dışındakinden de geri. Bu coinlerde kırılımlar geri veriliyor. |
+| 2026-12-27 | BENZERLIK-v3 (izleme listesi + ani düşüşte limit alım; 2 deneme) | `df6025e8a349` | −%6 limit: %55 kazanan ama net −%0,51; saklı −%0,52. −%10 limit: −%0,58; saklı −%0,05. Yeni veri birikmeden bu aileden test yok. |
 
 ## Canlıda olan (geçti / izlemede)
 
