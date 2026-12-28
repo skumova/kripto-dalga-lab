@@ -13,6 +13,19 @@ def oku(sym, gunler):
         r = al(f"{ARSIV}/data/spot/daily/klines/{sym}/1m/{sym}-1m-{g}.zip")
         if r is not None and getattr(r, "status_code", 200) == 200: p.append(zip_oku(r.content))
     return pd.concat(p).drop_duplicates("t").set_index("t") if p else None
+def ozellik(D, ix):
+    u = D["USDT"]
+    X = pd.DataFrame(index=ix); r = lambda x, w: x.rolling(w, min_periods=1).sum(); taban = lambda x: r(x, 720).clip(lower=1e-9) / 720
+    for w in (5, 15, 60): X[f"h{w}"] = r(u.qv, w) / w / taban(u.qv)
+    X["n15"] = r(u.n, 15) / 15 / taban(u.n)
+    for w in (15, 60): X[f"a{w}"] = r(u.tbq, w) / r(u.qv, w).replace(0, np.nan)
+    for w in (5, 15, 60): X[f"d{w}"] = u.c / u.c.shift(w) - 1
+    rg = (u.h / u.l - 1); X["oy"] = rg.rolling(60, min_periods=1).mean() / rg.rolling(720, min_periods=1).mean().clip(lower=1e-6); X["bos"] = (u.n == 0).rolling(60, min_periods=1).mean(); X["bos12"] = (u.n == 0).rolling(720, min_periods=1).mean()
+    def tek(d, alis=True): p = d.tbq / d.qv.replace(0, np.nan); z = d.qv.where((d.n <= 5) & ((p > .9) if alis else (p < .1)), 0); return z.rolling(30, min_periods=1).max() / (taban(d.qv) * 60)
+    X["tek"], X["satt"] = tek(u), tek(u, False); dg = [D[q] for q in ("TRY", "USDC") if q in D]
+    for w in (15, 60): X[f"dh{w}"] = pd.concat([r(d.qv, w) / w / taban(d.qv) for d in dg], axis=1).max(axis=1) if dg else np.nan
+    X["dtek"] = pd.concat([tek(d) for d in dg], axis=1).max(axis=1) if dg else np.nan; X["fark"] = pd.concat([d.c / d.c.shift(30) - u.c / u.c.shift(30) for d in dg], axis=1).max(axis=1) if dg else np.nan; X["lq"] = np.log10(r(u.qv, 720).clip(lower=1)); X["dk15"] = (ix.minute + 1) % 15; X["sa"] = ix.hour
+    return X
 def birim(a):
     coin, t, olay, semb = a; t = pd.Timestamp(t); ix = pd.date_range(t - pd.Timedelta(hours=12), t + pd.Timedelta(minutes=124), freq="min"); gun = sorted({x.strftime("%Y-%m-%d") for x in (ix[0], ix[-1])}); D = {}
     try:
@@ -27,16 +40,7 @@ def birim(a):
             D[q] = d
         u = D["USDT"]
         if u.c.isna().sum() > 600: return None
-        X = pd.DataFrame(index=ix); r = lambda x, w: x.rolling(w, min_periods=1).sum(); taban = lambda x: r(x, 720).clip(lower=1e-9) / 720
-        for w in (5, 15, 60): X[f"h{w}"] = r(u.qv, w) / w / taban(u.qv)
-        X["n15"] = r(u.n, 15) / 15 / taban(u.n)
-        for w in (15, 60): X[f"a{w}"] = r(u.tbq, w) / r(u.qv, w).replace(0, np.nan)
-        for w in (5, 15, 60): X[f"d{w}"] = u.c / u.c.shift(w) - 1
-        rg = (u.h / u.l - 1); X["oy"] = rg.rolling(60, min_periods=1).mean() / rg.rolling(720, min_periods=1).mean().clip(lower=1e-6); X["bos"] = (u.n == 0).rolling(60, min_periods=1).mean(); X["bos12"] = (u.n == 0).rolling(720, min_periods=1).mean()
-        def tek(d, alis=True): p = d.tbq / d.qv.replace(0, np.nan); z = d.qv.where((d.n <= 5) & ((p > .9) if alis else (p < .1)), 0); return z.rolling(30, min_periods=1).max() / (taban(d.qv) * 60)
-        X["tek"], X["satt"] = tek(u), tek(u, False); dg = [D[q] for q in ("TRY", "USDC") if q in D]
-        for w in (15, 60): X[f"dh{w}"] = pd.concat([r(d.qv, w) / w / taban(d.qv) for d in dg], axis=1).max(axis=1) if dg else np.nan
-        X["dtek"] = pd.concat([tek(d) for d in dg], axis=1).max(axis=1) if dg else np.nan; X["fark"] = pd.concat([d.c / d.c.shift(30) - u.c / u.c.shift(30) for d in dg], axis=1).max(axis=1) if dg else np.nan; X["lq"] = np.log10(r(u.qv, 720).clip(lower=1)); X["dk15"] = (ix.minute + 1) % 15; X["sa"] = ix.hour
+        X = ozellik(D, ix)
         o, h, l, c = (u[s].values for s in "ohlc"); J = np.arange(705, 780); at = -1; hr = h[720:780]; on = c[715:775]; k = np.flatnonzero(hr >= 1.03 * on); at = 720 + int(k[0]) if len(k) else -1; net = np.full(len(J), np.nan)
         for i, j in enumerate(J):
             g = o[j + 1]; e = c[j + 60] / g - 1

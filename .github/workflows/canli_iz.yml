@@ -1,0 +1,44 @@
+name: Canlı iz takibi
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ["tetik/canli_iz.txt"]
+permissions:
+  contents: write
+concurrency:
+  group: canli-iz
+  cancel-in-progress: true
+jobs:
+  bir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: |
+          git config user.name "kdl-bot"; git config user.email "kdl-bot@users.noreply.github.com"
+          BITIS=$(cat tetik/canli_iz.txt) SURE=20400 PYTHONUNBUFFERED=1 python -W ignore -m hacim.canli_iz
+  iki:
+    needs: bir
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: |
+          git config user.name "kdl-bot"; git config user.email "kdl-bot@users.noreply.github.com"
+          BITIS=$(cat tetik/canli_iz.txt) SURE=20400 PYTHONUNBUFFERED=1 python -W ignore -m hacim.canli_iz

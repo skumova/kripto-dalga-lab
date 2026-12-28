@@ -1,0 +1,87 @@
+# CANLI-IZ-v1: dakikada bir canlı iz takibi. BITIS="2026-12-28T20:00" SURE=20400 python -m hacim.canli_iz
+import os, json, time, subprocess, numpy as np, pandas as pd, lightgbm as lgb
+from concurrent.futures import ThreadPoolExecutor
+import anlik as A, hacim.test as HT, hacim.dakika as K
+CSV, MD, ESK = f"{HT.OUT}/canli_iz.csv", f"{HT.OUT}/canli_iz.md", f"{HT.OUT}/canli_iz_esik.json"; F = [k for k in K.AD if not k.startswith("btc")] + ["btc5", "btc60"]; M = .004; DK = pd.Timedelta(minutes=1); TR = pd.Timedelta(hours=3)
+simdi = lambda: pd.Timestamp.now("UTC").tz_localize(None)
+def kl(s, iv, n, **q):
+    k = A.get("klines", {"symbol": s, "interval": iv, "limit": n, **q})
+    if not k: return None
+    d = pd.DataFrame([[int(x[0]), *map(float, (x[1], x[2], x[3], x[4], x[7], x[8], x[10])), int(x[6])] for x in k], columns=["t", "o", "h", "l", "c", "qv", "n", "tbq", "ct"]); d["kapali"] = d.ct <= time.time() * 1000; d.index = pd.to_datetime(d.t, unit="ms"); return d.drop(columns=["t", "ct"])
+def temiz(d, ix):
+    d = d.reindex(ix); d["c"] = d.c.ffill().bfill()
+    for s in "ohl": d[s] = d[s].fillna(d.c)
+    for s in ("qv", "n", "tbq"): d[s] = d[s].fillna(0)
+    return d
+def sessizler(ex, ac):
+    S = {}
+    for c, d in zip(ac, ex.map(lambda c: kl(c + "USDT", "1h", 60), ac)):
+        if d is None or len(d) < 50: continue
+        sa = simdi().floor("h"); d = d.reindex(d.index.union([sa])) if sa not in d.index else d; rg = d.h / d.l - 1; S[c] = pd.DataFrame(dict(ses=(rg.rolling(24).max().shift(1) < .03) & (d.qv.rolling(24).sum().shift(1) >= 3e4), y=d.h / d.o - 1, c=d.c))
+    return S
+def puanla(m, buf, c, pr, ix, b):
+    D = {q: temiz(buf[c + q], ix) for q in pr if c + q in buf}; X = K.ozellik(D, ix); X["btc5"], X["btc60"] = b.pct_change(5).reindex(ix), b.pct_change(60).reindex(ix); return X.replace([np.inf, -np.inf], np.nan), D["USDT"]
+def sonuc(E):
+    for i, r in E[E.net60.isna()].iterrows():
+        g0 = pd.Timestamp(r.t) + DK
+        if simdi() < g0 + 61 * DK: continue
+        d = kl(r.coin + "USDT", "1m", 60, startTime=int(g0.timestamp() * 1000))
+        if d is None or not len(d): continue
+        g = d.o.iloc[0]; e = d.c.iloc[-1] / g - 1
+        for q in d.itertuples():
+            if q.l <= .96 * g: e = min(.96, q.o / g) - 1; break
+            if q.h >= 1.10 * g: e = .10; break
+        E.loc[i, ["giris", "yuksek60", "dusuk60", "net60"]] = [g, d.h.max() / g - 1, d.l.min() / g - 1, e - 2 * M]
+    return E
+def yaz(E, O, say, es, bas):
+    E.to_csv(CSV, index=False, float_format="%.6g"); f = lambda x: f"{x:.5g}"; s = lambda t: f"{pd.Timestamp(t)+TR:%H:%M}"; B = E.dropna(subset=["net60"])
+    L = [f"# 👣 Canlı iz takibi — {simdi()+TR:%d.%m.%Y %H:%M} (TR)", "", f"Dakikada bir {say} sessiz coin izleniyor. **Alım listesi değildir: geçmişte 100 izden 2-3'ü patladı.**", "", "## Yakalanan izler", ""]
+    L += ["| Saat | Coin | Midas | Güç | Fiyat | Son 60 dk | Sonraki 60 dk en çok | en az |", "|---|---|---|---|---|---|---|---|"] + [f"| {s(r.t)} | {r.coin} | {'✅' if r.midas else '—'} | {'🔥 güçlü' if r.guc == 2 else 'iz'} | {f(r.fiyat)} | %{100*r.d60:+.1f} | {'%'+format(100*r.yuksek60,'+.1f') if pd.notna(r.yuksek60) else 'bekliyor'} | {'%'+format(100*r.dusuk60,'+.1f') if pd.notna(r.dusuk60) else ''} |" for r in E.sort_values("t", ascending=False).head(40).itertuples()] if len(E) else ["Henüz yok."]
+    L += ["", "## Bugün sessizken patlayanlar (saatlik mumda +%8)", ""] + ([f"- {s(h)} {c}: %{100*y:+.0f} · {'önceden iz var ('+s(z)+')' if z else 'önceden iz yok'}" for c, h, y, z in O] or ["Henüz yok."])
+    if len(B): L += ["", "## Karne", ""] + [f"- {ad}: {len(x)} sonuçlandı · 60 dk'da +%5 gören {(x.yuksek60>=.05).sum()} · +%10 gören {(x.yuksek60>=.1).sum()} · işlem yapılsa ortalama %{100*x.net60.mean():+.2f}" for ad, x in (("Tüm izler", B), ("🔥 güçlü", B[B.guc == 2])) if len(x)]
+    open(MD, "w").write("\n".join(L) + "\n")
+def gonder():
+    if HT.SAHTE: return
+    subprocess.run('git add sonuc/canli_iz*; git diff --cached --quiet || (git commit -qm "Canlı iz takibi"; for i in 1 2 3; do git pull --rebase -q origin main && git push -q && break; sleep 4; done)', shell=True)
+def main(tur=None):
+    t0 = time.time(); bitis = pd.Timestamp(os.environ["BITIS"]); sure = float(os.environ.get("SURE", 20400)); m = lgb.Booster(model_file=f"{HT.OUT}/hacim_dakika_model.txt"); Y = A.get("exchangeInfo", {"permissions": "SPOT"})["symbols"]; hep = {x["symbol"] for x in Y if x["status"] == "TRADING"}
+    ac = [x["baseAsset"] for x in Y if x["status"] == "TRADING" and x["quoteAsset"] == "USDT" and x["baseAsset"] not in A.HARIC and x["baseAsset"].isascii() and x["baseAsset"] not in ("BTC", "ETH", "BNB")]; ex = ThreadPoolExecutor(16); S = sessizler(ex, ac); ac = [c for c in S if not (c.endswith("B") and 4 <= len(c) <= 7 and S[c].c.ffill().iloc[-1] > 5 and c not in {"ARB", "ORB", "COMB"})]; par = {c: [q for q in K.Q if c + q in hep] for c in ac}
+    def doldur(sy):
+        a = kl(sy, "1m", 1000)
+        if a is None: return sy, None
+        b = kl(sy, "1m", 1000, endTime=int(a.index[0].timestamp() * 1000) - 1); return sy, pd.concat([b, a]) if b is not None else a
+    aday = [c for c in ac if S[c].ses.iloc[-24:].any()]; buf = {s: d for s, d in ex.map(doldur, ["BTCUSDT"] + [c + q for c in aday for q in par[c]]) if d is not None}; son = simdi().floor("min") - DK; btc = lambda: buf["BTCUSDT"].c.asfreq("min").ffill(); print(f"{len(aday)} aday · {len(buf)} parite · {time.time()-t0:.0f} sn", flush=True)
+    E = pd.read_csv(CSV) if os.path.exists(CSV) else pd.DataFrame(columns=["t", "coin", "midas", "guc", "puan", "fiyat", "d60", "giris", "yuksek60", "dusuk60", "net60"]); E = E.astype({k: float for k in ("giris", "yuksek60", "dusuk60", "net60")}); es = json.load(open(ESK)) if os.path.exists(ESK) else {}
+    if es.get("gun") != str(bitis.date()):
+        ix = pd.date_range(son - pd.Timedelta(minutes=1980), son, freq="min"); b = btc(); G = []
+        for c in aday:
+            if c + "USDT" not in buf or len(buf[c + "USDT"]) < 1500: continue
+            X, u = puanla(m, buf, c, par[c], ix, b); X = X.iloc[720:]; p = pd.Series(m.predict(X[F]), X.index); h = p.index.floor("h"); p = p[S[c].ses.reindex(h).fillna(False).values.astype(bool)]
+            if len(p): G.append(p.groupby(p.index.floor("h")).max().to_frame("p"))
+        G = pd.concat(G).p.sort_values(ascending=False).values; gun = (1980 - 720) / 1440; es = dict(gun=str(bitis.date()), iz=float(G[min(int(100 * gun), len(G) - 1)]), guclu=float(G[min(int(20 * gun), len(G) - 1)]), saat=len(G)); json.dump(es, open(ESK, "w"))
+    print(es, flush=True); alarm = {(r.coin, pd.Timestamp(r.t).floor("h")) for r in E.itertuples()}; OY = ESK.replace("esik", "olay"); O = [[a, pd.Timestamp(b_), y, pd.Timestamp(z) if z else None] for a, b_, y, z in json.load(open(OY))] if os.path.exists(OY) else []; snpush = 0; snsaat = son.floor("h"); n = 0
+    while time.time() - t0 < sure and simdi() < bitis and (tur is None or n < tur):
+        n += 1; sa = simdi().floor("h")
+        if sa != snsaat: S = {**S, **sessizler(ex, ac)}; snsaat = sa
+        bak = [c for c in ac if c in S and sa in S[c].index and S[c].ses.loc[sa]]; yeni = [c + q for c in bak for q in par[c] if c + q not in buf]
+        for s, d in ex.map(doldur, yeni):
+            if d is not None: buf[s] = d
+        sy = ["BTCUSDT"] + [c + q for c in bak for q in par[c] if c + q in buf]
+        for s, d in zip(sy, ex.map(lambda s: kl(s, "1m", 20 if (simdi() - buf[s].index[-1]) < 15 * DK else 1000), sy)):
+            if d is not None: z = pd.concat([buf[s], d]); buf[s] = z[~z.index.duplicated(keep="last")].iloc[-2100:]
+        son = simdi().floor("min") - DK; ix = pd.date_range(son - pd.Timedelta(minutes=780), son, freq="min"); b = btc(); degis = False; L, U = [], {}
+        for c in bak:
+            if c + "USDT" not in buf: continue
+            X, u = puanla(m, buf, c, par[c], ix, b); L.append(X.iloc[[-1]].assign(coin=c)); U[c] = u; g = u.c.asof(sa - DK); y = u.h[u.index >= sa].max() / g - 1 if son >= sa else 0
+            if y >= .08 and not any(o[0] == c and o[1] == sa for o in O): z = [pd.Timestamp(r.t) for r in E[E.coin == c].itertuples() if sa - pd.Timedelta(hours=1) <= pd.Timestamp(r.t)]; O.append([c, u.h[u.index >= sa].idxmax(), y, None]); O[-1][1] = sa; k = u.index[(u.index >= sa) & (u.h.values >= 1.03 * g)][0]; O[-1][3] = min([t for t in z if t < k], default=None); degis = True
+        if L:
+            L = pd.concat(L); L["p"] = m.predict(L[F])
+            for t, r in L[L.p >= es["iz"]].sort_values("p", ascending=False).iterrows():
+                if (r.coin, sa) in alarm: continue
+                alarm.add((r.coin, sa)); degis = True; E = pd.concat([E, pd.DataFrame([dict(t=str(t), coin=r.coin, midas=r.coin in HT.MIDAS, guc=2 if r.p >= es["guclu"] else 1, puan=r.p, fiyat=U[r.coin].c.iloc[-1], d60=r.d60)])], ignore_index=True); print(f"{t+TR:%H:%M} İZ {r.coin} p={r.p:.3f}", flush=True)
+        if n % 10 == 1: E = sonuc(E); degis = True; print(f"{simdi()+TR:%H:%M:%S} tur {n} · {len(bak)} coin · alarm {len(E)}", flush=True)
+        if degis: yaz(E, O, len(bak), es, None); json.dump([[a, str(b_), float(y), str(z) if z is not None else None] for a, b_, y, z in O], open(OY, "w"))
+        if degis and time.time() - snpush > 240 or n == 1: gonder(); snpush = time.time()
+        if tur is None: time.sleep(max(1, 64 - simdi().second - simdi().microsecond / 1e6 if simdi().second > 4 else 1))
+    E = sonuc(E); yaz(E, O, 0 if not n else len(bak), es, None); gonder()
+if __name__ == "__main__": main()

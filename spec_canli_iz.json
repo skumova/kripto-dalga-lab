@@ -1,0 +1,2 @@
+{"surum": "CANLI-IZ-v1", "yazildi": "2026-12-28", "amac": "DAKIKA-IZ-v1 modelini değiştirmeden canlı izlemek; ALIM kuralı değildir", "kosul": "son 24 saatte %3'lük saatlik mumu olmayan, 24s hacmi >=30 bin $ coinler",
+ "esik": "başlangıçta son ~21 saatin puanlarından günde 100 (iz) ve günde 20 (güçlü iz) alarm verecek düzey; gün içinde sabit", "olcum": "alarmdan sonraki dakikanın açılışı, 60 dk; en yüksek, en düşük, stop -%4 / hedef +%10 neti (yön başı %0,40)", "olay": "sessiz coinde saatlik mumda >=%8 yükseliş: önceden alarm var mıydı", "degistirilemez": true}
