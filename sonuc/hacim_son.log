@@ -1,70 +1,75 @@
 [veri] 718 USDT parite taranıyor…
-[veri] 642 parite yüklendi (26 sn), hata 0
-sessizken patlayan saat 13,380+11,612 · patlamayan sessiz saat 2,420,678+1,536,999 · 37 sn
-2000/17000 · 136 sn
-4000/17000 · 233 sn
-6000/17000 · 331 sn
-8000/17000 · 427 sn
-10000/17000 · 533 sn
-12000/17000 · 647 sn
-14000/17000 · 752 sn
-16000/17000 · 857 sn
-okunan 17000/17000 · hata 0 []
-# Patlamadan önceki dakikalar
+[veri] 642 parite yüklendi (25 sn), hata 0
+# İz + kırılım: birlikte daha mı iyi?
 
-Spec `7320891f646e` · hareketliyken patlayan 3,893 saat, karşılaştırma 13,000 sessiz saat · 2,5 yılda gerçek sıklık: 158 sessiz saatte 1
+3,931 geçmiş sinyal · spec `a18ea94af701` · masraf dahil
 
-## İz ne kadar önce görünüyor? (saklı dönem; 0,50 = hiç yok, 1,00 = kusursuz)
+## Yeni model · sessiz + hareketli
 
-- Yükselişten 1 dk önce: 0.942 (n=1969)
-- Yükselişten 2 dk önce: 0.893 (n=1969)
-- Yükselişten 3 dk önce: 0.868 (n=1969)
-- Yükselişten 5 dk önce: 0.853 (n=1969)
-- Yükselişten 10 dk önce: 0.821 (n=1969)
-- Yükselişten 15 dk önce: 0.821 (n=1969)
-
-## Tek tek izler: yükselişten 1 dk ve 10 dk önce, sıradan sessiz dakikaya göre (0,50 = fark yok)
-
-| İz | eğitim 1 dk | saklı 1 dk | saklı 10 dk |
-|---|---|---|---|
-| fiyat 5 dk | 0.91 | 0.90 | 0.60 |
-| fiyat 15 dk | 0.87 | 0.84 | 0.63 |
-| USDT hacmi son 5 dk | 0.83 | 0.82 | 0.69 |
-| fiyat 60 dk | 0.82 | 0.82 | 0.68 |
-| USDT hacmi son 15 dk | 0.78 | 0.77 | 0.68 |
-| TRY/USDC hacmi son 15 dk | 0.78 | 0.76 | 0.68 |
-| USDT işlem sayısı son 15 dk | 0.76 | 0.75 | 0.66 |
-| 12 saatlik hacim | 0.70 | 0.73 | 0.72 |
-| oynaklık son 60 dk / önceki 11 saat | 0.72 | 0.72 | 0.68 |
-| USDT hacmi son 60 dk | 0.73 | 0.72 | 0.67 |
-| işlemsiz dakika payı (60 dk) | 0.34 | 0.28 | 0.29 |
-| tek büyük satış (30 dk) | 0.31 | 0.29 | 0.30 |
-| TRY/USDC hacmi son 60 dk | 0.72 | 0.71 | 0.66 |
-| USDT tek büyük alım (30 dk) | 0.30 | 0.29 | 0.31 |
-| TRY/USDC tek büyük alım (30 dk) | 0.33 | 0.36 | 0.36 |
-| işlemsiz dakika payı (12 saat) | 0.39 | 0.36 | 0.36 |
-| USDT alıcı payı 15 dk | 0.66 | 0.63 | 0.55 |
-| USDT alıcı payı 60 dk | 0.65 | 0.62 | 0.58 |
-| çeyrek saate göre dakika | 0.39 | 0.40 | 0.51 |
-| TRY/USDC fiyatı önde mi | 0.51 | 0.52 | 0.52 |
-| BTC 60 dk | 0.52 | 0.51 | 0.52 |
-| BTC 5 dk | 0.53 | 0.51 | 0.51 |
-| saat | 0.52 | 0.51 | 0.53 |
-
-**Ölü anda tek büyük alım (TRY/USDC, son 30 dk'da, saatlik ortalama hacmin en az 2 katı):** patlamadan 1 dk önce %0.1 · sıradan sessiz dakikada %0.2
-
-**Ölü anda tek büyük alım (USDT, son 30 dk'da, saatlik ortalama hacmin en az 2 katı):** patlamadan 1 dk önce %0.0 · sıradan sessiz dakikada %0.0
-
-**Ateşleme dakikası:** tam saat başında (ilk 2 dk) %16 (rastgele olsa %3) · çeyrek başlarında (:00/:15/:30/:45 + 1 dk) %24 (rastgele %13)
-
-## Alarm verseydik (saklı 12 ay, gerçek sıklıkla ağırlıklı)
-
-| Günde alarm | Patlamadan önce yakalanan | 100 alarmda gerçek patlama | Net/işlem | Patlamalar neti | Boş alarm neti | Örnek alarm (patlama/boş) |
+| Dönem | Durum | Sinyal | Net/işlem | Artıda | +%5 gören | +%10 gören |
 |---|---|---|---|---|---|---|
-| 20 | %0.7 | 64.9 | %-0.93 | %-0.32 | %-2.06 | 804/15 |
-| 100 | %20.8 | 29.1 | %-1.26 | %+1.78 | %-2.51 | 1808/152 |
-| 500 | %68.1 | 6.3 | %-0.71 | %+4.58 | %-1.07 | 1965/1001 |
+| secim | kırılım yok | 494 | %-0.78 | %39 | %37 | %17 |
+| secim | yalnız 3 günlük kırılım | 196 | %-0.94 | %31 | %47 | %29 |
+| secim | 3 ve 10 günlük kırılım | 267 | %-1.37 | %31 | %63 | %39 |
+| sinav | kırılım yok | 409 | %-0.38 | %40 | %35 | %16 |
+| sinav | yalnız 3 günlük kırılım | 171 | %-0.24 | %39 | %38 | %14 |
+| sinav | 3 ve 10 günlük kırılım | 91 | %-0.09 | %45 | %68 | %40 |
+
+## Yeni model · hareketli
+
+| Dönem | Durum | Sinyal | Net/işlem | Artıda | +%5 gören | +%10 gören |
+|---|---|---|---|---|---|---|
+| secim | kırılım yok | 260 | %-0.50 | %38 | %48 | %26 |
+| secim | yalnız 3 günlük kırılım | 97 | %+0.19 | %54 | %68 | %52 |
+| secim | 3 ve 10 günlük kırılım | 199 | %-1.39 | %31 | %70 | %47 |
+| sinav | kırılım yok | 256 | %-0.38 | %34 | %42 | %27 |
+| sinav | yalnız 3 günlük kırılım | 110 | %+0.32 | %28 | %53 | %27 |
+| sinav | 3 ve 10 günlük kırılım | 72 | %+0.35 | %46 | %82 | %48 |
+
+## Yeni model · sessiz
+
+| Dönem | Durum | Sinyal | Net/işlem | Artıda | +%5 gören | +%10 gören |
+|---|---|---|---|---|---|---|
+| secim | kırılım yok | 234 | %-0.97 | %41 | %29 | %11 |
+| secim | yalnız 3 günlük kırılım | 99 | %-1.85 | %12 | %30 | %11 |
+| secim | 3 ve 10 günlük kırılım | 68 | %-1.27 | %28 | %29 | %4 |
+| sinav | kırılım yok | 153 | %-0.38 | %45 | %29 | %9 |
+| sinav | yalnız 3 günlük kırılım | 61 | %-0.75 | %50 | %25 | %2 |
+| sinav | 3 ve 10 günlük kırılım | 19 | %-1.98 | %36 | %9 | %8 |
+
+## Bugünkü model · sessiz + hareketli
+
+| Dönem | Durum | Sinyal | Net/işlem | Artıda | +%5 gören | +%10 gören |
+|---|---|---|---|---|---|---|
+| secim | kırılım yok | 669 | %-0.43 | %37 | %44 | %27 |
+| secim | yalnız 3 günlük kırılım | 217 | %-1.02 | %27 | %48 | %27 |
+| secim | 3 ve 10 günlük kırılım | 291 | %-0.92 | %36 | %55 | %40 |
+| sinav | kırılım yok | 585 | %-0.69 | %36 | %41 | %20 |
+| sinav | yalnız 3 günlük kırılım | 195 | %-1.75 | %23 | %20 | %12 |
+| sinav | 3 ve 10 günlük kırılım | 112 | %-0.02 | %39 | %56 | %43 |
+
+## Bugünkü model · hareketli
+
+| Dönem | Durum | Sinyal | Net/işlem | Artıda | +%5 gören | +%10 gören |
+|---|---|---|---|---|---|---|
+| secim | kırılım yok | 405 | %+0.20 | %32 | %72 | %50 |
+| secim | yalnız 3 günlük kırılım | 121 | %+0.25 | %32 | %56 | %49 |
+| secim | 3 ve 10 günlük kırılım | 241 | %-1.05 | %33 | %59 | %49 |
+| sinav | kırılım yok | 418 | %-0.66 | %33 | %62 | %38 |
+| sinav | yalnız 3 günlük kırılım | 143 | %-0.07 | %31 | %44 | %32 |
+| sinav | 3 ve 10 günlük kırılım | 94 | %+1.20 | %44 | %82 | %63 |
+
+## Bugünkü model · sessiz
+
+| Dönem | Durum | Sinyal | Net/işlem | Artıda | +%5 gören | +%10 gören |
+|---|---|---|---|---|---|---|
+| secim | kırılım yok | 264 | %-0.71 | %39 | %31 | %17 |
+| secim | yalnız 3 günlük kırılım | 96 | %-1.89 | %23 | %42 | %12 |
+| secim | 3 ve 10 günlük kırılım | 50 | %-0.58 | %44 | %44 | %16 |
+| sinav | kırılım yok | 167 | %-0.70 | %37 | %30 | %11 |
+| sinav | yalnız 3 günlük kırılım | 52 | %-2.60 | %18 | %8 | %2 |
+| sinav | 3 ve 10 günlük kırılım | 18 | %-2.33 | %28 | %6 | %5 |
 
 ## Karar: geçmedi
 
-965 sn
+155 sn
