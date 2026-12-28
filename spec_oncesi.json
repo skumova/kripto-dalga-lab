@@ -1,0 +1,5 @@
+{"surum": "ONCESI-v1", "yazildi": "2026-12-28", "fikir": "Sertan: sinyalden önceki durumlarında farklılık olabilir mi? (tutan ile tutmayan sinyaller)",
+ "sinyal": "yarınki model, hareketli, coin başına 12 saatte ilk; çıkış yürürlükteki kural (stop %6, +%10'da çık, 24 saat), masraf yön başı %0,40",
+ "etiket": "+%10'u stop görmeden önce gören = tutan", "ozellik": "yalnız sinyal dakikası kapanışına kadar olan 1 dakikalık mumlar, 24 saat geri; 16 özellik (kodda)",
+ "birincil": "seçim döneminde (150 gün) eğitilen lojistik model (16 özellik, sıralama dönüşümü, L2 C=0.05) puanı medyanın üstünde olan sinyaller; seçim içi puanlar zaman sıralı 5 parçalı dışarıda bırakma ile",
+ "gecme": "iki dönemde de üst yarının neti > 0 ve alt yarıdan en az 0,5 puan iyi; sınavda en az 30 sinyal", "betimsel": "tek tek özelliklerin AUC değeri; iki dönemde aynı yönde ve en az 0,04 sapan sayısı, etiket karıştırma (500) beklentisiyle karşılaştırılır", "deneme_sayisi": 1}
