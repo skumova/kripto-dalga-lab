@@ -1,28 +1,28 @@
-# 👣 Canlı iz takibi — 28.12.2026 15:41 (TR)
+# 👣 Canlı iz takibi — 28.12.2026 15:46 (TR)
 
 Dakikada bir 454 coin izleniyor (bütün Binance spot USDT + 58 Alpha). **Alım listesi değildir: geçmişte 100 izden yalnız birkaçı patladı.**
 
-İze en yakın 5 (1,00 = eşik): BTW·α 0.83 · HYPER 0.82 · GPROB 0.74 · BLUAI·α 0.70 · STRN·α 0.70 (15:40)
+İze en yakın 5 (1,00 = eşik): CAP·α 0.70 · JASMY 0.66 · MARSCOIN 0.61 · THE 0.49 · CATI 0.43 (15:45)
 
 ## Yakalanan izler
 
 *Her coin tek satır: ilk sinyal esas alınır, sonraki sinyaller 'tekrar' sayılır. Yüzdeler ilk sinyale göre.*
 
-| İlk sinyal | Coin | Tür | Midas | Güç | İlk fiyat | Şimdi | En yüksek (fiyat, saat) | En düşük (fiyat, saat) | Çıkış seviyesi | Durum | Tepe - çıkış farkı | Tekrar |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 14:56 | **IDOL·α** | alpha | — | iz | 0.026822 | 0.026761 (%-0.2) | **0.027048** (%+0.8, 15:19) | **0.026039** (%-2.9, 15:03) | 0.026017 | 🟢 açık | — | 0 |
-| 14:24 | **SAGA** | hareketli | ✅ | iz | 0.01001 | 0.00993 (%-0.8) | **0.01001** (%+0.0, 14:25) | **0.00987** (%-1.4, 14:35) | 0.0096096 | 🟢 açık | — | 0 |
-| 14:19 | **ZRO** | hareketli | ✅ | iz | 0.573 | 0.559 (%-2.4) | **0.575** (%+0.3, 14:20) | **0.557** (%-2.8, 15:35) | 0.55008 | 🟢 açık | — | 0 |
-| 14:17 | **PREDICT** | hareketli | — | iz | 0.7363 | 0.7381 (%+0.2) | **0.758** (%+2.9, 15:00) | **0.7281** (%-1.1, 14:31) | 0.7201 | 🟢 açık | — | 0 |
-| 14:17 | **HYPER** | hareketli | — | iz | 0.0362 | 0.036 (%-0.6) | **0.037** (%+2.2, 15:33) | **0.0335** (%-7.5, 14:20) | — | 🚪 stop 14:18 → %-4.0 | %6.2 | 1 |
-| 14:09 | **AIOT·α** | alpha | — | iz | 0.063652 | 0.059701 (%-6.2) | **0.06521** (%+2.4, 14:31) | **0.059193** (%-7.0, 15:36) | — | 🚪 stop 14:44 → %-3.0 | %5.4 | 0 |
-| 13:48 | **ZEST·α** | alpha | — | iz | 0.11109 | 0.1095 (%-1.4) | **0.11126** (%+0.2, 13:49) | **0.1093** (%-1.6, 14:06) | 0.10775 | 🟢 açık | — | 0 |
-| 13:40 | **ONG** | sessiz | — | iz | 0.05173 | 0.0517 (%-0.1) | **0.05549** (%+7.3, 14:01) | **0.0504** (%-2.6, 14:31) | — | 🚪 tepeden geri çekildi 13:52 → %+1.0 | %6.2 | 0 |
-| 13:39 | **HOLO** | hareketli | — | 🔥 güçlü | 0.0398 | 0.0379 (%-4.8) | **0.0451** (%+13.3, 13:48) | **0.0368** (%-7.5, 14:25) | — | 🚪 tepeden geri çekildi 13:44 → %-0.1 | %13.4 | 1 |
-| 13:19 | **STBL·α** | alpha | — | iz | 0.013568 | 0.013378 (%-1.4) | **0.013711** (%+1.1, 13:31) | **0.013378** (%-1.4, 14:58) | 0.013161 | 🟢 açık | — | 0 |
-| 12:39 | **APM·α** | alpha | — | iz | 0.001657 | 0.0016957 (%+2.3) | **0.00175** (%+5.6, 15:11) | **0.0015** (%-9.5, 13:08) | — | 🚪 tepeden geri çekildi 12:50 → %+2.2 | %3.4 | 2 |
-| 12:34 | **BANK** | hareketli | — | iz | 0.0159 | 0.0174 (%+9.4) | **0.0183** (%+15.1, 15:07) | **0.0149** (%-6.3, 13:44) | — | 🚪 tepeden geri çekildi 13:01 → %+1.3 | %13.8 | 2 |
-| 11:49 | **HOME** | hareketli | ✅ | iz | 0.0099 | 0.01196 (%+20.8) | **0.0125** (%+26.3, 14:11) | **0.0096** (%-3.0, 13:44) | — | 🚪 tepeden geri çekildi 13:39 → %-0.1 | %26.3 | 2 |
+| İlk sinyal | Coin | Tür | Midas | Güç | İlk fiyat | Şimdi | En yüksek (fiyat, saat) | En düşük (fiyat, saat) | Çıkış seviyesi | Durum | Tepe - çıkış farkı | Kırılım | Tekrar |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 14:56 | **IDOL·α** | alpha | — | iz | 0.026822 | 0.026895 (%+0.3) | **0.027048** (%+0.8, 15:19) | **0.026039** (%-2.9, 15:03) | 0.026017 | 🟢 açık | — | yok | 0 |
+| 14:24 | **SAGA** | hareketli | ✅ | iz | 0.01001 | 0.00994 (%-0.7) | **0.01001** (%+0.0, 14:25) | **0.00987** (%-1.4, 14:35) | 0.0096096 | 🟢 açık | — | yok | 0 |
+| 14:19 | **ZRO** | hareketli | ✅ | iz | 0.573 | 0.555 (%-3.1) | **0.575** (%+0.3, 14:20) | **0.555** (%-3.1, 15:44) | 0.55008 | 🟢 açık | — | yok | 0 |
+| 14:17 | **PREDICT** | hareketli | — | iz | 0.7363 | 0.738 (%+0.2) | **0.758** (%+2.9, 15:00) | **0.7281** (%-1.1, 14:31) | 0.7201 | 🟢 açık | — | 3 gün | 0 |
+| 14:17 | **HYPER** | hareketli | — | iz | 0.0362 | 0.0357 (%-1.4) | **0.037** (%+2.2, 15:33) | **0.0335** (%-7.5, 14:20) | — | 🚪 stop 14:18 → %-4.0 | %6.2 | ✅ 3+10 gün | 1 |
+| 14:09 | **AIOT·α** | alpha | — | iz | 0.063652 | 0.059346 (%-6.8) | **0.06521** (%+2.4, 14:31) | **0.059193** (%-7.0, 15:36) | — | 🚪 stop 14:44 → %-3.0 | %5.4 | 3 gün | 0 |
+| 13:48 | **ZEST·α** | alpha | — | iz | 0.11109 | 0.10953 (%-1.4) | **0.11126** (%+0.2, 13:49) | **0.10921** (%-1.7, 15:41) | 0.10775 | 🟢 açık | — | yok | 0 |
+| 13:40 | **ONG** | sessiz | — | iz | 0.05173 | 0.05191 (%+0.3) | **0.05549** (%+7.3, 14:01) | **0.0504** (%-2.6, 14:31) | — | 🚪 tepeden geri çekildi 13:52 → %+1.0 | %6.2 | yok | 0 |
+| 13:39 | **HOLO** | hareketli | — | 🔥 güçlü | 0.0398 | 0.0377 (%-5.3) | **0.0451** (%+13.3, 13:48) | **0.0368** (%-7.5, 14:25) | — | 🚪 tepeden geri çekildi 13:44 → %-0.1 | %13.4 | yok | 1 |
+| 13:19 | **STBL·α** | alpha | — | iz | 0.013568 | 0.013363 (%-1.5) | **0.013711** (%+1.1, 13:31) | **0.013352** (%-1.6, 15:43) | 0.013161 | 🟢 açık | — | yok | 0 |
+| 12:39 | **APM·α** | alpha | — | iz | 0.001657 | 0.001661 (%+0.2) | **0.00175** (%+5.6, 15:11) | **0.0015** (%-9.5, 13:08) | — | 🚪 tepeden geri çekildi 12:50 → %+2.2 | %3.4 | yok | 2 |
+| 12:34 | **BANK** | hareketli | — | iz | 0.0159 | 0.0174 (%+9.4) | **0.0183** (%+15.1, 15:07) | **0.0149** (%-6.3, 13:44) | — | 🚪 tepeden geri çekildi 13:01 → %+1.3 | %13.8 | 3 gün | 2 |
+| 11:49 | **HOME** | hareketli | ✅ | iz | 0.0099 | 0.01171 (%+18.3) | **0.0125** (%+26.3, 14:11) | **0.0096** (%-3.0, 13:44) | — | 🚪 tepeden geri çekildi 13:39 → %-0.1 | %26.3 | ✅ 3+10 gün | 2 |
 
 **Isınanlar (eşiğe yaklaştı, sinyal değil; ilk görüldüğü an):** MAGMA·α 12:11 · BTW·α 12:18 · PROM 12:47 · ALLO 12:48 · EDEN 12:49 · SHELL 12:49 · BIRB·α 13:02 · VTHO 13:04 · arc·α 13:09 · BEL 13:09 · BAR 13:13 · RIVER·α 13:17 · BEAT·α 13:17 · STRN·α 13:18 · OPEN 13:24 · ARX·α 13:24 · MITO 13:24 · MAGIC 13:24 · CITY 13:25 · BIGTIME 13:33 · PSG 13:39 · ONT 13:54 · FRAX 14:11 · XPL 14:24 · AVA 14:24 · CATI 14:26 · GPROB 14:33 · DIA 14:40 · OSMO 14:47 · JOE 14:47 · BARD 14:49 · CROSS·α 14:54 · FIGHT·α 15:03
 
@@ -45,12 +45,14 @@ Dakikada bir 454 coin izleniyor (bütün Binance spot USDT + 58 Alpha). **Alım 
 - sessiz: 1 kapandı · 1 artıda · ortalama %+0.22 · +%5 gören 1
 - hareketli: 4 kapandı · 1 artıda · ortalama %-1.52 · +%5 gören 3
 - alpha: 2 kapandı · 1 artıda · ortalama %-1.19 · +%5 gören 1
+- 3+10 günlük kırılım var: 2 kapandı · 0 artıda · ortalama %-2.83 · +%5 gören 1
+- kırılım yok: 5 kapandı · 3 artıda · ortalama %-0.51 · +%5 gören 4
 
 ## Karne (her sinyal ayrı, araştırma için)
 
-- Tüm izler: 15 sonuçlandı · 60 dk'da +%5 gören 6 · +%10 gören 2 · işlem yapılsa ortalama %-1.14
-- Hafif izler (mail gitmez): 54 sonuçlandı · 60 dk'da +%5 gören 15 · +%10 gören 4 · işlem yapılsa ortalama %+0.06
+- Tüm izler: 16 sonuçlandı · 60 dk'da +%5 gören 6 · +%10 gören 2 · işlem yapılsa ortalama %-1.26
+- Hafif izler (mail gitmez): 56 sonuçlandı · 60 dk'da +%5 gören 16 · +%10 gören 4 · işlem yapılsa ortalama %+0.10
 - Alpha: 5 sonuçlandı · 60 dk'da +%5 gören 1 · +%10 gören 0 · işlem yapılsa ortalama %-3.84
 - Sessiz coinler: 1 sonuçlandı · 60 dk'da +%5 gören 1 · +%10 gören 0 · işlem yapılsa ortalama %-1.63
-- Hareketli coinler: 9 sonuçlandı · 60 dk'da +%5 gören 4 · +%10 gören 2 · işlem yapılsa ortalama %+0.41
+- Hareketli coinler: 10 sonuçlandı · 60 dk'da +%5 gören 4 · +%10 gören 2 · işlem yapılsa ortalama %+0.06
 - 🔥 güçlü: 1 sonuçlandı · 60 dk'da +%5 gören 1 · +%10 gören 1 · işlem yapılsa ortalama %-4.80
