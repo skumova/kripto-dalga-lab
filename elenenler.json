@@ -199,6 +199,12 @@
    "spec_hash": "a8ce3a403ef8",
    "tarih": "2026-12-28",
    "neden": "İz gerçek (10 dk önce AUC 0,75; 5 dk 0,80; saklı) ama patlama 1.706 sessiz saatte 1: günde 100 alarmda isabet %2,6, net −%0,63; günde 20 alarmda net −%1,18."
+  },
+  {
+   "ad": "DAKIKA-IZ-v2 (hareketli coinlerde dakikalık izle alım)",
+   "spec_hash": "7320891f646e",
+   "tarih": "2026-12-28",
+   "neden": "İz daha güçlü (saklı, 10 dk önce 0,82); günde 100 alarmda isabet %29 ama net −%1,26, günde 500'de −%0,71: bu coinler boş çıkınca daha sert düşüyor."
   }
  ]
 }
