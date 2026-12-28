@@ -1,0 +1,6 @@
+{"surum": "IZ-OGREN-v1", "yazildi": "2026-12-28", "amac": "Canlı iz modelinin her gün yeni verilerle kendini geliştirmesi (şampiyon / rakip düzeni)",
+ "gruplar": ["sessiz", "hareketli"], "sampiyon": "canlıda kullanılan model",
+ "rakipler": {"p": "aynı etiket + yeni izler (son 1 dk, hızlanma, yeşil dakika payı, 12s dip/tepe uzaklığı, işlem büyüklüğü, geçmiş patlama sayısı/süresi)", "net": "alarmdan sonraki net sonucu doğrudan öğrenen model (hareketi başlamış dakikalarda)", "iki": "p ile ön eleme (günde 500), sonra net ile sıralama"},
+ "cikislar": {"A": "stop -%4 / hedef +%10 / 60 dk", "B": "stop -%3 / hedef +%5 / 60 dk", "C": "tepeden %3 geri çekilince çık, en çok 60 dk"},
+ "donem": "sınav = son 45 gün (dokunulmaz); seçim = ondan önceki 150 gün; eğitim = daha öncesi", "secim": "seçim döneminde günde 100 alarmda ağırlıklı net en yüksek rakip+çıkış; sınava yalnız o girer",
+ "terfi": "sınavda ağırlıklı net, şampiyonun aynı çıkıştaki netinden en az 0,15 puan iyi VE seçim döneminde de iyi VE en az 30 örnek alarm", "alima_gecis": "terfi alım izni değildir; ayrıca net>0 ve canlıda 100 iz şartı (spec_canli_iz2)", "masraf": "yön başı %0,40"}
