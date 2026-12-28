@@ -1,0 +1,5 @@
+{"surum": "GECMIS-v1", "yazildi": "2026-12-28", "fikir": "Sertan: FRAX ve HOME'un önceki hareketleri önemli; sinyal anında coinin geçmişi sonucu ayırt ediyor mu?",
+ "sinyal": "yarınki model, hareketli, coin başına 12 saatte ilk; çıkış yürürlükteki kural (stop %6, +%10'da çık, 24 saat), masraf yön başı %0,40",
+ "ozellikler": {"tut": "son 14 gündeki saatlik >=%8 sıçramaların tutunması: her sıçramadan 24 saat sonraki kapanış / sıçrama öncesi kapanış - 1, ortalama (son 24 saattekiler hariç)", "g7": "7 günlük getiri", "g14": "14 günlük getiri", "hac": "son 7 gün / önceki 30 gün ortalama hacim", "tepe30": "30 günlük tepeye uzaklık", "sic": "14 günde sıçrama sayısı"},
+ "birincil_1": "MERDİVEN = tut>0 ve g7>=%20 ve hac>=1,5 (FRAX/HOME kalıbı) var / yok", "birincil_2": "ZEMİN: BTC > 50 günlük EMA veya coinlerin >=%60'ı 4s EMA50 üstünde → iyi / kötü",
+ "gecme": "iki dönemde de (150 gün seçim, 45 gün sınav) koşullu net > 0 ve koşulsuzdan en az 0,5 puan iyi, dönem başına en az 30 sinyal", "deneme_sayisi": 2, "not": "tek tek özellik dilimleri betimseldir"}
