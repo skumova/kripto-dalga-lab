@@ -1,0 +1,2 @@
+{"surum": "DAKIKA-IZ-v2 (hareketli coinler)", "yazildi": "2026-12-28", "fark": "DAKIKA-IZ-v1 ile birebir aynı düzen; tek fark evren: son 24 saatte en az bir %3'lük saatlik mumu OLAN coinler (v1'in dışarıda bıraktığı). Hacim >=30 bin $",
+ "gecme": "v1 ile aynı: günde 20 ya da 100 alarmda ağırlıklı net ort>0 ve en az 30 örnek alarm", "deneme_sayisi": 1, "tek_atis": true}
