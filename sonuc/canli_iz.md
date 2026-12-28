@@ -1,4 +1,4 @@
-# 👣 Canlı iz takibi — 28.12.2026 23:04 (TR)
+# 👣 Canlı iz takibi — 28.12.2026 23:07 (TR)
 
 Dakikada bir 0 coin izleniyor (bütün Binance spot USDT + 56 Alpha). **Alım listesi değildir: geçmişte 100 izden yalnız birkaçı patladı.**
 
@@ -87,7 +87,7 @@ Dakikada bir 0 coin izleniyor (bütün Binance spot USDT + 56 Alpha). **Alım li
 ## Karne (her sinyal ayrı, araştırma için)
 
 - Tüm izler: 48 sonuçlandı · 60 dk'da +%5 gören 22 · +%10 gören 11 · işlem yapılsa ortalama %+0.06
-- Hafif izler (mail gitmez): 212 sonuçlandı · 60 dk'da +%5 gören 50 · +%10 gören 22 · işlem yapılsa ortalama %-0.61
+- Hafif izler (mail gitmez): 213 sonuçlandı · 60 dk'da +%5 gören 50 · +%10 gören 22 · işlem yapılsa ortalama %-0.63
 - Alpha: 13 sonuçlandı · 60 dk'da +%5 gören 5 · +%10 gören 2 · işlem yapılsa ortalama %-1.99
 - Sessiz coinler: 1 sonuçlandı · 60 dk'da +%5 gören 1 · +%10 gören 0 · işlem yapılsa ortalama %-1.63
 - Hareketli coinler: 34 sonuçlandı · 60 dk'da +%5 gören 16 · +%10 gören 9 · işlem yapılsa ortalama %+0.89
