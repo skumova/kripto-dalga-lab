@@ -1,80 +1,35 @@
-- Sınavda gören: +%5: %24 · +%8: %10 · +%10: %9 · +%12: %6 · +%15: %5 · +%20: %4
+# +%10'da ana parayı çek, kârı bırak: işe yarıyor mu?
 
-| Taban | hedefsiz | %8 | %10 | %12 | %15 | %20 |
-|---|---|---|---|---|---|---|
-| stop %4 + tepeden %5 | -0.62 / -1.59 | -0.72 / -1.44 | -0.57 / -1.42 | -0.60 / -1.53 | -0.65 / -1.56 | -0.54 / -1.51 |
-| stop %6 + %8 sonrası tepeden %2 | -0.75 / -2.15 | -0.97 / -2.08 | -0.89 / -2.05 | -0.88 / -2.12 | -0.81 / -2.13 | -0.75 / -2.13 |
-| yalnız stop %4 | +1.04 / -2.25 | -0.92 / -1.88 | -0.81 / -1.85 | -0.85 / -1.99 | -0.86 / -2.08 | -0.63 / -1.92 |
-| yalnız stop %6 | +1.02 / -2.46 | -0.97 / -2.08 | -0.85 / -2.05 | -0.86 / -2.19 | -0.87 / -2.28 | -0.63 / -2.12 |
+Hareketli coinlerde 1,071 geçmiş ilk sinyal (605 seçim, 466 sınav) · spec `4363bb03eadf` · masraf dahil, ilk stop %6
 
-<sub>hücre: seçim / sınav, %</sub>
+| Hedef | Satılan | Kalan parça | Önceki 5 ay | Son 45 gün | En kötü ay |
+|---|---|---|---|---|---|
+| +%10 | hepsi | — | %+0.08 | %+0.11 | %-1.33 |
+| +%15 | hepsi | — | %-0.32 | %+0.50 | %-2.18 |
+| +%20 | hepsi | — | %-0.73 | %+0.82 | %-1.94 |
+| +%10 | ana para | stop girişte, tepeden %10 | %-0.02 | %+0.11 | %-1.40 |
+| +%10 | ana para | stop girişte, tepeden %20 | %-0.06 | %+0.09 | %-1.46 |
+| +%10 | ana para | yalnız stop girişte | %-0.10 | %-0.00 | %-1.47 |
+| +%10 | yarısı | stop girişte, tepeden %10 | %-0.46 | %+0.11 | %-1.72 |
+| +%10 | yarısı | stop girişte, tepeden %20 | %-0.69 | %+0.03 | %-2.04 |
+| +%10 | yarısı | yalnız stop girişte | %-0.92 | %-0.49 | %-2.12 |
+| +%15 | ana para | stop girişte, tepeden %10 | %-0.40 | %+0.43 | %-2.23 |
+| +%15 | ana para | stop girişte, tepeden %20 | %-0.48 | %+0.41 | %-2.31 |
+| +%15 | ana para | yalnız stop girişte | %-0.54 | %+0.27 | %-2.34 |
+| +%15 | yarısı | stop girişte, tepeden %10 | %-0.64 | %+0.25 | %-2.38 |
+| +%15 | yarısı | stop girişte, tepeden %20 | %-0.94 | %+0.16 | %-2.68 |
+| +%15 | yarısı | yalnız stop girişte | %-1.17 | %-0.38 | %-2.78 |
+| +%20 | ana para | stop girişte, tepeden %10 | %-0.80 | %+0.77 | %-2.06 |
+| +%20 | ana para | stop girişte, tepeden %20 | %-0.90 | %+0.71 | %-2.16 |
+| +%20 | ana para | yalnız stop girişte | %-0.96 | %+0.53 | %-2.19 |
+| +%20 | yarısı | stop girişte, tepeden %10 | %-0.94 | %+0.67 | %-2.30 |
+| +%20 | yarısı | stop girişte, tepeden %20 | %-1.23 | %+0.50 | %-2.59 |
+| +%20 | yarısı | yalnız stop girişte | %-1.40 | %-0.04 | %-2.69 |
 
-## Yarınki model · hareketli
+3 gün içinde +%10 gören %46; bunların içinde +%20'yi de gören %42, +%30 %27, +%50 %14
 
-- Seçilen: **yalnız stop %6 + hedef %10** → seçim %+0.09, sınav **%+0.11** · yürürlükteki: seçim %+0.02, sınav %-0.26 → ✅ geçti
-- Sınavda gören: +%5: %52 · +%8: %39 · +%10: %30 · +%12: %25 · +%15: %23 · +%20: %17
+Seçilen: +%10 · hepsi · — → seçim %+0.08, sınav %+0.11 (yürürlükteki %+0.08 / %+0.11)
 
-| Taban | hedefsiz | %8 | %10 | %12 | %15 | %20 |
-|---|---|---|---|---|---|---|
-| stop %4 + tepeden %5 | -0.64 / -0.11 | -0.57 / -0.06 | -0.62 / +0.05 | -0.67 / +0.05 | -0.61 / +0.03 | -0.55 / -0.11 |
-| stop %6 + %8 sonrası tepeden %2 | +0.02 / -0.26 | -0.02 / +0.06 | +0.01 / -0.16 | -0.06 / -0.22 | -0.03 / -0.24 | +0.04 / -0.25 |
-| yalnız stop %4 | -1.69 / -0.73 | -0.17 / -0.38 | -0.10 / -0.43 | -0.64 / -0.48 | -0.85 / -0.40 | -0.91 / -0.45 |
-| yalnız stop %6 | -1.71 / -0.66 | -0.02 / +0.06 | +0.09 / +0.11 | -0.23 / +0.16 | -0.32 / +0.50 | -0.73 / +0.83 |
+## Karar: geçmedi
 
-<sub>hücre: seçim / sınav, %</sub>
-
-## Yarınki model · sessiz
-
-- Seçilen: **yalnız stop %4, hedefsiz** → seçim %+0.57, sınav **%-1.13** · yürürlükteki: seçim %-1.11, sınav %-0.52 → geçmedi
-- Sınavda gören: +%5: %28 · +%8: %9 · +%10: %7 · +%12: %6 · +%15: %3 · +%20: %3
-
-| Taban | hedefsiz | %8 | %10 | %12 | %15 | %20 |
-|---|---|---|---|---|---|---|
-| stop %4 + tepeden %5 | -1.04 / -0.76 | -0.98 / -0.69 | -0.98 / -0.67 | -1.01 / -0.62 | -1.07 / -0.69 | -1.01 / -0.63 |
-| stop %6 + %8 sonrası tepeden %2 | -1.06 / -0.96 | -1.25 / -0.92 | -1.26 / -0.94 | -1.18 / -0.93 | -1.17 / -0.90 | -1.04 / -0.84 |
-| yalnız stop %4 | +0.57 / -1.13 | -1.11 / -0.92 | -1.16 / -0.83 | -1.23 / -0.75 | -1.21 / -1.02 | -1.04 / -0.91 |
-| yalnız stop %6 | +0.42 / -1.14 | -1.25 / -0.92 | -1.30 / -0.83 | -1.37 / -0.75 | -1.35 / -1.02 | -1.18 / -0.92 |
-
-<sub>hücre: seçim / sınav, %</sub>
- 
-99 sn
-
-| İz | Değer | Geçmişte bundan düşük olan anlar |
-|---|---|---|
-| tek büyük satış (30 dk) | 0 | %0 |
-| 12 saatlik tepeye uzaklık | -0.0002471 | %98 |
-| fiyat son 1 dk | 0.0115 | %97 |
-| 30 günde patlama sayısı | 24 | %97 |
-| fiyat 5 dk | 0.01709 | %95 |
-| fiyat 60 dk | 0.08009 | %94 |
-| ortalama işlem büyüklüğü artışı (5 dk) | 1.893 | %93 |
-| fiyat 15 dk | 0.02482 | %92 |
-| hacimli dakika sayısı (15 dk) | 8 | %90 |
-| USDT hacmi son 5 dk | 5.546 | %90 |
-| işlem sayısı son 1 dk | 4.771 | %89 |
-| hacim son 1 dk | 5.127 | %89 |
-| USDT hacmi son 60 dk | 3.642 | %88 |
-| 12 saatlik dipten uzaklık | 0.1177 | %88 |
-
-## Geçmişte en benzer 300 an → sonraki 60 dakika
-
-| | Benzer anlar | Bütün anlar |
-|---|---|---|
-| +%5'i −%3'ten önce gören | %32.0 | %1.3 |
-| +%10'u −%4'ten önce gören | %11.3 | %0.5 |
-| Ortalama net (stop %4, hedef %10) | %-0.86 | %-0.78 |
-
-## Şu an FRAX'ın o anına en çok benzeyenler (19:06)
-
-| Coin | Midas | Benzerlik | Fiyat | Son 60 dk | Hacim artışı 15 dk | 12s dipten |
-|---|---|---|---|---|---|---|
-| MMT | — | %78 | 0.1411 | %+1.9 | ×1.8 | %+5.9 |
-| MON | — | %78 | 0.009014 | %+0.6 | ×1.7 | %+5.7 |
-| FRAX | — | %72 | 0.4548 | %+15.0 | ×9.6 | %+25.8 |
-| HOME | ✅ | %71 | 0.01266 | %+4.8 | ×1.6 | %+37.3 |
-| PREDICT | — | %70 | 0.7492 | %+1.1 | ×1.5 | %+9.2 |
-| CATI | ✅ | %70 | 0.04829 | %+0.8 | ×1.1 | %+10.0 |
-| INIT | ✅ | %69 | 0.28446 | %+0.3 | ×4.2 | %+15.1 |
-| SCR | ✅ | %69 | 0.01545 | %+0.5 | ×1.7 | %+1.4 |
-
-<sub>⭐ = geçmişteki en benzer 300 an kadar yakın · 218 sn · alım önerisi değildir</sub>
+63 sn
