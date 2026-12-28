@@ -1,16 +1,23 @@
-# 👣 Canlı iz takibi — 28.12.2026 13:24 (TR)
+# 👣 Canlı iz takibi — 28.12.2026 13:26 (TR)
 
 Dakikada bir 454 coin izleniyor (bütün Binance spot USDT + 57 Alpha). **Alım listesi değildir: geçmişte 100 izden yalnız birkaçı patladı.**
 
-İze en yakın 5 (1,00 = eşik): APM·α 0.80 · BTW·α 0.73 · OPEN 0.67 · BANK 0.58 · HOLO 0.55 (13:23)
+İze en yakın 5 (1,00 = eşik): BTW·α 0.93 · AIOT·α 0.91 · SHELL 0.87 · ARX·α 0.85 · CITY 0.82 (13:25)
 
 ## Yakalanan izler
 
 | Saat | Coin | Tür | Midas | Güç | Fiyat | Son 60 dk | Sonraki 60 dk en çok | en az |
 |---|---|---|---|---|---|---|---|---|
+| 13:25 | CITY | hareketli | ✅ | hafif | 0.194 | %+2.1 | bekliyor |  |
+| 13:24 | APM·α | alpha | — | iz | 0.001629 | %+7.0 | bekliyor |  |
+| 13:24 | ARX·α | alpha | — | hafif | 0.21806 | %+2.1 | bekliyor |  |
+| 13:24 | AIOT·α | alpha | — | hafif | 0.059611 | %-7.3 | bekliyor |  |
+| 13:24 | OPEN | hareketli | — | hafif | 0.0776 | %+1.7 | bekliyor |  |
+| 13:24 | MITO | hareketli | — | hafif | 0.00327 | %+2.2 | bekliyor |  |
+| 13:24 | MAGIC | hareketli | ✅ | hafif | 0.0716 | %+2.4 | bekliyor |  |
 | 13:19 | STBL·α | alpha | — | iz | 0.013568 | %+3.6 | bekliyor |  |
-| 13:18 | STBL·α | alpha | — | hafif | 0.013568 | %+3.6 | bekliyor |  |
 | 13:18 | STRN·α | alpha | — | hafif | 0.04705 | %+2.8 | bekliyor |  |
+| 13:18 | STBL·α | alpha | — | hafif | 0.013568 | %+3.6 | bekliyor |  |
 | 13:17 | BEAT·α | alpha | — | hafif | 0.046209 | %+2.8 | bekliyor |  |
 | 13:17 | RIVER·α | alpha | — | hafif | 1.3672 | %+2.7 | bekliyor |  |
 | 13:13 | BAR | hareketli | ✅ | hafif | 0.177 | %+5.4 | bekliyor |  |
@@ -35,8 +42,8 @@ Dakikada bir 454 coin izleniyor (bütün Binance spot USDT + 57 Alpha). **Alım 
 | 12:25 | BANK | hareketli | — | hafif | 0.0156 | %+5.4 | bekliyor |  |
 | 12:18 | BTW·α | alpha | — | hafif | 0.55623 | %+1.9 | %+0.3 | %-3.8 |
 | 12:17 | HOME | hareketli | ✅ | hafif | 0.01 | %+6.2 | %+1.9 | %-3.4 |
-| 12:11 | MAGMA·α | alpha | — | hafif | 0.64725 | %+13.6 | %+6.4 | %-0.9 |
 | 12:11 | APM·α | alpha | — | hafif | 0.0015789 | %+9.5 | %+11.2 | %-4.5 |
+| 12:11 | MAGMA·α | alpha | — | hafif | 0.64725 | %+13.6 | %+6.4 | %-0.9 |
 | 11:49 | HOME | hareketli | ✅ | iz | 0.00989 | %+5.1 | %+2.3 | %-2.3 |
 
 ## Bugün patlayanlar (saatlik mumda +%8)
