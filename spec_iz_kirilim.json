@@ -1,0 +1,4 @@
+{"surum": "IZ-KIRILIM-v1", "yazildi": "2026-12-28", "fikir": "Sertan: iz sinyali geldiğinde fiyat 4 saatlik/günlük direnci de kırmışsa daha güvenilirdir",
+ "sinyal": "CIKIS-OGREN ile aynı geçmiş sinyaller (coin başına 12 saatte ilk)", "K3": "sinyal fiyatı > önceki 72 saatin en yükseği (son 4 saat hariç)", "K10": "sinyal fiyatı > önceki 10 günün en yükseği (son 24 saat hariç)",
+ "cikis": "şu anki kart kuralı: hareketli stop %4, +%2 sonrası tepeden %5; sessiz stop %3, +%3 sonrası tepeden %3; en çok 24 saat; masraf dahil", "birincil": "yeni model, iki grup birlikte, K3 ve K10 birlikte var / yok",
+ "gecme": "sınavda (son 45 gün) kırılımlı net>0, kırılımsızdan en az 0,5 puan iyi, en az 30 sinyal; seçim döneminde de aynı yön", "deneme_sayisi": 1}
