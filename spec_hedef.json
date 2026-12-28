@@ -1,0 +1,3 @@
+{"surum": "HEDEF-v1", "yazildi": "2026-12-28", "fikir": "Sertan: ilk sinyalden sonra +%10-15 yeterli, orada çıkılmalı",
+ "sinyal": "CIKIS-OGREN ile aynı geçmiş sinyaller (coin başına 12 saatte ilk), masraf dahil", "taban_kurallar": {"T1": [0.04, 0.02, 0.05, 1440], "T2": [0.06, 0.08, 0.02, 1440], "T3": "yalnız stop %4", "T4": "yalnız stop %6"}, "hedefler": [null, 0.08, 0.10, 0.12, 0.15, 0.20],
+ "secim": "grup ve model başına seçim döneminde (150 gün) ağırlıklı net en iyi taban+hedef; sınav son 45 gün", "terfi": "sınavda o modelin yürürlükteki kuralından en az 0,15 puan iyi, en az 50 sinyal", "ek": "FRAX 28.12 18:10 izine en benzer geçmiş 300 an: betimsel, karar yok"}
