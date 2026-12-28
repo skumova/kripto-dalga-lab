@@ -1,12 +1,14 @@
-# 👣 Canlı iz takibi — 28.12.2026 11:48 (TR)
+# 👣 Canlı iz takibi — 28.12.2026 11:50 (TR)
 
 Dakikada bir 406 coin izleniyor (bütün Binance spot USDT). **Alım listesi değildir: geçmişte 100 izden yalnız birkaçı patladı.**
 
-İze en yakın 5 (1,00 = eşik): REQ 0.88 · HOME 0.73 · KAITO 0.65 · OPEN 0.59 · FRAX 0.54 (11:47)
+İze en yakın 5 (1,00 = eşik): HOME 1.00 · REQ 0.96 · ALGO 0.79 · RUNE 0.74 · KAITO 0.71 (11:49)
 
 ## Yakalanan izler
 
-Henüz yok.
+| Saat | Coin | Tür | Midas | Güç | Fiyat | Son 60 dk | Sonraki 60 dk en çok | en az |
+|---|---|---|---|---|---|---|---|---|
+| 11:49 | HOME | hareketli | ✅ | iz | 0.00989 | %+5.1 | bekliyor |  |
 
 ## Bugün patlayanlar (saatlik mumda +%8)
 
