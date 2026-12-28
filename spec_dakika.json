@@ -1,0 +1,5 @@
+{"surum": "DAKIKA-IZ-v1", "yazildi": "2026-12-28", "soru": "Sessiz coin aniden patlamadan önceki DAKİKALARDA iz var mı (ölü paritede tek büyük alım dahil) ve önceden alarm verilse masraftan sonra kazandırır mı?",
+ "olay": "saatlik mumda en yüksek/açılış >= %8, önceki 24 saatte %3'lük saatlik mum yok, 24s hacim>=30 bin $, saat 00-21 UTC", "kontrol": "aynı koşullu, patlamayan rastgele sessiz saatler (ağırlıklı örneklem, taban oran korunur)",
+ "atesleme": "saat içinde 5 dakika öncesine göre +%3'e ilk ulaşılan dakika; iz yalnız bundan ÖNCEKİ dakikalardan", "pariteler": "USDT, TRY, USDC (1 dk mum)",
+ "donem": "eğitim 2024-07..2025-11, saklı 2025-12..2026-11", "model": "LightGBM tek ayar; pozitif = ateşlemeden 1, 3, 5, 10 dk önce", "islem": "alarmdan sonraki dakikanın açılışı, stop -%4, hedef +%10, 60 dk, yön başı %0,40; saat başına ilk alarm",
+ "olcum": "saklıda günde 20/100/500 alarm düzeyinde: önceden yakalanan patlama payı, isabet, ağırlıklı net", "gecme": "günde 20 ya da 100 alarmda ağırlıklı net ort>0 ve en az 30 örnek alarm", "deneme_sayisi": 1, "tek_atis": true}
