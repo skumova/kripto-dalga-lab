@@ -1,39 +1,69 @@
 [veri] 718 USDT parite taranıyor…
 [veri] 642 parite yüklendi (25 sn), hata 0
-222 token · blok 20189437-26726944 · ilk 2024-06-28 09:57:59
-108/1308 parça kaldı
-100 parça · 186,577 transfer · 827 sn
-10,497,872 transfer · eksik parça 0
-# Zincir izi: Binance'e giren ve çıkan coinler
+sessizken patlayan saat 905+976 · patlamayan sessiz saat 1,647,141+1,561,873 · 34 sn
+2000/14881 · 155 sn
+4000/14881 · 244 sn
+6000/14881 · 334 sn
+8000/14881 · 430 sn
+10000/14881 · 525 sn
+12000/14881 · 624 sn
+14000/14881 · 730 sn
+okunan 14881/14881 · hata 0 []
+# Patlamadan önceki dakikalar
 
-Spec `6a77080e2981` · 10,497,872 transfer · 200 coin · 744,814 an
+Spec `a8ce3a403ef8` · sessizken patlayan 1,842 saat, karşılaştırma 13,000 sessiz saat · 2,5 yılda gerçek sıklık: 1,706 sessiz saatte 1
 
-Aylık transfer sayısı: 2024-06 15,615 · 2024-07 215,665 · 2024-08 211,174 · 2024-09 198,668 · 2024-10 309,460 · 2024-11 469,344 · 2024-12 545,286 · 2025-01 364,158 · 2025-02 313,332 · 2025-03 263,906 · 2025-04 293,216 · 2025-05 329,950 · 2025-06 330,859 · 2025-07 376,519 · 2025-08 392,458 · 2025-09 421,953 · 2025-10 430,033 · 2025-11 397,003 · 2025-12 312,532 · 2026-01 422,063 · 2026-02 398,677 · 2026-03 403,569 · 2026-04 476,031 · 2026-05 364,097 · 2026-06 503,531 · 2026-07 375,477 · 2026-08 356,163 · 2026-09 621,330 · 2026-10 382,797 · 2026-11 2,314 · 2026-12 692
+## İz ne kadar önce görünüyor? (saklı dönem; 0,50 = hiç yok, 1,00 = kusursuz)
 
-| Tutma | Dönem | İşlem | Kazanan | Net/işlem | Kontrol | Aylık t |
+- Yükselişten 1 dk önce: 0.911 (n=956)
+- Yükselişten 2 dk önce: 0.852 (n=956)
+- Yükselişten 3 dk önce: 0.820 (n=956)
+- Yükselişten 5 dk önce: 0.803 (n=956)
+- Yükselişten 10 dk önce: 0.745 (n=956)
+- Yükselişten 15 dk önce: 0.722 (n=956)
+
+## Tek tek izler: yükselişten 1 dk ve 10 dk önce, sıradan sessiz dakikaya göre (0,50 = fark yok)
+
+| İz | eğitim 1 dk | saklı 1 dk | saklı 10 dk |
+|---|---|---|---|
+| USDT hacmi son 5 dk | 0.90 | 0.91 | 0.70 |
+| USDT hacmi son 15 dk | 0.89 | 0.90 | 0.70 |
+| fiyat 15 dk | 0.88 | 0.89 | 0.68 |
+| fiyat 5 dk | 0.88 | 0.89 | 0.63 |
+| USDT işlem sayısı son 15 dk | 0.89 | 0.89 | 0.69 |
+| fiyat 60 dk | 0.88 | 0.88 | 0.70 |
+| TRY/USDC hacmi son 15 dk | 0.85 | 0.87 | 0.68 |
+| USDT hacmi son 60 dk | 0.86 | 0.86 | 0.69 |
+| TRY/USDC hacmi son 60 dk | 0.82 | 0.82 | 0.66 |
+| oynaklık son 60 dk / önceki 11 saat | 0.82 | 0.81 | 0.67 |
+| USDT alıcı payı 60 dk | 0.76 | 0.72 | 0.61 |
+| USDT alıcı payı 15 dk | 0.72 | 0.68 | 0.59 |
+| TRY/USDC tek büyük alım (30 dk) | 0.56 | 0.62 | 0.59 |
+| saat | 0.55 | 0.58 | 0.62 |
+| işlemsiz dakika payı (60 dk) | 0.43 | 0.44 | 0.46 |
+| çeyrek saate göre dakika | 0.43 | 0.44 | 0.51 |
+| TRY/USDC fiyatı önde mi | 0.50 | 0.54 | 0.50 |
+| 12 saatlik hacim | 0.54 | 0.54 | 0.48 |
+| tek büyük satış (30 dk) | 0.41 | 0.47 | 0.52 |
+| işlemsiz dakika payı (12 saat) | 0.52 | 0.51 | 0.52 |
+| USDT tek büyük alım (30 dk) | 0.42 | 0.51 | 0.55 |
+| BTC 5 dk | 0.50 | 0.50 | 0.50 |
+| BTC 60 dk | 0.51 | 0.50 | 0.50 |
+
+**Ölü anda tek büyük alım (TRY/USDC, son 30 dk'da, saatlik ortalama hacmin en az 2 katı):** patlamadan 1 dk önce %0.8 · sıradan sessiz dakikada %0.4
+
+**Ölü anda tek büyük alım (USDT, son 30 dk'da, saatlik ortalama hacmin en az 2 katı):** patlamadan 1 dk önce %0.0 · sıradan sessiz dakikada %0.0
+
+**Ateşleme dakikası:** tam saat başında (ilk 2 dk) %12 (rastgele olsa %3) · çeyrek başlarında (:00/:15/:30/:45 + 1 dk) %23 (rastgele %13)
+
+## Alarm verseydik (saklı 12 ay, gerçek sıklıkla ağırlıklı)
+
+| Günde alarm | Patlamadan önce yakalanan | 100 alarmda gerçek patlama | Net/işlem | Patlamalar neti | Boş alarm neti | Örnek alarm (patlama/boş) |
 |---|---|---|---|---|---|---|
-| 24s | geliştirme | 1652 | %40 | %-0.78 | %-1.06 | -3.3 |
-| 24s | saklı | 1238 | %36 | %-0.96 | %-0.91 | -5.0 |
-| 72s | geliştirme | 1643 | %39 | %-0.93 | %-1.25 | -1.9 |
-| 72s | saklı | 1233 | %35 | %-1.43 | %-0.99 | -3.8 |
-
-## Akışa göre sonraki hareket (z dilimleri; + = borsaya giriş)
-
-| Dilim | Dönem | An | 6s'te +%12 | 24s ort. getiri (evrene göre) |
-|---|---|---|---|---|
-| büyük çıkış z≤-3 | geliştirme | 5,443 | %1.27 | %+0.10 |
-| çıkış -3..-1 | geliştirme | 45,447 | %1.26 | %+0.04 |
-| normal | geliştirme | 348,620 | %1.22 | %-0.00 |
-| giriş 1..3 | geliştirme | 44,430 | %0.72 | %-0.02 |
-| büyük giriş z>3 | geliştirme | 7,928 | %0.55 | %-0.17 |
-| büyük çıkış z≤-3 | saklı | 4,118 | %1.34 | %-0.03 |
-| çıkış -3..-1 | saklı | 28,291 | %1.50 | %+0.02 |
-| normal | saklı | 228,128 | %1.38 | %+0.01 |
-| giriş 1..3 | saklı | 27,538 | %0.72 | %-0.10 |
-| büyük giriş z>3 | saklı | 4,840 | %0.64 | %-0.10 |
-
-Patlamadan önceki 24 saatte (n=9,101): ortanca z -0.13 (diğer anlar -0.04); büyük giriş payı %0.9 (diğer %1.7); büyük çıkış payı %1.4 (diğer %1.3)
+| 20 | %28.1 | 12.1 | %-1.18 | %+1.67 | %-1.56 | 863/37 |
+| 100 | %64.0 | 2.6 | %-0.63 | %+3.91 | %-0.75 | 941/205 |
+| 500 | %72.4 | 0.5 | %-0.78 | %+4.67 | %-0.81 | 948/1047 |
 
 ## Karar: geçmedi
 
-2808 sn
+816 sn
