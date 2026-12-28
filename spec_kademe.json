@@ -1,0 +1,4 @@
+{"surum": "KADEME-v1", "yazildi": "2026-12-28", "fikir": "Sertan: +%10 ve üzerinde ana parayı çek, kârı bırak",
+ "sinyal": "yarınki model (IZ-OGREN şampiyonu), hareketli coinler, coin başına 12 saatte ilk sinyal; giriş sonraki dakika, ilk stop %6, masraf yön başı %0,40 (satılan her parçaya)",
+ "hedef": [0.10, 0.15, 0.20], "satilan": {"hepsi": 1.0, "ana para": "1/(1+hedef)", "yarısı": 0.5}, "kalan": {"K1": "stop girişte, tepeden %10 geri çekilme", "K2": "stop girişte, tepeden %20", "K3": "yalnız stop girişte"}, "sure": "ilk hedefe 24 saat; kalan en çok 72 saat",
+ "secim": "seçim döneminde (150 gün) en yüksek ağırlıklı net", "sinav": "son 45 gün; yürürlükteki kurala (stop %6, +%10'da hepsi) karşı", "terfi": "seçimde ve sınavda en az 0,15 puan iyi", "deneme_sayisi": 1}
