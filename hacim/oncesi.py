@@ -25,13 +25,23 @@ def yol(a):
         z = ozet(tam(d, ix)); return None if z is None else dict(net=y[KI], tepe=y[-1], **z)
     except Exception: return None
 def auc(y, p, w=None): r = pd.Series(p).rank().values; n1 = y.sum(); n0 = len(y) - n1; return (r[y].sum() - n1 * (n1 + 1) / 2) / (n1 * n0) if n1 and n0 else np.nan
+class Lojistik:
+    """L2 lojistik (C ile, sabit terim cezasız), Newton"""
+    def __init__(s, C): s.C = C
+    def fit(s, X, y, sample_weight):
+        Z = np.column_stack([np.ones(len(X)), X]); b = np.zeros(Z.shape[1]); D = np.eye(len(b)); D[0, 0] = 0; w = sample_weight * s.C
+        for _ in range(100):
+            q = 1 / (1 + np.exp(-Z @ b)); g = Z.T @ (w * (q - y)) + D @ b; dl = np.linalg.solve((Z * (w * q * (1 - q))[:, None]).T @ Z + D, g); b -= dl
+            if abs(dl).max() < 1e-9: break
+        s.b = b; return s
+    def predict_proba(s, X): q = 1 / (1 + np.exp(-(s.b[0] + X @ s.b[1:]))); return np.column_stack([1 - q, q])
 def main():
-    kontrol(H, "ONCESI-v1"); from sklearn.linear_model import LogisticRegression
+    kontrol(H, "ONCESI-v1")
     t0 = time.time(); T = IK.ilk(pd.read_csv(f"{HT.KOK}/veri/gil/iz_alarm.csv", parse_dates=["t"])); T = T[(T.model == "eski") & (T.gr == "hareketli")].reset_index(drop=True); an = list(dict.fromkeys(zip(T.coin, T.s)))
     with ProcessPoolExecutor(24) as ex: Y = dict(zip(an, ex.map(yol, an, chunksize=10)))
     R = pd.DataFrame([dict(coin=r.coin, s=r.s, d=r.d, w=r.w, **Y[(r.coin, r.s)]) for r in T.itertuples() if Y[(r.coin, r.s)]]).sort_values("s").reset_index(drop=True); R["ok"] = R.net >= .10 - 2 * HD.M - 1e-9; i, j = (R.d == "secim").values, (R.d == "sinav").values
     ref = R.loc[i, F]; don = lambda X: np.column_stack([np.nan_to_num(np.where(X[f].notna(), np.searchsorted(np.sort(ref[f].dropna().values), X[f].values) / ref[f].notna().sum(), .5), nan=.5) - .5 for f in F]); X = don(R); y = R.ok.values; w = R.w.values
-    ogr = lambda m: LogisticRegression(C=.05, max_iter=2000).fit(X[m], y[m], sample_weight=w[m] / w[m].mean()); p = np.full(len(R), np.nan); ii = np.flatnonzero(i)
+    ogr = lambda m: Lojistik(.05).fit(X[m], y[m], sample_weight=w[m] / w[m].mean()); p = np.full(len(R), np.nan); ii = np.flatnonzero(i)
     for k in np.array_split(ii, 5): m = np.zeros(len(R), bool); m[np.setdiff1d(ii, k)] = True; p[k] = ogr(m).predict_proba(X[k])[:, 1]
     M = ogr(i); p[j] = M.predict_proba(X[j])[:, 1]; es = np.median(p[i]); o = lambda m: f"{m.sum()} | %{100*np.average(R.net[m], weights=w[m]):+.2f} | %{100*np.average(y[m], weights=w[m]):.0f}" if m.sum() else "0 | — | —"
     L = ["# Tutan ve tutmayan sinyaller, sinyalden önce farklı mıydı?", "", f"{len(R)} geçmiş ilk sinyal (hareketli) · {y.sum()} tanesi +%10'a ulaştı · spec `{H}` · masraf dahil", "", "## Tek tek farklar", "", "| Sinyalden önce | Tutan (ortanca) | Tutmayan (ortanca) | Ayırma 5 ay | Ayırma 45 gün | |", "|---|---|---|---|---|---|"]
