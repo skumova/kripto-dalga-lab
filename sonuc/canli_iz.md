@@ -1,8 +1,8 @@
-# 👣 Canlı iz takibi — 28.12.2026 13:20 (TR)
+# 👣 Canlı iz takibi — 28.12.2026 13:24 (TR)
 
 Dakikada bir 454 coin izleniyor (bütün Binance spot USDT + 57 Alpha). **Alım listesi değildir: geçmişte 100 izden yalnız birkaçı patladı.**
 
-İze en yakın 5 (1,00 = eşik): STBL·α 1.01 · BANK 0.95 · BAR 0.92 · APM·α 0.92 · STRN·α 0.90 (13:19)
+İze en yakın 5 (1,00 = eşik): APM·α 0.80 · BTW·α 0.73 · OPEN 0.67 · BANK 0.58 · HOLO 0.55 (13:23)
 
 ## Yakalanan izler
 
@@ -33,8 +33,8 @@ Dakikada bir 454 coin izleniyor (bütün Binance spot USDT + 57 Alpha). **Alım 
 | 12:39 | APM·α | alpha | — | iz | 0.001657 | %+10.2 | bekliyor |  |
 | 12:34 | BANK | hareketli | — | iz | 0.0159 | %+7.4 | bekliyor |  |
 | 12:25 | BANK | hareketli | — | hafif | 0.0156 | %+5.4 | bekliyor |  |
-| 12:18 | BTW·α | alpha | — | hafif | 0.55623 | %+1.9 | bekliyor |  |
-| 12:17 | HOME | hareketli | ✅ | hafif | 0.01 | %+6.2 | bekliyor |  |
+| 12:18 | BTW·α | alpha | — | hafif | 0.55623 | %+1.9 | %+0.3 | %-3.8 |
+| 12:17 | HOME | hareketli | ✅ | hafif | 0.01 | %+6.2 | %+1.9 | %-3.4 |
 | 12:11 | MAGMA·α | alpha | — | hafif | 0.64725 | %+13.6 | %+6.4 | %-0.9 |
 | 12:11 | APM·α | alpha | — | hafif | 0.0015789 | %+9.5 | %+11.2 | %-4.5 |
 | 11:49 | HOME | hareketli | ✅ | iz | 0.00989 | %+5.1 | %+2.3 | %-2.3 |
@@ -48,5 +48,5 @@ Dakikada bir 454 coin izleniyor (bütün Binance spot USDT + 57 Alpha). **Alım 
 ## Karne (28.12'den beri)
 
 - Tüm izler: 1 sonuçlandı · 60 dk'da +%5 gören 0 · +%10 gören 0 · işlem yapılsa ortalama %-1.10
-- Hafif izler (mail gitmez): 2 sonuçlandı · 60 dk'da +%5 gören 2 · +%10 gören 1 · işlem yapılsa ortalama %+7.01
+- Hafif izler (mail gitmez): 4 sonuçlandı · 60 dk'da +%5 gören 2 · +%10 gören 1 · işlem yapılsa ortalama %+3.10
 - Hareketli coinler: 1 sonuçlandı · 60 dk'da +%5 gören 0 · +%10 gören 0 · işlem yapılsa ortalama %-1.10
