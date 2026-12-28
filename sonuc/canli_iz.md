@@ -1,13 +1,14 @@
-# 👣 Canlı iz takibi — 28.12.2026 12:24 (TR)
+# 👣 Canlı iz takibi — 28.12.2026 12:26 (TR)
 
 Dakikada bir 454 coin izleniyor (bütün Binance spot USDT + 57 Alpha). **Alım listesi değildir: geçmişte 100 izden yalnız birkaçı patladı.**
 
-İze en yakın 5 (1,00 = eşik): APT 0.38 · AIOT·α 0.32 · LDO 0.31 · BONK 0.25 · MAGMA·α 0.24 (12:23)
+İze en yakın 5 (1,00 = eşik): BANK 0.95 · APT 0.74 · MAGMA·α 0.69 · KMNO 0.68 · BONK 0.65 (12:25)
 
 ## Yakalanan izler
 
 | Saat | Coin | Tür | Midas | Güç | Fiyat | Son 60 dk | Sonraki 60 dk en çok | en az |
 |---|---|---|---|---|---|---|---|---|
+| 12:25 | BANK | hareketli | — | hafif | 0.0156 | %+5.4 | bekliyor |  |
 | 12:18 | BTW·α | alpha | — | hafif | 0.55623 | %+1.9 | bekliyor |  |
 | 12:17 | HOME | hareketli | ✅ | hafif | 0.01 | %+6.2 | bekliyor |  |
 | 12:11 | MAGMA·α | alpha | — | hafif | 0.64725 | %+13.6 | bekliyor |  |
