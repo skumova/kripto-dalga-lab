@@ -1,6 +1,6 @@
 {
  "_aciklama": "KESİN ELENENLER — dürüst testte (ön-kayıtlı, maliyetli, delist dahil) başarısız olan stratejiler. Bu spec hash'leriyle araştırma koşusu BAŞLATILAMAZ (elenen_kontrol.py). Aynı fikri yeniden denemeden önce ELENENLER.md'deki gerekçe okunmalı ve yeni bir ön-kayıt yazılmalı.",
- "guncelleme": "2026-12-27",
+ "guncelleme": "2026-12-28",
  "elenenler": [
   {
    "ad": "KDL-v1 (H1 BANKER-K, H2 RS-BTC, H3 KAPİTÜLASYON)",
@@ -187,6 +187,18 @@
    "spec_hash": "311e27d4f9cc",
    "tarih": "2026-12-27",
    "neden": "503 coin, 1183 ek parite: yakalama artmadı (saklı %28,6→%28,1; sessizlikte %1,8→%1,7). Yön: en iyi dilim net −%0,58, artı ay 0/6. Pariteler aynı dakikada birlikte hareket ediyor."
+  },
+  {
+   "ad": "ZINCIR-AKIS-v1 (Binance cüzdanından büyük çıkışta alım, 24s/72s; 2 deneme)",
+   "spec_hash": "6a77080e2981",
+   "tarih": "2026-12-28",
+   "neden": "10,5 milyon transfer, 200 coin: saklı net −%0,96 / −%1,43, kontrolden kötü. Bilgi: büyük girişten sonra patlama yarı yarıya seyrek."
+  },
+  {
+   "ad": "DAKIKA-IZ-v1 (patlamadan önceki dakikalarda iz, alarmla alım)",
+   "spec_hash": "a8ce3a403ef8",
+   "tarih": "2026-12-28",
+   "neden": "İz gerçek (10 dk önce AUC 0,75; 5 dk 0,80; saklı) ama patlama 1.706 sessiz saatte 1: günde 100 alarmda isabet %2,6, net −%0,63; günde 20 alarmda net −%1,18."
   }
  ]
 }
