@@ -1,13 +1,16 @@
-# 👣 Canlı iz takibi — 28.12.2026 13:18 (TR)
+# 👣 Canlı iz takibi — 28.12.2026 13:20 (TR)
 
 Dakikada bir 454 coin izleniyor (bütün Binance spot USDT + 57 Alpha). **Alım listesi değildir: geçmişte 100 izden yalnız birkaçı patladı.**
 
-İze en yakın 5 (1,00 = eşik): BAR 0.99 · APM·α 0.98 · RIVER·α 0.88 · SHELL 0.86 · arc·α 0.85 (13:17)
+İze en yakın 5 (1,00 = eşik): STBL·α 1.01 · BANK 0.95 · BAR 0.92 · APM·α 0.92 · STRN·α 0.90 (13:19)
 
 ## Yakalanan izler
 
 | Saat | Coin | Tür | Midas | Güç | Fiyat | Son 60 dk | Sonraki 60 dk en çok | en az |
 |---|---|---|---|---|---|---|---|---|
+| 13:19 | STBL·α | alpha | — | iz | 0.013568 | %+3.6 | bekliyor |  |
+| 13:18 | STBL·α | alpha | — | hafif | 0.013568 | %+3.6 | bekliyor |  |
+| 13:18 | STRN·α | alpha | — | hafif | 0.04705 | %+2.8 | bekliyor |  |
 | 13:17 | BEAT·α | alpha | — | hafif | 0.046209 | %+2.8 | bekliyor |  |
 | 13:17 | RIVER·α | alpha | — | hafif | 1.3672 | %+2.7 | bekliyor |  |
 | 13:13 | BAR | hareketli | ✅ | hafif | 0.177 | %+5.4 | bekliyor |  |
@@ -18,9 +21,9 @@ Dakikada bir 454 coin izleniyor (bütün Binance spot USDT + 57 Alpha). **Alım 
 | 13:04 | HOME | hareketli | ✅ | hafif | 0.01005 | %+2.7 | bekliyor |  |
 | 13:04 | VTHO | hareketli | — | hafif | 0.000398 | %+2.1 | bekliyor |  |
 | 13:03 | HOLO | hareketli | — | hafif | 0.0364 | %+3.1 | bekliyor |  |
-| 13:02 | MAGMA·α | alpha | — | hafif | 0.67716 | %+6.7 | bekliyor |  |
 | 13:02 | APM·α | alpha | — | hafif | 0.0016202 | %+3.6 | bekliyor |  |
 | 13:02 | BIRB·α | alpha | — | hafif | 0.086346 | %+1.7 | bekliyor |  |
+| 13:02 | MAGMA·α | alpha | — | hafif | 0.67716 | %+6.7 | bekliyor |  |
 | 13:02 | BANK | hareketli | — | hafif | 0.0163 | %+7.9 | bekliyor |  |
 | 13:02 | ONG | sessiz | — | hafif | 0.05066 | %+1.6 | bekliyor |  |
 | 12:49 | EDEN | hareketli | ✅ | hafif | 0.04717 | %+0.0 | bekliyor |  |
