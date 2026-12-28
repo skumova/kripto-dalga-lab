@@ -1,27 +1,38 @@
-## 📈 KTS-v2 — 28.12.2026 günlük hedef (AKTİF)
+# Geniş liste taraması — 28.12 03:14 TR
 
-🔒 Stabil sürüm kilitli · spec `5ee81cd370e9` · kod `04e49935fabc`
+Liste 287 · incelenen 270 (Binance 224, Gate 46) · hacmi 2M üstü 45 · verisi olmayan 11: AI16Z BASED BEAM BNX EOS LAUNCHCOIN OMNI CAT IP TON VANRY
+BTC 49,282.20 · 15m kapanış 49,282.20 · 15m EMA50 49,737.34 · kapı KAPALI
 
-**Canlı karne** (başlangıç 14.12.2026): KTS **%+0.3** · aynı dönem BTC/ETH 50/50 al-tut %+10.9
+## Hacmi yeterli (≥2M $)
 
-Varyant **T3_TREND_VOL_VIX** · karar 27.12.2026 kapanışı · VIX (önceki ABD kapanışı) **15.7**
+| Coin | Veri | Fiyat | Alım | Uzaklık % | Stop | Hedef 1 | Risk % | R1 | Sakin | Hacim M$ | 24s % | 7g % | Günlük üstü |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BCH | Binance | 185.5 | 184.153 – 185.5 | 0.0 | 182.238 | 190.004 | 1.4 | 2.0 | ⭐ | 2.1 | -0.1 | +1.5 | hayır |
+| ENA | Binance | 0.126 | 0.124058 – 0.126 | 0.0 | 0.122465 | 0.130157 | 2.1 | 2.0 | ⭐ | 18.1 | -3.2 | +0.6 | evet |
+| HYPE | Binance | 69.25 | 68.6304 – 69.25 | 0.0 | 67.1652 | 71 | 2.6 | 1.2 | ⭐ | 11.9 | -0.5 | +3.0 | evet |
+| ETH | Binance | 1578.97 | 1562.26 – 1578.97 | 0.0 | 1529.51 | 1625.73 | 2.6 | 1.3 | ⭐ | 313.9 | -0.0 | +2.4 | evet |
+| UNI | Binance | 4.553 | 4.45639 – 4.54019 | 0.3 | 4.32065 | 4.739 | 3.9 | 1.4 | ⭐ | 17.0 | +0.1 | +3.1 | evet |
+| TAO | Binance | 182 | 175.847 – 179.809 | 1.2 | 169.05 | 190.8 | 4.9 | 1.5 | ⭐ | 15.6 | -2.0 | +7.4 | evet |
+| LIT | Gate | 2.606 | 2.52627 – 2.5948 | 0.4 | 2.42687 | 2.735 | 5.2 | 1.3 |  | 3.1 | -2.5 | +5.0 | evet |
+| STRK | Binance | 0.05868 | 0.0571868 – 0.05868 | 0.0 | 0.0548284 | 0.0641434 | 5.4 | 2.0 | ⭐ | 21.5 | -4.0 | +8.7 | evet |
+| CATI | Binance | 0.04425 | 0.0440314 – 0.04425 | 0.0 | 0.0402653 | 0.0518914 | 8.8 | 2.0 | ⭐ | 3.3 | +0.3 | +27.9 | evet |
 
-| Varlık | Fiyat | Trend oyu | Bugünkü hedef | Dünkü hedef | Yapılacak |
-|---|---|---|---|---|---|
-| BTC | 49,282.20 | 1/4 | **%4** | %4 | değişiklik yok |
-| ETH | 1,578.97 | 1/4 | **%5** | %5 | değişiklik yok |
-| USDT | | | **%91** | | |
+## Hacmi düşük (0,5–2M $) — kural bu grupta sınanmadı
 
-**Örnek 1,000 USDT kasa için:** BTC ≈ 43 USDT · ETH ≈ 47 USDT · USDT ≈ 910
+| Coin | Veri | Fiyat | Alım | Uzaklık % | Stop | Hedef 1 | Risk % | R1 | Sakin | Hacim M$ | 24s % | 7g % | Günlük üstü |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| SUPER | Binance | 0.0956 | 0.0936758 – 0.0956 | 0.0 | 0.0930633 | 0.0977871 | 1.7 | 2.0 | ⭐ | 0.6 | -5.7 | +6.0 | hayır |
+| MEME | Binance | 0.000368 | 0.000364167 – 0.000368 | 0.0 | 0.000357762 | 0.000382727 | 2.3 | 2.0 | ⭐ | 1.8 | +0.3 | +7.6 | evet |
+| RAY | Binance | 1.3176 | 1.30951 – 1.3176 | 0.0 | 1.26632 | 1.4036 | 3.6 | 1.9 | ⭐ | 0.6 | -1.0 | +4.2 | evet |
+| AERO | Binance | 0.4049 | 0.402132 – 0.4049 | 0.0 | 0.388908 | 0.4324 | 3.6 | 2.0 | ⭐ | 1.6 | -1.3 | -1.5 | evet |
+| ORCA | Binance | 1.034 | 1.00467 – 1.03183 | 0.2 | 0.979589 | 1.09557 | 3.8 | 2.0 | ⭐ | 1.4 | -4.1 | +4.7 | evet |
+| BARD | Binance | 0.0834 | 0.0818215 – 0.0834 | 0.0 | 0.0792851 | 0.0892621 | 4.0 | 2.0 | ⭐ | 1.1 | +3.9 | -1.8 | evet |
+| SENT | Binance | 0.02786 | 0.0273156 – 0.02786 | 0.0 | 0.0264088 | 0.02916 | 4.3 | 1.3 | ⭐ | 0.8 | +1.3 | +10.2 | evet |
+| CITY | Binance | 0.191 | 0.188541 – 0.190755 | 0.1 | 0.180983 | 0.201 | 4.6 | 1.3 |  | 0.6 | +0.5 | +2.7 | evet |
+| CHIP | Binance | 0.01932 | 0.0189828 – 0.01932 | 0.0 | 0.0182456 | 0.020963 | 4.7 | 2.0 | ⭐ | 0.7 | -4.2 | +13.1 | hayır |
+| VVV | Gate | 32.222 | 32.004 – 32.222 | 0.0 | 30.5046 | 34.571 | 5.0 | 1.5 | ⭐ | 1.5 | -2.7 | +3.0 | evet |
+| COW | Binance | 0.1122 | 0.109004 – 0.112083 | 0.1 | 0.103068 | 0.125495 | 6.8 | 2.0 | ⭐ | 0.6 | -0.4 | +14.7 | evet |
+| PNUT | Gate | 0.01244 | 0.011344 – 0.0123724 | 0.5 | 0.0104823 | 0.0146099 | 11.6 | 2.0 | ⭐ | 1.2 | -2.6 | +68.9 | hayır |
+| MOVE | Binance | 0.004162 | 0.00410809 – 0.004162 | 0.0 | 0.00360122 | 0.0052027 | 12.9 | 2.0 | ⭐ | 1.7 | -13.6 | +16.6 | evet |
 
-### Seviyeler (stop/hedef yerine geçen eşikler)
-Pozisyon tek bir stopla değil, 4 trend eşiğiyle kademeli değişir. **Günlük kapanış** (03:00 TR) bir eşiğin altına inerse o varlığın payı ¼ azalır, üstüne çıkarsa ¼ artar. Tüm eşiklerin altında = o varlıkta %0 (tamamen USDT).
-
-| Varlık | Fiyat | SMA20 | SMA50 | SMA100 | SMA200 |
-|---|---|---|---|---|---|
-| BTC | 49,282.20 | 🟢 47,147.85 | 🔴 55,611.34 | 🔴 68,780.47 | 🔴 68,379.75 |
-| ETH | 1,578.97 | 🟢 1,491.05 | 🔴 1,638.19 | 🔴 2,065.72 | 🔴 2,036.31 |
-
-🟢 fiyat eşiğin üstünde (o oy pozitif) · 🔴 altında. Ek olarak: oynaklık yükselirse pay küçülür; VIX > 25 olursa yarıya, > 35 olursa sıfıra iner.
-
-<sub>Emirler ertesi gün açılışta (03:00 TR sonrası) uygulanır. Kaldıraç yok. Yatırım tavsiyesi değildir; kurallı bir sistem çıktısıdır.</sub>
+<sub>Yatırım tavsiyesi değildir.</sub>
