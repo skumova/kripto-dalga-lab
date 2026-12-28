@@ -9,6 +9,7 @@
  },
  "reddedilen": [
   "Aster_DEX",
+  "BRICSNews",
   "ButterNetworkio",
   "CryptoHayes",
   "KyleSamani"
@@ -20,31 +21,31 @@
   "wublockchainenglish",
   "cointelegraph"
  ],
- "guncelleme": "2026-12-28T08:49Z",
+ "guncelleme": "2026-12-28T23:30Z",
  "durum": {
   "WatcherGuru": {
-   "son": "2026-12-28 07:20",
-   "ay": 450,
+   "son": "2026-12-28 15:06",
+   "ay": 446,
    "aktif": true
   },
   "cointelegraph": {
-   "son": "2026-12-28 06:10",
-   "ay": 393,
+   "son": "2026-12-28 16:23",
+   "ay": 390,
    "aktif": true
   },
   "wublockchainenglish": {
-   "son": "2026-12-28 07:28",
-   "ay": 308,
+   "son": "2026-12-28 17:50",
+   "ay": 311,
    "aktif": true
   },
   "lookonchainchannel": {
-   "son": "2026-12-28 05:20",
-   "ay": 295,
+   "son": "2026-12-28 13:55",
+   "ay": 301,
    "aktif": true
   },
   "binance_announcements": {
-   "son": "2026-12-28 08:01",
-   "ay": 96,
+   "son": "2026-12-28 11:02",
+   "ay": 97,
    "aktif": true
   },
   "whale_alert": {
