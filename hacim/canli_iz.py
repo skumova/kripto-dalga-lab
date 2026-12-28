@@ -43,13 +43,47 @@ def sonuc(E):
             if q.h >= 1.10 * g: e = .10; break
         E.loc[i, ["giris", "yuksek60", "dusuk60", "net60"]] = [g, d.h.max() / g - 1, d.l.min() / g - 1, e - 2 * M]
     return E
+KART = f"{HT.OUT}/canli_iz_kart.json"
+def kartlar(E, buf, eski):
+    """Coin başına tek kart: ilk sinyal esastır, sonrakiler 'tekrar' sayılır. Yeni kart ancak öncekinin üstünden 12 saat geçip kapanmışsa.
+    Çıkış: ilk fiyatın %3 altı; tepe en az +%3 olduysa tepeden %3 geri çekilme; en çok 24 saat."""
+    K_ = [dict(k) for k in eski]
+    for x in E[E.guc >= 1].sort_values("t").itertuples():
+        t = pd.Timestamp(x.t); on = [k for k in K_ if k["coin"] == x.coin]; k = on[-1] if on else None
+        if k and pd.Timestamp(k["t"]) == t: continue
+        if k and (k["durum"] == "açık" or t < pd.Timestamp(k["t"]) + pd.Timedelta(hours=12)):
+            if str(t) not in k["tekrar"] and t > pd.Timestamp(k["t"]): k["tekrar"].append(str(t))
+            continue
+        hf = E[(E.coin == x.coin) & (E.guc == 0) & (pd.to_datetime(E.t) < t) & (pd.to_datetime(E.t) > t - pd.Timedelta(hours=3))].sort_values("t")
+        K_.append(dict(coin=x.coin, t=str(t), grup=x.grup, guc=int(x.guc), midas=bool(x.midas), ilk=float(x.fiyat), giris=None, tekrar=[], durum="açık", neden="", tepe=0., dip=0., simdi=0., cikis=None, sonuc=None, son=str(t), hafif=[str(hf.t.iloc[0]), float(hf.fiyat.iloc[0])] if len(hf) else None, bildirim=["yeni"] if eski is None else []))
+    for k in K_:
+        u = buf.get(k["coin"] + "USDT"); t = pd.Timestamp(k["t"])
+        if u is None: continue
+        d = u[(u.index > t) & (u.index <= t + pd.Timedelta(hours=24)) & (u.kapali if "kapali" in u else True)]; d = d[d.o.notna()]
+        if not len(d) or (k["durum"] != "açık" and pd.Timestamp(k["son"]) >= d.index[-1]) or d.index[0] > t + 30 * DK: continue
+        g = k["giris"] = k["giris"] or float(d.o.iloc[0]); k["tepe"], k["dip"], k["simdi"], k["son"] = float(d.h.max() / g - 1), float(d.l.min() / g - 1), float(d.c.iloc[-1] / g - 1), str(d.index[-1])
+        if k["durum"] != "açık": continue
+        tp = g
+        for q in d.itertuples():
+            sv = max(.97 * g, .97 * tp if tp >= 1.03 * g else 0)
+            if q.l <= sv: k.update(durum="kapandı", neden="tepeden geri çekildi" if tp >= 1.03 * g else "stop", cikis=[str(q.Index), float(min(sv, q.o))], sonuc=float(min(sv, q.o) / g - 1 - 2 * M)); break
+            tp = max(tp, q.h)
+        else:
+            if d.index[-1] >= t + pd.Timedelta(hours=24) - DK: k.update(durum="kapandı", neden="24 saat doldu", cikis=[str(d.index[-1]), float(d.c.iloc[-1])], sonuc=float(d.c.iloc[-1] / g - 1 - 2 * M))
+        k["seviye"] = float(max(.97 * g, .97 * tp if tp >= 1.03 * g else 0))
+    return K_
 def yaz(E, O, say, es, bas):
     yakin = bas
     E.to_csv(CSV, index=False, float_format="%.6g"); T_ = E; E = E[pd.to_datetime(E.t) >= simdi() - pd.Timedelta(hours=16)] if len(E) else E; O = [o for o in O if o[1] >= simdi() - pd.Timedelta(hours=16)]; f = lambda x: f"{x:.5g}"; s = lambda t: f"{pd.Timestamp(t)+TR:%H:%M}"; B = T_.dropna(subset=["net60"])
     L = [f"# 👣 Canlı iz takibi — {simdi()+TR:%d.%m.%Y %H:%M} (TR)", "", f"Dakikada bir {say} coin izleniyor (bütün Binance spot USDT + {len(AMAP)} Alpha). **Alım listesi değildir: geçmişte 100 izden yalnız birkaçı patladı.**", "", *([f"İze en yakın 5 (1,00 = eşik): {yakin}", ""] if yakin else []), "## Yakalanan izler", ""]
-    L += ["| Saat | Coin | Tür | Midas | Güç | Fiyat | Son 60 dk | Sonraki 60 dk en çok | en az |", "|---|---|---|---|---|---|---|---|---|"] + [f"| {s(r.t)} | {r.coin} | {r.grup} | {'✅' if r.midas else '—'} | {'🔥 güçlü' if r.guc == 2 else 'iz' if r.guc == 1 else 'hafif'} | {f(r.fiyat)} | %{100*r.d60:+.1f} | {'%'+format(100*r.yuksek60,'+.1f') if pd.notna(r.yuksek60) else 'bekliyor'} | {'%'+format(100*r.dusuk60,'+.1f') if pd.notna(r.dusuk60) else ''} |" for r in E.sort_values("t", ascending=False).head(40).itertuples()] if len(E) else ["Henüz yok."]
+    KL = json.load(open(KART)) if os.path.exists(KART) else []; yz = lambda x: f"%{100*x:+.1f}"
+    L += ["*Her coin tek satır: ilk sinyal esas alınır, sonraki sinyaller 'tekrar' sayılır. Yüzdeler ilk sinyale göre.*", "", "| İlk sinyal | Coin | Tür | Midas | Güç | İlk fiyat | Şimdi | En yüksek | En düşük | Çıkış seviyesi | Durum | Tekrar |", "|" + "---|" * 12] + [f"| {s(k['t'])} | **{k['coin']}** | {k['grup']} | {'✅' if k['midas'] else '—'} | {'🔥 güçlü' if k['guc'] == 2 else 'iz'} | {f(k['giris'] or k['ilk'])} | {yz(k['simdi'])} | {yz(k['tepe'])} | {yz(k['dip'])} | {f(k['seviye']) if k['durum'] == 'açık' and k.get('seviye') else '—'} | {'🟢 açık' if k['durum'] == 'açık' else '🚪 ' + k['neden'] + ' ' + s(k['cikis'][0]) + ' → ' + yz(k['cikis'][1] / k['giris'] - 1)} | {len(k['tekrar'])} |" for k in reversed(KL) if pd.Timestamp(k["t"]) >= simdi() - pd.Timedelta(hours=24)] if KL else ["Henüz yok."]
+    hf = E[E.guc == 0].sort_values("t").drop_duplicates("coin") if len(E) else E; hf = hf[~hf.coin.isin([k["coin"] for k in KL])] if len(hf) else hf
+    if len(hf): L += ["", "**Isınanlar (eşiğe yaklaştı, sinyal değil; ilk görüldüğü an):** " + " · ".join(f"{r.coin} {s(r.t)}" for r in hf.itertuples())]
+    KP = [k for k in KL if k["durum"] != "açık" and k["sonuc"] is not None]
     L += ["", "## Bugün patlayanlar (saatlik mumda +%8)", ""] + ([f"- {s(h)} {c}: %{100*y:+.0f} · {'önceden iz var ('+s(z)+')' if z else 'önceden iz yok'}" for c, h, y, z in O] or ["Henüz yok."])
-    if len(B): L += ["", "## Karne (28.12'den beri)", ""] + [f"- {ad}: {len(x)} sonuçlandı · 60 dk'da +%5 gören {(x.yuksek60>=.05).sum()} · +%10 gören {(x.yuksek60>=.1).sum()} · işlem yapılsa ortalama %{100*x.net60.mean():+.2f}" for ad, x in (("Tüm izler", B[B.guc >= 1]), ("Hafif izler (mail gitmez)", B[B.guc == 0]), ("Alpha", B[(B.grup == "alpha") & (B.guc >= 1)]), ("Sessiz coinler", B[(B.grup == "sessiz") & (B.guc >= 1)]), ("Hareketli coinler", B[(B.grup == "hareketli") & (B.guc >= 1)]), ("🔥 güçlü", B[B.guc == 2])) if len(x)]
+    if KP: L += ["", "## Kart karnesi (coin başına ilk sinyal, masraf dahil)", ""] + [f"- {ad}: {len(x)} kapandı · {sum(k['sonuc'] > 0 for k in x)} artıda · ortalama %{100*np.mean([k['sonuc'] for k in x]):+.2f} · +%5 gören {sum(k['tepe'] >= .05 for k in x)}" for ad, x in [("Hepsi", KP)] + [(g, [k for k in KP if k["grup"] == g]) for g in ("sessiz", "hareketli", "alpha")] if x]
+    if len(B): L += ["", "## Karne (her sinyal ayrı, araştırma için)", ""] + [f"- {ad}: {len(x)} sonuçlandı · 60 dk'da +%5 gören {(x.yuksek60>=.05).sum()} · +%10 gören {(x.yuksek60>=.1).sum()} · işlem yapılsa ortalama %{100*x.net60.mean():+.2f}" for ad, x in (("Tüm izler", B[B.guc >= 1]), ("Hafif izler (mail gitmez)", B[B.guc == 0]), ("Alpha", B[(B.grup == "alpha") & (B.guc >= 1)]), ("Sessiz coinler", B[(B.grup == "sessiz") & (B.guc >= 1)]), ("Hareketli coinler", B[(B.grup == "hareketli") & (B.guc >= 1)]), ("🔥 güçlü", B[B.guc == 2])) if len(x)]
     open(MD, "w").write("\n".join(L) + "\n")
 def bildir(satir, bitis):
     """Günün GitHub kaydına yorum yazar → sahibine e-posta/telefon bildirimi."""
@@ -89,7 +123,7 @@ def main(tur=None):
         G = pd.concat(G); gun = (1980 - 720) / 1440; es = dict(gun=str(bitis.date()))
         for gr in ("sessiz", "hareketli", "alpha"): v = G[G.gr == gr].p.sort_values(ascending=False).values; es[gr] = [float(v[min(int(k * gun), len(v) - 1)]) if len(v) else 2. for k in (100, 20)] + [len(v)]
         es = {**es, **eski}; json.dump(es, open(ESK, "w"))
-    print(es, flush=True); alarm = {(r.coin, pd.Timestamp(r.t).floor("h")) for r in E.itertuples() if r.guc >= 1}; hafif = {(r.coin, pd.Timestamp(r.t).floor("h")) for r in E.itertuples()}; OY = ESK.replace("esik", "olay"); O = [[a, pd.Timestamp(b_), y, pd.Timestamp(z) if z else None] for a, b_, y, z in json.load(open(OY))] if os.path.exists(OY) else []; snpush = 0; yk = None; snsaat = son.floor("h"); n = 0
+    print(es, flush=True); alarm = {(r.coin, pd.Timestamp(r.t).floor("h")) for r in E.itertuples() if r.guc >= 1}; hafif = {(r.coin, pd.Timestamp(r.t).floor("h")) for r in E.itertuples()}; OY = ESK.replace("esik", "olay"); O = [[a, pd.Timestamp(b_), y, pd.Timestamp(z) if z else None] for a, b_, y, z in json.load(open(OY))] if os.path.exists(OY) else []; snpush = 0; yk = None; ilk_tur = not os.path.exists(KART); KL = json.load(open(KART)) if os.path.exists(KART) else []; snsaat = son.floor("h"); n = 0
     if simdi() < bitis: bildir(f"▶️ {simdi()+TR:%H:%M} — takip çalışıyor, {len(aday)} coin adayı izleniyor. Bitiş {bitis+TR:%H:%M}.", bitis)
     while time.time() - t0 < sure and simdi() < bitis and (tur is None or n < tur):
         n += 1; sa = simdi().floor("h")
@@ -115,7 +149,17 @@ def main(tur=None):
             for t, r in L[L.p >= L.e1].sort_values("p", ascending=False).iterrows():
                 if (r.coin, sa) in alarm: continue
                 alarm.add((r.coin, sa)); hafif.add((r.coin, sa)); degis = True; E = pd.concat([E, pd.DataFrame([dict(t=str(t), coin=r.coin, grup=r.gr, q24=r.q24, midas=r.coin in HT.MIDAS, guc=2 if r.p >= r.e2 else 1, puan=r.p, fiyat=U[r.coin].c.iloc[-1], d60=r.d60)])], ignore_index=True); print(f"{t+TR:%H:%M} İZ {r.coin} p={r.p:.3f}", flush=True); YENI.insert(0, satir(r, "🔥 güçlü" if r.p >= r.e2 else "iz"))
+            kn = {k["coin"] for k in KL if k["durum"] == "açık" or pd.Timestamp(k["t"]) > son - pd.Timedelta(hours=12)}; YENI = [y for y in YENI if y.split("**")[1] not in kn]
             if YENI: bildir(f"### {son+TR:%H:%M} — " + ", ".join(y.split("**")[1] for y in YENI) + "\n\n| Coin | Güç | Fiyat ($) | Son 15 dk | Son 60 dk | Hacim artışı | Tür | 24s hacim $ | Midas |\n|---|---|---|---|---|---|---|---|---|\n" + "\n".join(YENI), bitis)
+        KL = kartlar(E, buf, KL); mesaj = []
+        for k in KL:
+            f_ = lambda x: f"{x:.5g}"; bas_ = f"**{k['coin']}** (ilk sinyal {pd.Timestamp(k['t'])+TR:%H:%M}, {f_(k['giris'] or k['ilk'])} $)"
+            if k["tepe"] >= .05 and k["durum"] == "açık" and "hedef" not in k["bildirim"]: k["bildirim"].append("hedef"); mesaj.append(f"🎯 {k['coin']}: ilk sinyale göre %{100*k['tepe']:+.1f} gördü — {bas_} · şimdi %{100*k['simdi']:+.1f} · çıkış seviyesi {f_(k['seviye'])} $")
+            if k["durum"] != "açık" and "cikis" not in k["bildirim"]: k["bildirim"].append("cikis"); mesaj.append(f"🚪 {k['coin']}: çıkış ({k['neden']}) — {bas_} · çıkış {f_(k['cikis'][1])} $ → %{100*(k['cikis'][1]/k['giris']-1):+.1f} · en yüksek %{100*k['tepe']:+.1f}, en düşük %{100*k['dip']:+.1f}")
+        json.dump(KL, open(KART, "w"), ensure_ascii=False, indent=0)
+        if mesaj: degis = True
+        if mesaj and not ilk_tur: bildir("\n\n".join(mesaj), bitis)
+        ilk_tur = False
         if n % 10 == 1: E = sonuc(E); degis = True; print(f"{simdi()+TR:%H:%M:%S} tur {n} · {len(bak)} coin · alarm {len(E)}", flush=True)
         if degis: yaz(E, O, len(bak), es, yk); json.dump([[a, str(b_), float(y), str(z) if z is not None else None] for a, b_, y, z in O], open(OY, "w"))
         if degis and time.time() - snpush > 60 or n == 1: gonder(); snpush = time.time()
