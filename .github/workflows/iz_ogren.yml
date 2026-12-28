@@ -32,6 +32,7 @@ jobs:
         run: |
           set -o pipefail
           python -W ignore -m hacim.iz_ogren 2>&1 | tee calisma.log
+          python -W ignore -m hacim.cikis_ogren 2>&1 | tee -a calisma.log
       - uses: actions/cache/save@v4
         if: always()
         with:
