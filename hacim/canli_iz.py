@@ -92,6 +92,7 @@ def kartlar(E, buf, eski):
         for q in d[d.index <= t + pd.Timedelta(minutes=q_[3])].itertuples():
             sv = seviye(g, tp, q_)
             if q.l <= sv: k.update(durum="kapandı", neden="tepeden geri çekildi" if tp >= (1 + q_[1]) * g else "stop", cikis=[str(q.Index), float(min(sv, q.o))], sonuc=float(min(sv, q.o) / g - 1 - 2 * M)); break
+            if len(q_) > 4 and q_[4] and q.h >= (1 + q_[4]) * g: k.update(durum="kapandı", neden=f"💰 hedef +%{100*q_[4]:.0f}", cikis=[str(q.Index), float((1 + q_[4]) * g)], sonuc=float(q_[4] - 2 * M)); break
             tp = max(tp, q.h)
         else:
             if len(d) and d.index[-1] >= t + pd.Timedelta(minutes=q_[3]) - DK: e_ = d[d.index <= t + pd.Timedelta(minutes=q_[3])]; k.update(durum="kapandı", neden="süre doldu", cikis=[str(e_.index[-1]), float(e_.c.iloc[-1])], sonuc=float(e_.c.iloc[-1] / g - 1 - 2 * M))
@@ -183,8 +184,8 @@ def main(tur=None):
                 if h_ in z.index and pd.notna(z.t3[h_]) and pd.notna(z.t10[h_]): k["kir"] = int(k["ilk"] > z.t3[h_]) + int(k["ilk"] > z.t10[h_] and k["ilk"] > z.t3[h_])
         for k in KL:
             f_ = lambda x: f"{x:.5g}"; bas_ = f"**{k['coin']}** (ilk sinyal {pd.Timestamp(k['t'])+TR:%H:%M}, {f_(k['giris'] or k['ilk'])} $)"
-            if k["tepe"] >= .05 and k["durum"] == "açık" and "hedef" not in k["bildirim"]: k["bildirim"].append("hedef"); mesaj.append(f"🎯 {k['coin']}: {f_(k['tepe_f'])} $ gördü (ilk sinyale göre %{100*k['tepe']:+.1f}) — {bas_} · şimdi %{100*k['simdi']:+.1f} · çıkış seviyesi {f_(k['seviye'])} $")
-            if k["durum"] != "açık" and "cikis" not in k["bildirim"]: k["bildirim"].append("cikis"); mesaj.append(f"🚪 {k['coin']}: çıkış ({k['neden']}) — {bas_} · çıkış {f_(k['cikis'][1])} $ → %{100*(k['cikis'][1]/k['giris']-1):+.1f} · en yüksek {f_(k['tepe_f'])} $ (%{100*k['tepe']:+.1f}, {pd.Timestamp(k['tepe_t'])+TR:%H:%M}) · en düşük {f_(k['dip_f'])} $ (%{100*k['dip']:+.1f})")
+            if k["tepe"] >= .10 and k["durum"] == "açık" and "kar" not in k["bildirim"]: k["bildirim"].append("kar"); mesaj.append(f"💰 ÇIK UYARISI — {k['coin']}: +%10 hedefi görüldü, en yüksek {f_(k['tepe_f'])} $ (%{100*k['tepe']:+.1f}) — {bas_} · şimdi {f_(k['simdi_f'])} $ (%{100*k['simdi']:+.1f}) · koruma seviyesi {f_(k['seviye'])} $")
+            if k["durum"] != "açık" and "cikis" not in k["bildirim"]: k["bildirim"].append("cikis"); mesaj.append(f"{'💰 ÇIK' if 'hedef' in k['neden'] else '🚪 ÇIK'} — {k['coin']} ({k['neden']}) — {bas_} · çıkış {f_(k['cikis'][1])} $ → %{100*(k['cikis'][1]/k['giris']-1):+.1f} · en yüksek {f_(k['tepe_f'])} $ (%{100*k['tepe']:+.1f}, {pd.Timestamp(k['tepe_t'])+TR:%H:%M}) · en düşük {f_(k['dip_f'])} $ (%{100*k['dip']:+.1f})")
         json.dump(KL, open(KART, "w"), ensure_ascii=False, indent=0)
         if mesaj: degis = True
         if mesaj and not ilk_tur: bildir("\n\n".join(mesaj), bitis)
