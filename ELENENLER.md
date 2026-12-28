@@ -41,6 +41,8 @@ Bu repoda dürüst testi (ön-kayıtlı kurallar, maliyet dahil, delist olmuş c
 | 2026-12-28 | DAKIKA-IZ-v1 (patlamadan önceki dakikalarda iz, alarmla alım) | `a8ce3a403ef8` | İz gerçek (10 dk önce AUC 0,75; 5 dk 0,80; saklı) ama patlama 1.706 sessiz saatte 1: günde 100 alarmda isabet %2,6, net −%0,63; günde 20 alarmda net −%1,18. |
 | 2026-12-28 | DAKIKA-IZ-v2 (hareketli coinlerde dakikalık izle alım) | `7320891f646e` | İz daha güçlü (saklı, 10 dk önce 0,82); günde 100 alarmda isabet %29 ama net −%1,26, günde 500'de −%0,71: bu coinler boş çıkınca daha sert düşüyor. |
 | 2026-12-28 | KADEME-v1 (+%10/15/20'de ana parayı ya da yarısını çek, kalanı bırak) | `4363bb03eadf` | 18 kademeli seçenek 1.071 sinyalde: hiçbiri +%10'da hepsini satmayı iki dönemde birden geçemedi (ana para çek: −%0,02 / +%0,11; hepsi: +%0,08 / +%0,11). |
+| 2026-12-28 | GECMIS-v1 (merdiven kalıbı: sıçramalarını koruyan, 7 günde ≥%20, hacim ≥1,5 kat; ve zemin şartı) | `dfe81029471a` | Merdiven: önceki 5 ay −%2,46 (101), son 45 gün +%2,43 (41). Zemin iyi: −%0,70 (370) / +%3,70 (48). İkisi de iki dönemde birden tutmadı. |
+| 2026-12-28 | IZ-KIRILIM-v1 (hareketli coinlerde 3+10 günlük kırılım şartı) | `a18ea94af701` | Son 45 gün +%1,20 ama önceki 5 ay −%1,05: iki dönemde birden tutmadı. |
 
 ## Canlıda olan (geçti / izlemede)
 
