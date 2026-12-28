@@ -1,75 +1,80 @@
-[veri] 718 USDT parite taranıyor…
-[veri] 642 parite yüklendi (25 sn), hata 0
-# İz + kırılım: birlikte daha mı iyi?
+- Sınavda gören: +%5: %24 · +%8: %10 · +%10: %9 · +%12: %6 · +%15: %5 · +%20: %4
 
-3,931 geçmiş sinyal · spec `a18ea94af701` · masraf dahil
-
-## Yeni model · sessiz + hareketli
-
-| Dönem | Durum | Sinyal | Net/işlem | Artıda | +%5 gören | +%10 gören |
+| Taban | hedefsiz | %8 | %10 | %12 | %15 | %20 |
 |---|---|---|---|---|---|---|
-| secim | kırılım yok | 494 | %-0.78 | %39 | %37 | %17 |
-| secim | yalnız 3 günlük kırılım | 196 | %-0.94 | %31 | %47 | %29 |
-| secim | 3 ve 10 günlük kırılım | 267 | %-1.37 | %31 | %63 | %39 |
-| sinav | kırılım yok | 409 | %-0.38 | %40 | %35 | %16 |
-| sinav | yalnız 3 günlük kırılım | 171 | %-0.24 | %39 | %38 | %14 |
-| sinav | 3 ve 10 günlük kırılım | 91 | %-0.09 | %45 | %68 | %40 |
+| stop %4 + tepeden %5 | -0.62 / -1.59 | -0.72 / -1.44 | -0.57 / -1.42 | -0.60 / -1.53 | -0.65 / -1.56 | -0.54 / -1.51 |
+| stop %6 + %8 sonrası tepeden %2 | -0.75 / -2.15 | -0.97 / -2.08 | -0.89 / -2.05 | -0.88 / -2.12 | -0.81 / -2.13 | -0.75 / -2.13 |
+| yalnız stop %4 | +1.04 / -2.25 | -0.92 / -1.88 | -0.81 / -1.85 | -0.85 / -1.99 | -0.86 / -2.08 | -0.63 / -1.92 |
+| yalnız stop %6 | +1.02 / -2.46 | -0.97 / -2.08 | -0.85 / -2.05 | -0.86 / -2.19 | -0.87 / -2.28 | -0.63 / -2.12 |
 
-## Yeni model · hareketli
+<sub>hücre: seçim / sınav, %</sub>
 
-| Dönem | Durum | Sinyal | Net/işlem | Artıda | +%5 gören | +%10 gören |
+## Yarınki model · hareketli
+
+- Seçilen: **yalnız stop %6 + hedef %10** → seçim %+0.09, sınav **%+0.11** · yürürlükteki: seçim %+0.02, sınav %-0.26 → ✅ geçti
+- Sınavda gören: +%5: %52 · +%8: %39 · +%10: %30 · +%12: %25 · +%15: %23 · +%20: %17
+
+| Taban | hedefsiz | %8 | %10 | %12 | %15 | %20 |
 |---|---|---|---|---|---|---|
-| secim | kırılım yok | 260 | %-0.50 | %38 | %48 | %26 |
-| secim | yalnız 3 günlük kırılım | 97 | %+0.19 | %54 | %68 | %52 |
-| secim | 3 ve 10 günlük kırılım | 199 | %-1.39 | %31 | %70 | %47 |
-| sinav | kırılım yok | 256 | %-0.38 | %34 | %42 | %27 |
-| sinav | yalnız 3 günlük kırılım | 110 | %+0.32 | %28 | %53 | %27 |
-| sinav | 3 ve 10 günlük kırılım | 72 | %+0.35 | %46 | %82 | %48 |
+| stop %4 + tepeden %5 | -0.64 / -0.11 | -0.57 / -0.06 | -0.62 / +0.05 | -0.67 / +0.05 | -0.61 / +0.03 | -0.55 / -0.11 |
+| stop %6 + %8 sonrası tepeden %2 | +0.02 / -0.26 | -0.02 / +0.06 | +0.01 / -0.16 | -0.06 / -0.22 | -0.03 / -0.24 | +0.04 / -0.25 |
+| yalnız stop %4 | -1.69 / -0.73 | -0.17 / -0.38 | -0.10 / -0.43 | -0.64 / -0.48 | -0.85 / -0.40 | -0.91 / -0.45 |
+| yalnız stop %6 | -1.71 / -0.66 | -0.02 / +0.06 | +0.09 / +0.11 | -0.23 / +0.16 | -0.32 / +0.50 | -0.73 / +0.83 |
 
-## Yeni model · sessiz
+<sub>hücre: seçim / sınav, %</sub>
 
-| Dönem | Durum | Sinyal | Net/işlem | Artıda | +%5 gören | +%10 gören |
+## Yarınki model · sessiz
+
+- Seçilen: **yalnız stop %4, hedefsiz** → seçim %+0.57, sınav **%-1.13** · yürürlükteki: seçim %-1.11, sınav %-0.52 → geçmedi
+- Sınavda gören: +%5: %28 · +%8: %9 · +%10: %7 · +%12: %6 · +%15: %3 · +%20: %3
+
+| Taban | hedefsiz | %8 | %10 | %12 | %15 | %20 |
 |---|---|---|---|---|---|---|
-| secim | kırılım yok | 234 | %-0.97 | %41 | %29 | %11 |
-| secim | yalnız 3 günlük kırılım | 99 | %-1.85 | %12 | %30 | %11 |
-| secim | 3 ve 10 günlük kırılım | 68 | %-1.27 | %28 | %29 | %4 |
-| sinav | kırılım yok | 153 | %-0.38 | %45 | %29 | %9 |
-| sinav | yalnız 3 günlük kırılım | 61 | %-0.75 | %50 | %25 | %2 |
-| sinav | 3 ve 10 günlük kırılım | 19 | %-1.98 | %36 | %9 | %8 |
+| stop %4 + tepeden %5 | -1.04 / -0.76 | -0.98 / -0.69 | -0.98 / -0.67 | -1.01 / -0.62 | -1.07 / -0.69 | -1.01 / -0.63 |
+| stop %6 + %8 sonrası tepeden %2 | -1.06 / -0.96 | -1.25 / -0.92 | -1.26 / -0.94 | -1.18 / -0.93 | -1.17 / -0.90 | -1.04 / -0.84 |
+| yalnız stop %4 | +0.57 / -1.13 | -1.11 / -0.92 | -1.16 / -0.83 | -1.23 / -0.75 | -1.21 / -1.02 | -1.04 / -0.91 |
+| yalnız stop %6 | +0.42 / -1.14 | -1.25 / -0.92 | -1.30 / -0.83 | -1.37 / -0.75 | -1.35 / -1.02 | -1.18 / -0.92 |
 
-## Bugünkü model · sessiz + hareketli
+<sub>hücre: seçim / sınav, %</sub>
+ 
+99 sn
 
-| Dönem | Durum | Sinyal | Net/işlem | Artıda | +%5 gören | +%10 gören |
+| İz | Değer | Geçmişte bundan düşük olan anlar |
+|---|---|---|
+| tek büyük satış (30 dk) | 0 | %0 |
+| 12 saatlik tepeye uzaklık | -0.0002471 | %98 |
+| fiyat son 1 dk | 0.0115 | %97 |
+| 30 günde patlama sayısı | 24 | %97 |
+| fiyat 5 dk | 0.01709 | %95 |
+| fiyat 60 dk | 0.08009 | %94 |
+| ortalama işlem büyüklüğü artışı (5 dk) | 1.893 | %93 |
+| fiyat 15 dk | 0.02482 | %92 |
+| hacimli dakika sayısı (15 dk) | 8 | %90 |
+| USDT hacmi son 5 dk | 5.546 | %90 |
+| işlem sayısı son 1 dk | 4.771 | %89 |
+| hacim son 1 dk | 5.127 | %89 |
+| USDT hacmi son 60 dk | 3.642 | %88 |
+| 12 saatlik dipten uzaklık | 0.1177 | %88 |
+
+## Geçmişte en benzer 300 an → sonraki 60 dakika
+
+| | Benzer anlar | Bütün anlar |
+|---|---|---|
+| +%5'i −%3'ten önce gören | %32.0 | %1.3 |
+| +%10'u −%4'ten önce gören | %11.3 | %0.5 |
+| Ortalama net (stop %4, hedef %10) | %-0.86 | %-0.78 |
+
+## Şu an FRAX'ın o anına en çok benzeyenler (19:06)
+
+| Coin | Midas | Benzerlik | Fiyat | Son 60 dk | Hacim artışı 15 dk | 12s dipten |
 |---|---|---|---|---|---|---|
-| secim | kırılım yok | 669 | %-0.43 | %37 | %44 | %27 |
-| secim | yalnız 3 günlük kırılım | 217 | %-1.02 | %27 | %48 | %27 |
-| secim | 3 ve 10 günlük kırılım | 291 | %-0.92 | %36 | %55 | %40 |
-| sinav | kırılım yok | 585 | %-0.69 | %36 | %41 | %20 |
-| sinav | yalnız 3 günlük kırılım | 195 | %-1.75 | %23 | %20 | %12 |
-| sinav | 3 ve 10 günlük kırılım | 112 | %-0.02 | %39 | %56 | %43 |
+| MMT | — | %78 | 0.1411 | %+1.9 | ×1.8 | %+5.9 |
+| MON | — | %78 | 0.009014 | %+0.6 | ×1.7 | %+5.7 |
+| FRAX | — | %72 | 0.4548 | %+15.0 | ×9.6 | %+25.8 |
+| HOME | ✅ | %71 | 0.01266 | %+4.8 | ×1.6 | %+37.3 |
+| PREDICT | — | %70 | 0.7492 | %+1.1 | ×1.5 | %+9.2 |
+| CATI | ✅ | %70 | 0.04829 | %+0.8 | ×1.1 | %+10.0 |
+| INIT | ✅ | %69 | 0.28446 | %+0.3 | ×4.2 | %+15.1 |
+| SCR | ✅ | %69 | 0.01545 | %+0.5 | ×1.7 | %+1.4 |
 
-## Bugünkü model · hareketli
-
-| Dönem | Durum | Sinyal | Net/işlem | Artıda | +%5 gören | +%10 gören |
-|---|---|---|---|---|---|---|
-| secim | kırılım yok | 405 | %+0.20 | %32 | %72 | %50 |
-| secim | yalnız 3 günlük kırılım | 121 | %+0.25 | %32 | %56 | %49 |
-| secim | 3 ve 10 günlük kırılım | 241 | %-1.05 | %33 | %59 | %49 |
-| sinav | kırılım yok | 418 | %-0.66 | %33 | %62 | %38 |
-| sinav | yalnız 3 günlük kırılım | 143 | %-0.07 | %31 | %44 | %32 |
-| sinav | 3 ve 10 günlük kırılım | 94 | %+1.20 | %44 | %82 | %63 |
-
-## Bugünkü model · sessiz
-
-| Dönem | Durum | Sinyal | Net/işlem | Artıda | +%5 gören | +%10 gören |
-|---|---|---|---|---|---|---|
-| secim | kırılım yok | 264 | %-0.71 | %39 | %31 | %17 |
-| secim | yalnız 3 günlük kırılım | 96 | %-1.89 | %23 | %42 | %12 |
-| secim | 3 ve 10 günlük kırılım | 50 | %-0.58 | %44 | %44 | %16 |
-| sinav | kırılım yok | 167 | %-0.70 | %37 | %30 | %11 |
-| sinav | yalnız 3 günlük kırılım | 52 | %-2.60 | %18 | %8 | %2 |
-| sinav | 3 ve 10 günlük kırılım | 18 | %-2.33 | %28 | %6 | %5 |
-
-## Karar: geçmedi
-
-155 sn
+<sub>⭐ = geçmişteki en benzer 300 an kadar yakın · 218 sn · alım önerisi değildir</sub>

@@ -1,0 +1,42 @@
+{
+ "eski/hareketli": {
+  "taban": [
+   0.04,
+   0.02,
+   0.05,
+   1440
+  ],
+  "hedef": 0.2,
+  "terfi": true
+ },
+ "eski/sessiz": {
+  "taban": [
+   0.04,
+   9,
+   0.5,
+   1440
+  ],
+  "hedef": null,
+  "terfi": false
+ },
+ "yeni/hareketli": {
+  "taban": [
+   0.06,
+   9,
+   0.5,
+   1440
+  ],
+  "hedef": 0.1,
+  "terfi": true
+ },
+ "yeni/sessiz": {
+  "taban": [
+   0.04,
+   9,
+   0.5,
+   1440
+  ],
+  "hedef": null,
+  "terfi": false
+ }
+}
