@@ -1,6 +1,6 @@
 # 🧠 İz sistemi: kendi kendine öğrenme
 
-26.12.2026 gününe kadar · 27,722 örnek saat (27,893 yeni) · spec `ede0fdd20012`
+26.12.2026 gününe kadar · 27,722 örnek saat (0 yeni) · spec `ede0fdd20012`
 
 Rakip model eskiyi hiç görmediği son 45 günde geçerse terfi eder. Sayılar masraf dahil, işlem başı.
 
@@ -28,4 +28,4 @@ Seçim dönemi (net): p/A %-0.81 · p/B %-0.60 · p/C %-0.57 · net/A %-0.49 · 
 
 Rakibin en çok baktığı izler: son patlamadan beri saat %13, en sert dakika (15 dk) %6, saat %6, 12 saatlik hacim %6, 12 saatlik dipten uzaklık %5, TRY/USDC tek büyük alım (30 dk) %4, TRY/USDC hacmi son 60 dk %4
 
-<sub>1440 sn · izleme sistemidir, alım önerisi değildir</sub>
+<sub>164 sn · izleme sistemidir, alım önerisi değildir</sub>

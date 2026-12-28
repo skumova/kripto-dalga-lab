@@ -1,36 +1,3 @@
-[veri] 718 USDT parite taranıyor…
-[veri] 642 parite yüklendi (27 sn), hata 0
-gr         d       y    
-hareketli  egitim  False    3269534
-                   True       19612
-           secim   False     599190
-                   True        4780
-           sinav   False     195095
-                   True        1599
-sessiz     egitim  False    2492668
-                   True        1485
-           secim   False     648545
-                   True         351
-           sinav   False     172983
-                   True         157
-dtype: int64 
-68 sn
-27,893 saat · 27,893 yeni indirilecek
-4000/27893 · 285 sn
-8000/27893 · 465 sn
-12000/27893 · 641 sn
-16000/27893 · 832 sn
-20000/27893 · 996 sn
-24000/27893 · 1167 sn
-2,079,150 dakika · 1406 sn
-# 🧠 İz sistemi: kendi kendine öğrenme
-
-26.12.2026 gününe kadar · 27,722 örnek saat (27,893 yeni) · spec `ede0fdd20012`
-
-Rakip model eskiyi hiç görmediği son 45 günde geçerse terfi eder. Sayılar masraf dahil, işlem başı.
-
-## Sessiz coinler
-
 - Seçilen rakip: **iki aşamalı**, çıkış C
 - Şampiyon (sınav, çıkış A): %-0.79 (artıda biten %25, patlama %3, önceden %55, n=238)
 - Şampiyon (sınav, çıkış C): %-0.78 (artıda biten %28, patlama %3, önceden %55, n=238)
@@ -53,4 +20,41 @@ Seçim dönemi (net): p/A %-0.81 · p/B %-0.60 · p/C %-0.57 · net/A %-0.49 · 
 
 Rakibin en çok baktığı izler: son patlamadan beri saat %13, en sert dakika (15 dk) %6, saat %6, 12 saatlik hacim %6, 12 saatlik dipten uzaklık %5, TRY/USDC tek büyük alım (30 dk) %4, TRY/USDC hacmi son 60 dk %4
 
-<sub>1440 sn · izleme sistemidir, alım önerisi değildir</sub>
+<sub>164 sn · izleme sistemidir, alım önerisi değildir</sub>
+# 🚪 Çıkış öğrenme: ilk sinyalden sonra ne zaman satmalı?
+
+3,931 geçmiş sinyal, sonraki 24 saat dakika dakika · spec `c139b1546ac5` · masraf dahil
+
+## Sessiz coinler — yeni model
+
+- Öğrenilen kural: **stop %2, +%5 sonrası tepeden %2 geri çekilince, en çok 24 saat**
+- Sınav (234 sinyal, son 45 gün): öğrenilen %-0.65 · şu anki kural %-0.52 → şu anki kural kalır
+- Seçim (401 sinyal): öğrenilen %-0.49 · şu anki %-1.11
+- Tepe: sinyallerin yarısı ilk fiyatın en çok %+3.7 üstünü görüyor; tepe ortanca 6.4 saat sonra. +%5 gören %28, +%10 gören %7
+- Seçimde en iyi 3: stop %2, +%5 sonrası tepeden %2 geri çekilince, en çok 24 saat (%-0.49) · stop %2, +%8 sonrası tepeden %2 geri çekilince, en çok 24 saat (%-0.57) · stop %2, +%5 sonrası tepeden %3 geri çekilince, en çok 24 saat (%-0.61)
+
+## Hareketli coinler — yeni model
+
+- Öğrenilen kural: **stop %6, +%8 sonrası tepeden %2 geri çekilince, en çok 24 saat**
+- Sınav (466 sinyal, son 45 gün): öğrenilen %-0.26 · şu anki kural %-0.84 → ✅ öğrenilen kurala geçilir
+- Seçim (605 sinyal): öğrenilen %+0.02 · şu anki %-0.63
+- Tepe: sinyallerin yarısı ilk fiyatın en çok %+5.6 üstünü görüyor; tepe ortanca 4.8 saat sonra. +%5 gören %52, +%10 gören %30
+- Seçimde en iyi 3: stop %6, +%8 sonrası tepeden %2 geri çekilince, en çok 24 saat (%+0.02) · stop %2, +%5 sonrası tepeden %2 geri çekilince, en çok 24 saat (%+0.00) · stop %6, +%8 sonrası tepeden %3 geri çekilince, en çok 24 saat (%-0.05)
+
+## Sessiz coinler — bugünkü model
+
+- Öğrenilen kural: **stop %3, +%5 sonrası tepeden %2 geri çekilince, en çok 24 saat**
+- Sınav (237 sinyal, son 45 gün): öğrenilen %-1.38 · şu anki kural %-1.17 → şu anki kural kalır
+- Seçim (412 sinyal): öğrenilen %-0.13 · şu anki %-0.85
+- Tepe: sinyallerin yarısı ilk fiyatın en çok %+2.5 üstünü görüyor; tepe ortanca 3.8 saat sonra. +%5 gören %24, +%10 gören %9
+- Seçimde en iyi 3: stop %3, +%5 sonrası tepeden %2 geri çekilince, en çok 24 saat (%-0.13) · stop %3, +%5 sonrası tepeden %3 geri çekilince, en çok 24 saat (%-0.17) · stop %2, +%5 sonrası tepeden %3 geri çekilince, en çok 24 saat (%-0.26)
+
+## Hareketli coinler — bugünkü model
+
+- Öğrenilen kural: **stop %4, +%2 sonrası tepeden %5 geri çekilince, en çok 24 saat**
+- Sınav (698 sinyal, son 45 gün): öğrenilen %-0.26 · şu anki kural %-0.84 → ✅ öğrenilen kurala geçilir
+- Seçim (878 sinyal): öğrenilen %-0.44 · şu anki %-0.79
+- Tepe: sinyallerin yarısı ilk fiyatın en çok %+7.7 üstünü görüyor; tepe ortanca 3.5 saat sonra. +%5 gören %64, +%10 gören %41
+- Seçimde en iyi 3: stop %4, +%2 sonrası tepeden %5 geri çekilince, en çok 24 saat (%-0.44) · stop %2, +%5 sonrası tepeden %5 geri çekilince, en çok 24 saat (%-0.45) · stop %2, +%5 sonrası tepeden %3 geri çekilince, en çok 4 saat (%-0.45)
+
+<sub>87 sn · alım önerisi değildir</sub>
