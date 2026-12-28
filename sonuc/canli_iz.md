@@ -1,8 +1,8 @@
-# 👣 Canlı iz takibi — 28.12.2026 12:19 (TR)
+# 👣 Canlı iz takibi — 28.12.2026 12:24 (TR)
 
 Dakikada bir 454 coin izleniyor (bütün Binance spot USDT + 57 Alpha). **Alım listesi değildir: geçmişte 100 izden yalnız birkaçı patladı.**
 
-İze en yakın 5 (1,00 = eşik): HOME 0.92 · BTW·α 0.82 · MAGMA·α 0.73 · CAP·α 0.65 · BEAT·α 0.62 (12:18)
+İze en yakın 5 (1,00 = eşik): APT 0.38 · AIOT·α 0.32 · LDO 0.31 · BONK 0.25 · MAGMA·α 0.24 (12:23)
 
 ## Yakalanan izler
 
