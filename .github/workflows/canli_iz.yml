@@ -6,6 +6,7 @@ on:
     paths: ["tetik/canli_iz.txt", "tetik/canli_iz_zaman.txt"]
 permissions:
   contents: write
+  issues: write
 concurrency:
   group: canli-iz
   cancel-in-progress: true
@@ -22,7 +23,9 @@ jobs:
           python-version: "3.13"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: |
+      - env:
+          GH_JETON: ${{ github.token }}
+        run: |
           git config user.name "kdl-bot"; git config user.email "kdl-bot@users.noreply.github.com"
           BITIS=$(cat tetik/canli_iz.txt) SURE=20400 PYTHONUNBUFFERED=1 python -W ignore -m hacim.canli_iz
   iki:
@@ -39,7 +42,9 @@ jobs:
           python-version: "3.13"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: |
+      - env:
+          GH_JETON: ${{ github.token }}
+        run: |
           git config user.name "kdl-bot"; git config user.email "kdl-bot@users.noreply.github.com"
           BITIS=$(cat tetik/canli_iz.txt) SURE=20400 PYTHONUNBUFFERED=1 python -W ignore -m hacim.canli_iz
   uc:
@@ -56,6 +61,8 @@ jobs:
           python-version: "3.13"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: |
+      - env:
+          GH_JETON: ${{ github.token }}
+        run: |
           git config user.name "kdl-bot"; git config user.email "kdl-bot@users.noreply.github.com"
           BITIS=$(cat tetik/canli_iz.txt) SURE=20400 PYTHONUNBUFFERED=1 python -W ignore -m hacim.canli_iz

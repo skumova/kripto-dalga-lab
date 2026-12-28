@@ -40,6 +40,17 @@ def yaz(E, O, say, es, bas):
     L += ["", "## Bugün sessizken patlayanlar (saatlik mumda +%8)", ""] + ([f"- {s(h)} {c}: %{100*y:+.0f} · {'önceden iz var ('+s(z)+')' if z else 'önceden iz yok'}" for c, h, y, z in O] or ["Henüz yok."])
     if len(B): L += ["", "## Karne (28.12'den beri)", ""] + [f"- {ad}: {len(x)} sonuçlandı · 60 dk'da +%5 gören {(x.yuksek60>=.05).sum()} · +%10 gören {(x.yuksek60>=.1).sum()} · işlem yapılsa ortalama %{100*x.net60.mean():+.2f}" for ad, x in (("Tüm izler", B), ("🔥 güçlü", B[B.guc == 2])) if len(x)]
     open(MD, "w").write("\n".join(L) + "\n")
+def bildir(satir, bitis):
+    """Günün GitHub kaydına yorum yazar → sahibine e-posta/telefon bildirimi."""
+    jt, repo = os.environ.get("GH_JETON"), os.environ.get("GITHUB_REPOSITORY")
+    if HT.SAHTE or not jt or not repo: print("bildirim:", satir, flush=True); return
+    import requests
+    try:
+        U, H_, sahip = f"https://api.github.com/repos/{repo}/issues", {"Authorization": f"Bearer {jt}", "Accept": "application/vnd.github+json"}, repo.split("/")[0]; ad = f"👣 Canlı izler — {pd.Timestamp(bitis)+TR - pd.Timedelta(minutes=1):%d.%m.%Y}"
+        no = next((x["number"] for x in requests.get(U, headers=H_, params={"state": "open", "per_page": 50}, timeout=20).json() if x["title"] == ad), None)
+        if no is None: no = requests.post(U, headers=H_, json={"title": ad, "assignees": [sahip], "body": f"@{sahip} tespit edilen coinler buraya anlık yazılır.\n\n**Alım listesi değildir: geçmişte 100 izden 2-3'ü patladı.** Tüm liste ve sonuçlar: https://github.com/{repo}/blob/main/sonuc/canli_iz.md"}, timeout=20).json()["number"]
+        r = requests.post(f"{U}/{no}/comments", headers=H_, json={"body": f"{satir}\n\n<sub>@{sahip} · izleme amaçlıdır, alım önerisi değildir</sub>"}, timeout=20); print("bildirim", no, r.status_code, flush=True)
+    except Exception as e: print("bildirim hatası", type(e).__name__, str(e)[:100], flush=True)
 def gonder():
     if HT.SAHTE: return
     subprocess.run('git add sonuc/canli_iz*; git diff --cached --quiet || (git commit -qm "Canlı iz takibi"; for i in 1 2 3; do git pull --rebase -q origin main && git push -q && break; sleep 4; done)', shell=True)
@@ -60,6 +71,7 @@ def main(tur=None):
             if len(p): G.append(p.groupby(p.index.floor("h")).max().to_frame("p"))
         G = pd.concat(G).p.sort_values(ascending=False).values; gun = (1980 - 720) / 1440; es = dict(gun=str(bitis.date()), iz=float(G[min(int(100 * gun), len(G) - 1)]), guclu=float(G[min(int(20 * gun), len(G) - 1)]), saat=len(G)); json.dump(es, open(ESK, "w"))
     print(es, flush=True); alarm = {(r.coin, pd.Timestamp(r.t).floor("h")) for r in E.itertuples()}; OY = ESK.replace("esik", "olay"); O = [[a, pd.Timestamp(b_), y, pd.Timestamp(z) if z else None] for a, b_, y, z in json.load(open(OY))] if os.path.exists(OY) else []; snpush = 0; snsaat = son.floor("h"); n = 0
+    if simdi() < bitis: bildir(f"▶️ {simdi()+TR:%H:%M} — takip çalışıyor, {len(aday)} coin adayı izleniyor. Bitiş {bitis+TR:%H:%M}.", bitis)
     while time.time() - t0 < sure and simdi() < bitis and (tur is None or n < tur):
         n += 1; sa = simdi().floor("h")
         if sa != snsaat: S = {**S, **sessizler(ex, ac)}; snsaat = sa
@@ -76,9 +88,11 @@ def main(tur=None):
             if y >= .08 and not any(o[0] == c and o[1] == sa for o in O): z = [pd.Timestamp(r.t) for r in E[E.coin == c].itertuples() if sa - pd.Timedelta(hours=1) <= pd.Timestamp(r.t)]; O.append([c, u.h[u.index >= sa].idxmax(), y, None]); O[-1][1] = sa; k = u.index[(u.index >= sa) & (u.h.values >= 1.03 * g)][0]; O[-1][3] = min([t for t in z if t < k], default=None); degis = True
         if L:
             L = pd.concat(L); L["p"] = m.predict(L[F])
+            YENI = []
             for t, r in L[L.p >= es["iz"]].sort_values("p", ascending=False).iterrows():
                 if (r.coin, sa) in alarm: continue
-                alarm.add((r.coin, sa)); degis = True; E = pd.concat([E, pd.DataFrame([dict(t=str(t), coin=r.coin, midas=r.coin in HT.MIDAS, guc=2 if r.p >= es["guclu"] else 1, puan=r.p, fiyat=U[r.coin].c.iloc[-1], d60=r.d60)])], ignore_index=True); print(f"{t+TR:%H:%M} İZ {r.coin} p={r.p:.3f}", flush=True)
+                alarm.add((r.coin, sa)); degis = True; E = pd.concat([E, pd.DataFrame([dict(t=str(t), coin=r.coin, midas=r.coin in HT.MIDAS, guc=2 if r.p >= es["guclu"] else 1, puan=r.p, fiyat=U[r.coin].c.iloc[-1], d60=r.d60)])], ignore_index=True); print(f"{t+TR:%H:%M} İZ {r.coin} p={r.p:.3f}", flush=True); YENI.append(f"| **{r.coin}** | {'🔥 güçlü' if r.p >= es['guclu'] else 'iz'} | {U[r.coin].c.iloc[-1]:.5g} | %{100*r.d15:+.1f} | %{100*r.d60:+.1f} | ×{r.h15:.0f} | {'✅' if r.coin in HT.MIDAS else '—'} |")
+            if YENI: bildir(f"### {son+TR:%H:%M} — " + ", ".join(y.split("**")[1] for y in YENI) + "\n\n| Coin | Güç | Fiyat ($) | Son 15 dk | Son 60 dk | Hacim artışı | Midas |\n|---|---|---|---|---|---|---|\n" + "\n".join(YENI), bitis)
         if n % 10 == 1: E = sonuc(E); degis = True; print(f"{simdi()+TR:%H:%M:%S} tur {n} · {len(bak)} coin · alarm {len(E)}", flush=True)
         if degis: yaz(E, O, len(bak), es, None); json.dump([[a, str(b_), float(y), str(z) if z is not None else None] for a, b_, y, z in O], open(OY, "w"))
         if degis and time.time() - snpush > 60 or n == 1: gonder(); snpush = time.time()
