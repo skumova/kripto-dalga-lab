@@ -7,25 +7,25 @@ Rakip model eskiyi hiç görmediği son 45 günde geçerse terfi eder. Sayılar 
 ## Sessiz coinler
 
 - Seçilen rakip: **iki aşamalı**, çıkış C
-- Şampiyon (sınav, çıkış A): %-0.79 (artıda biten %25, patlama %3, önceden %55, n=238)
-- Şampiyon (sınav, çıkış C): %-0.78 (artıda biten %28, patlama %3, önceden %55, n=238)
+- Şampiyon (sınav, çıkış A): %-0.49 (artıda biten %29, patlama %3, önceden %36, n=234)
+- Şampiyon (sınav, çıkış C): %-0.54 (artıda biten %30, patlama %3, önceden %36, n=234)
 - **Rakip (sınav, çıkış C): %-0.54 (artıda biten %30, patlama %3, önceden %36, n=234)**
-- Sonuç: ✅ TERFİ
+- Sonuç: şampiyon yerinde kaldı
 
-Seçim dönemi (net): p/A %-0.85 · p/B %-0.78 · p/C %-0.83 · net/A %-0.90 · net/B %-0.87 · net/C %-0.83 · iki/A %-0.72 · iki/B %-0.74 · iki/C %-0.71 · şampiyon A %-0.92 B %-0.83 C %-0.87
+Seçim dönemi (net): p/A %-0.85 · p/B %-0.78 · p/C %-0.83 · net/A %-0.90 · net/B %-0.87 · net/C %-0.83 · iki/A %-0.72 · iki/B %-0.74 · iki/C %-0.71 · şampiyon A %-0.74 B %-0.68 C %-0.71
 
 Rakibin en çok baktığı izler: BTC 60 dk %8, fiyat 60 dk %7, USDT hacmi son 60 dk %6, USDT alıcı payı 60 dk %6, 12 saatlik hacim %5, TRY/USDC tek büyük alım (30 dk) %5, işlemsiz dakika payı (12 saat) %5
 
 ## Hareketli coinler
 
 - Seçilen rakip: **iki aşamalı**, çıkış B
-- Şampiyon (sınav, çıkış A): %-1.39 (artıda biten %28, patlama %32, önceden %19, n=1112)
-- Şampiyon (sınav, çıkış B): %-1.14 (artıda biten %32, patlama %32, önceden %19, n=1112)
+- Şampiyon (sınav, çıkış A): %-0.83 (artıda biten %26, patlama %16, önceden %31, n=612)
+- Şampiyon (sınav, çıkış B): %-0.61 (artıda biten %32, patlama %16, önceden %31, n=612)
 - **Rakip (sınav, çıkış B): %-0.61 (artıda biten %32, patlama %16, önceden %31, n=612)**
-- Sonuç: ✅ TERFİ
+- Sonuç: şampiyon yerinde kaldı
 
-Seçim dönemi (net): p/A %-0.81 · p/B %-0.60 · p/C %-0.57 · net/A %-0.49 · net/B %-0.63 · net/C %-0.75 · iki/A %-0.60 · iki/B %-0.33 · iki/C %-0.81 · şampiyon A %-0.92 B %-0.69 C %-0.68
+Seçim dönemi (net): p/A %-0.81 · p/B %-0.60 · p/C %-0.57 · net/A %-0.49 · net/B %-0.63 · net/C %-0.75 · iki/A %-0.60 · iki/B %-0.33 · iki/C %-0.81 · şampiyon A %-0.66 B %-0.33 C %-0.63
 
 Rakibin en çok baktığı izler: son patlamadan beri saat %13, en sert dakika (15 dk) %6, saat %6, 12 saatlik hacim %6, 12 saatlik dipten uzaklık %5, TRY/USDC tek büyük alım (30 dk) %4, TRY/USDC hacmi son 60 dk %4
 
-<sub>164 sn · izleme sistemidir, alım önerisi değildir</sub>
+<sub>158 sn · izleme sistemidir, alım önerisi değildir</sub>
