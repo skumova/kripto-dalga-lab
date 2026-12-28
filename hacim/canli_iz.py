@@ -34,11 +34,11 @@ def sonuc(E):
         E.loc[i, ["giris", "yuksek60", "dusuk60", "net60"]] = [g, d.h.max() / g - 1, d.l.min() / g - 1, e - 2 * M]
     return E
 def yaz(E, O, say, es, bas):
-    E.to_csv(CSV, index=False, float_format="%.6g"); f = lambda x: f"{x:.5g}"; s = lambda t: f"{pd.Timestamp(t)+TR:%H:%M}"; B = E.dropna(subset=["net60"])
+    E.to_csv(CSV, index=False, float_format="%.6g"); T_ = E; E = E[pd.to_datetime(E.t) >= simdi() - pd.Timedelta(hours=16)] if len(E) else E; O = [o for o in O if o[1] >= simdi() - pd.Timedelta(hours=16)]; f = lambda x: f"{x:.5g}"; s = lambda t: f"{pd.Timestamp(t)+TR:%H:%M}"; B = T_.dropna(subset=["net60"])
     L = [f"# 👣 Canlı iz takibi — {simdi()+TR:%d.%m.%Y %H:%M} (TR)", "", f"Dakikada bir {say} sessiz coin izleniyor. **Alım listesi değildir: geçmişte 100 izden 2-3'ü patladı.**", "", "## Yakalanan izler", ""]
     L += ["| Saat | Coin | Midas | Güç | Fiyat | Son 60 dk | Sonraki 60 dk en çok | en az |", "|---|---|---|---|---|---|---|---|"] + [f"| {s(r.t)} | {r.coin} | {'✅' if r.midas else '—'} | {'🔥 güçlü' if r.guc == 2 else 'iz'} | {f(r.fiyat)} | %{100*r.d60:+.1f} | {'%'+format(100*r.yuksek60,'+.1f') if pd.notna(r.yuksek60) else 'bekliyor'} | {'%'+format(100*r.dusuk60,'+.1f') if pd.notna(r.dusuk60) else ''} |" for r in E.sort_values("t", ascending=False).head(40).itertuples()] if len(E) else ["Henüz yok."]
     L += ["", "## Bugün sessizken patlayanlar (saatlik mumda +%8)", ""] + ([f"- {s(h)} {c}: %{100*y:+.0f} · {'önceden iz var ('+s(z)+')' if z else 'önceden iz yok'}" for c, h, y, z in O] or ["Henüz yok."])
-    if len(B): L += ["", "## Karne", ""] + [f"- {ad}: {len(x)} sonuçlandı · 60 dk'da +%5 gören {(x.yuksek60>=.05).sum()} · +%10 gören {(x.yuksek60>=.1).sum()} · işlem yapılsa ortalama %{100*x.net60.mean():+.2f}" for ad, x in (("Tüm izler", B), ("🔥 güçlü", B[B.guc == 2])) if len(x)]
+    if len(B): L += ["", "## Karne (28.12'den beri)", ""] + [f"- {ad}: {len(x)} sonuçlandı · 60 dk'da +%5 gören {(x.yuksek60>=.05).sum()} · +%10 gören {(x.yuksek60>=.1).sum()} · işlem yapılsa ortalama %{100*x.net60.mean():+.2f}" for ad, x in (("Tüm izler", B), ("🔥 güçlü", B[B.guc == 2])) if len(x)]
     open(MD, "w").write("\n".join(L) + "\n")
 def gonder():
     if HT.SAHTE: return
@@ -81,7 +81,7 @@ def main(tur=None):
                 alarm.add((r.coin, sa)); degis = True; E = pd.concat([E, pd.DataFrame([dict(t=str(t), coin=r.coin, midas=r.coin in HT.MIDAS, guc=2 if r.p >= es["guclu"] else 1, puan=r.p, fiyat=U[r.coin].c.iloc[-1], d60=r.d60)])], ignore_index=True); print(f"{t+TR:%H:%M} İZ {r.coin} p={r.p:.3f}", flush=True)
         if n % 10 == 1: E = sonuc(E); degis = True; print(f"{simdi()+TR:%H:%M:%S} tur {n} · {len(bak)} coin · alarm {len(E)}", flush=True)
         if degis: yaz(E, O, len(bak), es, None); json.dump([[a, str(b_), float(y), str(z) if z is not None else None] for a, b_, y, z in O], open(OY, "w"))
-        if degis and time.time() - snpush > 240 or n == 1: gonder(); snpush = time.time()
+        if degis and time.time() - snpush > 60 or n == 1: gonder(); snpush = time.time()
         if tur is None: time.sleep(max(1, 64 - simdi().second - simdi().microsecond / 1e6 if simdi().second > 4 else 1))
     E = sonuc(E); yaz(E, O, 0 if not n else len(bak), es, None); gonder()
 if __name__ == "__main__": main()
