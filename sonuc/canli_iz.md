@@ -1,8 +1,8 @@
-# 👣 Canlı iz takibi — 28.12.2026 12:40 (TR)
+# 👣 Canlı iz takibi — 28.12.2026 12:42 (TR)
 
 Dakikada bir 454 coin izleniyor (bütün Binance spot USDT + 57 Alpha). **Alım listesi değildir: geçmişte 100 izden yalnız birkaçı patladı.**
 
-İze en yakın 5 (1,00 = eşik): APM·α 1.02 · BANK 0.85 · MAGMA·α 0.74 · arc·α 0.72 · THE 0.60 (12:39)
+İze en yakın 5 (1,00 = eşik): APM·α 1.02 · BANK 0.95 · MAGMA·α 0.74 · STRN·α 0.62 · arc·α 0.62 (12:41)
 
 ## Yakalanan izler
 
@@ -20,3 +20,4 @@ Dakikada bir 454 coin izleniyor (bütün Binance spot USDT + 57 Alpha). **Alım 
 ## Bugün patlayanlar (saatlik mumda +%8)
 
 - 11:00 REQ: %+10 · önceden iz yok
+- 12:00 APM·α: %+10 · önceden iz yok
