@@ -1,8 +1,8 @@
-# 👣 Canlı iz takibi — 28.12.2026 13:37 (TR)
+# 👣 Canlı iz takibi — 28.12.2026 13:39 (TR)
 
 Dakikada bir 454 coin izleniyor (bütün Binance spot USDT + 58 Alpha). **Alım listesi değildir: geçmişte 100 izden yalnız birkaçı patladı.**
 
-İze en yakın 5 (1,00 = eşik): ONG 0.85 · HOLO 0.83 · BTW·α 0.82 · AIOT·α 0.58 · PREDICT 0.42 (13:36)
+İze en yakın 5 (1,00 = eşik): HOLO 0.87 · PSG 0.70 · PREDICT 0.55 · ZEST·α 0.42 · ONG 0.41 (13:38)
 
 ## Yakalanan izler
 
@@ -10,10 +10,10 @@ Dakikada bir 454 coin izleniyor (bütün Binance spot USDT + 58 Alpha). **Alım 
 
 | İlk sinyal | Coin | Tür | Midas | Güç | İlk fiyat | Şimdi | En yüksek | En düşük | Çıkış seviyesi | Durum | Tekrar |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 13:19 | **STBL·α** | alpha | — | iz | 0.013568 | %+0.5 | %+1.1 | %+0.0 | 0.013161 | 🟢 açık | 0 |
-| 12:39 | **APM·α** | alpha | — | iz | 0.001657 | %-3.7 | %+5.4 | %-9.5 | — | 🚪 tepeden geri çekildi 12:50 → %+2.2 | 1 |
+| 13:19 | **STBL·α** | alpha | — | iz | 0.013568 | %-0.9 | %+1.1 | %-0.9 | 0.013161 | 🟢 açık | 0 |
+| 12:39 | **APM·α** | alpha | — | iz | 0.001657 | %-5.8 | %+5.4 | %-9.5 | — | 🚪 tepeden geri çekildi 12:50 → %+2.2 | 1 |
 | 12:34 | **BANK** | hareketli | — | iz | 0.0159 | %-0.6 | %+8.8 | %-2.5 | — | 🚪 tepeden geri çekildi 13:01 → %+1.3 | 0 |
-| 11:49 | **HOME** | hareketli | ✅ | iz | 0.0099 | %+0.6 | %+3.0 | %-2.3 | 0.009894 | 🟢 açık | 0 |
+| 11:49 | **HOME** | hareketli | ✅ | iz | 0.0099 | %+0.4 | %+3.0 | %-2.3 | 0.009894 | 🟢 açık | 0 |
 
 **Isınanlar (eşiğe yaklaştı, sinyal değil; ilk görüldüğü an):** MAGMA·α 12:11 · BTW·α 12:18 · PROM 12:47 · ALLO 12:48 · SHELL 12:49 · EDEN 12:49 · ONG 13:02 · BIRB·α 13:02 · HOLO 13:03 · VTHO 13:04 · BEL 13:09 · arc·α 13:09 · BAR 13:13 · RIVER·α 13:17 · BEAT·α 13:17 · STRN·α 13:18 · MAGIC 13:24 · MITO 13:24 · OPEN 13:24 · AIOT·α 13:24 · ARX·α 13:24 · CITY 13:25 · BIGTIME 13:33 · ZEST·α 13:33
 
@@ -23,6 +23,7 @@ Dakikada bir 454 coin izleniyor (bütün Binance spot USDT + 58 Alpha). **Alım 
 - 12:00 APM·α: %+10 · önceden iz yok
 - 12:00 BANK: %+9 · önceden iz yok
 - 13:00 BTW·α: %+9 · önceden iz yok
+- 13:00 HOLO: %+9 · önceden iz yok
 
 ## Kart karnesi (coin başına ilk sinyal, masraf dahil)
 
