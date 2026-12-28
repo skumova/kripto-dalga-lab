@@ -205,6 +205,12 @@
    "spec_hash": "7320891f646e",
    "tarih": "2026-12-28",
    "neden": "İz daha güçlü (saklı, 10 dk önce 0,82); günde 100 alarmda isabet %29 ama net −%1,26, günde 500'de −%0,71: bu coinler boş çıkınca daha sert düşüyor."
+  },
+  {
+   "ad": "KADEME-v1 (+%10/15/20'de ana parayı ya da yarısını çek, kalanı bırak)",
+   "spec_hash": "4363bb03eadf",
+   "tarih": "2026-12-28",
+   "neden": "18 kademeli seçenek 1.071 sinyalde: hiçbiri +%10'da hepsini satmayı iki dönemde birden geçemedi (ana para çek: −%0,02 / +%0,11; hepsi: +%0,08 / +%0,11)."
   }
  ]
 }
