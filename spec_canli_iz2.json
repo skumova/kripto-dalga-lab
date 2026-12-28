@@ -1,2 +1,9 @@
-{"surum": "CANLI-IZ-v2", "yazildi": "2026-12-28", "fark": "v1 (hiç alarm üretmeden) yerine: evren bütün Binance spot USDT coinleri; iki ayrı grup (sessiz / hareketli), her birine kendi eşiği (günde ~100 iz, ~20 güçlü iz); hareketli grupta DAKIKA-IZ-v2 modeli hazır olana kadar v1 modeli",
- "olcum": "v1 ile aynı, gruplar ayrı karnelenir", "isleme_gecis": "en az 100 sonuçlanmış iz, masraf sonrası ortalama>0, kazanç tek coinden gelmiyor", "amac": "izleme; ALIM kuralı değildir"}
+{
+ "surum": "CANLI-IZ-v2",
+ "yazildi": "2026-12-28",
+ "fark": "v1 (hiç alarm üretmeden) yerine: evren bütün Binance spot USDT coinleri; iki ayrı grup (sessiz / hareketli), her birine kendi eşiği (günde ~100 iz, ~20 güçlü iz); hareketli grupta DAKIKA-IZ-v2 modeli hazır olana kadar v1 modeli",
+ "olcum": "v1 ile aynı, gruplar ayrı karnelenir",
+ "isleme_gecis": "en az 100 sonuçlanmış iz, masraf sonrası ortalama>0, kazanç tek coinden gelmiyor",
+ "amac": "izleme; ALIM kuralı değildir",
+ "ek_28.12_12:15": "Alpha grubu (24s hacim>=0,5M $, likidite>=0,3M $, en çok 60 token; kendi eşiği; spot modelleri, Alpha'da sınanmadı) ve bildirimsiz 'hafif iz' (eşiğin %80'i) kaydı eklendi; mevcut eşikler değişmedi"
+}
