@@ -1,0 +1,7 @@
+{"surum": "ATES-v1", "yazildi": "2026-12-29", "fikir": "Sertan: yükselişin başladığı yerde 3-5 dakikalık hacim ivmeli artıyor mu; devam mı fitil mi nasıl anlaşılır; kesişim kümesi",
+ "ates": "5 dk mum: 15 dakikada ≥ +%3 ve 15 dk hacmi önceki 12 saat ortalamasının ≥ 5 katı; coin başına 6 saatte ilk; 24s hacim ≥ 100 bin $",
+ "etiket": "sonraki 4 saatte +%8 görür (çıkış noktasına tam geri dönmeden) = devam; önce başlangıç dibine döner = fitil; gerisi yatay",
+ "karar_anlari": ["ateş anı", "15 dk sonra", "30 dk sonra"], "bolme": "ilk 40 gün seçim, son 20 gün sınav",
+ "kesisim": "her karar anında seçimde ayırma gücü 0,5'ten en uzak 5 iz (birbirinden farklı aile gözetilmez), eşik = seçimdeki devam ortancası; puan = tutan iz sayısı; sınavda ≥4 olanlar hepsine karşı",
+ "islem": "giriş sonraki mum açılışı; A: stop %6 hedef %10 24s; B: stop = başlangıç dibi, hedef %10 24s; masraf yön başı %0,40",
+ "gecer": "sınavda ≥4 grubu: n ≥ 50, ortalama net > 0 ve en iyi 3 coin hariç > 0; seçimde de > 0", "deneme_sayisi": 1}
