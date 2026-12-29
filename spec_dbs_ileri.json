@@ -1,3 +1,14 @@
-{"surum": "DBS-ILERI-v1", "yazildi": "2026-12-30", "not": "DBS-v2 sınavı geçmedi; 240 birleşimden sonradan seçilen aday olduğu için yalnız İLERİ (kâğıt) testte denenir",
+{
+ "surum": "DBS-ILERI-v1",
+ "yazildi": "2026-12-30",
+ "not": "DBS-v2 sınavı geçmedi; 240 birleşimden sonradan seçilen aday olduğu için yalnız İLERİ (kâğıt) testte denenir",
  "kural": "günlük: yeni açılan referans mum tepesinin ilk kırılışı, hacim ≥ 3 kat (14 gün ort.), kapanış ve önceki kapanış iki magicma'nın (SMA121/134) üstünde; giriş sonraki gün açılışı; stop referans dibi (en çok %15); hedef 3 kat risk; en çok 30 gün",
- "gecmis": {"≤2025": 0.0206, "2026": 0.0100, "2026_en_iyi_3_coin_haric": 0.0002}, "baslangic": "2026-12-30", "karar": "≥ 40 kapanmış işlemde; ortalama net > 0 ve en iyi 3 coin hariç > 0"}
+ "gecmis": {
+  "≤2025": 0.0206,
+  "2026": 0.01,
+  "2026_en_iyi_3_coin_haric": 0.0002
+ },
+ "baslangic": "2026-12-30",
+ "karar": "≥ 40 kapanmış işlemde; ortalama net > 0 ve en iyi 3 coin hariç > 0",
+ "duzeltme": "2026-12-30, ilk işlemden önce: referans yalnız SMA9'un SMA34'ü yukarı kestiği mum"
+}

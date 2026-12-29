@@ -1,3 +1,9 @@
-{"surum": "DBS-ILERI-v2", "yazildi": "2026-12-30", "not": "DBS-v3 sınavı geçmedi (≤2025 −%0,45, 2026 +%2,64, en iyi 3 coin hariç +%1,70); yalnız İLERİ (kâğıt) testte denenir",
+{
+ "surum": "DBS-ILERI-v2",
+ "yazildi": "2026-12-30",
+ "not": "DBS-v3 sınavı geçmedi (≤2025 −%0,45, 2026 +%2,64, en iyi 3 coin hariç +%1,70); yalnız İLERİ (kâğıt) testte denenir",
  "kural": "günlük: referans tepe ile üst magicma farkı ≤ %5; kapanış ikisinin de üstünde, önceki 5 kapanış altında; hacim ≥ 1,5 kat (14 gün ort.); giriş sonraki gün açılışı; stop referans dibi (en çok %15); hedef 3 kat risk; en çok 30 gün",
- "baslangic": "2026-12-30", "karar": "≥ 40 kapanmış işlemde; ortalama net > 0 ve en iyi 3 coin hariç > 0"}
+ "baslangic": "2026-12-30",
+ "karar": "≥ 40 kapanmış işlemde; ortalama net > 0 ve en iyi 3 coin hariç > 0",
+ "duzeltme": "2026-12-30, ilk işlemden önce: referans yalnız SMA9'un SMA34'ü yukarı kestiği mum"
+}

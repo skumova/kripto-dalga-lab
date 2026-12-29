@@ -51,6 +51,8 @@ Bu repoda dürüst testi (ön-kayıtlı kurallar, maliyet dahil, delist olmuş c
 | 2026-12-30 | DBS-v1 (referans mum tepesi + magicma üstü) | `53f27a2f73a7` | SMA9/34 kesişim mumu tepesi + SMA121/134 üstü. 30 günde +%50 görme %19-27 (rastgele %13-15), ama 40 birleşimin hepsi seçimde ekside; en iyisi −%0,68 / −%0,48, rastgele girişten farksız. |
 | 2026-12-30 | DBS-v2 (yeni direncin ilk hacimli kırılışı) | `13346f32464e` | Yeni direncin ilk hacimli kırılışı. Seçimde en iyi (günlük, dönüşte giriş, hacim ≥1,5, magicma üstü) +%2,95, sınavda −%0,88. 240 birleşimden 2'si iki dönemde artıda; biri DBS-ILERI-v1 olarak yalnız ileri testte izlenir. |
 | 2026-12-30 | DBS-v3 (direnç + magicma üst üste) | `f9b3774744ca` | Günlük direnç + magicma üst üste kırılış. Seçimde en iyi (fark ≤%3, hacim ≥1,5) +%0,13, sınav +%0,50, en iyi 3 coin hariç −%0,41. Üst üste olmayan kırılıştan iki dönemde de iyi; DBS-ILERI-v2 olarak yalnız ileri testte. |
+| 2026-12-30 | DBS-v2b (düzeltilmiş referans: ilk hacimli kırılış) | `51e93e9f0182` | Seçimde en iyi +%4,37, sınav −%0,77. Günlük, hacim ≥3, magicma üstü, 3 kat risk hedefi +%2,09 / +%1,62 → DBS-ILERI-v1 ileri testte sürüyor. |
+| 2026-12-30 | DBS-v3b (düzeltilmiş referans: direnç + magicma üst üste) | `2b88ee5d3974` | Fark ≤%5, hacim ≥1,5: seçim −%2,31, sınav +%0,36. v3'teki +%2,64 yanlış referanstan geliyordu. İleri testte yalnız gözlem. |
 | 2026-12-28 | IZ-KIRILIM-v1 (hareketli coinlerde 3+10 günlük kırılım şartı) | `a18ea94af701` | Son 45 gün +%1,20 ama önceki 5 ay −%1,05: iki dönemde birden tutmadı. |
 
 ## Canlıda olan (geçti / izlemede)

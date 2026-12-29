@@ -277,6 +277,18 @@
    "spec_hash": "f9b3774744ca",
    "tarih": "2026-12-30",
    "neden": "Günlük direnç + magicma üst üste kırılış. Seçimde en iyi (fark ≤%3, hacim ≥1,5) +%0,13, sınav +%0,50, en iyi 3 coin hariç −%0,41. Üst üste olmayan kırılıştan iki dönemde de iyi; DBS-ILERI-v2 olarak yalnız ileri testte."
+  },
+  {
+   "ad": "DBS-v2b (düzeltilmiş referans: ilk hacimli kırılış)",
+   "spec_hash": "51e93e9f0182",
+   "tarih": "2026-12-30",
+   "neden": "Seçimde en iyi +%4,37, sınav −%0,77. Günlük, hacim ≥3, magicma üstü, 3 kat risk hedefi +%2,09 / +%1,62 → DBS-ILERI-v1 ileri testte sürüyor."
+  },
+  {
+   "ad": "DBS-v3b (düzeltilmiş referans: direnç + magicma üst üste)",
+   "spec_hash": "2b88ee5d3974",
+   "tarih": "2026-12-30",
+   "neden": "Fark ≤%5, hacim ≥1,5: seçim −%2,31, sınav +%0,36. v3'teki +%2,64 yanlış referanstan geliyordu. İleri testte yalnız gözlem."
   }
  ]
 }
