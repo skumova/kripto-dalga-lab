@@ -1,48 +1,42 @@
-42 alpha 59 sn
-# Alpha coinlerinde çıkış: ne zaman satmalı?
+# 📒 İz defteri: kazananları kaybedenlerden ne ayırıyor?
 
-42 Alpha coin · 579 seçim + 325 sınav sinyali (son 13 gün) · spec `e4acee2e16a0` · masraf dahil · coinler bugünkü listeden, sonuçlar şişkin olabilir
+29.12.2026 18:14 (TR) · 2 gün · 87 ilk sinyal incelendi
 
-24 saatte +%10 gören: seçim %31, sınav %24 · +%20 gören: %15 / %9
+Kazanan = +%10 gördü · kaybeden = +%10 görmeden zararla kapandı. 0,50 = fark yok; 0,60 üstü kazananda yüksek, 0,40 altı kazananda düşük. **Not amaçlıdır; kural ancak ayrı sınavı geçerse değişir.**
 
-| Kural | Seçim ort. | Sınav ort. | Sınav, en iyi 3 coin hariç | Sınav artıda |
+| Gün | Sinyal | Kazanan | Kaybeden |
+|---|---|---|---|
+| 2026-12-28 | 28 | 13 | 10 |
+| 2026-12-29 | 59 | 10 | 11 |
+
+## Hareketli coinler (14 kazanan, 13 kaybeden)
+
+| İz | Ayırma gücü | Gün gün | Kazanan ortanca | Kaybeden ortanca |
 |---|---|---|---|---|
-| stop %8, +%20'dan sonra tepeden %20 düşünce sat | %+1.06 | %-0.97 | %-2.28 | %30 |
-| stop %5, +%20'dan sonra tepeden %20 düşünce sat | %+0.78 | %-0.91 | %-1.79 | %28 |
-| stop %8, +%10'da yarısını sat, kalanı tepeden %20 düşünce (en az girişten) | %+0.44 | %-0.79 | %-1.58 | %37 |
-| stop %8, +%20'dan sonra tepeden %10 düşünce sat | %+0.32 | %-1.26 | %-1.98 | %31 |
-| stop %8, +%30'da hepsini sat | %+0.30 | %-1.44 | %-2.11 | %30 |
-| stop %8, +%20'da hepsini sat | %+0.30 | %-1.39 | %-1.89 | %31 |
-| stop %8, +%10'dan sonra tepeden %10 düşünce sat | %+0.22 | %-1.25 | %-1.54 | %34 |
-| stop %5, +%10'da yarısını sat, kalanı tepeden %20 düşünce (en az girişten) | %+0.14 | %-0.76 | %-1.24 | %34 |
-| stop %8, +%10'da yarısını sat, kalanı tepeden %10 düşünce (en az girişten) | %+0.07 | %-1.10 | %-1.45 | %37 |
-| stop %8, +%10'dan sonra tepeden %5 düşünce sat | %+0.04 | %-0.93 | %-1.38 | %37 |
-| stop %5, +%20'dan sonra tepeden %10 düşünce sat | %+0.03 | %-0.97 | %-1.56 | %28 |
-| stop %3, +%20'dan sonra tepeden %20 düşünce sat | %+0.03 | %-0.84 | %-1.64 | %21 |
-| stop %8, +%15'da hepsini sat | %+0.02 | %-1.08 | %-1.55 | %33 |
-| stop %5, +%20'da hepsini sat | %+0.01 | %-1.18 | %-1.50 | %28 |
-| stop %5, +%30'da hepsini sat | %-0.05 | %-1.17 | %-1.57 | %28 |
-| stop %8, +%3'dan sonra tepeden %3 düşünce sat | %-0.07 | %-0.71 | %-0.95 | %44 |
-| stop %8, +%10'da hepsini sat | %-0.10 | %-0.96 | %-1.38 | %37 |
-| stop %5, +%10'dan sonra tepeden %10 düşünce sat | %-0.14 | %-1.05 | %-1.39 | %30 |
-| stop %5, +%3'dan sonra tepeden %3 düşünce sat | %-0.17 | %-0.56 | %-0.75 | %42 |
-| stop %3, +%20'da hepsini sat | %-0.18 | %-1.14 | %-1.47 | %22 |
-| stop %5, +%10'dan sonra tepeden %5 düşünce sat | %-0.20 | %-0.80 | %-1.11 | %34 |
-| stop %3, +%20'dan sonra tepeden %10 düşünce sat | %-0.21 | %-0.97 | %-1.50 | %22 |
-| stop %5, +%15'da hepsini sat | %-0.22 | %-0.94 | %-1.26 | %30 |
-| stop %5, +%10'da yarısını sat, kalanı tepeden %10 düşünce (en az girişten) | %-0.24 | %-0.93 | %-1.20 | %34 |
-| stop %3, +%10'da yarısını sat, kalanı tepeden %20 düşünce (en az girişten) | %-0.30 | %-0.88 | %-1.39 | %26 |
-| stop %5, +%10'da hepsini sat | %-0.35 | %-0.82 | %-1.13 | %34 |
-| stop %3, +%10'dan sonra tepeden %5 düşünce sat | %-0.35 | %-0.94 | %-1.25 | %26 |
-| stop %3, +%15'da hepsini sat | %-0.36 | %-0.99 | %-1.34 | %23 |
-| stop %3, +%10'dan sonra tepeden %10 düşünce sat | %-0.37 | %-1.14 | %-1.42 | %24 |
-| stop %3, +%30'da hepsini sat | %-0.37 | %-1.11 | %-1.50 | %21 |
-| stop %3, +%3'dan sonra tepeden %3 düşünce sat **(bugünkü)** | %-0.44 | %-0.73 | %-0.95 | %34 |
-| stop %3, +%10'da yarısını sat, kalanı tepeden %10 düşünce (en az girişten) | %-0.44 | %-1.08 | %-1.31 | %26 |
-| stop %3, +%10'da hepsini sat | %-0.53 | %-1.02 | %-1.31 | %26 |
+| ortalama işlem büyüklüğü artışı (5 dk) | 0.31 | 0.40 · 0.19 | 0.973 | 1.15 |
+| fiyat 60 dk | 0.65 | 0.72 · 0.62 | 0.0772 | 0.06061 |
+| TRY/USDC fiyatı önde mi | 0.63 | 0.62 · 0.75 | 0.004468 | 0.002358 |
+| USDT tek büyük alım (30 dk) | 0.37 | 0.17 · 0.75 | 0 | 0.0007077 |
+| son patlamadan beri saat | 0.38 | 0.35 · 0.44 | 68 | 124 |
+| işlem sayısı son 1 dk | 0.62 | 0.66 · 0.38 | 11.25 | 7.699 |
+| TRY/USDC tek büyük alım (30 dk) | 0.60 | 0.52 · 0.83 | 0.07939 | 0.04301 |
+| TRY/USDC hacmi son 60 dk | 0.41 | 0.52 · 0.17 | 4.704 | 4.538 |
 
-Seçilen: stop %8, +%20'dan sonra tepeden %20 düşünce sat
+## Alpha coinler (9 kazanan, 5 kaybeden)
 
-## Karar: geçmedi
+| İz | Ayırma gücü | Gün gün | Kazanan ortanca | Kaybeden ortanca |
+|---|---|---|---|---|
+| 5 dk tepesinden geri çekilme | 0.09 | 0.08 | -0.004809 | -0.0001295 |
+| 30 günde patlama sayısı | 0.82 | 0.75 | 16 | 6 |
+| hacim hızlanması (5 dk / 60 dk) | 0.78 | 0.75 | 2.698 | 2.04 |
+| en sert dakika (15 dk) | 0.78 | 0.71 | 0.01848 | 0.008681 |
+| fiyat 15 dk | 0.76 | 0.67 | 0.03332 | 0.01565 |
+| fiyat 60 dk | 0.73 | 0.75 | 0.03617 | 0.01765 |
+| USDT tek büyük alım (30 dk) | 0.72 | 0.69 | 0.01283 | 0.003667 |
+| BTC 60 dk | 0.72 | 0.69 | -0.001635 | -0.002346 |
 
-74 sn
+## Sınava aday notlar
+
+- Henüz yok. Şart: grupta en az 100 sonuçlanmış sinyal, en az 5 gün ve günlerin %80'inde aynı yön.
+
+<sub>58 sn · alım önerisi değildir</sub>
