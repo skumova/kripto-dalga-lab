@@ -229,6 +229,12 @@
    "spec_hash": "4c712bb95f12",
    "tarih": "2026-12-28",
    "neden": "Üst yarı −%1,54 / +%0,25, alt yarı +%1,04 / +%0,03; ayırma 0,51. Tek tutarlı iz: önceki 3 saatte hacim artışı (0,55 / 0,55; şansla olma ihtimali %9), tek başına kural değil."
+  },
+  {
+   "ad": "EDEN-IZI-v1 (24s tepesi + alıcı ≥%70 + 5/8 yükselen saat + öncesi sakin)",
+   "spec_hash": "3b5151d0fa6a",
+   "tarih": "2026-12-29",
+   "neden": "Hareketli grupta 1.079 sinyalin yalnız 10'unda görüldü (7 + 3), değerlendirilemedi. Gevşek hali (tepe + alıcı) −%4,38 / −%0,88."
   }
  ]
 }

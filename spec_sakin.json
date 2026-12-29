@@ -1,0 +1,19 @@
+{
+ "surum": "SAKIN-ELE-v1",
+ "yazildi": "2026-12-29",
+ "kaynak": "EDEN-IZI-v1 koşusundaki yan bulgu (geriye bakarak görüldü, o yüzden yalnız ileriye dönük sınanır)",
+ "kural": "hareketli grupta sinyalden önceki 3 saat sakinse (|fiyat| <= %3 ve hacim artışı <= 1,5 kat; hacim/oncesi.py haz3, hz3) sinyali ele",
+ "gecmis": {
+  "sakin_net": [
+   -0.0163,
+   -0.0168
+  ],
+  "sinyal": [
+   143,
+   140
+  ]
+ },
+ "ileri_sinav": "29.12.2026 12:00 TR'den sonraki canlı hareketli ilk sinyaller; çıkış +%10 / stop %6 / 24 saat, masraf yön başı %0,40",
+ "karar": "en az 40 sakin ve 60 sakin olmayan kapanmış kart; sakin olmayanların neti sakinlerden en az 0,5 puan iyi ve > 0 ise kural devreye girer",
+ "deneme_sayisi": 1
+}

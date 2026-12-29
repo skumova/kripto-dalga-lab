@@ -43,6 +43,7 @@ Bu repoda dürüst testi (ön-kayıtlı kurallar, maliyet dahil, delist olmuş c
 | 2026-12-28 | KADEME-v1 (+%10/15/20'de ana parayı ya da yarısını çek, kalanı bırak) | `4363bb03eadf` | 18 kademeli seçenek 1.071 sinyalde: hiçbiri +%10'da hepsini satmayı iki dönemde birden geçemedi (ana para çek: −%0,02 / +%0,11; hepsi: +%0,08 / +%0,11). |
 | 2026-12-28 | GECMIS-v1 (merdiven kalıbı: sıçramalarını koruyan, 7 günde ≥%20, hacim ≥1,5 kat; ve zemin şartı) | `dfe81029471a` | Merdiven: önceki 5 ay −%2,46 (101), son 45 gün +%2,43 (41). Zemin iyi: −%0,70 (370) / +%3,70 (48). İkisi de iki dönemde birden tutmadı. |
 | 2026-12-28 | ONCESI-v1 (tutan/tutmayan sinyali önceki 24 saatten ayıran 16 özellikli model) | `4c712bb95f12` | Üst yarı −%1,54 / +%0,25, alt yarı +%1,04 / +%0,03; ayırma 0,51. Tek tutarlı iz: önceki 3 saatte hacim artışı (0,55 / 0,55; şansla olma ihtimali %9), tek başına kural değil. |
+| 2026-12-29 | EDEN-IZI-v1 (24s tepesi + alıcı ≥%70 + 5/8 yükselen saat + öncesi sakin) | `3b5151d0fa6a` | Hareketli grupta 1.079 sinyalin yalnız 10'unda görüldü (7 + 3), değerlendirilemedi. Gevşek hali (tepe + alıcı) −%4,38 / −%0,88. |
 | 2026-12-28 | IZ-KIRILIM-v1 (hareketli coinlerde 3+10 günlük kırılım şartı) | `a18ea94af701` | Son 45 gün +%1,20 ama önceki 5 ay −%1,05: iki dönemde birden tutmadı. |
 
 ## Canlıda olan (geçti / izlemede)
