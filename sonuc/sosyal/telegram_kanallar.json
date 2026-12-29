@@ -8,6 +8,7 @@
   "cointelegraph": "HABER"
  },
  "reddedilen": [
+  "AguilaTrades",
   "Aster_DEX",
   "BRICSNews",
   "ButterNetworkio",
@@ -21,25 +22,25 @@
   "wublockchainenglish",
   "cointelegraph"
  ],
- "guncelleme": "2026-12-28T23:30Z",
+ "guncelleme": "2026-12-29T08:49Z",
  "durum": {
   "WatcherGuru": {
    "son": "2026-12-28 15:06",
-   "ay": 446,
+   "ay": 445,
    "aktif": true
   },
   "cointelegraph": {
-   "son": "2026-12-28 16:23",
-   "ay": 390,
+   "son": "2026-12-29 06:37",
+   "ay": 393,
    "aktif": true
   },
   "wublockchainenglish": {
-   "son": "2026-12-28 17:50",
-   "ay": 311,
+   "son": "2026-12-29 06:57",
+   "ay": 312,
    "aktif": true
   },
   "lookonchainchannel": {
-   "son": "2026-12-28 13:55",
+   "son": "2026-12-29 02:47",
    "ay": 301,
    "aktif": true
   },
