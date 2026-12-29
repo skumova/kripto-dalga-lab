@@ -1,27 +1,46 @@
-## 📈 KTS-v2 — 29.12.2026 günlük hedef (AKTİF)
+# Kripto tarama — 29.12.2026 09:06 TR
 
-🔒 Stabil sürüm kilitli · spec `5ee81cd370e9` · kod `04e49935fabc`
+## Özet
 
-**Canlı karne** (başlangıç 14.12.2026): KTS **%+0.3** · aynı dönem BTC/ETH 50/50 al-tut %+10.5
+- **Piyasa:** 😐 KARARSIZLIK · BTC 49,045.09 · günlük trend **yukarı**
+- **Zemin:** 🔴 **ZAYIF** — yeni alım önerilmez · BTC 50 günlük ortalamanın altında (55,072 $) · coinlerin %59'i yükseliş yapısında
+- **Alım kapısı:** ✅ **AÇIK**
+- **Pozisyon boyutu:** normalin **×0.5**'i (işlem başı risk kasanın %0,5'i × 0.5)
+- **Acil çıkış:** BTC 15 dakikalık kapanış 48,840.88 altına inerse açık pozisyonları kapat
 
-Varyant **T3_TREND_VOL_VIX** · karar 28.12.2026 kapanışı · VIX (önceki ABD kapanışı) **14.8**
+## 🧠 Piyasa psikolojisi
 
-| Varlık | Fiyat | Trend oyu | Bugünkü hedef | Dünkü hedef | Yapılacak |
-|---|---|---|---|---|---|
-| BTC | 49,024.35 | 1/4 | **%4** | %4 | değişiklik yok |
-| ETH | 1,574.69 | 1/4 | **%5** | %5 | değişiklik yok |
-| USDT | | | **%91** | | |
+Aşırı korku: geçmişte **BTC** tepki verme eğiliminde, **altcoinler ise zayıf kaldı** → alt boyutu yarıya indir; tepki oyunu oynanacaksa BTC/ETH tercih et. Fonlama negatif: short'lar kalabalık — geçmişte BTC 7 günde ortalama +%2,7 (sıkışma). BTC lehine bir işaret.
 
-**Örnek 1,000 USDT kasa için:** BTC ≈ 43 USDT · ETH ≈ 47 USDT · USDT ≈ 910
+| Ölçü | Şu an | Ne söylüyor |
+|---|---|---|
+| Korku & Açgözlülük | 12 (Extreme Fear) · dün 13 · 30g ort. 10 | aşırı korku — geçmişte BTC'de tepki eğilimi (7g ort. +%1,1), altlar ise zayıf kaldı (−%1,2) |
+| Fonlama (kaldıraç yönü) | piyasa %-0.0008 / 8s · altlar %-0.0054 · pozitif kontrat %36 | negatif fonlama: short'lar kalabalık — geçmişte BTC 7g +%2,7, günlerin %59'u artıda (sıkışma yakıtı) |
+| Açık pozisyon (BTC vadeli, 24s) | OI %-0.7 · fiyat %+1.4 | açık pozisyon yatay — kaldıraç hareketi yok |
+| Tasfiyeler (24s) | long 1.8M$ · short 3.1M$ (long payı %36) | dengeli |
+| Kalabalık vs büyük oyuncular (BTC) | hesap L/S 1.14 (z -1.0) · büyük oyuncu pozisyon L/S 1.14 (z +1.2) | büyükler long ekliyor, kalabalık korkuyor — sağlıklı birikim işareti |
+| Para nerede? (hakimiyet) | BTC %54.4 · stabil coin %13.2 · toplam piyasa 24s %-0.3 | para stabil coine kaçıyor — risk iştahı düşük |
+| Piyasa genişliği | coinlerin %59'i 4H EMA50 üstünde · %2'i 4H aşırı satımda | karışık |
 
-### Seviyeler (stop/hedef yerine geçen eşikler)
-Pozisyon tek bir stopla değil, 4 trend eşiğiyle kademeli değişir. **Günlük kapanış** (03:00 TR) bir eşiğin altına inerse o varlığın payı ¼ azalır, üstüne çıkarsa ¼ artar. Tüm eşiklerin altında = o varlıkta %0 (tamamen USDT).
+## ✅ Alım listesi
 
-| Varlık | Fiyat | SMA20 | SMA50 | SMA100 | SMA200 |
-|---|---|---|---|---|---|
-| BTC | 49,024.35 | 🟢 47,232.67 | 🔴 55,094.80 | 🔴 68,458.21 | 🔴 68,306.75 |
-| ETH | 1,574.69 | 🟢 1,498.33 | 🔴 1,627.14 | 🔴 2,055.14 | 🔴 2,035.82 |
+**Şimdi alınabilir** (limit emir):
 
-🟢 fiyat eşiğin üstünde (o oy pozitif) · 🔴 altında. Ek olarak: oynaklık yükselirse pay küçülür; VIX > 25 olursa yarıya, > 35 olursa sıfıra iner.
+| Coin | Tür (süre) | Alım | Stop | Hedef 1 | Hedef 2 | Boyut |
+|---|---|---|---|---|---|---|
+| **TAO** | 4 saatlik ⭐ (3 gün) | 175.32 – 178.40 | 170.52 (−%3.6) | 189.54 | 195.88 | tam |
+| **CATI** | 4 saatlik ⭐ (3 gün) | 0.044160 – 0.044420 | 0.041118 (−%7.2) | 0.050633 | 0.056976 | yarım |
 
-<sub>Emirler ertesi gün açılışta (03:00 TR sonrası) uygulanır. Kaldıraç yok. Yatırım tavsiyesi değildir; kurallı bir sistem çıktısıdır.</sub>
+**Bekleyen emir** (fiyat %0,5–3 uzakta; gelirse dolsun):
+
+| Coin | Tür (süre) | Alım | Uzaklık | Stop | Hedef 1 | Boyut |
+|---|---|---|---|---|---|---|
+| **ZEC** | 4 saatlik ⭐ (3 gün) | 784.77 – 802.67 | %2.7 | 748.99 (−%5.6) | 845.00 | tam |
+
+<sub>⭐ = geri çekilme düşük hacimle (en tutarlı alt tür). Stop altına inerse çık · Hedef 1'de yarısını sat, stopu girişe çek · süre dolarsa çık.</sub>
+
+## 👀 Test edilen sinyaller (bilgi — alım listesi değil)
+
+- **🤖 ML ilk 5:** ZIL, SAHARA, EDEN, HOLO, PENDLE — kötü coinleri ayıklıyor, tek başına kâr ettirdiği kanıtlanmadı; canlı sınav 3 Ocak'a kadar sürüyor · BTC 4H trendi yukarı
+
+<sub>Ayrıntılı tablolar: sonuc/anlik_detay.md · Yatırım tavsiyesi değildir.</sub>
