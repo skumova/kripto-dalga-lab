@@ -1,42 +1,80 @@
-# 📒 İz defteri: kazananları kaybedenlerden ne ayırıyor?
+- 13:22:18 PHATRY ALIM 5,503 $ @ 1.42
+- 16:38:49 PHAUSDT SATIŞ 5,352 $ @ 0.0276
+- 15:46:41 PHATRY ALIM 4,419 $ @ 1.42
+- 17:05:18 PHAUSDT SATIŞ 4,000 $ @ 0.0274
+- 17:14:37 PHAUSDT SATIŞ 3,724 $ @ 0.0271
+- 16:13:24 PHAUSDT SATIŞ 3,653 $ @ 0.0275
+- 15:04:25 PHAUSDT SATIŞ 3,554 $ @ 0.0274
+- 13:26:31 PHATRY SATIŞ 3,519 $ @ 1.42
 
-29.12.2026 18:14 (TR) · 2 gün · 87 ilk sinyal incelendi
+## Hangi fiyatta ne kadar el değiştirdi (TRY, 6 saat)
 
-Kazanan = +%10 gördü · kaybeden = +%10 görmeden zararla kapandı. 0,50 = fark yok; 0,60 üstü kazananda yüksek, 0,40 altı kazananda düşük. **Not amaçlıdır; kural ancak ayrı sınavı geçerse değişir.**
+| Fiyat | Hacim (TL) | Alıcı payı |
+|---|---|---|
+| 1.40–1.45 | 5,133,485 | %51 |
+| 1.35–1.40 | 1,710,915 | %55 |
 
-| Gün | Sinyal | Kazanan | Kaybeden |
-|---|---|---|---|
-| 2026-12-28 | 28 | 13 | 10 |
-| 2026-12-29 | 59 | 10 | 11 |
+Ortalama işlem fiyatı (6 saat): 1.411 TL
 
-## Hareketli coinler (14 kazanan, 13 kaybeden)
+## Emir defteri (8 ölçüm, 10 sn arayla; ortanca)
 
-| İz | Ayırma gücü | Gün gün | Kazanan ortanca | Kaybeden ortanca |
-|---|---|---|---|---|
-| ortalama işlem büyüklüğü artışı (5 dk) | 0.31 | 0.40 · 0.19 | 0.973 | 1.15 |
-| fiyat 60 dk | 0.65 | 0.72 · 0.62 | 0.0772 | 0.06061 |
-| TRY/USDC fiyatı önde mi | 0.63 | 0.62 · 0.75 | 0.004468 | 0.002358 |
-| USDT tek büyük alım (30 dk) | 0.37 | 0.17 · 0.75 | 0 | 0.0007077 |
-| son patlamadan beri saat | 0.38 | 0.35 · 0.44 | 68 | 124 |
-| işlem sayısı son 1 dk | 0.62 | 0.66 · 0.38 | 11.25 | 7.699 |
-| TRY/USDC tek büyük alım (30 dk) | 0.60 | 0.52 · 0.83 | 0.07939 | 0.04301 |
-| TRY/USDC hacmi son 60 dk | 0.41 | 0.52 · 0.17 | 4.704 | 4.538 |
+| Parite | Uzaklık | Alış emri | Satış emri | Alış / satış | En düşük–en yüksek |
+|---|---|---|---|---|---|
+| PHAUSDT | ±%1 | 18,577 | 15,751 | 1.18 | 1.01–1.79 |
+| PHAUSDT | ±%2 | 56,928 | 32,748 | 1.74 | 1.63–2.01 |
+| PHAUSDT | ±%5 | 109,268 | 49,598 | 2.21 | 2.12–2.35 |
+| PHATRY | ±%1 | 12,486 | 9,371 | 1.33 | 0.74–1.47 |
+| PHATRY | ±%2 | 47,509 | 34,829 | 1.36 | 1.23–1.37 |
+| PHATRY | ±%5 | 58,267 | 43,593 | 1.34 | 1.25–1.34 |
+| PHAUSDC | ±%1 | 7,642 | 4,301 | 1.78 | 1.32–1.80 |
+| PHAUSDC | ±%2 | 13,239 | 7,881 | 1.68 | 1.36–1.69 |
+| PHAUSDC | ±%5 | 18,530 | 14,714 | 1.26 | 1.12–1.26 |
 
-## Alpha coinler (9 kazanan, 5 kaybeden)
+### PHAUSDT kalıcı duvarlar (8 ölçümün en az 5'inde) · alış 0.0272 / satış 0.0273
 
-| İz | Ayırma gücü | Gün gün | Kazanan ortanca | Kaybeden ortanca |
-|---|---|---|---|---|
-| 5 dk tepesinden geri çekilme | 0.09 | 0.08 | -0.004809 | -0.0001295 |
-| 30 günde patlama sayısı | 0.82 | 0.75 | 16 | 6 |
-| hacim hızlanması (5 dk / 60 dk) | 0.78 | 0.75 | 2.698 | 2.04 |
-| en sert dakika (15 dk) | 0.78 | 0.71 | 0.01848 | 0.008681 |
-| fiyat 15 dk | 0.76 | 0.67 | 0.03332 | 0.01565 |
-| fiyat 60 dk | 0.73 | 0.75 | 0.03617 | 0.01765 |
-| USDT tek büyük alım (30 dk) | 0.72 | 0.69 | 0.01283 | 0.003667 |
-| BTC 60 dk | 0.72 | 0.69 | -0.001635 | -0.002346 |
+- SATIŞ 0.0279: 5,396 $ (5/8)
+- SATIŞ 0.0277: 7,494 $ (6/8)
+- SATIŞ 0.0276: 9,503 $ (8/8)
+- SATIŞ 0.0274: 5,452 $ (8/8)
+- SATIŞ 0.0273: 5,498 $ (8/8)
+- ALIŞ 0.0271: 5,190 $ (6/8)
+- ALIŞ 0.027: 11,878 $ (8/8)
+- ALIŞ 0.0269: 15,208 $ (8/8)
+- ALIŞ 0.0268: 23,003 $ (8/8)
+- ALIŞ 0.0267: 35,121 $ (8/8)
 
-## Sınava aday notlar
+### PHATRY kalıcı duvarlar (8 ölçümün en az 5'inde) · alış 1.4 / satış 1.41
 
-- Henüz yok. Şart: grupta en az 100 sonuçlanmış sinyal, en az 5 gün ve günlerin %80'inde aynı yön.
+- SATIŞ 1.45: 112,926 TL (8/8)
+- SATIŞ 1.44: 113,721 TL (8/8)
+- SATIŞ 1.43: 187,065 TL (8/8)
+- SATIŞ 1.42: 1,126,827 TL (8/8)
+- SATIŞ 1.41: 483,619 TL (8/8)
+- ALIŞ 1.4: 644,424 TL (8/8)
+- ALIŞ 1.39: 1,041,070 TL (8/8)
+- ALIŞ 1.38: 754,756 TL (8/8)
+- ALIŞ 1.37: 237,851 TL (8/8)
+- ALIŞ 1.36: 183,705 TL (8/8)
 
-<sub>58 sn · alım önerisi değildir</sub>
+### PHAUSDC kalıcı duvarlar (8 ölçümün en az 5'inde) · alış 0.0271 / satış 0.0272
+
+- SATIŞ 0.0277: 1,674 $ (7/8)
+- SATIŞ 0.0276: 1,795 $ (8/8)
+- SATIŞ 0.0275: 1,786 $ (8/8)
+- SATIŞ 0.0274: 2,244 $ (8/8)
+- SATIŞ 0.0273: 1,900 $ (8/8)
+- ALIŞ 0.0271: 2,161 $ (6/8)
+- ALIŞ 0.027: 2,765 $ (8/8)
+- ALIŞ 0.0269: 2,808 $ (8/8)
+- ALIŞ 0.0268: 2,667 $ (8/8)
+- ALIŞ 0.0267: 2,908 $ (8/8)
+
+## Piyasa emriyle satarsan (TRY defteri)
+
+- 50,000 TL'lik satış: ortalama 1.400 TL (kayma %0.00)
+- 110,000 TL'lik satış: ortalama 1.400 TL (kayma %0.00)
+- 225,000 TL'lik satış: ortalama 1.400 TL (kayma %0.00)
+
+BTC 15 dk kapanışları: 17:45 48374 · 18:00 48200 · 18:15 48238 · 18:30 48195 · 18:45 48277 · 19:00 48157 (açık)
+
+<sub>103 sn · alım önerisi değildir</sub>
