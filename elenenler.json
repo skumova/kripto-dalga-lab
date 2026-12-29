@@ -247,6 +247,12 @@
    "spec_hash": "0bbe9cccdf7b",
    "tarih": "2026-12-29",
    "neden": "Kesişim puanı ≥4: devam oranı %37-39 (hepsi %18-23) ama işlem ortalaması seçimde −1,45, sınavda −1,08; stop %6 ile −1,16 / −1,06."
+  },
+  {
+   "ad": "ATES-1DK-v1 (1-2-3 dakikalık başlangıç tetikleri)",
+   "spec_hash": "ebc77b6baff3",
+   "tarih": "2026-12-29",
+   "neden": "90 birleşimin en iyisi (3 dk +%2, hacim artıyor, ayda ≥3 sıçrama; stop %6 hedef %10): seçim +%0,01, sınav −%0,05, en iyi 3 coin hariç −%0,80."
   }
  ]
 }
