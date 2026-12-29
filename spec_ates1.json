@@ -1,0 +1,6 @@
+{"surum": "ATES-1DK-v1", "yazildi": "2026-12-29", "fikir": "Sertan: 5 değil 3 dakika ya da daha kısa mumlarda bakılırsa başlangıç erken yakalanır mı",
+ "evren": "son 60 günden (son 2 gün hariç) rastgele 6000 coin-gün; o gün herhangi bir saatte (tepe/dip) ≥ %2 olanlar (tetik için zorunlu koşul); 24s hacim ≥ 100 bin $",
+ "tetikler": {"1dk": "1 dakikada ≥ +%2", "2dk": "2 dakikada ≥ +%2", "3dk": "3 dakikada ≥ +%2", "5dk": "5 dakikada ≥ +%2", "sessiz3": "3 dk hacmi ≥ 20 kat, fiyat henüz < +%0,7 ve ≥ 0", "ortak": "hacim (sessiz3 hariç) aynı pencerede önceki 12 saat dakika ortalamasının ≥ 10 katı; coin-günde ilk 6 saatte bir"},
+ "suzgec": ["yok", "hacim son 3 dakikada artıyor", "alıcı payı ≥ %60", "30 günde ≥ 3 sıçrama", "artıyor + alıcı", "artıyor + sıçrama", "hepsi"],
+ "cikis": {"A": "stop %6 hedef %10 24s", "C": "stop %3 hedef %10 24s", "D": "stop %3 hedef %5 24s"}, "masraf": "yön başı %0,40; giriş sonraki dakikanın açılışı",
+ "secim": "ilk 38 gün: n ≥ 100 olan tetik x süzgeç x çıkış içinde en yüksek ortalama net", "gecer": "seçim > 0, sınav (son 20 gün) > 0, en iyi 3 coin hariç sınav > 0, sınavda n ≥ 50", "deneme_sayisi": 1}
