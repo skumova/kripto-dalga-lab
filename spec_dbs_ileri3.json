@@ -1,0 +1,3 @@
+{"surum": "DBS-ILERI-v3", "yazildi": "2026-12-30", "not": "DBS-GIRIS-v1'de iki dönemde de artıda kalan 9 birleşimden sonradan seçildi (165 deneme); yalnız İLERİ (kâğıt) testte",
+ "kural": "günlük: yukarı kesişim mumunun tepesi ilk kez günlük kapanışla kırılır, bu direnç magicma'nın üstündedir; sonraki 3 gün kırılış kapanışının %5 altına limit; stop %8, hedef %25, en çok 7 gün",
+ "gecmis": {"≤2025": 0.0187, "2026": 0.0080, "2026_en_iyi_3_coin_haric": 0.0035}, "baslangic": "2026-12-30", "karar": "≥ 40 kapanmış işlemde; ortalama net > 0 ve en iyi 3 coin hariç > 0", "yan_olcum": "BTC 50 günlük EMA üstü / altı ayrı raporlanır"}
