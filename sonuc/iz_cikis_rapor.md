@@ -34,4 +34,4 @@
 - Tepe: sinyallerin yarısı ilk fiyatın en çok %+6.4 üstünü görüyor; tepe ortanca 5.0 saat sonra. +%5 gören %54, +%10 gören %33
 - Seçimde en iyi 3: stop %6, hedef +%10, en çok 24 saat (%+0.03) · stop %6, +%8 sonrası tepeden %2 geri çekilince, hedef +%20, en çok 24 saat (%-0.02) · stop %6, +%8 sonrası tepeden %2 geri çekilince, en çok 24 saat (%-0.04)
 
-<sub>89 sn · alım önerisi değildir</sub>
+<sub>117 sn · alım önerisi değildir</sub>

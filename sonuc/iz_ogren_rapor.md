@@ -1,6 +1,6 @@
 # 🧠 İz sistemi: kendi kendine öğrenme
 
-27.12.2026 gününe kadar · 27,726 örnek saat (226 yeni) · spec `ede0fdd20012`
+27.12.2026 gününe kadar · 27,726 örnek saat (0 yeni) · spec `ede0fdd20012`
 
 Rakip model eskiyi hiç görmediği son 45 günde geçerse terfi eder. Sayılar masraf dahil, işlem başı.
 
@@ -28,4 +28,4 @@ Seçim dönemi (net): p/A %-0.63 · p/B %-0.33 · p/C %-0.48 · net/A %-0.75 · 
 
 Rakibin en çok baktığı izler: en sert dakika (15 dk) %35, 12 saatlik dipten uzaklık %13, çeyrek saate göre dakika %10, son patlamadan beri saat %10, fiyat 60 dk %6, fiyat 15 dk %4, fiyat 5 dk %4
 
-<sub>208 sn · izleme sistemidir, alım önerisi değildir</sub>
+<sub>223 sn · izleme sistemidir, alım önerisi değildir</sub>
