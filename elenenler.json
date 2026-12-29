@@ -235,6 +235,12 @@
    "spec_hash": "3b5151d0fa6a",
    "tarih": "2026-12-29",
    "neden": "Hareketli grupta 1.079 sinyalin yalnız 10'unda görüldü (7 + 3), değerlendirilemedi. Gevşek hali (tepe + alıcı) −%4,38 / −%0,88."
+  },
+  {
+   "ad": "ALFA-CIKIS-v1",
+   "spec_hash": "e4acee2e16a0",
+   "tarih": "2026-12-29",
+   "neden": "Alpha çıkışını gevşetmek (stop %8, +%20 sonrası tepeden %20): seçim +1,06, sınav -0,97; bugünkü kural sınavda -0,73. 33 kuralın hepsi sınavda ekside."
   }
  ]
 }

@@ -53,3 +53,4 @@ Bu repoda dürüst testi (ön-kayıtlı kurallar, maliyet dahil, delist olmuş c
 | **KTS-v2** (BTC/ETH trend + oynaklık + VIX) | ✅ Saklı sınavı geçti (2024-01 → 2026-11: yıllık +%15,1, maks. düşüş −%18,7). Kilitli: `kilit/trend2_kilit.json`. |
 | GİL-v2 (ML coin sıralaması) | 🧪 Gölge mod. 4 aylık saklı sınavı geçti; canlı sınav sürüyor. |
 | Canlı alım listesi: yalnız **4H swing ⭐** | 🧪 İleri test (canlı karne 16-23.12: 51 plan, %65 kazanan, +0,53R — tek haftalık veri). 4H trend geri çekilme planları (+0,18R) detay raporda izlemede. Bir kural ≥30 sonuçlanmış planda ort. R ≤ 0 olursa buraya eklenir. |
+| ALFA-CIKIS-v1 | 29.12.2026 | e4acee2e16a0 | Alpha çıkışını gevşetmek: seçim +1,06, sınav -0,97 (bugünkü kural -0,73); 33 kuralın hepsi sınavda ekside |
