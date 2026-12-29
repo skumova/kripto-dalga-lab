@@ -1,80 +1,38 @@
-- ilk 40 dk sonra: hacim 1,139,541 $ · alıcı %50 · 1.000 $ üstü 86 alım (250,381 $) / 49 satış (130,404 $)
+# EDEN'in parmak izi başka coinlerde de çalışıyor mu?
 
-En büyük 8 emir (sinyale kadar): 04:47:52 SAT 20,331$ · 04:52:58 SAT 10,010$ · 04:47:52 SAT 8,610$ · 09:30:21 SAT 8,095$ · 08:48:54 SAT 6,549$ · 05:44:39 SAT 4,544$ · 07:08:17 AL 4,000$ · 06:01:00 AL 3,844$
+spec `3b5151d0fa6a` · çıkış +%10 / stop %6 · masraf dahil
 
-**EDENTRY** (veri 04:16'den)
+| Grup | Dönem | Koşul | Sinyal | Net/işlem | +%10 gören |
+|---|---|---|---|---|---|
+| hareketli | önceki 5 ay | EDEN kalıbı (4 şart) | 7 | — | — |
+| hareketli | önceki 5 ay | kalıp yok | 609 | %+0.10 | %34 |
+| hareketli | önceki 5 ay | yalnız tepe + alıcı | 29 | %-4.38 | %14 |
+| hareketli | önceki 5 ay | 1 24 saatin tepesinde | 176 | %+0.46 | %41 |
+| hareketli | önceki 5 ay | 2 alıcı ≥%70 | 75 | %-2.32 | %9 |
+| hareketli | önceki 5 ay | 3 en az 5/8 saat yükselen | 386 | %+0.13 | %38 |
+| hareketli | önceki 5 ay | 4 öncesi sakin | 143 | %-1.63 | %22 |
+| hareketli | son 45 gün | EDEN kalıbı (4 şart) | 3 | — | — |
+| hareketli | son 45 gün | kalıp yok | 460 | %+0.12 | %33 |
+| hareketli | son 45 gün | yalnız tepe + alıcı | 17 | %-0.88 | %27 |
+| hareketli | son 45 gün | 1 24 saatin tepesinde | 122 | %-0.52 | %27 |
+| hareketli | son 45 gün | 2 alıcı ≥%70 | 63 | %+1.02 | %31 |
+| hareketli | son 45 gün | 3 en az 5/8 saat yükselen | 234 | %+0.12 | %34 |
+| hareketli | son 45 gün | 4 öncesi sakin | 140 | %-1.68 | %21 |
+| sessiz | önceki 5 ay | EDEN kalıbı (4 şart) | 20 | %+1.20 | %21 |
+| sessiz | önceki 5 ay | kalıp yok | 382 | %-1.66 | %9 |
+| sessiz | önceki 5 ay | yalnız tepe + alıcı | 85 | %-1.22 | %8 |
+| sessiz | önceki 5 ay | 1 24 saatin tepesinde | 198 | %-1.28 | %9 |
+| sessiz | önceki 5 ay | 2 alıcı ≥%70 | 135 | %-1.20 | %10 |
+| sessiz | önceki 5 ay | 3 en az 5/8 saat yükselen | 175 | %-2.05 | %12 |
+| sessiz | önceki 5 ay | 4 öncesi sakin | 237 | %-0.63 | %11 |
+| sessiz | son 45 gün | EDEN kalıbı (4 şart) | 7 | — | — |
+| sessiz | son 45 gün | kalıp yok | 229 | %-0.89 | %7 |
+| sessiz | son 45 gün | yalnız tepe + alıcı | 38 | %-1.77 | %1 |
+| sessiz | son 45 gün | 1 24 saatin tepesinde | 92 | %-0.59 | %6 |
+| sessiz | son 45 gün | 2 alıcı ≥%70 | 82 | %-2.25 | %2 |
+| sessiz | son 45 gün | 3 en az 5/8 saat yükselen | 92 | %-1.43 | %4 |
+| sessiz | son 45 gün | 4 öncesi sakin | 154 | %-1.07 | %4 |
 
-- 3 saat–30 dk önce: hacim 275,662 $ · alıcı %52 · 1.000 $ üstü 10 alım (18,829 $) / 18 satış (32,884 $)
-- son 30 dk: hacim 62,541 $ · alıcı %80 · 1.000 $ üstü 4 alım (14,992 $) / 0 satış (0 $)
-- ilk 40 dk sonra: hacim 966,762 $ · alıcı %58 · 1.000 $ üstü 124 alım (298,699 $) / 75 satış (128,857 $)
+## Karar: geçmedi
 
-En büyük 8 emir (sinyale kadar): 04:47:52 AL 24,232$ · 04:47:52 SAT 10,360$ · 10:25:31 AL 7,737$ · 08:40:54 SAT 7,233$ · 04:38:07 SAT 6,805$ · 08:09:22 SAT 5,462$ · 08:25:35 AL 5,062$ · 04:47:52 AL 5,003$
-
-**EDENUSDC** (veri 04:17'den)
-
-- 3 saat–30 dk önce: hacim 16,483 $ · alıcı %79 · 1.000 $ üstü 2 alım (2,347 $) / 0 satış (0 $)
-- son 30 dk: hacim 816 $ · alıcı %100 · 1.000 $ üstü 0 alım (0 $) / 0 satış (0 $)
-- ilk 40 dk sonra: hacim 21,273 $ · alıcı %44 · 1.000 $ üstü 0 alım (0 $) / 1 satış (1,231 $)
-
-En büyük 8 emir (sinyale kadar): 08:17:04 AL 1,229$ · 08:39:16 AL 1,118$ · 09:42:06 AL 932$ · 04:47:52 SAT 682$ · 07:59:00 AL 679$ · 06:41:00 SAT 672$ · 09:42:06 SAT 653$ · 08:33:23 AL 650$
-
-## Sinyal anındaki durum, EDEN'in kendi 60 gününe göre
-
-| Ölçü | Sinyal anı | Kendi ortancası | Yüzdelik | Sonrası +%10 olan anların ortancası |
-|---|---|---|---|---|
-| son 15 dakikadaki yükseliş | %3.0 | %-0.0 | %97 | %0.0 |
-| ondan önceki 3 saatte fiyat | %0.7 | %-0.2 | %71 | %0.8 |
-| ondan önceki 24 saatte fiyat | %0.5 | %-0.5 | %58 | %9.3 |
-| önceki 3 saatin dalga genişliği | %4.2 | %2.8 | %67 | %8.5 |
-| sıkışma (3 saat / 24 saat dalga) | 0.38 | 0.31 | %67 | 0.26 |
-| önceki 3 saatte hacim artışı | ×1.0 | ×0.8 | %61 | ×1.0 |
-| son 15 dk hacim patlaması | ×1.4 | ×0.6 | %80 | ×0.8 |
-| önceki 3 saatte alıcı payı | %52.7 | %49.3 | %67 | %51.6 |
-| son 15 dk alıcı payı | %78.1 | %50.0 | %85 | %51.5 |
-| ortalama işlem büyüklüğü artışı (3 saat) | ×1.0 | ×1.0 | %48 | ×1.0 |
-| 24 saatlik tepeye uzaklık | %-0.1 | %-4.4 | %99 | %-7.4 |
-| 24 saatlik dipten yükseklik | %11.6 | %3.4 | %82 | %15.7 |
-| 24 saatlik tepeden beri geçen süre (saat) | 15.7 | 15.0 | %52 | 6.2 |
-| önceki 24 saatin en sert 1 saatlik çıkışı | %4.0 | %3.2 | %59 | %16.0 |
-| yükselen saat sayısı (son 8) | 6 | 4 | %91 | 4 |
-| önceki 3 saatin tepesini aşma | %1.9 | %-1.5 | %99 | %-3.4 |
-
-## EDEN'in geçmişinde aynı görüntüden sonra (24 saat)
-
-| Grup | An | Önce +%10 | Önce −%6 | Ortalama net |
-|---|---|---|---|---|
-| Bütün anlar (15 dk'da bir) | 5605 | %13 | %32 | %-1.43 |
-| Bugüne en çok benzeyen 20 (en az 6 saat arayla) | 20 | %20 | %20 | %-0.85 |
-| En çok benzeyen 40 | 40 | %15 | %32 | %-1.54 |
-| Aynı güçte 15 dk hacim ve fiyat patlaması | 39 | %44 | %46 | %+0.91 |
-
-## 60 gündeki saatlik ≥%8 sıçramalar: 63
-
-| Saat (TR) | Sıçrama | Önceki 3 saat hacim / önceki 24 saat | Önceki 3 saat fiyat | 24 saat sonra |
-|---|---|---|---|---|
-| 14.12 17:00 | %+17 | ×1.7 | %+9.5 | %-60 (tepeden) |
-| 15.12 01:00 | %+34 | ×0.9 | %+3.3 | %-74 (tepeden) |
-| 15.12 04:00 | %+9 | ×2.2 | %-14.7 | %-67 (tepeden) |
-| 15.12 05:00 | %+12 | ×1.1 | %-17.7 | %-68 (tepeden) |
-| 15.12 13:00 | %+24 | ×0.8 | %-37.4 | %-47 (tepeden) |
-| 15.12 14:00 | %+16 | ×1.2 | %-46.1 | %-34 (tepeden) |
-| 15.12 19:00 | %+8 | ×0.8 | %-16.6 | %-18 (tepeden) |
-| 16.12 07:00 | %+11 | ×0.4 | %-12.4 | %+6 (tepeden) |
-| 16.12 08:00 | %+15 | ×0.5 | %+6.0 | %-6 (tepeden) |
-| 16.12 09:00 | %+13 | ×0.7 | %+16.5 | %-14 (tepeden) |
-| 16.12 22:00 | %+18 | ×0.7 | %-10.9 | %-10 (tepeden) |
-| 17.12 05:00 | %+10 | ×0.2 | %+0.8 | %-5 (tepeden) |
-| 18.12 08:00 | %+9 | ×1.5 | %-1.8 | %+12 (tepeden) |
-| 18.12 13:00 | %+14 | ×1.1 | %-0.9 | %+15 (tepeden) |
-| 18.12 16:00 | %+12 | ×4.6 | %+12.0 | %+2 (tepeden) |
-| 18.12 17:00 | %+10 | ×5.5 | %+8.5 | %-7 (tepeden) |
-| 19.12 09:00 | %+11 | ×0.6 | %+0.7 | %-16 (tepeden) |
-| 19.12 11:00 | %+9 | ×1.1 | %+8.7 | %-21 (tepeden) |
-| 21.12 09:00 | %+9 | ×1.0 | %+1.5 | %-13 (tepeden) |
-| 21.12 10:00 | %+9 | ×2.6 | %+9.0 | %-19 (tepeden) |
-| 29.12 10:00 | %+8 | ×1.1 | %+2.9 | — |
-| 29.12 11:00 | %+11 | ×2.8 | %+8.5 | — |
-
-Saatlere göre (TR): 9:00 ×7, 7:00 ×6, 8:00 ×6, 11:00 ×6, 13:00 ×6, 6:00 ×5
-
-<sub>36 sn · alım önerisi değildir</sub>
+<sub>94 sn</sub>
