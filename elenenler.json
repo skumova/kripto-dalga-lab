@@ -253,6 +253,12 @@
    "spec_hash": "ebc77b6baff3",
    "tarih": "2026-12-29",
    "neden": "90 birleşimin en iyisi (3 dk +%2, hacim artıyor, ayda ≥3 sıçrama; stop %6 hedef %10): seçim +%0,01, sınav −%0,05, en iyi 3 coin hariç −%0,80."
+  },
+  {
+   "ad": "GUNLUK-DIRENC-v1 (günlük direnci hacimle kırınca al)",
+   "spec_hash": "67b2d4a58918",
+   "tarih": "2026-12-30",
+   "neden": "Kırılım + hacim ≥3 kat +%20 şansını 24 saatte %2,4'ten %21-28'e çıkarıyor, ama 96 birleşimin en iyisi seçimde −%0,57, sınavda −%2,75; kıranların %77'si 7 günde −%10 da görüyor."
   }
  ]
 }
