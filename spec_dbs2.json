@@ -1,7 +1,30 @@
-{"surum": "DBS-v2", "yazildi": "2026-12-30", "fikir": "Sertan: magicma şart değil; önünde yeni açılan direncin hacimli kırılışı (4H ya da günlük); magicma sonrasında destek/direnç",
+{
+ "surum": "DBS-v2b",
+ "yazildi": "2026-12-30",
+ "fikir": "Sertan: magicma şart değil; önünde yeni açılan direncin hacimli kırılışı (4H ya da günlük); magicma sonrasında destek/direnç",
  "ilk_kirilis": "SMA9/34 kesişim mumunun tepesi (RH), mum kapanışı RH altında; o referans açıldıktan sonraki İLK kapanış RH üstü",
- "hacim": "kırılış mumu hacmi / önceki 14 mum ort. ≥ 1,5 / 3 / 5", "magicma_yeri": ["fark etmez", "magicma'nın altında, en az %10 yol var", "magicma'nın üstünde", "aynı mumda magicma da geçildi"],
- "giris": {"hemen": "sonraki mum açılışı", "donus": "sonraki 10 mumda RH'ye limit emir (dolmazsa işlem yok)"},
- "cikis": {"A": "stop %6 hedef %10 24s", "E": "stop %8 hedef %25 7g", "R": "stop RL (en çok %15), hedef 2 kat risk, 14g", "MG": "stop RL (en çok %15), hedef üst magicma (altındaysa; değilse 3 kat risk), 30g"},
+ "hacim": "kırılış mumu hacmi / önceki 14 mum ort. ≥ 1,5 / 3 / 5",
+ "magicma_yeri": [
+  "fark etmez",
+  "magicma'nın altında, en az %10 yol var",
+  "magicma'nın üstünde",
+  "aynı mumda magicma da geçildi"
+ ],
+ "giris": {
+  "hemen": "sonraki mum açılışı",
+  "donus": "sonraki 10 mumda RH'ye limit emir (dolmazsa işlem yok)"
+ },
+ "cikis": {
+  "A": "stop %6 hedef %10 24s",
+  "E": "stop %8 hedef %25 7g",
+  "R": "stop RL (en çok %15), hedef 2 kat risk, 14g",
+  "MG": "stop RL (en çok %15), hedef üst magicma (altındaysa; değilse 3 kat risk), 30g"
+ },
  "magicma_testi": "üstten dokunuş (5 gündür üstte, gün içi dip üst magicma'nın %2'sine girer, kapanış üstte) ve alttan dokunuş; sonraki 7 gün getirisi rastgele güne karşı",
- "masraf": "yön başı %0,40", "secim": "≤2025 en yüksek ortalama net, n ≥ 100", "sinav": "2026", "gecer": "seçim > 0, sınav > 0, en iyi 3 coin hariç sınav > 0, n ≥ 50", "deneme_sayisi": 1}
+ "masraf": "yön başı %0,40",
+ "secim": "≤2025 en yüksek ortalama net, n ≥ 100",
+ "sinav": "2026",
+ "gecer": "seçim > 0, sınav > 0, en iyi 3 coin hariç sınav > 0, n ≥ 50",
+ "deneme_sayisi": 1,
+ "duzeltme": "2026-12-30: referans yalnız SMA9'un SMA34'ü YUKARI kestiği mum (grafikle doğrulandı); aşağı kesişim direnç sayılmaz"
+}

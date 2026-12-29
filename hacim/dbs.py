@@ -5,7 +5,7 @@ import anlik as A, hacim.test as HT, hacim.canli_iz as C
 from elenen_kontrol import kontrol
 H = hashlib.sha256(open(f"{HT.KOK}/spec_dbs.json", "rb").read()).hexdigest()[:12]; N = lambda r: r * .996 - 1.004; AG = {"o": "first", "h": "max", "l": "min", "c": "last", "qv": "sum"}; SG = ["DBS", "DBS+M", "DBS+M+H", "DBS+M+BTC", "M", "rastgele"]; CK = ["S", "SM", "A", "E"]
 def ref(g):
-    f = g.c.rolling(9).mean() - g.c.rolling(34).mean(); y = np.sign(f); k = (y != y.shift(1)) & f.notna() & f.shift(1).notna() & (y != 0); return g.h.where(k).ffill(), g.l.where(k).ffill(), k, y
+    f = g.c.rolling(9).mean() - g.c.rolling(34).mean(); y = np.sign(f); k = (y > 0) & (y.shift(1) <= 0) & f.shift(1).notna(); return g.h.where(k).ffill(), g.l.where(k).ffill(), k, y
 def coin(a):
     k, d, bm = a; d = d[~d.index.duplicated(keep="last")].sort_index(); d = d[d.c > 0]
     if len(d) < 24 * 60: return [], None
