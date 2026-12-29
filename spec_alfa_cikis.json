@@ -1,0 +1,7 @@
+{"surum": "ALFA-CIKIS-v1", "yazildi": "2026-12-29", "fikir": "Sertan: hedefe giden coin çok, çıkışı iyi ayarlamak lazım",
+ "soru": "Binance Alpha coinlerinde ilk izden sonra hangi çıkış en iyi?",
+ "evren": "bugün hacim/likidite eşiğini geçen Alpha tokenleri (en çok 60); hayatta kalan yanlılığı var, mutlak sonuç şişkin olabilir",
+ "sinyal": "yürürlükteki canlı model; eşik = önceki 24 saatin saatlik en yüksek puanlarında 100. sıra (en az 0,06); coin başına 12 saatte ilk iz; giriş sonraki dakikanın açılışı",
+ "masraf": 0.004, "sure_dk": 1440, "stop": [0.03, 0.05, 0.08], "hedef": [0.10, 0.15, 0.20, 0.30], "iz": [[0.03, 0.03], [0.10, 0.05], [0.10, 0.10], [0.20, 0.10], [0.20, 0.20]], "yarim": [[0.10, 0.10], [0.10, 0.20]],
+ "mevcut": "stop %3, +%3 sonrası tepeden %3", "secim": "ilk 26 gün: ortalama net en yüksek kural", "sinav": "son 13 gün, yalnız seçilen kural mevcut kurala karşı",
+ "terfi": "sınavda en az 0,5 puan iyi, en iyi 3 coin çıkarılınca da mevcuttan iyi, en az 50 sinyal", "deneme_sayisi": 1}
