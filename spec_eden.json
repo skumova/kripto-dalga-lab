@@ -1,0 +1,4 @@
+{"surum": "EDEN-IZI-v1", "yazildi": "2026-12-29", "fikir": "Sertan: EDEN'in yükselmeden önceki hareketleri belirleyici olabilir",
+ "kalip": "sinyal anında: (1) son 24 saatin tepesinde (uzaklık >= -%0,5), (2) son 15 dakikada alıcı payı >= %70, (3) son 8 saatin en az 5'i yükselen, (4) önceki 3 saat sakin: fiyat değişimi mutlak <= %3 ve hacim artışı <= 1,5 kat",
+ "sinyal": "yarınki model (IZ-OGREN), hareketli, coin başına 12 saatte ilk; ayrıca sessiz grup betimsel", "cikis": "stop %6, +%10'da çık, 24 saat; masraf yön başı %0,40",
+ "gecme": "hareketli grupta iki dönemde de (150 gün seçim, son 45 gün sınav) kalıplı net > 0 ve kalıpsızdan en az 0,5 puan iyi, dönem başına en az 30 sinyal", "deneme_sayisi": 1, "not": "kalıp 29.12 EDEN olayına bakılarak yazıldı; EDEN 29.12 örnekte yok. Gevşetilmiş hali (yalnız 1+2) betimseldir."}
