@@ -1,0 +1,41 @@
+name: Kesişim kapısı
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: "7 5-20 * * *"   # 08:07-23:07 TR, saatte bir
+    - cron: "6 0 * * *"      # 03:06 TR, günlük kapanış
+  workflow_run:              # zamanlayıcı atlarsa kilit saat taramalarından sonra da çalışır
+    workflows: ["KDL araştırma koşusu"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ["tetik/kapi.txt"]
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: kapi
+  cancel-in-progress: false
+jobs:
+  kos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - env:
+          GH_JETON: ${{ github.token }}
+        run: |
+          python -W ignore -m hacim.kapi
+          python -W ignore -m hacim.dbs_liste
+      - run: |
+          git config user.name "kdl-bot"; git config user.email "kdl-bot@users.noreply.github.com"
+          shopt -s nullglob; git add sonuc/kapi* sonuc/dbs_ileri* sonuc/hacim_dbs_liste.md; git diff --cached --quiet && exit 0
+          git commit -qm "Kesişim kapısı"
+          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q && break; sleep 4; done
