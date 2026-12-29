@@ -21,10 +21,13 @@ def ileri(S):
         d = z["d"].iloc[:-1]; x = durum(d); i = len(d) - 1
         if x["kir"] == 0 and x["khk"] >= 3 and d.index[-1] >= BAS - pd.Timedelta(days=1) and d.qv.iloc[-1] >= 2e5 and d.c.iloc[-1] > z["mm"].iloc[i] and d.c.iloc[-2] > z["mm"].iloc[i - 1] and not ((E.coin == z["k"]) & (E.gun == str(d.index[-1].date()))).any():
             e = z["d"].o.iloc[-1]; st = min(max(x["rl"], .85 * e), .985 * e); E.loc[len(E)] = [z["k"], str(d.index[-1].date()), e, st, e + 3 * (e - st), x["khk"], "açık", np.nan, ""]
+        rh = x["rh"]; U = z["mm"].iloc[max(i - 5, 0):i + 1].values; cc = d.c.values[-6:]
+        if len(cc) == 6 and np.isfinite(U).all() and abs(rh / U[-1] - 1) <= .05 and cc[-1] > max(rh, U[-1]) and (cc[:5] <= np.maximum(rh, U[:5])).all() and x["hk"] >= 1.5 and d.index[-1] >= BAS - pd.Timedelta(days=1) and d.qv.iloc[-1] >= 2e5 and not ((E.coin == z["k"] + "*") & (E.gun == str(d.index[-1].date()))).any():
+            e = z["d"].o.iloc[-1]; st = min(max(x["rl"], .85 * e), .985 * e); E.loc[len(E)] = [z["k"] + "*", str(d.index[-1].date()), e, st, e + 3 * (e - st), x["hk"], "açık", np.nan, ""]
     D = {z["k"]: z["d"] for z in S}
     for i, r in E[E.durum == "açık"].iterrows():
-        if r.coin not in D: continue
-        d = D[r.coin]; d = d[d.index > pd.Timestamp(r.gun)]
+        if r.coin.rstrip("*") not in D: continue
+        d = D[r.coin.rstrip("*")]; d = d[d.index > pd.Timestamp(r.gun)]
         for n, q in enumerate(d.itertuples()):
             y = min(r.stop, q.o) if q.l <= r.stop else r.hedef if q.h >= r.hedef else q.c if n == 29 and n < len(d) - 1 else None
             if y: E.loc[i, ["durum", "net", "bitis"]] = ["kapandı", y / r.giris * .996 - 1.004, str(q.Index.date())]; break
@@ -39,5 +42,5 @@ def main():
     for ad, X in (("Günlük: magicma ÜSTÜNDE, direnç önünde (≤%12)", [z for z in G if ok(z) and z["c"] > z["ma"] and z["rh"] / z["c"] <= 1.12]), ("Günlük: magicma'ya %15'ten yakın, dirence ≤%6", [z for z in G if ok(z) and z["c"] <= z["ma"] <= 1.15 * z["c"] and z["rh"] / z["c"] <= 1.06]), ("Günlük: dirence ≤%3, magicma uzak", [z for z in G if ok(z) and z["ma"] > 1.15 * z["c"] and z["rh"] / z["c"] <= 1.03])): L += [f"## {ad}: {len(X)}", "", *bas, *[sat(z, z) for z in sorted(X, key=lambda z: z["rh"] / z["c"])], ""]
     X = [z for z in S if ok(z) and z["c"] > z["ma"] and z["f"]["bek"] and z["c"] <= z["f"]["rh"] <= 1.04 * z["c"] and z["q"] >= 2e5]; L += [f"## 4 saatlik: magicma ÜSTÜNDE, direnç ≤%4: {len(X)}", "", *bas, *[sat(z, z["f"]) for z in sorted(X, key=lambda z: z["f"]["rh"] / z["c"])], ""]
     X = [z for z in S if ok(z) and z["kir"] is not None and z["kir"] <= 1 and z["q"] >= 2e5 and z["c"] > z["rh"]]; L += [f"## Günlük: dün/bugün ilk kez kıran: {len(X)}", "", "| Coin | Midas | Fiyat | Direnç | Kırılış hacmi | Magicma | Bugün mü |", "|---|---|---|---|---|---|---|"] + [f"| {z['k']} | {me(z)} | {z['c']:.5g} | {z['rh']:.5g} | {z['khk']:.1f} | {mg(z)} | {'bugün' if z['kir'] == 0 else 'dün'} |" for z in sorted(X, key=lambda z: -z["khk"])]
-    K_ = E[E.durum == "kapandı"]; L += ["", "## İleri test defteri", "", f"{len(E)} işlem · {len(K_)} kapandı" + (f" · ortalama %{100*K_.net.mean():+.2f}" if len(K_) else "") + " · karar 40 kapanışta", ""] + [f"- {r.coin} {r.gun}: giriş {r.giris:.5g}, stop {r.stop:.5g}, hedef {r.hedef:.5g}, {r.durum}" for r in E.itertuples()]; print("\n".join(L)); open(f"{HT.OUT}/hacim_dbs_liste.md", "w").write("\n".join(L))
+    K_ = E[E.durum == "kapandı"]; L += ["", "## İleri test defteri", "", f"{len(E)} işlem · {len(K_)} kapandı" + (f" · ortalama %{100*K_.net.mean():+.2f}" if len(K_) else "") + " · * = direnç + magicma üst üste (v2) · her kural için karar 40 kapanışta", ""] + [f"- {r.coin} {r.gun}: giriş {r.giris:.5g}, stop {r.stop:.5g}, hedef {r.hedef:.5g}, {r.durum}" for r in E.itertuples()]; print("\n".join(L)); open(f"{HT.OUT}/hacim_dbs_liste.md", "w").write("\n".join(L))
 if __name__ == "__main__": main()
