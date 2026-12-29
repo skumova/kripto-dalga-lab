@@ -3,16 +3,35 @@ on:
   workflow_dispatch: {}
   schedule:
     - cron: "40 4 * * *"
+  workflow_run:              # GitHub zamanlayıcısı atlarsa: günün ilk taramasından sonra kendisi başlar
+    workflows: ["KDL araştırma koşusu"]
+    types: [completed]
   push:
     branches: [main]
     paths: ["tetik/iz_ogren.txt"]
 permissions:
   contents: write
-concurrency:
-  group: gil
-  cancel-in-progress: false
 jobs:
+  bak:                       # bugün eğitildiyse ya da saat 07:30'dan (TR) önceyse boş geç
+    runs-on: ubuntu-latest
+    outputs:
+      gerek: ${{ steps.b.outputs.gerek }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: b
+        run: |
+          G=evet
+          if [ "$GITHUB_EVENT_NAME" = schedule ] || [ "$GITHUB_EVENT_NAME" = workflow_run ]; then
+            [ "$(cat sonuc/iz_ogren_gun.txt 2>/dev/null)" = "$(date -u +%F)" ] && G=hayir
+            [ "$(date -u +%H%M)" -lt 0430 ] && G=hayir
+          fi
+          echo "gerek=$G" | tee -a "$GITHUB_OUTPUT"
   kos:
+    needs: bak
+    if: needs.bak.outputs.gerek == 'evet'
+    concurrency:
+      group: gil
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -33,6 +52,7 @@ jobs:
           set -o pipefail
           python -W ignore -m hacim.iz_ogren 2>&1 | tee calisma.log
           python -W ignore -m hacim.cikis_ogren 2>&1 | tee -a calisma.log
+          date -u +%F > sonuc/iz_ogren_gun.txt
       - uses: actions/cache/save@v4
         if: always()
         with:
