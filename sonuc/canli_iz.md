@@ -1,6 +1,6 @@
-# 👣 Canlı iz takibi — 29.12.2026 21:19 (TR)
+# 👣 Canlı iz takibi — 29.12.2026 21:22 (TR)
 
-Dakikada bir 449 coin izleniyor (bütün Binance spot USDT + 53 Alpha). **Alım listesi değildir: geçmişte 100 izden yalnız birkaçı patladı.**
+Dakikada bir 0 coin izleniyor (bütün Binance spot USDT + 58 Alpha). **Alım listesi değildir: geçmişte 100 izden yalnız birkaçı patladı.**
 
 ## Bugünün izleri
 
