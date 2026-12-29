@@ -52,6 +52,7 @@ jobs:
           set -o pipefail
           python -W ignore -m hacim.iz_ogren 2>&1 | tee calisma.log
           python -W ignore -m hacim.cikis_ogren 2>&1 | tee -a calisma.log
+          python -W ignore -m hacim.defter 2>&1 | tee -a calisma.log || true
           date -u +%F > sonuc/iz_ogren_gun.txt
       - uses: actions/cache/save@v4
         if: always()
