@@ -1,4 +1,4 @@
-# 👣 İz geçmişi — 29.12.2026 17:56 (TR)
+# 👣 İz geçmişi — 29.12.2026 17:59 (TR)
 
 Bugünün listesi: [canli_iz.md](canli_iz.md) · coin başına ilk sinyal, masraf dahil. Alım listesi değildir.
 
@@ -11,13 +11,13 @@ Bugünün listesi: [canli_iz.md](canli_iz.md) · coin başına ilk sinyal, masra
 | 22:02 | **BANANA** | hareketli | — | iz | 2.646 | 3.445 (%+30.2) | **3.554** (%+34.3, 17:28) | **2.497** (%-5.6, 03:09) | — | 🚪 tepeden geri çekildi 22:04 → %+9.2 | %25.1 | ✅ 3+10 gün | 0 |
 | 21:41 | **DCR** | hareketli | — | iz | 8.28 | 7.66 (%-7.5) | **9.54** (%+15.2, 21:43) | **7.35** (%-11.2, 23:39) | — | 🚪 tepeden geri çekildi 21:43 → %-0.1 | %15.3 | ✅ 3+10 gün | 0 |
 | 21:19 | **BARD** | hareketli | ✅ | iz | 0.0935 | 0.0951 (%+1.7) | **0.1036** (%+10.8, 07:03) | **0.0876** (%-6.3, 16:06) | — | 🚪 stop 22:02 → %-4.0 | %14.8 | 3 gün | 0 |
-| 21:17 | **FIGHT·α** | alpha | — | iz | 0.020492 | 0.025799 (%+25.9) | **0.028729** (%+40.2, 17:08) | **0.018965** (%-7.5, 03:19) | — | 🚪 tepeden geri çekildi 21:28 → %+2.7 | %37.5 | yok | 0 |
-| 21:09 | **PROM** | hareketli | — | iz | 4.25 | 4.179 (%-1.7) | **4.437** (%+4.4, 21:10) | **4.125** (%-2.9, 10:57) | — | 🚪 tepeden geri çekildi 06:57 → %-0.8 | %5.2 | yok | 0 |
-| 21:02 | **CATI** | hareketli | ✅ | iz | 0.05062 | 0.04272 (%-15.6) | **0.05098** (%+0.7, 21:03) | **0.04024** (%-20.5, 11:31) | — | 🚪 stop 21:37 → %-4.0 | %4.7 | yok | 0 |
-| 21:02 | **HUMA** | hareketli | ✅ | iz | 0.00562 | 0.00524 (%-6.8) | **0.00608** (%+8.2, 00:07) | **0.0052** (%-7.5, 16:49) | — | 🚪 tepeden geri çekildi 21:25 → %-2.5 | %10.6 | 3 gün | 0 |
-| 20:39 | **MAGMA·α** | alpha | — | iz | 0.82651 | 2.556 (%+209.3) | **3.3895** (%+310.1, 17:05) | **0.81507** (%-1.4, 21:24) | — | 🚪 tepeden geri çekildi 20:43 → %+16.8 | %293.3 | ✅ 3+10 gün | 2 |
+| 21:17 | **FIGHT·α** | alpha | — | iz | 0.020492 | 0.025519 (%+24.5) | **0.028729** (%+40.2, 17:08) | **0.018965** (%-7.5, 03:19) | — | 🚪 tepeden geri çekildi 21:28 → %+2.7 | %37.5 | yok | 0 |
+| 21:09 | **PROM** | hareketli | — | iz | 4.25 | 4.171 (%-1.9) | **4.437** (%+4.4, 21:10) | **4.125** (%-2.9, 10:57) | — | 🚪 tepeden geri çekildi 06:57 → %-0.8 | %5.2 | yok | 0 |
+| 21:02 | **CATI** | hareketli | ✅ | iz | 0.05062 | 0.04302 (%-15.0) | **0.05098** (%+0.7, 21:03) | **0.04024** (%-20.5, 11:31) | — | 🚪 stop 21:37 → %-4.0 | %4.7 | yok | 0 |
+| 21:02 | **HUMA** | hareketli | ✅ | iz | 0.00562 | 0.00523 (%-6.9) | **0.00608** (%+8.2, 00:07) | **0.0052** (%-7.5, 16:49) | — | 🚪 tepeden geri çekildi 21:25 → %-2.5 | %10.6 | 3 gün | 0 |
+| 20:39 | **MAGMA·α** | alpha | — | iz | 0.82651 | 2.5969 (%+214.2) | **3.3895** (%+310.1, 17:05) | **0.81507** (%-1.4, 21:24) | — | 🚪 tepeden geri çekildi 20:43 → %+16.8 | %293.3 | ✅ 3+10 gün | 2 |
 | 20:02 | **FOGO** | hareketli | ✅ | iz | 0.00129 | 0.00139 (%+7.8) | **0.00159** (%+23.3, 15:50) | **0.00126** (%-2.3, 20:04) | — | 🚪 tepeden geri çekildi 20:08 → %+4.6 | %18.7 | yok | 1 |
-| 18:10 | **FRAX** | hareketli | — | iz | 0.4051 | 0.3178 (%-21.6) | **0.6073** (%+49.9, 20:48) | **0.2815** (%-30.5, 13:03) | — | 🚪 tepeden geri çekildi 20:15 → %+28.8 | %21.1 | 3 gün | 3 |
+| 18:10 | **FRAX** | hareketli | — | iz | 0.4051 | 0.319 (%-21.3) | **0.6073** (%+49.9, 20:48) | **0.2815** (%-30.5, 13:03) | — | 🚪 tepeden geri çekildi 20:15 → %+28.8 | %21.1 | 3 gün | 3 |
 | 17:49 | **BEL** | hareketli | ✅ | iz | 0.0893 | 0.0753 (%-15.7) | **0.0973** (%+9.0, 18:03) | **0.0736** (%-17.6, 17:29) | — | 🚪 tepeden geri çekildi 18:05 → %+3.5 | %5.4 | yok | 2 |
 | 17:39 | **INIT** | hareketli | ✅ | iz | 0.2877 | 0.2543 (%-11.6) | **0.30087** (%+4.6, 17:51) | **0.24716** (%-14.1, 02:24) | — | 🚪 tepeden geri çekildi 17:53 → %-0.7 | %5.2 | 3 gün | 0 |
 | 17:17 | **MEME** | hareketli | ✅ | iz | 0.000403 | 0.000414 (%+2.7) | **0.000443** (%+9.9, 13:06) | **0.000368** (%-8.7, 22:33) | — | 🚪 tepeden geri çekildi 17:24 → %-0.0 | %10.0 | 3 gün | 0 |
@@ -47,9 +47,9 @@ Bugünün listesi: [canli_iz.md](canli_iz.md) · coin başına ilk sinyal, masra
 
 ## Karne (her sinyal ayrı, araştırma için)
 
-- Tüm izler: 131 sonuçlandı · 60 dk'da +%5 gören 45 · +%10 gören 19 · işlem yapılsa ortalama %-0.31
-- Hafif izler (mail gitmez): 360 sonuçlandı · 60 dk'da +%5 gören 61 · +%10 gören 25 · işlem yapılsa ortalama %-0.84
-- Alpha: 48 sonuçlandı · 60 dk'da +%5 gören 21 · +%10 gören 9 · işlem yapılsa ortalama %+0.03
+- Tüm izler: 132 sonuçlandı · 60 dk'da +%5 gören 45 · +%10 gören 19 · işlem yapılsa ortalama %-0.31
+- Hafif izler (mail gitmez): 363 sonuçlandı · 60 dk'da +%5 gören 61 · +%10 gören 25 · işlem yapılsa ortalama %-0.83
+- Alpha: 49 sonuçlandı · 60 dk'da +%5 gören 21 · +%10 gören 9 · işlem yapılsa ortalama %+0.01
 - Sessiz coinler: 19 sonuçlandı · 60 dk'da +%5 gören 1 · +%10 gören 0 · işlem yapılsa ortalama %-0.77
 - Hareketli coinler: 64 sonuçlandı · 60 dk'da +%5 gören 23 · +%10 gören 10 · işlem yapılsa ortalama %-0.42
 - 🔥 güçlü: 16 sonuçlandı · 60 dk'da +%5 gören 7 · +%10 gören 4 · işlem yapılsa ortalama %-0.54
