@@ -1,6 +1,6 @@
 # 🌩️ Milat takibi — 29.12.2026 23:00 (TR)
 
-335 coinde arandı; ortanca puan %0.34. Puan = önümüzdeki 6 saatte +%12 görme olasılığı. **Alım listesi değildir; aynı coinler sert de düşer.**
+336 coinde arandı; ortanca puan %0.34. Puan = önümüzdeki 6 saatte +%12 görme olasılığı. **Alım listesi değildir; aynı coinler sert de düşer.**
 
 | Sıra | Coin | Midas | Fiyat | Puan | Son 24s | 7g dipten | Son 3s hacim | 90 günde patlama | Son patlama |
 |---|---|---|---|---|---|---|---|---|---|
@@ -17,14 +17,14 @@
 | 11 | BARD | ✅ | 0.0987 | %11 | %+8.3 | %+29 | ×1.4 | 43 | 9.8 gün |
 | 12 | GPROB | — | 0.79 | %10 | %-19.4 | %+72 | ×1.4 | 14 | 1.2 gün |
 
-THE: sıra 76/335, puan %0.8
+THE: sıra 76/336, puan %0.8
 
 ## Doğrulama karnesi (başlangıç 27.12.2026, karar 10.01.2027)
 
-11 karar anı, 9 tanesi sonuçlandı.
+11 karar anı, 10 tanesi sonuçlandı.
 
 | Grup | Adet | 6s'te +%12 | 6s'te −%6 | İşlem yapılsa | 24s ort. |
 |---|---|---|---|---|---|
-| İz, ilk 3 | 27 | %37 | %41 | %+0.25 | %+6.29 |
-| İz, ilk 6 | 54 | %28 | %33 | %+0.05 | %-0.61 |
-| Rastgele | 54 | %0 | %6 | %-1.78 | %-0.66 |
+| İz, ilk 3 | 30 | %37 | %40 | %+0.44 | %+6.29 |
+| İz, ilk 6 | 60 | %28 | %37 | %-0.19 | %-0.61 |
+| Rastgele | 60 | %0 | %5 | %-1.76 | %-0.66 |
