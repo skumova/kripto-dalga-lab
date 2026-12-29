@@ -15,7 +15,7 @@ def main():
     for p in J("https://api.llama.fi/protocols"):
         i = (p.get("parentProtocol") or "").replace("parent#", "") or p["slug"]; mc[i] = mc.get(i) or p.get("mcap"); s = p.get("symbol") or ""; sy[i] = s if s and s != "-" and not (sy.get(i) or "").isupper() else sy.get(i, "")
     D = pd.DataFrame(X.values()); D[[c for c in D if c not in ("ad", "kat")]] = D[[c for c in D if c not in ("ad", "kat")]].fillna(0); D["sem"] = D.ad.map(sy); D["mcap"] = D.ad.map(mc)
-    D = D[(D.gelir1y > 3e5) & (D.gelir30 > 2e4) & D.sem.fillna("").str.fullmatch(r"[A-Z0-9]{2,10}")]
+    D = D[(D.gelir1y > 3e5) & (D.gelir30 > 2e4) & D["sem"].fillna("").str.fullmatch(r"[A-Z0-9]{2,10}")]
     try: alfa = {t["symbol"]: t for t in J("https://www.binance.com/bapi/defi/v1/public/wallet-direct/buw/wallet/cex/alpha/all/token/list")["data"]}
     except Exception as e: alfa = {}; print("alfa yok", str(e)[:80])
     try: PP = pd.DataFrame([dict(id=t["id"], sem=t["symbol"], ad=t["name"], arz=t.get("total_supply"), azami=t.get("max_supply"), pmc=t["quotes"]["USD"]["market_cap"], pf=t["quotes"]["USD"]["price"], ath=t["quotes"]["USD"].get("ath_price"), atht=t["quotes"]["USD"].get("ath_date")) for t in J("https://api.coinpaprika.com/v1/tickers")])
@@ -29,7 +29,7 @@ def main():
         else: return None
         m = r["mcap"]
         if PP is not None:
-            q = PP[PP.sem == s]; q = q[(q.pf / o["fiyat"] - 1).abs() < .1].sort_values("pmc", ascending=False)
+            q = PP[PP["sem"] == s]; q = q[(q.pf / o["fiyat"] - 1).abs() < .1].sort_values("pmc", ascending=False)
             if len(q): q = q.iloc[0]; o.update(arz=q.arz / 1e6 if q.arz else None, azami=(q.azami or 0) / 1e6, pmc=q.pmc / 1e6, ath=q.ath, atht=str(q.atht)[:7], pid=q.id)
         m = m if m == m and m else o.get("pmc", 0) * 1e6 or None
         return {**{k: r[k] for k in ("sem", "ad", "kat")}, "midas": s in HT.MIDAS, "g30": r["gelir30"] / 1e6, "go30": r["geliro30"] / 1e6, "g1y": r["gelir1y"] / 1e6, "p30": r["pay30"] / 1e6, "p1y": r["pay1y"] / 1e6, "mcap": m / 1e6 if m else None, "dol": m / o["fiyat"] / 1e6 if m else None, **o}
@@ -37,7 +37,7 @@ def main():
     T = pd.DataFrame(R); T = T[(T.mcap.isna()) | (T.mcap < 250)].sort_values("g1y", ascending=False); T["fg"] = T.mcap / T.g1y
     pd.set_option("display.width", 400, "display.max_rows", 300); print(len(T)); T.round(4).to_csv(f"{HT.OUT}/hacim_bebek.csv", index=False); print(T.to_string())
     M = []
-    for s in T.sem.unique():
+    for s in T["sem"].unique():
         try:
             d = pd.DataFrame(J("https://community-api.coinmetrics.io/v4/timeseries/asset-metrics", assets=s.lower(), metrics="CapMrktEstUSD", frequency="1d", page_size=10000)["data"]); d["v"] = d.CapMrktEstUSD.astype(float) / 1e6; i = d.v.idxmax(); M.append(dict(sem=s, tepe_deger=d.v[i], tarih=d.time[i][:10], ilk=d.time.iloc[0][:10], son=d.v.iloc[-1]))
         except Exception: pass
