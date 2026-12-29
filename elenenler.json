@@ -265,6 +265,12 @@
    "spec_hash": "53f27a2f73a7",
    "tarih": "2026-12-30",
    "neden": "SMA9/34 kesişim mumu tepesi + SMA121/134 üstü. 30 günde +%50 görme %19-27 (rastgele %13-15), ama 40 birleşimin hepsi seçimde ekside; en iyisi −%0,68 / −%0,48, rastgele girişten farksız."
+  },
+  {
+   "ad": "DBS-v2 (yeni direncin ilk hacimli kırılışı)",
+   "spec_hash": "13346f32464e",
+   "tarih": "2026-12-30",
+   "neden": "Yeni direncin ilk hacimli kırılışı. Seçimde en iyi (günlük, dönüşte giriş, hacim ≥1,5, magicma üstü) +%2,95, sınavda −%0,88. 240 birleşimden 2'si iki dönemde artıda; biri DBS-ILERI-v1 olarak yalnız ileri testte izlenir."
   }
  ]
 }

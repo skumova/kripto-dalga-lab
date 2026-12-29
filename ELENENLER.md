@@ -49,6 +49,7 @@ Bu repoda dürüst testi (ön-kayıtlı kurallar, maliyet dahil, delist olmuş c
 | 2026-12-29 | ATES-1DK-v1 (1-2-3 dakikalık başlangıç tetikleri) | `ebc77b6baff3` | 90 birleşimin en iyisi (3 dk +%2, hacim artıyor, ayda ≥3 sıçrama; stop %6 hedef %10): seçim +%0,01, sınav −%0,05, en iyi 3 coin hariç −%0,80. |
 | 2026-12-30 | GUNLUK-DIRENC-v1 (günlük direnci hacimle kırınca al) | `67b2d4a58918` | Kırılım + hacim ≥3 kat +%20 şansını 24 saatte %2,4'ten %21-28'e çıkarıyor, ama 96 birleşimin en iyisi seçimde −%0,57, sınavda −%2,75; kıranların %77'si 7 günde −%10 da görüyor. |
 | 2026-12-30 | DBS-v1 (referans mum tepesi + magicma üstü) | `53f27a2f73a7` | SMA9/34 kesişim mumu tepesi + SMA121/134 üstü. 30 günde +%50 görme %19-27 (rastgele %13-15), ama 40 birleşimin hepsi seçimde ekside; en iyisi −%0,68 / −%0,48, rastgele girişten farksız. |
+| 2026-12-30 | DBS-v2 (yeni direncin ilk hacimli kırılışı) | `13346f32464e` | Yeni direncin ilk hacimli kırılışı. Seçimde en iyi (günlük, dönüşte giriş, hacim ≥1,5, magicma üstü) +%2,95, sınavda −%0,88. 240 birleşimden 2'si iki dönemde artıda; biri DBS-ILERI-v1 olarak yalnız ileri testte izlenir. |
 | 2026-12-28 | IZ-KIRILIM-v1 (hareketli coinlerde 3+10 günlük kırılım şartı) | `a18ea94af701` | Son 45 gün +%1,20 ama önceki 5 ay −%1,05: iki dönemde birden tutmadı. |
 
 ## Canlıda olan (geçti / izlemede)
