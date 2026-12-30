@@ -1,0 +1,5 @@
+{"surum": "ALICI-v1", "yazildi": "2026-12-30 14:55 TR (sonuç görülmeden)", "fikir": "Sertan: hacim artışı satıştan da gelebilir; ALIM hacminin artışına bakılmalı",
+ "evren": "IVME-CIKIS-v1 ile aynı ani çıkışlar", "olcu": {"al": "tetikten sonraki 5 dakikada piyasa emriyle alışın hacimdeki payı", "ral": "aynı 5 dakikanın ortalama ALIŞ hacmi / tetik ve önceki 2 mumun ortalama ALIŞ hacmi", "al0": "tetik anındaki (3 mum) alış payı", "deg": "al - al0"},
+ "grup": "hacmi ivmelenenler: (r5 >= 2 ya da r5 >= 1 ve kat5 >= 100) ve fiyat tetik kapanışının üstünde; ayrıca bütün tetikler",
+ "sonuc": "5. dakikadan sonraki 24 saatte +%10, +%20 görme; önce -%6 mı +%10 mu; masraflı net (stop %6 hedef %10)",
+ "karar": "Uyarı eşiği yalnız şu olursa değişir: ivmelenenlerde al >= %50 olanların +%10 görme oranı al < %50 olanlardan HEM seçimde (ilk 38 gün) HEM sınavda (son 20 gün) en az 5 puan yüksek → uyarı için al >= %50 şart. Aynı sınama al %40 ve %45 için de yapılır; birden çoğu geçerse sınav farkı en büyük olan. Hiçbiri geçmezse alıcı payı uyarıda BİLGİ olarak yazılır", "deneme_sayisi": 1}
