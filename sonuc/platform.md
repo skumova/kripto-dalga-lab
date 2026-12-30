@@ -1,4 +1,4 @@
-# 🧭 Tek platform — 30.12.2026 23:11 (TR)
+# 🧭 Tek platform — 30.12.2026 23:14 (TR)
 
 Bütün parçalar tek sayfada. **Karar yalnız 1. bölümdedir;** ötekiler izlemedir.
 
@@ -40,29 +40,29 @@ Hepsi: [canli_iz.md](canli_iz.md)
 
 | Coin | İlk sinyal | Şimdi | Önündeki ilk direnç | Geçtiği dirençler | Magicma |
 |---|---|---|---|---|---|
-| **POL** | 30.12 08:17 | %+2.4 | 🟡 **1 saatlik** 0.05626 (%0.1 yukarıda), sonra 4 saatlik (%3.3) | yok | ⬇️ altında, %53 yukarıda engel |
-| **INIT** | 30.12 07:55 | %+1.5 | **4 saatlik** 0.26215 (%13 yukarıda), sonra 1 saatlik (%30) | 12s, günlük | ⬆️ üstünde, %43 altta destek |
-| **LINEA** | 30.12 10:51 | %+1.2 | 🟡 **12 saatlik** 0.001766 (%2.0 yukarıda) | 1s, 4s, günlük | ⬇️ altında, %31 yukarıda engel |
-| **AUDIO** | 30.12 14:55 | %+0.9 | **4 saatlik** 0.00824 (%4.0 yukarıda), sonra 12 saatlik (%72) | 1s | ⬇️ altında, %54 yukarıda engel |
-| **API3** | 30.12 08:19 | %+0.9 | 🟡 **1 saatlik** 0.1487 (%0.4 yukarıda), sonra 4 saatlik (%0.8) | yok | ⬇️ altında, %49 yukarıda engel |
-| **BARD** | 30.12 19:18 | %+0.3 | ✅ önü açık | 1s, 4s, 12s, günlük | ⬇️ altında, %5.4 yukarıda engel |
-| **WLFI** | 30.12 15:26 | %+0.0 | **12 saatlik** 0.0068 (%4.6 yukarıda), sonra 4 saatlik (%6.2) | 1s | ⬇️ altında, %524 yukarıda engel |
-| **SUSHI** | 30.12 08:18 | %-0.1 | 🟡 **4 saatlik** 0.1315 (%0.3 yukarıda), sonra günlük (%40) | 1s, 12s | ⬇️ altında, %44 yukarıda engel |
-| **ARK** | 30.12 11:39 | %-0.2 | 🎯 **4 saatlik** 0.1348 (%2.0 yukarıda), sonra günlük (%2.0) | 1s | ⬇️ altında, %13 yukarıda engel |
-| **NEAR** | 30.12 22:49 | %-0.2 | **12 saatlik** 3.433 (%37 yukarıda) | 1s, 4s, günlük | ⬇️ altında, %34 yukarıda engel |
+| **POL** | 30.12 08:17 | %+2.3 | 🟡 **1 saatlik** 0.05626 (%0.2 yukarıda), sonra 4 saatlik (%3.3) | yok | ⬇️ altında, %53 yukarıda engel |
+| **WLFI** | 30.12 15:26 | %+1.5 | **12 saatlik** 0.0068 (%3.0 yukarıda), sonra 4 saatlik (%4.5) | 1s | ⬇️ altında, %515 yukarıda engel |
+| **AUDIO** | 30.12 14:55 | %+1.5 | **4 saatlik** 0.00824 (%3.4 yukarıda), sonra 12 saatlik (%71) | 1s | ⬇️ altında, %53 yukarıda engel |
+| **INIT** | 30.12 07:55 | %+1.5 | **4 saatlik** 0.26215 (%13 yukarıda), sonra 1 saatlik (%29) | 12s, günlük | ⬆️ üstünde, %43 altta destek |
+| **LINEA** | 30.12 10:51 | %+1.3 | 🟡 **12 saatlik** 0.001766 (%1.9 yukarıda) | 1s, 4s, günlük | ⬇️ altında, %31 yukarıda engel |
+| **API3** | 30.12 08:19 | %+1.0 | 🟡 **1 saatlik** 0.1487 (%0.3 yukarıda), sonra 4 saatlik (%0.7) | yok | ⬇️ altında, %48 yukarıda engel |
+| **BARD** | 30.12 19:18 | %+0.2 | ✅ önü açık | 1s, 4s, 12s, günlük | ⬇️ altında, %5.5 yukarıda engel |
+| **ARK** | 30.12 11:39 | %-0.3 | 🎯 **4 saatlik** 0.1348 (%2.1 yukarıda), sonra günlük (%2.1) | 1s | ⬇️ altında, %13 yukarıda engel |
+| **NEAR** | 30.12 22:49 | %-0.4 | **12 saatlik** 3.433 (%37 yukarıda) | 1s, 4s, günlük | ⬇️ altında, %34 yukarıda engel |
+| **SUSHI** | 30.12 08:18 | %-0.4 | 🟡 **4 saatlik** 0.1315 (%0.6 yukarıda), sonra günlük (%41) | 1s, 12s | ⬇️ altında, %45 yukarıda engel |
 
-## 3. Kesişim kapısı: direnç ve magicma (30.12.2026 23:10)
+## 3. Kesişim kapısı: direnç ve magicma (30.12.2026 23:13)
 
 ⭐ = direnç ile magicma yakın. 🟡 kapıda, 🟠 kırıyor, 🔴 kırdı. Tamamı: [kapi.md](kapi.md)
 
 | | Coin | Midas | Zaman | Fiyat | Direnç | Kalan | Magicma | Dip | Mum hacmi | Alıcı 6s | Günlük hacim |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 🔴 kırdı | **BARD** | ✅ | günlük | 0.0997 $ (≈5.143 TL) | 0.0979 (≈5.05 TL) | geçti | ⭐ 0.10528–0.10666 (+6%) | 0.0766 | 2.0 kat | %50 | 2.6 mn $ |
-| 🟡 kapıda | **TRX** | ✅ | günlük | 0.2867 $ (≈14.79 TL) | 0.2868 (≈14.79 TL) | %0.0 | ⭐ 0.31435–0.31676 (+10%) | 0.2856 | 0.7 kat | %55 | 14.3 mn $ |
-| 🟡 kapıda | **ARK** | ✅ | günlük | 0.132 $ (≈6.809 TL) | 0.1348 (≈6.953 TL) | %2.1 | ⭐ 0.14876–0.15319 (+13%) | 0.1269 | 0.3 kat | %23 | 0.5 mn $ |
-| 🟡 kapıda | **COW** | ✅ | 4 saatlik | 0.1249 $ (≈6.442 TL) | 0.1259 (≈6.494 TL) | %0.8 | ⭐ 0.11888–0.11889 (-5%) | 0.1188 | 0.0 kat | %47 | 7.0 mn $ |
-| 🟡 kapıda | **ARK** | ✅ | 4 saatlik | 0.132 $ (≈6.809 TL) | 0.1348 (≈6.953 TL) | %2.1 | ⭐ 0.14876–0.15319 (+13%) | 0.1301 | 0.0 kat | %23 | 0.5 mn $ |
-| 🟡 kapıda | **PEPE** | ✅ | 4 saatlik | 3.83e-06 $ (≈0.0001976 TL) | 3.92e-06 (≈0.0002022 TL) | %2.3 | ⭐ 3.9716e-06–3.9993e-06 (+4%) | 3.86e-06 | 0.0 kat | %41 | 11.6 mn $ |
+| 🔴 kırdı | **BARD** | ✅ | günlük | 0.0998 $ (≈5.147 TL) | 0.0979 (≈5.049 TL) | geçti | ⭐ 0.10528–0.10666 (+5%) | 0.0766 | 2.0 kat | %50 | 2.6 mn $ |
+| 🟡 kapıda | **TRX** | ✅ | günlük | 0.2866 $ (≈14.78 TL) | 0.2868 (≈14.79 TL) | %0.1 | ⭐ 0.31435–0.31676 (+10%) | 0.2856 | 0.7 kat | %55 | 14.3 mn $ |
+| 🟡 kapıda | **ARK** | ✅ | günlük | 0.132 $ (≈6.807 TL) | 0.1348 (≈6.952 TL) | %2.1 | ⭐ 0.14876–0.15319 (+13%) | 0.1269 | 0.3 kat | %23 | 0.5 mn $ |
+| 🟡 kapıda | **COW** | ✅ | 4 saatlik | 0.1252 $ (≈6.457 TL) | 0.1259 (≈6.493 TL) | %0.6 | ⭐ 0.11888–0.1189 (-5%) | 0.1188 | 0.0 kat | %47 | 7.0 mn $ |
+| 🟡 kapıda | **PEPE** | ✅ | 4 saatlik | 3.84e-06 $ (≈0.000198 TL) | 3.92e-06 (≈0.0002022 TL) | %2.1 | ⭐ 3.9716e-06–3.9993e-06 (+3%) | 3.86e-06 | 0.0 kat | %41 | 11.6 mn $ |
+| 🟡 kapıda | **ARK** | ✅ | 4 saatlik | 0.132 $ (≈6.807 TL) | 0.1348 (≈6.952 TL) | %2.1 | ⭐ 0.14876–0.15319 (+13%) | 0.1301 | 0.0 kat | %23 | 0.5 mn $ |
 
 <details><summary>Hangi parça hangi sınavda? (sonunda tek sade sistem kalacak)</summary>
 
