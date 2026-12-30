@@ -1,4 +1,4 @@
-# 🧭 Tek platform — 30.12.2026 09:37 (TR)
+# 🧭 Tek platform — 30.12.2026 09:43 (TR)
 
 Bütün parçalar tek sayfada. **Karar verici olan yalnız 1. bölümdür;** ötekiler izleme ve sınavdır.
 
@@ -118,18 +118,18 @@ Uyum = günlük direnç kırık + 4 saatlik direnç kırık + magicma üstünde 
 | **pippin·α** | — | 29.12 20:09 | 0.0094984 | %+0.0 | %+1.7 | 0.0092135 | ? | ? | ? | ? | ? |
 | **CT·α** | — | 29.12 19:33 | 0.15301 | %-0.4 | %+1.6 | 0.14842 | ? | ? | ? | ? | ? |
 
-## 3. Kesişim kapısı: direnç ve magicma (30.12.2026 09:36)
+## 3. Kesişim kapısı: direnç ve magicma (30.12.2026 09:41)
 
 ⭐ = direnç ile magicma yakın. 🟡 kapıda, 🟠 kırıyor, 🔴 kırdı. Tamamı: [kapi.md](kapi.md)
 
 | | Coin | Midas | Zaman | Fiyat | Direnç | Kalan | Magicma | Dip | Mum hacmi | Alıcı 6s | Günlük hacim |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 🔴 kırdı | **BARD** | ✅ | günlük | 0.0982 $ (≈5.067 TL) | 0.0979 (≈5.052 TL) | geçti | ⭐ 0.10527–0.10665 (+7%) | 0.0766 | 2.0 kat | %47 | 3.8 mn $ |
-| 🟡 kapıda | **TRX** | ✅ | günlük | 0.2861 $ (≈14.76 TL) | 0.2868 (≈14.8 TL) | %0.2 | ⭐ 0.31435–0.31675 (+10%) | 0.2856 | 0.2 kat | %63 | 12.5 mn $ |
+| 🔴 kırdı | **BARD** | ✅ | günlük | 0.0985 $ (≈5.082 TL) | 0.0979 (≈5.051 TL) | geçti | ⭐ 0.10527–0.10665 (+7%) | 0.0766 | 2.0 kat | %47 | 3.8 mn $ |
+| 🟡 kapıda | **TRX** | ✅ | günlük | 0.286 $ (≈14.75 TL) | 0.2868 (≈14.8 TL) | %0.3 | ⭐ 0.31435–0.31675 (+10%) | 0.2856 | 0.2 kat | %62 | 12.6 mn $ |
 | 🟡 kapıda | **BEB** | — | 4 saatlik | 212.18 $ | 215.83 | %1.7 | ⭐ 221.78–223.16 (+5%) | 209.78 | 0.1 kat | %64 | 0.2 mn $ |
-| 🟡 kapıda | **PEPE** | ✅ | 4 saatlik | 3.82e-06 $ (≈0.0001971 TL) | 3.92e-06 (≈0.0002023 TL) | %2.6 | ⭐ 3.9715e-06–3.9992e-06 (+4%) | 3.86e-06 | 1.2 kat | %49 | 9.9 mn $ |
-| 🔴 kırdı | **ZEC** | — | günlük | 936 $ | 824.9 | geçti | 1037.8–1066 (+11%) | 766.6 | 1.4 kat | %53 | 185.0 mn $ |
-| 🔴 kırdı | **YB** | — | 4 saatlik | 0.0713 $ | 0.0608 | geçti | 0.068783–0.071025 (-4%) | 0.0523 | 2.6 kat | %50 | 5.9 mn $ |
+| 🟡 kapıda | **PEPE** | ✅ | 4 saatlik | 3.81e-06 $ (≈0.0001966 TL) | 3.92e-06 (≈0.0002022 TL) | %2.9 | ⭐ 3.9714e-06–3.9991e-06 (+4%) | 3.86e-06 | 1.3 kat | %49 | 10.0 mn $ |
+| 🔴 kırdı | **ZEC** | — | günlük | 933.6 $ | 824.9 | geçti | 1037.8–1066 (+11%) | 766.6 | 1.4 kat | %53 | 185.7 mn $ |
+| 🔴 kırdı | **YB** | — | 4 saatlik | 0.0706 $ | 0.0608 | geçti | 0.068774–0.071017 (-3%) | 0.0523 | 2.6 kat | %49 | 6.0 mn $ |
 | 🔴 kırdı | **CTK** | — | 4 saatlik | 0.0688 $ | 0.0675 | geçti | 0.094458–0.096487 (+37%) | 0.0637 | 0.3 kat | %38 | 0.3 mn $ |
 
 ## 4. Hangi parça hangi aşamada?
@@ -141,10 +141,11 @@ Uyum = günlük direnç kırık + 4 saatlik direnç kırık + magicma üstünde 
 | 4 saatlik planlar | Alım, stop, hedef üretir | 🧪 canlı sınavda | 10 Ocak'tan sonra, 60 işlem |
 | ML sıralama | Planlardan zayıfı eler | 🧪 canlı sınavda | 3 Ocak |
 | Milat | 6 saatte sert yükselecek coini arar | 🧪 canlı sınavda | 10 Ocak |
-| Canlı iz | Dakikada bir hacim ve fiyat izi arar | 🧪 105/100 kapanan · ortalama %+0.65, artıda %44 | 100 kapanışta ilk değerlendirme |
+| Canlı iz | Dakikada bir hacim ve fiyat izi arar | 🧪 105 kapanan · ortalama %+0.65, artıda %44 · en iyi 3 coin hariç %-0.04 (98) · Midas'takiler %-1.22 (34) | Midas'ta 100 kapanış, en iyi 3 coin hariç artıda |
 | İz + direnç + magicma (uyum) | Canlı izi süzer | 🧪 uyum 3-4: 0/60 · uyum 0-2: 0/60 | iki yanda 60 kapanış |
 | Günlük direnç kırılışı | Hacmi en az 3 kat, magicma üstünde | 🧪 0/40 kapanan | 40 kapanış |
 | Direnç + magicma kesişimi | İkisi aynı yerde ve kırılmış | 🧪 0/40 kapanan | 40 kapanış |
+| Kırılıştan sonra geri çekilme | Kırılış kapanışının %5 altına emir | 🧪 0/40 kapanan | 40 kapanış |
 | Kendi kendine öğrenme | Her gece rakip model eğitir | 🔁 geçerse eskisinin yerini alır | her gün |
 
 **Birleştirme kuralı:** bir parça kendi sınavını geçerse karar verici olur. Geçemezse bu sayfadan çıkar.
