@@ -1,4 +1,4 @@
-# 🧭 Tek platform — 30.12.2026 16:45 (TR)
+# 🧭 Tek platform — 30.12.2026 16:48 (TR)
 
 Bütün parçalar tek sayfada. **Karar yalnız 1. bölümdedir;** ötekiler izlemedir.
 
@@ -38,31 +38,31 @@ Hepsi: [canli_iz.md](canli_iz.md)
 
 | Coin | İlk sinyal | Şimdi | Önündeki ilk direnç | Geçtiği dirençler | Magicma |
 |---|---|---|---|---|---|
-| **STRK** | 30.12 05:39 | %+8.9 | **günlük** 0.0728 (%5.2 yukarıda) | 1s, 4s, 12s | ⬆️ üstünde, %35 altta destek |
-| **ARK** | 29.12 18:03 | %+5.8 | 🎯 **4 saatlik** 0.1348 (%0.4 yukarıda), sonra günlük (%0.4) | 1s | ⬇️ altında, %11 yukarıda engel |
-| **CHIP** | 29.12 19:40 | %+5.5 | **günlük** 0.05396 (%149 yukarıda) | 1s, 4s, 12s | ⬇️ altında, %69 yukarıda engel |
-| **WCT** | 30.12 06:19 | %+5.1 | veri kısa | — | veri kısa |
+| **STRK** | 30.12 05:39 | %+9.6 | **günlük** 0.0728 (%4.5 yukarıda) | 1s, 4s, 12s | ⬆️ üstünde, %36 altta destek |
+| **ARK** | 29.12 18:03 | %+5.7 | 🎯 **4 saatlik** 0.1348 (%0.5 yukarıda), sonra günlük (%0.5) | 1s | ⬇️ altında, %11 yukarıda engel |
+| **CHIP** | 29.12 19:40 | %+5.3 | **günlük** 0.05396 (%150 yukarıda) | 1s, 4s, 12s | ⬇️ altında, %69 yukarıda engel |
 | **ENSO** | 29.12 19:18 | %+5.1 | ✅ önü açık | 1s, 4s, 12s, günlük | ⬇️ altında, %88 yukarıda engel |
+| **WCT** | 30.12 06:19 | %+5.0 | veri kısa | — | veri kısa |
+| **XPL** | 30.12 12:02 | %+4.5 | 🟡 **4 saatlik** 0.02599 (%1.8 yukarıda), sonra 12 saatlik (%2.5) | 1s | ⬇️ altında, %148 yukarıda engel |
 | **CRV** | 30.12 08:11 | %+4.2 | 🟡 **12 saatlik** 0.1368 (%0.2 yukarıda), sonra 1 saatlik (%0.3) | yok | ⬇️ altında, %94 yukarıda engel |
-| **AR** | 30.12 08:11 | %+4.1 | 🟡 **12 saatlik** 2.237 (%2.7 yukarıda) | 1s, 4s, günlük | ⬇️ altında, %34 yukarıda engel |
-| **XPL** | 30.12 12:02 | %+4.0 | 🟡 **4 saatlik** 0.02599 (%2.3 yukarıda), sonra 12 saatlik (%3.0) | 1s | ⬇️ altında, %149 yukarıda engel |
+| **AR** | 30.12 08:11 | %+4.0 | 🟡 **12 saatlik** 2.237 (%2.9 yukarıda) | 1s, 4s, günlük | ⬇️ altında, %34 yukarıda engel |
 | **DOGS** | 30.12 05:25 | %+3.5 | **günlük** 4.24e-05 (%88 yukarıda) | 1s, 4s, 12s | ⬇️ altında, %53 yukarıda engel |
-| **JTO** | 30.12 14:32 | %+3.1 | 🟡 **12 saatlik** 0.1868 (%1.1 yukarıda), sonra günlük (%173) | 1s, 4s | ⬇️ altında, %91 yukarıda engel |
+| **API3** | 30.12 08:19 | %+3.1 | **12 saatlik** 0.1605 (%6.1 yukarıda), sonra günlük (%62) | 1s, 4s | ⬇️ altında, %46 yukarıda engel |
 
-## 3. Kesişim kapısı: direnç ve magicma (30.12.2026 16:43)
+## 3. Kesişim kapısı: direnç ve magicma (30.12.2026 16:47)
 
 ⭐ = direnç ile magicma yakın. 🟡 kapıda, 🟠 kırıyor, 🔴 kırdı. Tamamı: [kapi.md](kapi.md)
 
 | | Coin | Midas | Zaman | Fiyat | Direnç | Kalan | Magicma | Dip | Mum hacmi | Alıcı 6s | Günlük hacim |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 🔴 kırdı | **BARD** | ✅ | günlük | 0.1 $ (≈5.151 TL) | 0.0979 (≈5.043 TL) | geçti | ⭐ 0.10528–0.10666 (+5%) | 0.0766 | 2.0 kat | %53 | 2.8 mn $ |
+| 🔴 kırdı | **BARD** | ✅ | günlük | 0.0996 $ (≈5.13 TL) | 0.0979 (≈5.043 TL) | geçti | ⭐ 0.10528–0.10666 (+6%) | 0.0766 | 2.0 kat | %53 | 2.9 mn $ |
 | 🟡 kapıda | **TRX** | ✅ | günlük | 0.2863 $ (≈14.75 TL) | 0.2868 (≈14.77 TL) | %0.2 | ⭐ 0.31435–0.31676 (+10%) | 0.2856 | 0.4 kat | %59 | 11.5 mn $ |
-| 🟡 kapıda | **ARK** | ✅ | günlük | 0.1343 $ (≈6.918 TL) | 0.1348 (≈6.944 TL) | %0.4 | ⭐ 0.14878–0.15321 (+11%) | 0.1269 | 0.3 kat | %46 | 0.5 mn $ |
-| 🟠 kırıyor | **COW** | ✅ | 4 saatlik | 0.136 $ (≈7.005 TL) | 0.1259 (≈6.485 TL) | geçti | ⭐ 0.11896–0.11899 (-13%) | 0.1188 | 60.7 kat | %49 | 5.4 mn $ |
+| 🟡 kapıda | **ARK** | ✅ | günlük | 0.1341 $ (≈6.907 TL) | 0.1348 (≈6.944 TL) | %0.5 | ⭐ 0.14878–0.15321 (+11%) | 0.1269 | 0.3 kat | %45 | 0.5 mn $ |
+| 🟠 kırıyor | **COW** | ✅ | 4 saatlik | 0.135 $ (≈6.954 TL) | 0.1259 (≈6.485 TL) | geçti | ⭐ 0.11895–0.11898 (-12%) | 0.1188 | 61.5 kat | %49 | 5.4 mn $ |
 | 🟠 kırıyor | **TRX** | ✅ | 4 saatlik | 0.2863 $ (≈14.75 TL) | 0.2861 (≈14.74 TL) | geçti | ⭐ 0.31435–0.31676 (+10%) | 0.2856 | 0.4 kat | %59 | 11.5 mn $ |
-| 🟡 kapıda | **ARK** | ✅ | 4 saatlik | 0.1343 $ (≈6.918 TL) | 0.1348 (≈6.944 TL) | %0.4 | ⭐ 0.14878–0.15321 (+11%) | 0.1301 | 0.8 kat | %46 | 0.5 mn $ |
-| 🟡 kapıda | **PEPE** | ✅ | 4 saatlik | 3.87e-06 $ (≈0.0001993 TL) | 3.92e-06 (≈0.0002019 TL) | %1.3 | ⭐ 3.9719e-06–3.9996e-06 (+3%) | 3.86e-06 | 0.5 kat | %46 | 10.3 mn $ |
-| 🟡 kapıda | **MMT** | — | 4 saatlik | 0.1487 $ | 0.153 | %2.9 | ⭐ 0.15066–0.15243 (+1%) | 0.1466 | 0.2 kat | %46 | 3.4 mn $ |
+| 🟡 kapıda | **ARK** | ✅ | 4 saatlik | 0.1341 $ (≈6.907 TL) | 0.1348 (≈6.944 TL) | %0.5 | ⭐ 0.14878–0.15321 (+11%) | 0.1301 | 0.8 kat | %45 | 0.5 mn $ |
+| 🟡 kapıda | **PEPE** | ✅ | 4 saatlik | 3.88e-06 $ (≈0.0001999 TL) | 3.92e-06 (≈0.0002019 TL) | %1.0 | ⭐ 3.9719e-06–3.9997e-06 (+2%) | 3.86e-06 | 0.5 kat | %48 | 10.4 mn $ |
+| 🟡 kapıda | **MMT** | — | 4 saatlik | 0.1488 $ | 0.153 | %2.8 | ⭐ 0.15066–0.15244 (+1%) | 0.1466 | 0.2 kat | %46 | 3.4 mn $ |
 
 <details><summary>Hangi parça hangi sınavda? (sonunda tek sade sistem kalacak)</summary>
 
