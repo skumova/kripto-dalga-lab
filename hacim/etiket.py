@@ -18,6 +18,16 @@ def ivme(k, u, D):
     if u.index[0] > t - 180 * C.DK or u.index[-1] < t + D * C.DK or not len(b): return None
     nb = min(720, (t - 5 * C.DK - max(u.index[0], t - 725 * C.DK)) / C.DK); a = u[(u.index > t) & (u.index <= t + D * C.DK)]; s0 = u[(u.index > t - 3 * C.DK) & (u.index <= t)].qv.sum() / 3; c0 = u.c.asof(t); f = u.c.asof(t + D * C.DK); v = a.qv.sum() / D
     return dict(r=float(v / max(s0, 1e-9)), kat=float(v / max(b.sum() / nb, 1e-9)), ust=bool(f > c0), f=float(f), g=float(f / k["ilk"] - 1))
+def tablo(bas, sat):
+    """Mail kartı: coin başına başlık + iki sütunlu tablo (telefonda da hücreler karışmaz)."""
+    return f"### {bas}\n\n| Bilgi | Değer |\n|:---|:---|\n" + "\n".join(f"| {a} | {str(b).replace('|', '/')} |" for a, b in sat)
+def dbs_sat(D, p):
+    a, b = dirhucre(D, p).split(" | "); return [("Önündeki ilk direnç", a), ("Geçtiği dirençler", b), ("Magicma", mghucre(D, p))]
+mid = lambda x: "✅ var" if x else "❌ yok"
+def alici(x):
+    """Alış hacmi: ALICI-v1'de en ayırt edici ölçü (alış hacmi >=4 kat)."""
+    if x.get("ral") is None: return "veri yok"
+    return f"{'🟢 güçlü' if x['ral'] >= 4 else '🟡 orta' if x['ral'] >= 2 else '🔴 zayıf'}: sinyal anının {x['ral']:.1f} katı"
 def tekrar_bak(k, u, son):
     """Sinyalden sonraki 3-120 dakikada her dakika: son 5 dakikanın hacmi sinyal anının >=2 katı (ya da >=1 katı ve normalin >=100 katı) ve fiyat sinyalin üstündeyse kayıt döner.
     Aynı coinde yeni kayıt: son uyarıdan >=5 dk sonra, hacim en az son uyarıdaki kadar ve fiyat daha yüksekse. En çok 6."""
@@ -27,10 +37,12 @@ def tekrar_bak(k, u, son):
         b = u[(u.index >= t - 725 * C.DK) & (u.index <= t - 5 * C.DK)].qv
         if not len(b) or u.index[0] > t - 180 * C.DK: return None
         k["taban"] = [float(b.sum() / min(720, (t - 5 * C.DK - max(u.index[0], t - 725 * C.DK)) / C.DK)), float(u[(u.index > t - 3 * C.DK) & (u.index <= t)].qv.sum() / 3)]
+    if "taban_al" not in k: k["taban_al"] = float(u[(u.index > t - 3 * C.DK) & (u.index <= t)].tbq.fillna(0).sum() / 3)
     w = min(5, m); v = float(u[(u.index > son - w * C.DK) & (u.index <= son)].qv.sum() / w); r_, kt = v / max(k["taban"][1], 1e-9), v / max(k["taban"][0], 1e-9); f = float(u.c.asof(son))
     if not (f > k["ilk"] and (r_ >= 2 or (r_ >= 1 and kt >= 100))): return None
     if L and not (m - L[-1]["dk"] >= 5 and v >= L[-1]["v"] and f > L[-1]["f"]): return None
-    return dict(dk=m, v=v, r=r_, kat=kt, f=f, g=f / k["ilk"] - 1)
+    ta = float(u[(u.index > son - w * C.DK) & (u.index <= son)].tbq.fillna(0).sum() / w)
+    return dict(dk=m, v=v, r=r_, kat=kt, f=f, g=f / k["ilk"] - 1, al=ta / max(v, 1e-9), ral=ta / k["taban_al"] if k["taban_al"] > 0 else None)
 def roket(k):
     """2 = devasa, 1 = ivmeli, 0 = yok"""
     v = k.get("ivme") or {}; dv = lambda x: x and x["ust"] and x["r"] >= 1 and x["kat"] >= 100; b = v.get("5")

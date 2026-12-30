@@ -1,0 +1,7 @@
+{
+ "surum": "ALICI-ILERI-v1",
+ "yazildi": "2026-12-30 15:25 TR",
+ "kaynak": "ALICI-v1 yan bulgusu (sonuç görüldükten sonra seçildi, o yüzden yalnız ileri sınav): hacmi ivmelenenlerde ALIŞ hacmi sinyal anının >=4 katına çıkınca net +%0,67 (n=41) / +%0,03 (n=22); alıcı PAYI yüzdesi ise ayırt etmiyor",
+ "kural": "sinyalden sonraki 5 dk ALIŞ hacmi >= 4 kat + hacim ivmesi + fiyat üstte; giriş uyarı fiyatı, stop %6 hedef %10 24s, yön başı %0,40",
+ "karar": ">= 40 kapanmış; ortalama > 0 ve en iyi 3 coin hariç > 0"
+}

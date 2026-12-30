@@ -1,7 +1,7 @@
 # Kesişim kapısı alarmı: direnç (SMA9/34 kesişim mumu tepesi) ile magicma (günlük SMA121/134) yakın, fiyat dibinde. python -m hacim.kapi
 import json, os, numpy as np, pandas as pd
 from concurrent.futures import ThreadPoolExecutor
-import anlik as A, hacim.test as HT, hacim.canli_iz as C, hacim.dbs_liste as DL
+import anlik as A, hacim.test as HT, hacim.canli_iz as C, hacim.dbs_liste as DL, hacim.etiket as ET
 from hacim.dbs import ref
 J = f"{HT.OUT}/kapi_durum.json"; ARA, YAK, HAC = .10, .03, 1.5
 def bak(z):
@@ -32,6 +32,6 @@ def main():
     L = ["# 🚨 Kesişim kapısı", "", f"{now:%d.%m.%Y %H:%M} (TR) · {len(S)} coin · izleme alarmıdır, alım önerisi değildir", "", f"Fiyat günlük ya da 4 saatlik direncin en çok %{100*YAK:.0f} altında ya da onu yeni kırıyor. ⭐ = direnç ile magicma arası en çok %{100*ARA:.0f}. Kırılış hacmi en az {HAC} kat olmalı.", "", "| | Coin | Midas | Zaman | Fiyat | Direnç | Kalan | Magicma | Dip | Mum hacmi | Alıcı 6s | Günlük hacim |", "|" + "---|" * 12]
     for r in sorted(R, key=lambda r: (not r["yildiz"], r["tf"] != "günlük", {"kırdı": 0, "kırıyor": 1, "kapıda": 2}[r["as"]], r["uz"])): L.append(f"| {ik[r['as']]} {r['as']} | **{r['k']}** | {'✅' if r['midas'] else '—'} | {r['tf']} | {T(r)} | {r['U']:.5g}{(' (≈%.4g TL)' % (r['U']*tl)) if r['midas'] else ''} | {'geçti' if r['uz'] < 0 else '%%%.1f' % (100*r['uz'])} | {('⭐ ' if r['yildiz'] else '') + (f"{r['ma']:.5g}–{r['mu']:.5g} ({100*(r['ma']/r['c']-1):+.0f}%)" if r['mu'] == r['mu'] else 'veri kısa')} | {r['rl']:.5g} | {r['hk']:.1f} kat | %{100*r['al']:.0f} | {r['q']/1e6:.1f} mn $ |")
     if not R: L.append("| — | şu an yok |" + " |" * 10)
-    print("\n".join(L)); open(f"{HT.OUT}/kapi.md", "w").write("\n".join(L)); m = [f"{ik[r['as']]} **{r['k']}** {'✅ Midas' if r['midas'] else '(Midas\'ta yok)'} · {r['tf']} · {r['as']}: {T(r)} · direnç {r['U']:.5g}{' ⭐ magicma yakın' if r['yildiz'] else ''} · hacim {r['hk']:.1f} kat" for s, r in sorted(yeni, key=lambda x: -x[0]) if r["yildiz"] or (r["tf"] == "günlük" and (s >= 2 or r["midas"]))]
+    print("\n".join(L)); open(f"{HT.OUT}/kapi.md", "w").write("\n".join(L)); m = [ET.tablo(f"{ik[r['as']]} **{r['k']}** — {r['tf']} direnç: {r['as']}", [("Midas", ET.mid(r["midas"])), ("Fiyat", T(r)), ("Direnç", f"{r['U']:.5g} $ ({r['tf']})"), ("Dirence uzaklık", "geçti" if r["uz"] < 0 else f"%{100*r['uz']:.1f}"), ("Magicma", ("⭐ dirence yakın · " if r["yildiz"] else "") + ET.mghucre(dict(mg=[r["ma"], r["mu"]] if r["mu"] == r["mu"] else None), r["c"])), ("Mum hacmi", f"normalin {r['hk']:.1f} katı"), ("Alıcı payı, 6 saat", f"%{100*r['al']:.0f}"), ("Dip", f"{r['rl']:.5g} $")]) for s, r in sorted(yeni, key=lambda x: -x[0]) if r["yildiz"] or (r["tf"] == "günlük" and (s >= 2 or r["midas"]))]
     if m and os.environ.get("KAPI_BILDIR", "1") == "1": C.bildir("🚨 Kesişim kapısı\n\n" + "\n\n".join(m[:12]), pd.Timestamp.now("UTC").tz_localize(None).normalize() + pd.Timedelta(hours=20, minutes=59))
 if __name__ == "__main__": main()
