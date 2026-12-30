@@ -1,4 +1,4 @@
-# 👣 Canlı iz — 30.12.2026 10:03 (TR)
+# 👣 Canlı iz — 30.12.2026 10:05 (TR)
 
 0 coin izleniyor. **İzleme listesidir, alım listesi değildir.**
 
@@ -9,11 +9,11 @@
 | Coin | Midas | İlk sinyal | Şimdi | En yüksek | Çıkış seviyesi | Önündeki ilk direnç | Geçtiği dirençler | Magicma | Hacim |
 |---|---|---|---|---|---|---|---|---|---|
 | **T** | — | 09:54 · 0.00335 | 0.00334 (%-0.3) | %+0.0 | 0.0032495 | 🟡 **4 saatlik** 0.0034 (%1.8 yukarıda), sonra 12 saatlik (%3.6) | 1s | ⬇️ altında, %28 yukarıda engel | bekleniyor |
-| **CVC** | — | 09:54 · 0.00932 | 0.00932 (%+0.0) | %+0.0 | 0.0087608 | 🟡 **1 saatlik** 0.00941 (%1.0 yukarıda), sonra 4 saatlik (%7.1) | yok | ⬇️ altında, %118 yukarıda engel | bekleniyor |
+| **CVC** | — | 09:54 · 0.00932 | 0.00932 (%+0.0) | %+0.0 | 0.0087608 | 🟡 **1 saatlik** 0.00938 (%0.6 yukarıda), sonra 4 saatlik (%7.1) | yok | ⬇️ altında, %118 yukarıda engel | bekleniyor |
 | **METIS** | ✅ | 09:40 · 1.89 | 1.92 (%+1.6) | %+2.1 | 1.7766 | **günlük** 2.95 (%54 yukarıda) | 1s, 4s, 12s | ⬇️ altında, %42 yukarıda engel | bekleniyor |
 | **RIVER·α** | — | 09:19 · 1.6686 | 1.6277 (%-2.5) | %+1.0 | 1.6185 | veri kısa | — | veri kısa | azaldı (×0.5) |
 | **FIDA** | — | 09:18 · 0.0108 | 0.01082 (%+0.2) | %+0.7 | 0.010476 | 🟡 **4 saatlik** 0.01097 (%1.4 yukarıda), sonra günlük (%79) | 1s, 12s | ⬇️ altında, %50 yukarıda engel | ⚠️ sönüyor (×0.1) |
-| **YB** | — | 09:14 · 0.0705 | 0.0752 (%+6.7) | %+9.2 | 0.06627 | ✅ önü açık | 1s, 4s, 12s, günlük | ⬆️ üstünde, %5.5 altta destek | ⚠️ sönüyor (×0.4) |
+| **YB** | — | 09:14 · 0.0705 | 0.0752 (%+6.7) | %+9.2 | 0.06627 | ✅ önü açık | 1s, 4s, 12s, günlük | ⬆️ üstünde, %5.6 altta destek | ⚠️ sönüyor (×0.4) |
 | **CATI** 🔥 | ✅ | 09:09 · 0.04541 | 0.04536 (%-0.1) | %+3.3 | 0.042685 | **1 saatlik** 0.04771 (%5.2 yukarıda) | 4s, 12s, günlük | ⬇️ altında, %4.3 yukarıda engel | ✅ sürüyor (×1.1) |
 | **ONE** | — | 09:09 · 0.000904 | 0.000906 (%+0.2) | %+1.0 | 0.00087688 | 🟡 **4 saatlik** 0.00091 (%0.4 yukarıda), sonra 1 saatlik (%0.8) | yok | ⬇️ altında, %45 yukarıda engel | ✅ sürüyor (×1.1) |
 | **FTT** | — | 08:41 · 0.1375 | 0.1373 (%-0.1) | %+0.0 | 0.13337 | **4 saatlik** 0.144 (%4.9 yukarıda), sonra 12 saatlik (%5.2) | 1s | ⬇️ altında, %51 yukarıda engel | ⚠️ sönüyor (×0.3) |
@@ -47,7 +47,7 @@
 | **RE** | — | 08:11 · 0.1446 | 0.147 (%+1.7) | %+2.1 | 0.14026 | 🟡 **4 saatlik** 0.1498 (%1.9 yukarıda), sonra 12 saatlik (%220) | 1s | ⬇️ altında, %120 yukarıda engel | ✅ sürüyor (×1.7) |
 | **OPN** | ✅ | 08:10 · 0.0233 | 0.0247 (%+6.0) | %+6.4 | 0.021902 | **12 saatlik** 0.0332 (%34 yukarıda), sonra günlük (%128) | 1s, 4s | ⬇️ altında, %67 yukarıda engel | ✅ sürüyor (×2.5) |
 | **ORDI** | ✅ | 08:10 · 2.2 | 2.216 (%+0.7) | %+2.0 | 2.134 | 🟡 **1 saatlik** 2.229 (%0.6 yukarıda), sonra 4 saatlik (%3.9) | yok | ⬇️ altında, %52 yukarıda engel | azaldı (×0.6) |
-| **MEME** | ✅ | 08:10 · 0.000418 | 0.000416 (%-0.5) | %+0.5 | 0.00039292 | veri kısa | — | veri kısa | azaldı (×0.6) |
+| **MEME** | ✅ | 08:10 · 0.000418 | 0.000416 (%-0.5) | %+0.5 | 0.00039292 | **günlük** 0.000558 (%34 yukarıda) | 1s, 4s, 12s | ⬇️ altında, %8.6 yukarıda engel | azaldı (×0.6) |
 | **SAGA** | ✅ | 08:04 · 0.01173 | 0.01168 (%-0.4) | %+2.3 | 0.011026 | **4 saatlik** 0.0127 (%8.7 yukarıda), sonra 12 saatlik (%11) | 1s | ⬇️ altında, %52 yukarıda engel | ✅ sürüyor (×1.1) |
 | **GENIUS** | — | 08:04 · 0.2159 | 0.2226 (%+3.1) | %+4.0 | 0.20295 | **12 saatlik** 0.261 (%17 yukarıda), sonra günlük (%74) | 1s, 4s | ⬇️ altında, %30 yukarıda engel | ✅ sürüyor (×2.1) |
 | **INIT** | ✅ | 07:55 · 0.229 | 0.22425 (%-2.1) | %+2.6 | 0.21526 | **4 saatlik** 0.26215 (%17 yukarıda), sonra 1 saatlik (%34) | 12s, günlük | ⬆️ üstünde, %41 altta destek | ⚠️ sönüyor (×0.2) |
