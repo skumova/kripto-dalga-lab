@@ -2,6 +2,8 @@
 
 > **23.12.2026 durumu:** Canlıdaki tek kanıtlanmış sistem **KTS-v2** (`trend.py`, kilitli). Aşağıdaki KDL-v1 hipotezleri ve diğer elenen denemeler → [`ELENENLER.md`](ELENENLER.md). Kodları silindi, yeniden denenmeleri engellenir.
 
+> **Her şey tek sayfada:** [`sonuc/platform.md`](sonuc/platform.md) (saat başı yenilenir)
+
 Amaç: BTC ayıda da boğada da **yükselen / kısa dalga veren** Binance spot USDT coinlerini önceden tanıyan bir kural var mı — dürüst sınavla bulmak. Spot, kaldıraçsız, yalnız alım.
 
 ## Ön-kayıtlı 3 hipotez (`spec.json`, sonuca bakıp değiştirilmez)

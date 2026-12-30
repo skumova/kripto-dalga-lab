@@ -1,0 +1,7 @@
+{"surum": "TEK-PLATFORM-v1", "yazildi": "2026-12-30 (geçmiş kart sonuçları etiketlenmeden önce)",
+ "amac": "Bütün denemeler tek sayfada; canlı ize direnç/magicma/hacim etiketleri. Etiket alım kuralı değildir.",
+ "etiketler": {"gd": "günlük direnç (SMA9'un SMA34'ü yukarı kestiği son kapanmış mumun tepesi) fiyatın altında mı", "fd": "aynısı 4 saatlik", "mg": "fiyat günlük SMA121 ve SMA134'ün ikisinin üstünde mi", "kir": "3 ve 10 günlük tepe kırık mı (eski etiket)", "kal": "sinyalden sonraki 30 dk ortalama dakika hacmi / önceki 15 dk ortalaması; >=1 sürüyor, <0,5 sönüyor"},
+ "uyum": "gd+fd+mg+kir (0-4), sinyal anında donar",
+ "gecmis_bakis": "28.12'den beri kartlar geriye dönük etiketlenir; yalnız bilgi",
+ "ileri_sinav": {"baslangic_utc": "2026-12-30T08:00", "karar": "en az 60 kapanmış kart uyum>=3 ve en az 60 kart uyum<3; uyum>=3 ortalama net > 0 VE ötekilerden yüksek VE en iyi 3 coin çıkınca > 0 ise süzgeç olur", "kal": "ayrıca bildirilir: kal<0,5 kartlarının sonraki neti (erken çıkış fikri) ayrı sınav ister"},
+ "birlestirme_kurali": "Bir parça ana sisteme ancak kendi ileri sınavını geçerse karar verici olur; geçemezse sayfadan çıkar, ELENENLER.md'ye yazılır"}

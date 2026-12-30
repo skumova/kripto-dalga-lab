@@ -34,8 +34,11 @@ jobs:
         run: |
           python -W ignore -m hacim.kapi
           python -W ignore -m hacim.dbs_liste
+          python -W ignore -m hacim.etiket || true
+          git pull --rebase --autostash -q origin main || true
+          python -W ignore -m hacim.platform || true
       - run: |
           git config user.name "kdl-bot"; git config user.email "kdl-bot@users.noreply.github.com"
-          shopt -s nullglob; git add sonuc/kapi* sonuc/dbs_ileri* sonuc/hacim_dbs_liste.md; git diff --cached --quiet && exit 0
+          shopt -s nullglob; git add sonuc/kapi* sonuc/dbs_ileri* sonuc/hacim_dbs_liste.md sonuc/etiket_* sonuc/platform.md; git diff --cached --quiet && exit 0
           git commit -qm "Kesişim kapısı"
           for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q && break; sleep 4; done
