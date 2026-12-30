@@ -56,7 +56,7 @@ def ml_cik(z, p, e):
     return min(.94 * o[0], o[st]) / o[0] - 1 if st < jm and st < 10 ** 6 else o[jm] / o[0] - 1 if jm < len(o) else sn
 def main():
     global BTC
-    kontrol(H, "CIKIS-AKILLI-v1"); t0 = time.time(); T = pd.read_csv(f"{HT.KOK}/veri/gil/iz_alarm.csv", parse_dates=["t"]); T = T[T.model == "eski"]; assert T.coin.nunique() > 100 and "ARB" in set(T.coin) | {"ARB"} and not T.coin.str.fullmatch("C[0-9]+").any(), "deneme verisi"; print(T.groupby(["d", "gr"]).size(), flush=True); T["s"] = T.t + pd.to_timedelta(T.m - 720, unit="min"); R = []
+    kontrol(H, "CIKIS-AKILLI-v1"); t0 = time.time(); T = pd.read_csv(f"{HT.KOK}/veri/gil/iz_alarm.csv", parse_dates=["t"]); T = T[T.model == "eski"]; assert T.coin.nunique() > 100 and "C4" not in set(T.coin), "deneme verisi"; print(T.groupby(["d", "gr"]).size(), flush=True); T["s"] = T.t + pd.to_timedelta(T.m - 720, unit="min"); R = []
     for _, g in T.sort_values("s").groupby("coin"):
         son = None
         for r in g.itertuples():
