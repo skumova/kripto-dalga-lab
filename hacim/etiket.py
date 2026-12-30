@@ -45,7 +45,7 @@ yer = lambda d: "?" if not d else "✅ kırık" if d[1] < 0 else f"🟡 %{100*d[
 def mgy(k):
     m = (k.get("yapi") or {}).get("mg"); p = k["ilk"]
     return "veri kısa" if not m else "✅ üstünde" if p > m[1] else "içinde" if p >= m[0] else f"altında (%{100*(m[0]/p-1):.0f})"
-hcm = lambda k: "bekleniyor" if k.get("kal") is None else f"{'✅ sürüyor' if k['kal'] >= 1 else '⚠️ sönüyor' if k['kal'] < .5 else 'azaldı'} (×{k['kal']:.1f})"
+hcm = lambda k: ("bekleniyor" if pd.Timestamp(k["t"]) > C.simdi() - 35 * C.DK else "—") if k.get("kal") is None else f"{'✅ sürüyor' if k['kal'] >= 1 else '⚠️ sönüyor' if k['kal'] < .5 else 'azaldı'} (×{k['kal']:.1f})"
 def hucre(k):
     y = k.get("yapi"); return "| ? | ? | ? | ? | ? " if not y else f"| **{uyum(k)}/4** | {yer(y['gd'])} | {yer(y['fd'])} | {mgy(k)} | {hcm(k)} "
 def ozet(x):
