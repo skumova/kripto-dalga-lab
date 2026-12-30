@@ -101,19 +101,18 @@ def kartlar(E, buf, eski):
 def yaz(E, O, say, es, bas):
     yakin = bas; import hacim.etiket as ET
     E.to_csv(CSV, index=False, float_format="%.6g"); T_ = E; E = E[pd.to_datetime(E.t) >= simdi() - pd.Timedelta(hours=16)] if len(E) else E; O = [o for o in O if o[1] >= simdi() - pd.Timedelta(hours=16)]; f = lambda x: f"{x:.5g}"; s = lambda t: f"{pd.Timestamp(t)+TR:%H:%M}"; B = T_.dropna(subset=["net60"])
-    L = [f"# 👣 Canlı iz takibi — {simdi()+TR:%d.%m.%Y %H:%M} (TR)", "", f"Dakikada bir {say} coin izleniyor (bütün Binance spot USDT + {len(AMAP)} Alpha). **Alım listesi değildir: geçmişte 100 izden yalnız birkaçı patladı.**", "", *([f"İze en yakın 5 (1,00 = eşik): {yakin}", ""] if yakin else []), "<details><summary>Sütunlar ne demek?</summary>", "", "- **Uyum:** sinyal anında 4 şarttan kaçı tutuyor: günlük direnç kırık, 4 saatlik direnç kırık, magicma üstünde, 3 ve 10 günlük tepe kırık. *Sınavda; yüksek uyumun daha çok kazandırdığı henüz kanıtlanmadı.*", "- **Direnç:** 9'luk ortalamanın 34'lüğü yukarı kestiği son mumun tepesi. ✅ kırık = fiyat üstünde, 🟡 = %3'ten yakın, % = daha ne kadar yukarıda.", "- **Magicma:** günlük 121 ve 134 ortalamaları. Üstündeyse destek, altındaysa önünde duvar.", "- **Hacim 30 dk:** sinyalden sonraki 30 dakikada hacim sürüyor mu? ⚠️ sönüyor = fitil kalma riski.", "", "</details>", "", "## Bugünün izleri", ""]
     KL = json.load(open(KART)) if os.path.exists(KART) else []; yz = lambda x: f"%{100*x:+.1f}"; pn = lambda k, a: f"**{f(k[a+'_f'])}** ({yz(k[a])}, {s(k[a+'_t'])})" if k.get(a + "_t") else yz(k[a]); gn = lambda t: (pd.Timestamp(t) + TR).date(); bg = gn(simdi())
     BS = ["| İlk sinyal | Coin | Tür | Midas | Güç | İlk fiyat | Şimdi | En yüksek (fiyat, saat) | En düşük (fiyat, saat) | Çıkış seviyesi | Durum | Tepe - çıkış farkı | Uyum | Günlük direnç | 4s direnç | Magicma | Hacim 30 dk | 3+10 gün tepe | Tekrar |", "|" + "---|" * 19]; sat = lambda k: f"| {s(k['t'])} | **{k['coin']}** | {k['grup']} | {'✅' if k['midas'] else '—'} | {'🔥 güçlü' if k['guc'] == 2 else 'iz'} | {f(k['giris'] or k['ilk'])} | {f(k.get('simdi_f') or k['ilk'])} ({yz(k['simdi'])}) | {pn(k, 'tepe')} | {pn(k, 'dip')} | {f(k['seviye']) if k['durum'] == 'açık' and k.get('seviye') else '—'} | {'🟢 açık' if k['durum'] == 'açık' else '🚪 ' + k['neden'] + ' ' + s(k['cikis'][0]) + ' → ' + yz(k['cikis'][1] / k['giris'] - 1)} | {'%'+format(100*(k['tepe']-(k['cikis'][1]/k['giris']-1)), '.1f') if k['durum'] != 'açık' else '—'} {ET.hucre(k)}| { {None: '?', 0: 'yok', 1: '3 gün', 2: '✅ 3+10 gün'}[k.get('kir')]} | {len(k['tekrar'])} |"
     BU = [k for k in KL if gn(k["t"]) == bg]; DA = [k for k in KL if gn(k["t"]) < bg and k["durum"] == "açık"]; kap = lambda x: [k for k in x if k["durum"] != "açık" and k["sonuc"] is not None]
     kn = lambda x: f"{len(x)} kapandı · {sum(k['sonuc'] > 0 for k in x)} artıda · ortalama %{100*np.mean([k['sonuc'] for k in x]):+.2f} · +%10 gören {sum(k['tepe'] >= .10 for k in x)}"
-    L += [f"**Bugün {bg:%d.%m.%Y}:** {len(BU)} iz · " + (kn(kap(BU)) + " (masraf dahil)" if kap(BU) else "henüz kapanan yok"), "", "*Her coin tek satır: ilk sinyal esas alınır, sonraki sinyaller 'tekrar' sayılır. Yüzdeler ilk sinyale göre. Tek sayfa özet: [platform.md](platform.md). Önceki günler: [canli_iz_gecmis.md](canli_iz_gecmis.md)*", ""] + (BS + [sat(k) for k in reversed(BU)] if BU else ["Bugün henüz yok."])
-    E = E[[gn(t) == bg for t in E.t]] if len(E) else E; O = [o for o in O if gn(o[1]) == bg]
-    hf = E[E.guc == 0].sort_values("t").drop_duplicates("coin") if len(E) else E; hf = hf[~hf.coin.isin([k["coin"] for k in KL])] if len(hf) else hf
-    if len(hf): L += ["", "**Isınanlar (eşiğe yaklaştı, sinyal değil; ilk görüldüğü an):** " + " · ".join(f"{r.coin} {s(r.t)}" for r in hf.itertuples())]
-    L += ["", "## Bugün patlayanlar (saatlik mumda +%8)", ""] + ([f"- {s(h)} {c}: %{100*y:+.0f} · {'önceden iz var ('+s(z)+')' if z else 'önceden iz yok'}" for c, h, y, z in O] or ["Henüz yok."])
-    if DA: L += ["", "## Önceki günden hâlâ açık", ""] + BS + [sat(k) for k in reversed(DA)]
-    W = [f"# 👣 İz geçmişi — {simdi()+TR:%d.%m.%Y %H:%M} (TR)", "", "Bugünün listesi: [canli_iz.md](canli_iz.md) · coin başına ilk sinyal, masraf dahil. Alım listesi değildir.", ""]
-    for g in sorted({gn(k["t"]) for k in KL if gn(k["t"]) < bg}, reverse=True): x = [k for k in KL if gn(k["t"]) == g]; W += [f"## {g:%d.%m.%Y} — {len(x)} iz · " + (kn(kap(x)) if kap(x) else "kapanan yok"), ""] + BS + [sat(k) for k in reversed(x)] + [""]
+    AC = sorted([k for k in KL if k["durum"] == "açık"], key=lambda k: k["t"], reverse=True); KP_ = [k for k in BU if k["durum"] != "açık" and k["cikis"]]; fy = lambda k: k.get("simdi_f") or k["ilk"]; gs = lambda t: s(t) if gn(t) == bg else f"{pd.Timestamp(t)+TR:%d.%m %H:%M}"
+    L = [f"# 👣 Canlı iz — {simdi()+TR:%d.%m.%Y %H:%M} (TR)", "", f"{say} coin izleniyor. **İzleme listesidir, alım listesi değildir.**", "", f"**Bugün:** {len(BU)} iz · " + (kn(kap(BU)) + " (masraf dahil)" if kap(BU) else "henüz kapanan yok"), "", f"## 🟢 Açık izler ({len(AC)})", "", "| Coin | Midas | İlk sinyal | Şimdi | En yüksek | Çıkış seviyesi | Önündeki ilk direnç | Geçtiği dirençler | Magicma | Hacim |", "|" + "---|" * 10]
+    L += [f"| **{k['coin']}**{' 🔥' if k['guc'] == 2 else ''} | {'✅' if k['midas'] else '—'} | {gs(k['t'])} · {f(k['giris'] or k['ilk'])} | {f(fy(k))} ({yz(k['simdi'])}) | {yz(k['tepe'])} | {f(k['seviye']) if k.get('seviye') else '—'} | {ET.dirhucre(k.get('dbs'), fy(k))} | {ET.mghucre(k.get('dbs'), fy(k))} | {ET.hcm(k)} |" for k in AC] or ["| açık iz yok |" + " |" * 9]
+    L += ["", "🎯 4 saatlik ya da günlük direnç ile magicma yakın ve fiyat dibinde · 🟡 dirence %3'ten az kaldı · 🔥 güçlü iz · Hacim: sinyalden sonraki 30 dakikada sürüyor mu", "", f"## 🚪 Bugün kapananlar ({len(KP_)})", "", "| Coin | Midas | İlk sinyal | Çıkış | Sonuç | En yüksek | Neden |", "|" + "---|" * 7]
+    L += [f"| **{k['coin']}** | {'✅' if k['midas'] else '—'} | {s(k['t'])} · {f(k['giris'])} | {s(k['cikis'][0])} · {f(k['cikis'][1])} | **{yz(k['cikis'][1] / k['giris'] - 1)}** | {yz(k['tepe'])} | {k['neden']} |" for k in sorted(KP_, key=lambda k: k["cikis"][0], reverse=True)] or ["| henüz yok |" + " |" * 6]
+    L += ["", "<sub>Bütün ayrıntılar: [canli_iz_gecmis.md](canli_iz_gecmis.md) · tek sayfa: [platform.md](platform.md)</sub>"]
+    W = [f"# 👣 İz geçmişi — {simdi()+TR:%d.%m.%Y %H:%M} (TR)", "", "Sade liste: [canli_iz.md](canli_iz.md) · coin başına ilk sinyal, masraf dahil. Alım listesi değildir.", ""]
+    for g in sorted({gn(k["t"]) for k in KL if gn(k["t"]) <= bg}, reverse=True): x = [k for k in KL if gn(k["t"]) == g]; W += [f"## {g:%d.%m.%Y} — {len(x)} iz · " + (kn(kap(x)) if kap(x) else "kapanan yok"), ""] + BS + [sat(k) for k in reversed(x)] + [""]
     KP = kap(KL)
     if KP: W += ["## Toplam karne", ""] + [f"- {ad}: {kn(x)}" for ad, x in [("Hepsi", KP)] + [(g, [k for k in KP if k["grup"] == g]) for g in ("sessiz", "hareketli", "alpha")] + [("3+10 günlük kırılım var", [k for k in KP if k.get("kir") == 2]), ("kırılım yok", [k for k in KP if k.get("kir") in (0, 1)])] if x]
     if len(B): W += ["", "## Karne (her sinyal ayrı, araştırma için)", ""] + [f"- {ad}: {len(x)} sonuçlandı · 60 dk'da +%5 gören {(x.yuksek60>=.05).sum()} · +%10 gören {(x.yuksek60>=.1).sum()} · işlem yapılsa ortalama %{100*x.net60.mean():+.2f}" for ad, x in (("Tüm izler", B[B.guc >= 1]), ("Hafif izler (mail gitmez)", B[B.guc == 0]), ("Alpha", B[(B.grup == "alpha") & (B.guc >= 1)]), ("Sessiz coinler", B[(B.grup == "sessiz") & (B.guc >= 1)]), ("Hareketli coinler", B[(B.grup == "hareketli") & (B.guc >= 1)]), ("🔥 güçlü", B[B.guc == 2])) if len(x)]
@@ -134,6 +133,7 @@ def gonder():
     if HT.SAHTE: return
     subprocess.run('git add sonuc/canli_iz*; git diff --cached --quiet || (git commit -qm "Canlı iz takibi"; for i in 1 2 3; do git pull --rebase -q origin main && git push -q && break; sleep 4; done)', shell=True)
 def main(tur=None):
+    import hacim.etiket as ET
     t0 = time.time(); bitis = pd.Timestamp(os.environ["BITIS"]); sure = float(os.environ.get("SURE", 20400)); m1 = lgb.Booster(model_file=f"{HT.OUT}/hacim_dakika_model.txt"); y2 = f"{HT.OUT}/hacim_dakika2_model.txt"; m2 = lgb.Booster(model_file=y2) if os.path.exists(y2) else m1; SK = Skor(m1, m2); print("model:", SK.surum, flush=True); m = None; Y = A.get("exchangeInfo", {"permissions": "SPOT"})["symbols"]; hep = {x["symbol"] for x in Y if x["status"] == "TRADING"}
     ac = [x["baseAsset"] for x in Y if x["status"] == "TRADING" and x["quoteAsset"] == "USDT" and x["baseAsset"] not in A.HARIC and x["baseAsset"].isascii() and x["baseAsset"] not in ("BTC", "ETH", "BNB")]; ex = ThreadPoolExecutor(16)
     for sy_ in ([] if HT.SAHTE else (A.alpha_liste(5e5, 3e5) or [])):
@@ -176,7 +176,12 @@ def main(tur=None):
         if L:
             L = pd.concat(L); L["p"] = np.where(L.se, SK(L, "sessiz"), SK(L, "hareketli")); L["e1"], L["e2"] = L.gr.map(lambda g: es[g][0]), L.gr.map(lambda g: es[g][1])
             L["o"] = 0.; z = L.assign(o=np.log(L.p.clip(1e-9, 1 - 1e-9) / (1 - L.p.clip(1e-9, 1 - 1e-9))) / np.log(L.e1.clip(upper=1 - 1e-9) / (1 - L.e1.clip(upper=1 - 1e-9)))); HF = z[(z.o >= .8) & (z.o < 1)]; z = z.nlargest(5, "o"); yk = " · ".join(f"{r.coin} {r.o:.2f}" for r in z.itertuples()) + f" ({son+TR:%H:%M})"
-            YENI = []; satir = lambda r, g_: f"| **{r.coin}** | {g_} | {U[r.coin].c.iloc[-1]:.5g} | %{100*r.d15:+.1f} | %{100*r.d60:+.1f} | ×{r.h15:.0f} | {r.gr} | {r.q24/1e3:,.0f} bin | {'✅' if r.coin in HT.MIDAS else '—'} |"
+            YENI = []; DB = {}
+            def satir(r, g_):
+                p = U[r.coin].c.iloc[-1]
+                try: DB[r.coin] = ET.dbs(r.coin)
+                except Exception as e: DB[r.coin] = None; print("dbs", r.coin, type(e).__name__, flush=True)
+                return f"| **{r.coin}** | {g_} | {'✅' if r.coin in HT.MIDAS else '—'} | {p:.5g} | %{100*r.d60:+.1f} | ×{r.h15:.0f} | {ET.dirhucre(DB[r.coin], p)} | {ET.mghucre(DB[r.coin], p)} |"
             for t, r in HF.iterrows():
                 if (r.coin, sa) in hafif: continue
                 hafif.add((r.coin, sa)); degis = True; E = pd.concat([E, pd.DataFrame([dict(t=str(t), coin=r.coin, grup=r.gr, q24=r.q24, midas=r.coin in HT.MIDAS, guc=0, puan=r.p, fiyat=U[r.coin].c.iloc[-1], d60=r.d60)])], ignore_index=True)
@@ -184,7 +189,7 @@ def main(tur=None):
                 if (r.coin, sa) in alarm: continue
                 alarm.add((r.coin, sa)); hafif.add((r.coin, sa)); degis = True; E = pd.concat([E, pd.DataFrame([dict(t=str(t), coin=r.coin, grup=r.gr, q24=r.q24, midas=r.coin in HT.MIDAS, guc=2 if r.p >= r.e2 else 1, puan=r.p, fiyat=U[r.coin].c.iloc[-1], d60=r.d60)])], ignore_index=True); print(f"{t+TR:%H:%M} İZ {r.coin} p={r.p:.3f}", flush=True); YENI.insert(0, satir(r, "🔥 güçlü" if r.p >= r.e2 else "iz"))
             kn = {k["coin"] for k in KL if k["durum"] == "açık" or pd.Timestamp(k["t"]) > son - pd.Timedelta(hours=12)}; YENI = [y for y in YENI if y.split("**")[1] not in kn]
-            if YENI: bildir(f"### {son+TR:%H:%M} — " + ", ".join(y.split("**")[1] for y in YENI) + "\n\n| Coin | Güç | Fiyat ($) | Son 15 dk | Son 60 dk | Hacim artışı | Tür | 24s hacim $ | Midas |\n|---|---|---|---|---|---|---|---|---|\n" + "\n".join(YENI), bitis)
+            if YENI: bildir(f"### {son+TR:%H:%M} — " + ", ".join(y.split("**")[1] for y in YENI) + "\n\n| Coin | Güç | Midas | Fiyat ($) | Son 60 dk | Hacim artışı | Önündeki ilk direnç | Geçtiği dirençler | Magicma |\n|---|---|---|---|---|---|---|---|---|\n" + "\n".join(YENI), bitis)
         KL = kartlar(E, buf, KL); mesaj = []
         for k in KL:
             if k.get("kir") is None and k["coin"] in S:
@@ -194,7 +199,11 @@ def main(tur=None):
             f_ = lambda x: f"{x:.5g}"; bas_ = f"**{k['coin']}** (ilk sinyal {pd.Timestamp(k['t'])+TR:%H:%M}, {f_(k['giris'] or k['ilk'])} $)"
             if k["tepe"] >= .10 and k["durum"] == "açık" and "kar" not in k["bildirim"]: k["bildirim"].append("kar"); mesaj.append(f"💰 ÇIK UYARISI — {k['coin']}: +%10 hedefi görüldü, en yüksek {f_(k['tepe_f'])} $ (%{100*k['tepe']:+.1f}) — {bas_} · şimdi {f_(k['simdi_f'])} $ (%{100*k['simdi']:+.1f}) · koruma seviyesi {f_(k['seviye'])} $")
             if k["durum"] != "açık" and "cikis" not in k["bildirim"]: k["bildirim"].append("cikis"); mesaj.append(f"{'💰 ÇIK' if 'hedef' in k['neden'] else '🚪 ÇIK'} — {k['coin']} ({k['neden']}) — {bas_} · çıkış {f_(k['cikis'][1])} $ → %{100*(k['cikis'][1]/k['giris']-1):+.1f} · en yüksek {f_(k['tepe_f'])} $ (%{100*k['tepe']:+.1f}, {pd.Timestamp(k['tepe_t'])+TR:%H:%M}) · en düşük {f_(k['dip_f'])} $ (%{100*k['dip']:+.1f})")
-        import hacim.etiket as ET
+        ys = [k for k in KL if k["durum"] == "açık" and k["coin"] in S and (k.get("dbs") or {}).get("t") != str(simdi().floor("h"))][:40]      # DBS seviyeleri saatte bir yenilenir
+        def dbs_(k):
+            try: return ET.dbs(k["coin"])
+            except Exception as e: print("dbs", k["coin"], type(e).__name__, flush=True); return {**(k.get("dbs") or dict(dir={}, mg=None)), "t": str(simdi().floor("h"))}
+        for k, v in zip(ys, ex.map(dbs_, ys)): k["dbs"] = v; degis = True
         for k in [k for k in KL if "yapi" not in k and pd.Timestamp(k["t"]) > son - pd.Timedelta(hours=1)][:6]:
             try: k["yapi"] = ET.yapi(k["coin"], k["t"], k["ilk"]); degis = True
             except Exception as e: k["yapi"] = None; print("etiket", k["coin"], type(e).__name__, flush=True)

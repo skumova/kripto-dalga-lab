@@ -12,6 +12,28 @@ def yapi(c, t, p):
     e = int(pd.Timestamp(t).timestamp() * 1000); g, f = C.kl(c + "USDT", "1d", 200, endTime=e), C.kl(c + "USDT", "4h", 300, endTime=e); r = dict(gd=direnc(g, p), fd=direnc(f, p), mg=None)
     if g is not None and len(g) >= 134: q = np.r_[g.c.values[:-1], p]; m = q[-121:].mean(), q[-134:].mean(); r["mg"] = [float(min(m)), float(max(m))]
     return r
+ZD = (("1 saatlik", "1h"), ("4 saatlik", "4h"), ("12 saatlik", "12h"), ("günlük", "1d"))
+def dbs(c):
+    """Şu anki DBS seviyeleri: dört zaman diliminin direnci (son kapanmış yukarı kesişim mumunun tepesi) ve magicma."""
+    r = dict(t=str(C.simdi().floor("h")), dir={}, mg=None)
+    for ad, iv in ZD:
+        try: g = C.kl(c + "USDT", iv, 300)
+        except Exception: g = None
+        x = direnc(g, 1.0)
+        if x: r["dir"][ad] = x[0]
+        if iv == "1d" and g is not None and len(g) >= 134: m = g.c.iloc[-121:].mean(), g.c.iloc[-134:].mean(); r["mg"] = [float(min(m)), float(max(m))]
+    return r
+yz1 = lambda x: f"%{100*x:.1f}" if x < .1 else f"%{100*x:.0f}"
+def dirhucre(D, p):
+    """Önündeki ilk direnç (hangi zaman dilimi, fiyat, uzaklık) | geçtikleri"""
+    if not D or not D["dir"]: return "veri kısa | —"
+    u = sorted((v, k) for k, v in D["dir"].items() if v >= p); g = [k for k, v in D["dir"].items() if v < p]; ks = lambda k: k.replace(" saatlik", "s")
+    if not u: return "✅ önü açık | " + ", ".join(ks(k) for k in g)
+    v, k = u[0]; m = D["mg"]; hd = [(a, b) for a, b in u if b in ("4 saatlik", "günlük") and a / p - 1 <= .03]; ye = any(m and m[0] * .9 <= a <= m[1] * 1.1 for a, _ in hd)
+    return ("🎯 " if ye else "🟡 " if v / p - 1 <= .03 else "") + f"**{k}** {v:.5g} ({yz1(v/p-1)} yukarıda)" + (f", sonra {u[1][1]} ({yz1(u[1][0]/p-1)})" if len(u) > 1 else "") + " | " + (", ".join(ks(x) for x in g) or "yok")
+def mghucre(D, p):
+    m = D and D["mg"]
+    return "veri kısa" if not m else f"⬆️ üstünde, {yz1(1-m[1]/p)} altta destek" if p > m[1] else "tam içinde" if p >= m[0] else f"⬇️ altında, {yz1(m[0]/p-1)} yukarıda engel"
 def uyum(k):
     y = k.get("yapi")
     if not y: return None
