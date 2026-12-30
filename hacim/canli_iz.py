@@ -134,6 +134,7 @@ def gonder():
     subprocess.run('git add sonuc/canli_iz*; git diff --cached --quiet || (git commit -qm "Canlı iz takibi"; for i in 1 2 3; do git pull --rebase -q origin main && git push -q && break; sleep 4; done)', shell=True)
 def main(tur=None):
     import hacim.etiket as ET
+    ET.C.AMAP = AMAP      # -m ile çalışınca etiket modülü ayrı kopya görür; Alpha adlarını paylaş
     t0 = time.time(); bitis = pd.Timestamp(os.environ["BITIS"]); sure = float(os.environ.get("SURE", 20400)); m1 = lgb.Booster(model_file=f"{HT.OUT}/hacim_dakika_model.txt"); y2 = f"{HT.OUT}/hacim_dakika2_model.txt"; m2 = lgb.Booster(model_file=y2) if os.path.exists(y2) else m1; SK = Skor(m1, m2); print("model:", SK.surum, flush=True); m = None; Y = A.get("exchangeInfo", {"permissions": "SPOT"})["symbols"]; hep = {x["symbol"] for x in Y if x["status"] == "TRADING"}
     ac = [x["baseAsset"] for x in Y if x["status"] == "TRADING" and x["quoteAsset"] == "USDT" and x["baseAsset"] not in A.HARIC and x["baseAsset"].isascii() and x["baseAsset"] not in ("BTC", "ETH", "BNB")]; ex = ThreadPoolExecutor(16)
     for sy_ in ([] if HT.SAHTE else (A.alpha_liste(5e5, 3e5) or [])):
