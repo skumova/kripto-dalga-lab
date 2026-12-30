@@ -1,18 +1,10 @@
-2915 yol 2026-06-10 00:00:00 2026-12-30 20:18:00 9 sn
-hata [] 2696
 Traceback (most recent call last):
   File "<frozen runpy>", line 203, in _run_module_as_main
   File "<frozen runpy>", line 88, in _run_code
   File "/home/runner/work/kripto-dalga-lab/kripto-dalga-lab/hacim/cikis_akilli.py", line 91, in <module>
     if __name__ == "__main__": main()
                                ~~~~^^
-  File "/home/runner/work/kripto-dalga-lab/kripto-dalga-lab/hacim/cikis_akilli.py", line 78, in main
-    par = dict(objective="regression", learning_rate=.03, num_leaves=15, min_data_in_leaf=400, bagging_fraction=.7, bagging_freq=1, feature_fraction=.7, lambda_l2=20, seed=7, num_threads=4, verbose=-1); sg = np.flatnonzero((T.d == "secim") & (T.k == 0)); s_ = sg[np.argsort(T.s.values[sg])]; blk = np.array_split(s_, 3); egt = lambda ii: lgb.train(par, lgb.Dataset(np.vstack([Z[i][4] for i in ii]), np.concatenate([np.clip(Z[i][5], -.05, .08) for i in ii]), weight=np.concatenate([np.full(len(Z[i][5]), T.w[i]) for i in ii])), 250); tam = egt(s_); PR = {i: tam.predict(Z[i][4]) for i in range(len(T)) if not (T.d[i] == "secim" and T.k[i] == 0)}
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ~~~^^^^
-  File "/home/runner/work/kripto-dalga-lab/kripto-dalga-lab/hacim/cikis_akilli.py", line 78, in <lambda>
-    par = dict(objective="regression", learning_rate=.03, num_leaves=15, min_data_in_leaf=400, bagging_fraction=.7, bagging_freq=1, feature_fraction=.7, lambda_l2=20, seed=7, num_threads=4, verbose=-1); sg = np.flatnonzero((T.d == "secim") & (T.k == 0)); s_ = sg[np.argsort(T.s.values[sg])]; blk = np.array_split(s_, 3); egt = lambda ii: lgb.train(par, lgb.Dataset(np.vstack([Z[i][4] for i in ii]), np.concatenate([np.clip(Z[i][5], -.05, .08) for i in ii]), weight=np.concatenate([np.full(len(Z[i][5]), T.w[i]) for i in ii])), 250); tam = egt(s_); PR = {i: tam.predict(Z[i][4]) for i in range(len(T)) if not (T.d[i] == "secim" and T.k[i] == 0)}
-                                                                                                                                                                                                                                                                                                                                                                             ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/numpy/_core/shape_base.py", line 290, in vstack
-    return _nx.concatenate(arrs, 0, dtype=dtype, casting=casting)
-           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ValueError: need at least one array to concatenate
+  File "/home/runner/work/kripto-dalga-lab/kripto-dalga-lab/hacim/cikis_akilli.py", line 59, in main
+    kontrol(H, "CIKIS-AKILLI-v1"); t0 = time.time(); T = pd.read_csv(f"{HT.KOK}/veri/gil/iz_alarm.csv", parse_dates=["t"]); T = T[T.model == "eski"]; assert T.coin.nunique() > 100 and "ARB" in set(T.coin) | {"ARB"} and not T.coin.str.fullmatch("C[0-9]+").any(), "deneme verisi"; print(T.groupby(["d", "gr"]).size(), flush=True); T["s"] = T.t + pd.to_timedelta(T.m - 720, unit="min"); R = []
+                                                                                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: deneme verisi
