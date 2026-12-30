@@ -32,6 +32,7 @@ jobs:
       - env:
           GH_JETON: ${{ github.token }}
         run: |
+          if [ -f hacim/tani.py ]; then python -W ignore -m hacim.tani || true; fi
           python -W ignore -m hacim.kapi
           python -W ignore -m hacim.dbs_liste
           python -W ignore -m hacim.etiket || true
