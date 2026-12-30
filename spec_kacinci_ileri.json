@@ -1,0 +1,7 @@
+{
+ "surum": "KACINCI-ILERI-v1",
+ "yazildi": "2026-12-31 00:30 TR",
+ "kural": "son 24 saatte 3. ya da sonraki iz (🔔); giriş sonraki dakika; stop %6, hedef %10, 24 saat; masraf yön başı %0,20",
+ "karar": "en az 100 kapanmış; ortalama > 0, en iyi 3 coin hariç > 0, Midas'takiler > 0",
+ "not": "geçmişte dönemden döneme değişti (−%0,70 / +%0,55)"
+}
