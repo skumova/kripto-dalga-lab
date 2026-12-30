@@ -1,0 +1,10 @@
+{
+ "surum": "IKINCI-IZ-v1",
+ "yazildi": "2026-12-30 23:12 TR",
+ "kaynak": "28-30.12 canlı izler (sonuç görüldükten sonra seçildi → yalnız ileri sınav): aynı coinde 3-26 saat önce de iz varsa 60 dk'da +%5 görme %30 (n=297), yoksa %15 (n=189); net −%0,19 / −%0,68. Örnek ENJ 30.12: 05:03 ve 21:17",
+ "etiket": "🔂 = güçlü/normal izden 3-26 saat önce aynı coinde normal/güçlü iz var",
+ "ileri_sinav": {
+  "baslangic_utc": "2026-12-30T20:30",
+  "karar": "iki yanda en az 100 sonuçlanmış iz; 🔂 grubunun +%5 görme oranı en az 8 puan yüksek VE neti daha iyi ise sıralamada öne alınır; alım kuralı olması için ayrıca net > 0 gerekir"
+ }
+}
