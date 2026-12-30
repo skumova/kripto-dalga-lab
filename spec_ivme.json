@@ -1,0 +1,9 @@
+{"surum": "IVME-v1", "yazildi": "2026-12-30 (sonuç görülmeden)", "fikir": "Sertan: sinyalden SONRAKİ kısa mumlarda hacim ivmeli artmaya devam ederse devasa yükseliş geliyor (örnek RED 30.12)",
+ "evren": "ATES-1DK-v1'in kullanmadığı coin-günler: aynı karıştırmanın 6000. sırasından sonraki en çok 10000 coin-gün, son 60 gün (son 2 gün hariç); 24s hacim >= 100 bin $",
+ "tetik": "1, 2 ya da 3 dakikada >= +%2 ve o pencerenin dakika hacmi önceki 12 saat ortalamasının >= 10 katı; coin başına 6 saatte bir",
+ "olcu": "D = 3, 5, 10 dk; r = tetikten sonraki D dakikanın ortalama hacmi / tetik mumunun ve önceki 2 mumun ortalama hacmi; kat = aynı D dakikanın ortalaması / 12 saatlik normal",
+ "kosul": {"surer": "r >= 1", "ivme": "r >= 1 ve ikinci yarı >= birinci yarı", "guclu": "r >= 2", "devasa": "r >= 1 ve kat >= 100", "fiyat": "hepsinde D sonundaki kapanış tetik kapanışının üstünde"},
+ "kullanim": {"gir": "koşul oluşunca gir", "tut": "tetikte gir; D sonunda koşul yoksa çık, varsa taşı (o arada stop %6 geçerli)"},
+ "cikis": {"A": "stop %6 hedef %10", "K": "stop %6; tepe >= +%10 olunca tepeden %10 geri çekilme", "R": "stop %8; tepe >= +%15 olunca tepeden %20 geri çekilme"}, "sure": "24 saat", "masraf": "yön başı %0,40",
+ "secim": "ilk 38 gün: n >= 80 içinde en yüksek ortalama net (72 birleşim)", "gecer": "seçim > 0, sınav > 0, en iyi 3 coin hariç sınav > 0, sınavda n >= 40",
+ "canli": "28.12'den beri canlı kartlar aynı ölçüyle ayrıca raporlanır (bilgi)", "deneme_sayisi": 1}
