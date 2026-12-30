@@ -1,0 +1,7 @@
+{"surum": "KACINCI-IZ-v1", "yazildi": "2026-12-31 00:05 TR (geçmiş sonucu görülmeden; canlı 3 gün görüldü: 3. ve sonrası net60 +%0,28, 1-2. iz −%0,68)",
+ "fikir": "Sertan: bir coin 24 saatte kaçıncı izini veriyorsa o yazsın; çok iz verenler daha dikkat çekici",
+ "evren": "son 60 gün (son 2 gün hariç), 24s hacmi >= 30 bin $ olan coin-günlerden rastgele 6000; seçim geleceğe bakmaz",
+ "iz": "canlıdaki şampiyon modeller ve 30.12 eşikleri (hareketli 0,8194; sessiz 0,8226); coin-saat başına ilk dakika; sıra = son 24 saatteki izler + 1",
+ "giris": "izden sonraki dakikanın açılışı", "cikis": {"A": "60 dk: stop %4 hedef %10", "B": "24 saat: stop %6 hedef %10", "C": "B + 30 dakikada +%1 görmediyse çık"},
+ "masraf": "yön başı %0,40 (eski) ve %0,20 (Midas komisyonu %0,12 + fiyat farkı payı)",
+ "gecer": "3. ve sonraki izler: B ya da C çıkışında %0,20 masrafla iki yarıda da > 0, 1-2. izden iki yarıda da iyi, en iyi 3 coin hariç bütün dönem > 0", "deneme_sayisi": 1}
