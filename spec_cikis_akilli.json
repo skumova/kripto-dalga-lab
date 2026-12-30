@@ -1,0 +1,13 @@
+{"surum": "CIKIS-AKILLI-v1", "yazildi": "2026-12-30 23:30 TR (sonuç görülmeden)",
+ "soru": "Sertan: sinyal iyi, çıkış kötü. (1) Sinyalin kendisi rastgele girişten iyi mi? (2) Uyarlanabilir ya da öğrenen bir çıkış sinyali kâra çevirir mi?",
+ "sinyal": "bugünkü modelin arşiv alarmları (iz_alarm, model=eski): seçim 150 gün, sınav son 45 gün; coin başına 12 saatte ilk. Ayrı ikinci sınav: 28.12'den beri canlı sinyaller (guc>=1, en az 24 saat geçmiş ya da eldeki kadarı)",
+ "kontrol": "aynı coin, sinyalden 1-4 gün önce ya da sonra rastgele bir dakika; sinyal başına 2 giriş; aynı çıkışlar",
+ "yol": "24 saat, 1 dk; giriş sonraki dakikanın açılışı; masraf yön başı %0,40; ağırlıklar alarm ağırlığı",
+ "aileler": {"mevcut": ["stop %3, +%3 sonrası tepeden %3", "stop %6, hedef %10"],
+  "oynaklik": "stop a×s, hedef b×s ya da hedefsiz tepeden a×s; s = son 24 saatin 60 dk'lık getiri standart sapması (%1-%6 arasına kırpılır); a: 1,5/3, b: 3/6/iz",
+  "zaman": "T dakikada +%1 görülmediyse çık (T 15/30/60/120); sonra stop %6 hedef %10",
+  "parca": "yarısı +%5 ya da +%10'da, stop girişe; kalanı hedef +%20 ya da tepeden %8; ilk stop %6",
+  "btc": "BTC 15 dakikada −%0,4 ya da 60 dakikada −%0,8 olursa çık; temel stop %6 hedef %10",
+  "ogrenen": "LightGBM: her 5 dakikada durum (sinyalden beri getiri, tepeden düşüş, süre, 5/15/60 dk getiri, hacim ve alıcı oranları, oynaklık, BTC 5/60 dk) → sonraki 60 dk getirisi; tahmin < e olunca çık (e: −%0,3 / %0 / +%0,3), stop %6. Seçimde 3 zaman bloğuyla çapraz tahmin, sınavda bütün seçimle eğitilmiş model"},
+ "secim": "seçimde en yüksek ağırlıklı net", "gecer": "sınavda VE canlı sınavda net > 0, en iyi 3 coin hariç sınav > 0, ikisinde de mevcut kuraldan iyi",
+ "aday": "sınavda ve canlıda mevcut kuraldan en az 0,15 puan iyi ama eksideyse: canlı kartların çıkış kuralı olarak önerilir, alım izni değildir", "deneme_sayisi": 1}
