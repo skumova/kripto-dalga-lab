@@ -1,80 +1,18 @@
-| 30.12 21:42 | 0.01776 | %7.0 | 60,179 | ×349.9 | 2079 | %57 | %-0.00 |
-| 30.12 21:43 | 0.01808 | %4.6 | 91,006 | ×529.1 | 2811 | %40 | %+0.05 |
-| 30.12 21:44 | 0.0178 | %5.0 | 88,817 | ×516.4 | 2280 | %41 | %-0.03 |
-| 30.12 21:45 | 0.01794 | %4.7 | 80,842 | ×470.0 | 2297 | %44 | %-0.02 |
-| 30.12 21:46 | 0.01865 | %5.0 | 110,073 | ×640.0 | 2777 | %51 | %+0.00 |
-| 30.12 21:47 | 0.01905 | %4.6 | 93,995 | ×546.5 | 2200 | %52 | %-0.02 |
-| 30.12 21:48 | 0.01863 | %5.0 | 90,755 | ×527.6 | 1906 | %39 | %-0.02 |
-| 30.12 21:49 | 0.01786 | %4.8 | 94,939 | ×552.0 | 2253 | %24 | %-0.07 |
-| 30.12 21:50 | 0.0175 | %4.6 | 91,524 | ×532.1 | 2666 | %45 | %+0.02 |
-| 30.12 21:51 | 0.01772 | %6.1 | 93,253 | ×542.2 | 3194 | %45 | %-0.05 |
-| 30.12 21:52 | 0.0174 | %4.9 | 109,311 | ×635.5 | 2702 | %40 | %+0.02 |
-| 30.12 21:53 | 0.01712 | %4.0 | 61,874 | ×359.7 | 1334 | %41 | %-0.07 |
-| 30.12 21:54 | 0.01735 | %4.1 | 35,871 | ×208.5 | 1251 | %54 | %-0.06 |
-| 30.12 21:55 | 0.01741 | %4.0 | 35,432 | ×206.0 | 1251 | %42 | %+0.05 |
-| 30.12 21:56 | 0.01735 | %1.7 | 23,902 | ×139.0 | 716 | %46 | %-0.08 |
-| 30.12 21:57 | 0.01721 | %1.6 | 37,290 | ×216.8 | 739 | %33 | %+0.05 |
-| 30.12 21:58 | 0.01721 | %0.8 | 17,674 | ×102.8 | 363 | %53 | %-0.05 |
-| 30.12 21:59 | 0.01733 | %3.7 | 22,359 | ×130.0 | 625 | %43 | %+0.03 |
-| 30.12 22:00 | 0.01715 | %2.9 | 52,952 | ×307.9 | 1159 | %28 | %-0.05 |
-| 30.12 22:01 | 0.01686 | %1.9 | 25,843 | ×150.2 | 512 | %23 | %+0.16 |
-| 30.12 22:02 | 0.01675 | %1.2 | 32,219 | ×187.3 | 302 | %17 | %-0.09 |
-
-## Pariteler ve büyük emirler
-
-**ENJUSDT** (veri 16:08'den)
-
-- 3 saat–30 dk önce: hacim 79,097 $ · alıcı %56 · 1.000 $ üstü 5 alım (9,310 $) / 5 satış (5,555 $)
-- son 30 dk: hacim 114,727 $ · alıcı %65 · 1.000 $ üstü 16 alım (34,141 $) / 2 satış (6,375 $)
-- ilk 40 dk sonra: hacim 1,622,167 $ · alıcı %44 · 1.000 $ üstü 87 alım (177,486 $) / 73 satış (119,548 $)
-
-En büyük 8 emir (sinyale kadar): 21:17:48 SAT 4,884$ · 21:16:05 AL 4,046$ · 18:14:18 SAT 3,818$ · 21:17:20 AL 3,726$ · 20:40:13 AL 3,528$ · 21:16:07 AL 3,035$ · 21:17:43 AL 3,000$ · 21:17:12 AL 2,944$
-
-**ENJTRY** (veri 16:15'den)
-
-- 3 saat–30 dk önce: hacim 62,541 $ · alıcı %27 · 1.000 $ üstü 4 alım (8,109 $) / 9 satış (12,944 $)
-- son 30 dk: hacim 61,466 $ · alıcı %36 · 1.000 $ üstü 4 alım (6,539 $) / 8 satış (11,321 $)
-- ilk 40 dk sonra: hacim 1,127,739 $ · alıcı %42 · 1.000 $ üstü 90 alım (227,105 $) / 114 satış (195,781 $)
-
-En büyük 8 emir (sinyale kadar): 20:32:33 AL 3,343$ · 20:29:52 SAT 2,323$ · 17:57:33 SAT 2,309$ · 20:55:58 SAT 2,285$ · 21:17:43 AL 2,249$ · 21:08:22 AL 1,900$ · 20:20:36 AL 1,844$ · 20:03:43 AL 1,686$
-
-## Sinyal anındaki durum, ENJ'in kendi 60 gününe göre
-
-| Ölçü | Sinyal anı | Kendi ortancası | Yüzdelik | Sonrası +%10 olan anların ortancası |
-|---|---|---|---|---|
-| son 15 dakikadaki yükseliş | %1.5 | %0.0 | %100 | %-0.1 |
-| ondan önceki 3 saatte fiyat | %1.9 | %-0.1 | %93 | %-1.0 |
-| ondan önceki 24 saatte fiyat | %8.6 | %-0.5 | %100 | %-4.2 |
-| önceki 3 saatin dalga genişliği | %3.8 | %1.7 | %91 | %5.1 |
-| sıkışma (3 saat / 24 saat dalga) | 0.36 | 0.33 | %58 | 0.34 |
-| önceki 3 saatte hacim artışı | ×2.5 | ×0.8 | %90 | ×1.0 |
-| son 15 dk hacim patlaması | ×22.6 | ×0.5 | %100 | ×0.7 |
-| önceki 3 saatte alıcı payı | %52.5 | %50.4 | %57 | %48.6 |
-| son 15 dk alıcı payı | %66.9 | %52.4 | %68 | %53.3 |
-| ortalama işlem büyüklüğü artışı (3 saat) | ×0.8 | ×1.0 | %26 | ×1.1 |
-| 24 saatlik tepeye uzaklık | %-0.9 | %-2.6 | %84 | %-4.6 |
-| 24 saatlik dipten yükseklik | %10.7 | %2.4 | %99 | %3.4 |
-| 24 saatlik tepeden beri geçen süre (saat) | 0.8 | 14.9 | %4 | 23.6 |
-| önceki 24 saatin en sert 1 saatlik çıkışı | %5.2 | %2.0 | %97 | %2.1 |
-| yükselen saat sayısı (son 8) | 7 | 4 | %99 | 3 |
-| önceki 3 saatin tepesini aşma | %0.2 | %-0.8 | %97 | %-2.1 |
-
-## ENJ'in geçmişinde aynı görüntüden sonra (24 saat)
-
-| Grup | An | Önce +%10 | Önce −%6 | Ortalama net |
-|---|---|---|---|---|
-| Bütün anlar (15 dk'da bir) | 5601 | %1 | %14 | %-1.37 |
-| Bugüne en çok benzeyen 20 (en az 6 saat arayla) | 20 | %0 | %10 | %-1.57 |
-| En çok benzeyen 40 | 40 | %0 | %10 | %-2.17 |
-| Aynı güçte 15 dk hacim ve fiyat patlaması | 0 | — | — | — |
-
-## 60 gündeki saatlik ≥%8 sıçramalar: 2
-
-| Saat (TR) | Sıçrama | Önceki 3 saat hacim / önceki 24 saat | Önceki 3 saat fiyat | 24 saat sonra |
-|---|---|---|---|---|
-| 30.12 21:00 | %+22 | ×2.3 | %+2.1 | — |
-| 30.12 22:00 | %+19 | ×40.3 | %+11.2 | — |
-
-Saatlere göre (TR): 21:00 ×1, 22:00 ×1
-
-<sub>49 sn · alım önerisi değildir</sub>
+2915 yol 2026-06-10 00:00:00 2026-12-30 20:18:00 9 sn
+hata [] 2696
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/kripto-dalga-lab/kripto-dalga-lab/hacim/cikis_akilli.py", line 91, in <module>
+    if __name__ == "__main__": main()
+                               ~~~~^^
+  File "/home/runner/work/kripto-dalga-lab/kripto-dalga-lab/hacim/cikis_akilli.py", line 78, in main
+    par = dict(objective="regression", learning_rate=.03, num_leaves=15, min_data_in_leaf=400, bagging_fraction=.7, bagging_freq=1, feature_fraction=.7, lambda_l2=20, seed=7, num_threads=4, verbose=-1); sg = np.flatnonzero((T.d == "secim") & (T.k == 0)); s_ = sg[np.argsort(T.s.values[sg])]; blk = np.array_split(s_, 3); egt = lambda ii: lgb.train(par, lgb.Dataset(np.vstack([Z[i][4] for i in ii]), np.concatenate([np.clip(Z[i][5], -.05, .08) for i in ii]), weight=np.concatenate([np.full(len(Z[i][5]), T.w[i]) for i in ii])), 250); tam = egt(s_); PR = {i: tam.predict(Z[i][4]) for i in range(len(T)) if not (T.d[i] == "secim" and T.k[i] == 0)}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ~~~^^^^
+  File "/home/runner/work/kripto-dalga-lab/kripto-dalga-lab/hacim/cikis_akilli.py", line 78, in <lambda>
+    par = dict(objective="regression", learning_rate=.03, num_leaves=15, min_data_in_leaf=400, bagging_fraction=.7, bagging_freq=1, feature_fraction=.7, lambda_l2=20, seed=7, num_threads=4, verbose=-1); sg = np.flatnonzero((T.d == "secim") & (T.k == 0)); s_ = sg[np.argsort(T.s.values[sg])]; blk = np.array_split(s_, 3); egt = lambda ii: lgb.train(par, lgb.Dataset(np.vstack([Z[i][4] for i in ii]), np.concatenate([np.clip(Z[i][5], -.05, .08) for i in ii]), weight=np.concatenate([np.full(len(Z[i][5]), T.w[i]) for i in ii])), 250); tam = egt(s_); PR = {i: tam.predict(Z[i][4]) for i in range(len(T)) if not (T.d[i] == "secim" and T.k[i] == 0)}
+                                                                                                                                                                                                                                                                                                                                                                             ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/numpy/_core/shape_base.py", line 290, in vstack
+    return _nx.concatenate(arrs, 0, dtype=dtype, casting=casting)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: need at least one array to concatenate
