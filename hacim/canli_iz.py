@@ -201,6 +201,20 @@ def main(tur=None):
             f_ = lambda x: f"{x:.5g} $"; yz_ = lambda x: f"%{100*x:+.1f}"; ort = [("Midas", ET.mid(k["midas"])), ("İlk sinyal", f"{pd.Timestamp(k['t'])+TR:%d.%m %H:%M} · {f_(k['giris'] or k['ilk'])}")]
             if k["tepe"] >= .10 and k["durum"] == "açık" and "kar" not in k["bildirim"]: k["bildirim"].append("kar"); mesaj.append(ET.tablo(f"💰 **{k['coin']}** — +%10 hedefi görüldü", ort + [("Şimdi", f"{f_(k['simdi_f'])} ({yz_(k['simdi'])})"), ("En yüksek", f"{f_(k['tepe_f'])} ({yz_(k['tepe'])})"), ("Koruma seviyesi", f_(k["seviye"]))]))
             if k["durum"] != "açık" and "cikis" not in k["bildirim"]: k["bildirim"].append("cikis"); mesaj.append(ET.tablo(f"{'💰' if 'hedef' in k['neden'] else '🚪'} **{k['coin']}** — ÇIK ({k['neden']})", ort + [("Çıkış", f_(k["cikis"][1])), ("Sonuç", f"**{yz_(k['cikis'][1]/k['giris']-1)}**"), ("En yüksek", f"{f_(k['tepe_f'])} ({yz_(k['tepe'])}, {pd.Timestamp(k['tepe_t'])+TR:%H:%M})"), ("En düşük", f"{f_(k['dip_f'])} ({yz_(k['dip'])})")]))
+        ys = [k for k in KL if k["durum"] == "açık" and k["coin"] in S and (k.get("dbs") or {}).get("t") != str(simdi().floor("h")) and time.time() - k.get("dene", 0) > 300][:40]      # DBS seviyeleri saatte bir yenilenir
+        def dbs_(k):
+            try: return ET.dbs(k["coin"])
+            except Exception as e: print("dbs", k["coin"], type(e).__name__, flush=True); return {**(k.get("dbs") or dict(dir={}, mg=None)), "t": str(simdi().floor("h"))}
+        for k, v in zip(ys, ex.map(dbs_, ys)):
+            if not v["dir"] and "·α" in k["coin"]: v = {**(k.get("dbs") or v), "t": ""}; k["dene"] = time.time()      # Alpha kaynağı yoğunken boş dönebiliyor: 5 dk sonra yeniden
+            k["dbs"] = v; degis = True
+        for k in [k for k in KL if "yapi" not in k and pd.Timestamp(k["t"]) > son - pd.Timedelta(hours=1)][:6]:
+            try:
+                y_ = ET.yapi(k["coin"], k["t"], k["ilk"])
+                if any(y_.values()) or pd.Timestamp(k["t"]) < son - pd.Timedelta(minutes=50): k["yapi"] = y_; degis = True
+            except Exception as e: k["yapi"] = None; print("etiket", k["coin"], type(e).__name__, flush=True)
+        for k in KL:
+            if k.get("kal") is None and son - pd.Timedelta(hours=30) < pd.Timestamp(k["t"]) <= son - 31 * DK and k["coin"] + "USDT" in buf: k["kal"] = ET.kal(k, buf[k["coin"] + "USDT"]); degis |= k["kal"] is not None
         for k in KL:      # sinyalden sonra hacim ivmesi (IVME-v1): 3. ve 5. dakika
             v = k.get("ivme") or {}; t_ = pd.Timestamp(k["t"])
             if "5" in v or t_ < son - pd.Timedelta(hours=20) or k["coin"] + "USDT" not in buf: continue
