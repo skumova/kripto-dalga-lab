@@ -301,6 +301,12 @@
    "spec_hash": "c89a7aed2173",
    "tarih": "2026-12-30",
    "neden": "72 birleşim. Bilgi güçlü (hacim ivmelenince sonraki 24 saatte +%10 görme %16'dan %39-44'e), işlem zararda: seçimde en iyi (5 dk, ivme, stop %6 hedef %10) −%0,22, sınav −%0,62, en iyi 3 coin hariç −%1,23. Etiket ve alarm olarak canlıda: IVME-ILERI-v1."
+  },
+  {
+   "ad": "IVME-CIKIS-v1 (hacim sürdükçe çıkma)",
+   "spec_hash": "28e11798bcf9",
+   "tarih": "2026-12-30",
+   "neden": "2.996 ani çıkış, 12 birleşim. Hacim sürdükçe tutmak çok yükselenlerde (%30+) ortalamayı +%3,4'ten +%6-14'e çıkarıyor ama toplamda canlı kuraldan kötü (seçim en iyi −%0,87'ye karşı −%0,79; sınav −%1,02'ye karşı −%0,78). Çıkış kuralı değişmedi; tekrar uyarı bilgi olarak canlıda."
   }
  ]
 }
