@@ -1,4 +1,4 @@
-# 🧭 Tek platform — 30.12.2026 10:17 (TR)
+# 🧭 Tek platform — 30.12.2026 10:22 (TR)
 
 Bütün parçalar tek sayfada. **Karar yalnız 1. bölümdedir;** ötekiler izlemedir.
 
@@ -48,16 +48,16 @@ Hepsi: [canli_iz.md](canli_iz.md)
 | **METIS** | 30.12 09:40 | %+1.6 | **günlük** 2.95 (%54 yukarıda) | 1s, 4s, 12s | ⬇️ altında, %42 yukarıda engel |
 | **ARK** | 29.12 18:03 | %+1.5 | 🟡 **4 saatlik** 0.129 (%0.2 yukarıda), sonra günlük (%4.7) | 1s | ⬇️ altında, %15 yukarıda engel |
 
-## 3. Kesişim kapısı: direnç ve magicma (30.12.2026 10:15)
+## 3. Kesişim kapısı: direnç ve magicma (30.12.2026 10:21)
 
 ⭐ = direnç ile magicma yakın. 🟡 kapıda, 🟠 kırıyor, 🔴 kırdı. Tamamı: [kapi.md](kapi.md)
 
 | | Coin | Midas | Zaman | Fiyat | Direnç | Kalan | Magicma | Dip | Mum hacmi | Alıcı 6s | Günlük hacim |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 🔴 kırdı | **BARD** | ✅ | günlük | 0.0992 $ (≈5.119 TL) | 0.0979 (≈5.052 TL) | geçti | ⭐ 0.10527–0.10666 (+6%) | 0.0766 | 2.0 kat | %47 | 3.6 mn $ |
-| 🟡 kapıda | **TRX** | ✅ | günlük | 0.2862 $ (≈14.77 TL) | 0.2868 (≈14.8 TL) | %0.2 | ⭐ 0.31435–0.31676 (+10%) | 0.2856 | 0.2 kat | %60 | 12.5 mn $ |
-| 🟡 kapıda | **BEB** | — | 4 saatlik | 210.97 $ | 215.83 | %2.3 | ⭐ 221.77–223.15 (+5%) | 209.78 | 0.1 kat | %50 | 0.2 mn $ |
-| 🟡 kapıda | **PEPE** | ✅ | 4 saatlik | 3.83e-06 $ (≈0.0001976 TL) | 3.92e-06 (≈0.0002023 TL) | %2.3 | ⭐ 3.9716e-06–3.9993e-06 (+4%) | 3.86e-06 | 1.3 kat | %49 | 9.7 mn $ |
+| 🔴 kırdı | **BARD** | ✅ | günlük | 0.099 $ (≈5.109 TL) | 0.0979 (≈5.053 TL) | geçti | ⭐ 0.10527–0.10665 (+6%) | 0.0766 | 2.0 kat | %47 | 3.6 mn $ |
+| 🟡 kapıda | **TRX** | ✅ | günlük | 0.2861 $ (≈14.77 TL) | 0.2868 (≈14.8 TL) | %0.2 | ⭐ 0.31435–0.31675 (+10%) | 0.2856 | 0.2 kat | %60 | 12.6 mn $ |
+| 🟡 kapıda | **BEB** | — | 4 saatlik | 211.05 $ | 215.83 | %2.3 | ⭐ 221.77–223.15 (+5%) | 209.78 | 0.1 kat | %50 | 0.2 mn $ |
+| 🟡 kapıda | **PEPE** | ✅ | 4 saatlik | 3.83e-06 $ (≈0.0001977 TL) | 3.92e-06 (≈0.0002023 TL) | %2.3 | ⭐ 3.9715e-06–3.9992e-06 (+4%) | 3.86e-06 | 1.3 kat | %49 | 9.7 mn $ |
 
 <details><summary>Hangi parça hangi sınavda? (sonunda tek sade sistem kalacak)</summary>
 
