@@ -1,60 +1,60 @@
-- Seçilen rakip: **iki aşamalı**, çıkış C
-- Şampiyon (sınav, çıkış A): %-0.46 (artıda biten %28, patlama %3, önceden %36, n=236)
-- Şampiyon (sınav, çıkış C): %-0.50 (artıda biten %29, patlama %3, önceden %36, n=236)
-- **Rakip (sınav, çıkış C): %-0.41 (artıda biten %32, patlama %3, önceden %35, n=237)**
-- Sonuç: şampiyon yerinde kaldı
-
-Seçim dönemi (net): p/A %-0.89 · p/B %-0.82 · p/C %-0.87 · net/A %-0.84 · net/B %-0.88 · net/C %-0.97 · iki/A %-0.71 · iki/B %-0.85 · iki/C %-0.70 · şampiyon A %-0.85 B %-0.79 C %-0.82
-
-Rakibin en çok baktığı izler: BTC 60 dk %8, fiyat 60 dk %6, USDT hacmi son 60 dk %6, USDT alıcı payı 60 dk %6, 12 saatlik hacim %5, TRY/USDC tek büyük alım (30 dk) %5, son patlamadan beri saat %5
-
-## Hareketli coinler
-
-- Seçilen rakip: **yeni izlerle aynı yöntem**, çıkış B
-- Şampiyon (sınav, çıkış A): %-0.77 (artıda biten %27, patlama %16, önceden %31, n=612)
-- Şampiyon (sınav, çıkış B): %-0.61 (artıda biten %33, patlama %16, önceden %31, n=612)
-- **Rakip (sınav, çıkış B): %-0.75 (artıda biten %38, patlama %30, önceden %23, n=1040)**
-- Sonuç: şampiyon yerinde kaldı
-
-Seçim dönemi (net): p/A %-0.63 · p/B %-0.33 · p/C %-0.48 · net/A %-0.75 · net/B %-0.67 · net/C %-0.66 · iki/A %-0.72 · iki/B %-0.50 · iki/C %-0.78 · şampiyon A %-0.66 B %-0.36 C %-0.63
-
-Rakibin en çok baktığı izler: en sert dakika (15 dk) %35, 12 saatlik dipten uzaklık %13, çeyrek saate göre dakika %10, son patlamadan beri saat %10, fiyat 60 dk %6, fiyat 15 dk %4, fiyat 5 dk %4
-
-<sub>223 sn · izleme sistemidir, alım önerisi değildir</sub>
-# 🚪 Çıkış öğrenme: ilk sinyalden sonra ne zaman satmalı?
-
-3,869 geçmiş sinyal, sonraki 24 saat dakika dakika · spec `47100bc78ef9` · masraf dahil
-
-## Sessiz coinler — yeni model
-
-- Öğrenilen kural: **stop %3, en çok 24 saat**
-- Sınav (237 sinyal, son 45 gün): öğrenilen %-0.99 · şu anki kural %-0.39 → şu anki kural kalır
-- Seçim (403 sinyal): öğrenilen %+0.78 · şu anki %-1.10
-- Tepe: sinyallerin yarısı ilk fiyatın en çok %+3.5 üstünü görüyor; tepe ortanca 5.5 saat sonra. +%5 gören %29, +%10 gören %7
-- Seçimde en iyi 3: stop %3, en çok 24 saat (%+0.78) · stop %4, en çok 24 saat (%+0.56) · stop %6, en çok 24 saat (%+0.46)
-
-## Hareketli coinler — yeni model
-
-- Öğrenilen kural: **stop %4, hedef +%12, en çok 24 saat**
-- Sınav (638 sinyal, son 45 gün): öğrenilen %-0.54 · şu anki kural %-0.06 → şu anki kural kalır
-- Seçim (874 sinyal): öğrenilen %+0.24 · şu anki %-0.06
-- Tepe: sinyallerin yarısı ilk fiyatın en çok %+7.5 üstünü görüyor; tepe ortanca 2.3 saat sonra. +%5 gören %61, +%10 gören %43
-- Seçimde en iyi 3: stop %4, hedef +%12, en çok 24 saat (%+0.24) · stop %4, hedef +%10, en çok 24 saat (%+0.09) · stop %3, hedef +%10, en çok 24 saat (%+0.06)
-
 ## Sessiz coinler — bugünkü model
 
 - Öğrenilen kural: **stop %3, en çok 24 saat**
-- Sınav (236 sinyal, son 45 gün): öğrenilen %-1.06 · şu anki kural %-0.52 → şu anki kural kalır
-- Seçim (402 sinyal): öğrenilen %+0.68 · şu anki %-1.27
-- Tepe: sinyallerin yarısı ilk fiyatın en çok %+3.5 üstünü görüyor; tepe ortanca 5.6 saat sonra. +%5 gören %28, +%10 gören %7
-- Seçimde en iyi 3: stop %3, en çok 24 saat (%+0.68) · stop %4, en çok 24 saat (%+0.46) · stop %6, en çok 24 saat (%+0.33)
+- Sınav (236 sinyal, son 45 gün): öğrenilen %-1.15 · şu anki kural %-0.54 → şu anki kural kalır
+- Seçim (401 sinyal): öğrenilen %+0.67 · şu anki %-1.30
+- Tepe: sinyallerin yarısı ilk fiyatın en çok %+3.5 üstünü görüyor; tepe ortanca 5.6 saat sonra. +%5 gören %27, +%10 gören %7
+- Seçimde en iyi 3: stop %3, en çok 24 saat (%+0.67) · stop %4, en çok 24 saat (%+0.45) · stop %6, en çok 24 saat (%+0.32)
 
 ## Hareketli coinler — bugünkü model
 
 - Öğrenilen kural: **stop %6, hedef +%10, en çok 24 saat**
-- Sınav (463 sinyal, son 45 gün): öğrenilen %+0.02 · şu anki kural %+0.02 → şu anki kural kalır
-- Seçim (616 sinyal): öğrenilen %+0.03 · şu anki %+0.03
-- Tepe: sinyallerin yarısı ilk fiyatın en çok %+6.4 üstünü görüyor; tepe ortanca 5.0 saat sonra. +%5 gören %54, +%10 gören %33
-- Seçimde en iyi 3: stop %6, hedef +%10, en çok 24 saat (%+0.03) · stop %6, +%8 sonrası tepeden %2 geri çekilince, hedef +%20, en çok 24 saat (%-0.02) · stop %6, +%8 sonrası tepeden %2 geri çekilince, en çok 24 saat (%-0.04)
+- Sınav (464 sinyal, son 45 gün): öğrenilen %-0.07 · şu anki kural %-0.07 → şu anki kural kalır
+- Seçim (617 sinyal): öğrenilen %+0.04 · şu anki %+0.04
+- Tepe: sinyallerin yarısı ilk fiyatın en çok %+6.4 üstünü görüyor; tepe ortanca 4.8 saat sonra. +%5 gören %55, +%10 gören %32
+- Seçimde en iyi 3: stop %6, hedef +%10, en çok 24 saat (%+0.04) · stop %6, +%8 sonrası tepeden %2 geri çekilince, hedef +%20, en çok 24 saat (%-0.02) · stop %6, +%8 sonrası tepeden %2 geri çekilince, en çok 24 saat (%-0.04)
 
-<sub>117 sn · alım önerisi değildir</sub>
+<sub>60 sn · alım önerisi değildir</sub>
+# 📒 İz defteri: kazananları kaybedenlerden ne ayırıyor?
+
+30.12.2026 09:14 (TR) · 3 gün · 177 ilk sinyal incelendi
+
+Kazanan = +%10 gördü · kaybeden = +%10 görmeden zararla kapandı. 0,50 = fark yok; 0,60 üstü kazananda yüksek, 0,40 altı kazananda düşük. **Not amaçlıdır; kural ancak ayrı sınavı geçerse değişir.**
+
+| Gün | Sinyal | Kazanan | Kaybeden |
+|---|---|---|---|
+| 2026-12-28 | 28 | 13 | 11 |
+| 2026-12-29 | 91 | 20 | 31 |
+| 2026-12-30 | 58 | 5 | 7 |
+
+## Hareketli coinler (21 kazanan, 22 kaybeden)
+
+| İz | Ayırma gücü | Gün gün | Kazanan ortanca | Kaybeden ortanca |
+|---|---|---|---|---|
+| son patlamadan beri saat | 0.33 | 0.32 · 0.35 · 0.22 | 22 | 148.5 |
+| ortalama işlem büyüklüğü artışı (5 dk) | 0.35 | 0.45 · 0.17 · 0.56 | 0.9826 | 1.165 |
+| USDT tek büyük alım (30 dk) | 0.35 | 0.15 · 0.47 · 0.50 | 0 | 0.001968 |
+| TRY/USDC hacmi son 60 dk | 0.36 | 0.56 · 0.32 | 3.161 | 3.907 |
+| BTC 60 dk | 0.64 | 0.55 · 0.76 · 0.67 | -0.0009042 | -0.001125 |
+| fiyat 15 dk | 0.64 | 0.65 · 0.61 · 0.78 | 0.03128 | 0.02764 |
+| TRY/USDC hacmi son 15 dk | 0.38 | 0.59 · 0.16 | 5.28 | 7.539 |
+| fiyat 60 dk | 0.62 | 0.75 · 0.43 · 0.78 | 0.06612 | 0.04615 |
+
+## Alpha coinler (15 kazanan, 10 kaybeden)
+
+| İz | Ayırma gücü | Gün gün | Kazanan ortanca | Kaybeden ortanca |
+|---|---|---|---|---|
+| 5 dk tepesinden geri çekilme | 0.13 | 0.09 | -0.004809 | 0 |
+| en sert dakika (15 dk) | 0.82 | 0.86 | 0.01848 | 0.006149 |
+| fiyat 15 dk | 0.68 | 0.66 | 0.02558 | 0.01617 |
+| fiyat 60 dk | 0.67 | 0.66 | 0.03038 | 0.01964 |
+| hacim hızlanması (5 dk / 60 dk) | 0.67 | 0.70 | 3.632 | 2.657 |
+| çeyrek saate göre dakika | 0.34 | 0.34 | 5 | 10 |
+| fiyat 5 dk | 0.65 | 0.67 | 0.01695 | 0.01017 |
+| saat | 0.65 | 0.65 | 9 | 7 |
+
+## Sınava aday notlar
+
+- Henüz yok. Şart: grupta en az 100 sonuçlanmış sinyal, en az 5 gün ve günlerin %80'inde aynı yön.
+
+<sub>51 sn · alım önerisi değildir</sub>
