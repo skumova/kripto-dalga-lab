@@ -8,7 +8,8 @@ def bak(z):
     R = []; mu, ma = z["mu"], z["ma"]
     if z["q"] < 2e5: return R
     for tf, g in (("günlük", z["d"]), ("4 saatlik", z["f4"])):
-        rh, rl, kk, _ = ref(g); h, l, c = rh.values, rl.values, g.c.values; j = np.flatnonzero(kk.values)
+        rh, rl, kk, _ = ref(g); c = g.c.values; kk = kk.copy(); kk.iloc[-1] = False      # kapanmamış mumdaki kesişim sayılmaz
+        h, l = g.h.where(kk).ffill().values, g.l.where(kk).ffill().values; j = np.flatnonzero(kk.values)
         if not len(j): continue
         U = h[-1]; j = j[-1]; ust = np.flatnonzero(c[j:] > U) + j; hk = (g.qv / g.qv.rolling(14).mean().shift(1)).values; n = len(c) - 1; ok = mu == mu
         ara = min(abs(U / mu - 1), abs(U / ma - 1), 0 if ok and ma <= U <= mu else 9) if ok else 9; r = dict(k=z["k"], tf=tf, c=c[-1], rh=U, rl=l[-1], ma=ma, mu=mu, U=U, ara=ara, yildiz=ara <= ARA, uz=U / c[-1] - 1, h24=z["h24"], al=z["al"], q=z["q"], midas=z["k"] in HT.MIDAS)
