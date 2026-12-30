@@ -1,4 +1,4 @@
-# 👣 Canlı iz — 30.12.2026 15:50 (TR)
+# 👣 Canlı iz — 30.12.2026 15:53 (TR)
 
 0 coin izleniyor. **İzleme listesidir, alım listesi değildir.**
 
@@ -28,7 +28,7 @@
 | **COOKIE** | — | 15:34 · 0.00647 | 0.00649 (%+0.3) | %+0.5 | 0.0062759 | veri kısa | — | veri kısa | ⚠️ sönüyor ×0.2 | bekleniyor |
 | **WLFI** | ✅ | 15:26 · 0.0065 | 0.0064 (%-1.5) | %+0.0 | 0.00611 | veri kısa | — | veri kısa | ⚠️ sönüyor ×0.0 | bekleniyor |
 | **BBB** | — | 15:24 · 13.6 | 13.57 (%-0.2) | %+0.2 | 13.192 | veri kısa | — | veri kısa | ⚠️ sönüyor ×0.0 | bekleniyor |
-| **BEAT·α** | — | 15:18 · 0.051696 | 0.051768 (%+0.1) | %+0.6 | 0.050145 | **günlük** 0.1067 (%106 yukarıda) | 1s, 4s, 12s | ⬇️ altında, %48 yukarıda engel | ⚠️ sönüyor ×0.0 | bekleniyor |
+| **BEAT·α** | — | 15:18 · 0.051696 | 0.051768 (%+0.1) | %+0.6 | 0.050145 | **günlük** 0.1067 (%106 yukarıda) | 1s, 4s, 12s | ⬇️ altında, %48 yukarıda engel | ⚠️ sönüyor ×0.0 | — |
 | **AUDIO** | ✅ | 14:55 · 0.00785 | 0.00775 (%-1.3) | %+0.1 | 0.007379 | 🟡 **1 saatlik** 0.00781 (%0.8 yukarıda), sonra 4 saatlik (%6.3) | yok | ⬇️ altında, %57 yukarıda engel | ⚠️ sönüyor ×0.0 | — |
 | **VIRTUAL** | ✅ | 14:53 · 0.306 | 0.3066 (%+0.2) | %+1.9 | 0.29682 | 🟡 **1 saatlik** 0.3137 (%2.3 yukarıda), sonra 4 saatlik (%5.9) | yok | ⬇️ altında, %75 yukarıda engel | azalıyor ×0.8 | — |
 | **C** | — | 14:49 · 0.0503 | 0.0512 (%+1.8) | %+2.4 | 0.048791 | 🟡 **12 saatlik** 0.0521 (%1.8 yukarıda), sonra günlük (%86) | 1s, 4s | ⬇️ altında, %34 yukarıda engel | ⚠️ sönüyor ×0.2 | azaldı (×0.5) |

@@ -1,4 +1,4 @@
-# 👣 İz geçmişi — 30.12.2026 15:50 (TR)
+# 👣 İz geçmişi — 30.12.2026 15:53 (TR)
 
 Sade liste: [canli_iz.md](canli_iz.md) · coin başına ilk sinyal, masraf dahil. Alım listesi değildir.
 
@@ -12,7 +12,7 @@ Sade liste: [canli_iz.md](canli_iz.md) · coin başına ilk sinyal, masraf dahil
 | 06:19 | **WCT** | sessiz | ✅ | iz | 0.02238 | 0.02349 (%+5.0) | **0.02355** (%+5.2, 13:06) | **0.02197** (%-1.8, 07:05) | 0.022843 | 🟢 açık | — | ? | ? | ? | ? | ? | yok | 1 |
 | 15:26 | **WLFI** | hareketli | ✅ | iz | 0.0065 | 0.0064 (%-1.5) | **0.0065** (%+0.0, 15:27) | **0.0063** (%-3.1, 15:34) | 0.00611 | 🟢 açık | — | ? | ? | ? | ? | ? | yok | 0 |
 | 15:24 | **BBB** | sessiz | — | iz | 13.6 | 13.57 (%-0.2) | **13.63** (%+0.2, 15:41) | **13.56** (%-0.3, 15:45) | 13.192 | 🟢 açık | — | ? | ? | ? | ? | ? | 3 gün | 0 |
-| 15:18 | **BEAT·α** | alpha | — | iz | 0.051696 | 0.051768 (%+0.1) | **0.052** (%+0.6, 15:30) | **0.051423** (%-0.5, 15:20) | 0.050145 | 🟢 açık | — | **1/4** | %106 üstte | ✅ kırık | altında (%48) | bekleniyor | yok | 0 |
+| 15:18 | **BEAT·α** | alpha | — | iz | 0.051696 | 0.051768 (%+0.1) | **0.052** (%+0.6, 15:30) | **0.051423** (%-0.5, 15:20) | 0.050145 | 🟢 açık | — | **1/4** | %106 üstte | ✅ kırık | altında (%48) | — | yok | 0 |
 | 14:55 | **AUDIO** | hareketli | ✅ | iz | 0.00785 | 0.00775 (%-1.3) | **0.00786** (%+0.1, 15:11) | **0.00774** (%-1.4, 15:10) | 0.007379 | 🟢 açık | — | **0/4** | %104 üstte | %5 üstte | altında (%55) | — | yok | 0 |
 | 14:53 | **VIRTUAL** | sessiz | ✅ | iz | 0.306 | 0.3066 (%+0.2) | **0.3117** (%+1.9, 15:10) | **0.306** (%+0.0, 14:54) | 0.29682 | 🟢 açık | — | **0/4** | %11 üstte | %6 üstte | altında (%75) | — | yok | 0 |
 | 14:49 | **C** | sessiz | — | iz | 0.0503 | 0.0512 (%+1.8) | **0.0515** (%+2.4, 15:42) | **0.0501** (%-0.4, 14:58) | 0.048791 | 🟢 açık | — | **1/4** | %89 üstte | ✅ kırık | altında (%36) | azaldı (×0.5) | yok | 1 |
@@ -288,9 +288,9 @@ Sade liste: [canli_iz.md](canli_iz.md) · coin başına ilk sinyal, masraf dahil
 
 ## Karne (her sinyal ayrı, araştırma için)
 
-- Tüm izler: 419 sonuçlandı · 60 dk'da +%5 gören 105 · +%10 gören 39 · işlem yapılsa ortalama %-0.28
+- Tüm izler: 420 sonuçlandı · 60 dk'da +%5 gören 105 · +%10 gören 39 · işlem yapılsa ortalama %-0.27
 - Hafif izler (mail gitmez): 830 sonuçlandı · 60 dk'da +%5 gören 92 · +%10 gören 42 · işlem yapılsa ortalama %-0.70
 - Alpha: 117 sonuçlandı · 60 dk'da +%5 gören 45 · +%10 gören 16 · işlem yapılsa ortalama %-0.10
-- Sessiz coinler: 146 sonuçlandı · 60 dk'da +%5 gören 5 · +%10 gören 2 · işlem yapılsa ortalama %-0.54
+- Sessiz coinler: 147 sonuçlandı · 60 dk'da +%5 gören 5 · +%10 gören 2 · işlem yapılsa ortalama %-0.52
 - Hareketli coinler: 156 sonuçlandı · 60 dk'da +%5 gören 55 · +%10 gören 21 · işlem yapılsa ortalama %-0.17
 - 🔥 güçlü: 30 sonuçlandı · 60 dk'da +%5 gören 10 · +%10 gören 4 · işlem yapılsa ortalama %-1.35
