@@ -1,4 +1,4 @@
-# 👣 Canlı iz — 30.12.2026 10:14 (TR)
+# 👣 Canlı iz — 30.12.2026 10:16 (TR)
 
 0 coin izleniyor. **İzleme listesidir, alım listesi değildir.**
 
@@ -10,7 +10,7 @@
 |---|---|---|---|---|---|---|---|---|---|
 | **T** | — | 09:54 · 0.00335 | 0.00334 (%-0.3) | %+0.0 | 0.0032495 | 🟡 **4 saatlik** 0.0034 (%1.8 yukarıda), sonra 12 saatlik (%3.6) | 1s | ⬇️ altında, %28 yukarıda engel | bekleniyor |
 | **CVC** | — | 09:54 · 0.00932 | 0.00932 (%+0.0) | %+0.0 | 0.0087608 | 🟡 **1 saatlik** 0.00938 (%0.6 yukarıda), sonra 4 saatlik (%7.1) | yok | ⬇️ altında, %118 yukarıda engel | bekleniyor |
-| **METIS** | ✅ | 09:40 · 1.89 | 1.92 (%+1.6) | %+2.1 | 1.7766 | **günlük** 2.95 (%54 yukarıda) | 1s, 4s, 12s | ⬇️ altında, %42 yukarıda engel | bekleniyor |
+| **METIS** | ✅ | 09:40 · 1.89 | 1.92 (%+1.6) | %+2.1 | 1.7766 | **günlük** 2.95 (%54 yukarıda) | 1s, 4s, 12s | ⬇️ altında, %42 yukarıda engel | — |
 | **RIVER·α** | — | 09:19 · 1.6686 | 1.6277 (%-2.5) | %+1.0 | 1.6185 | veri kısa | — | veri kısa | azaldı (×0.5) |
 | **FIDA** | — | 09:18 · 0.0108 | 0.01082 (%+0.2) | %+0.7 | 0.010476 | 🟡 **4 saatlik** 0.01097 (%1.4 yukarıda), sonra günlük (%79) | 1s, 12s | ⬇️ altında, %50 yukarıda engel | ⚠️ sönüyor (×0.1) |
 | **YB** | — | 09:14 · 0.0705 | 0.0752 (%+6.7) | %+9.2 | 0.06627 | ✅ önü açık | 1s, 4s, 12s, günlük | ⬆️ üstünde, %5.6 altta destek | ⚠️ sönüyor (×0.4) |
