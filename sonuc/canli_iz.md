@@ -1,6 +1,6 @@
-# 👣 Canlı iz — 31.12.2026 00:10 (TR)
+# 👣 Canlı iz — 31.12.2026 00:12 (TR)
 
-**🚀 Şu an hacmi artan: 0** · 🟢 aktif: 60 · 🏃 kapandı ama koşuyor: 2 · bugün kapanan: ✅ 0 kazanan, ❌ 0 kaybeden
+**🚀 Şu an hacmi artan: 0** · 🟢 aktif: 60 · 🏃 kapandı ama koşuyor: 1 · bugün kapanan: ✅ 0 kazanan, ❌ 0 kaybeden
 
 *İzleme listesidir, alım listesi değildir.*
 
@@ -61,12 +61,11 @@
 | **CHIP** ⚡ | 1 | ✅ | ×0.0 | — | 30.12 08:18 · 0.02091 | 0.02089 (%-0.1) | %+5.5 | 0.019655 | **günlük** 0.05396 (%158 yukarıda) | ⬇️ altında, %75 yukarıda engel |
 | **BSB·α** | 1 | — | ×0.0 | — | 30.12 20:26 · 0.059249 | 0.057693 (%-2.6) | %+0.0 | 0.057472 | 🟡 **1 saatlik** 0.058311 (%1.1 yukarıda), sonra 4 saatlik (%2.4) | ⬇️ altında, %46 yukarıda engel |
 | **REQ** | 1 | — | ×0.0 | — | 30.12 21:13 · 0.0323 | 0.0317 (%-1.9) | %+0.0 | 0.031331 | 🟡 **1 saatlik** 0.0322 (%1.6 yukarıda), sonra 4 saatlik (%3.8) | ⬇️ altında, %47 yukarıda engel |
-| **ENJ** ⚡ 🏃 🔔 | **🟠4. iz** | ✅ | ×0.0 | — | 30.12 21:17 · 0.01603 | 0.02021 (%+26.1) | %+39.9 | kart %+9.2 ile kapandı | 🟡 **4 saatlik** 0.0207 (%2.4 yukarıda), sonra günlük (%37) | ⬇️ altında, %15 yukarıda engel |
 | **NEAR** ⚡ | 1 | ✅ | ×0.0 | — | 30.12 22:49 · 2.517 | 2.528 (%+0.4) | %+1.4 | 2.366 | **12 saatlik** 3.433 (%36 yukarıda) | ⬇️ altında, %33 yukarıda engel |
 | **ACU·α** 🔔 | **🔴9. iz** | — | ×0.0 | — | 30.12 23:17 · 0.10988 | 0.11029 (%+0.4) | %+1.8 | 0.10659 | **12 saatlik** 0.12103 (%9.7 yukarıda), sonra 4 saatlik (%9.7) | ⬇️ altında, %0.7 yukarıda engel |
 | **ONT** | 1 | — | ×0.0 | — | 30.12 23:18 · 0.0308 | 0.03095 (%+0.5) | %+0.9 | 0.029876 | 🟡 **4 saatlik** 0.03177 (%2.6 yukarıda), sonra günlük (%2.8) | ⬇️ altında, %45 yukarıda engel |
 | **CTSI** | 1 | ✅ | ×0.0 | — | 30.12 23:21 · 0.01681 | 0.01663 (%-1.1) | %+0.7 | 0.016306 | 🟡 **1 saatlik** 0.01674 (%0.7 yukarıda), sonra 12 saatlik (%5.3) | ⬇️ altında, %46 yukarıda engel |
-| **ARKM** ⚡ 🔔 | **🔴5. iz** | ✅ | ×0.0 | — | 30.12 23:39 · 0.0629 | 0.0621 (%-1.3) | %+0.0 | 0.059126 | 🟡 **4 saatlik** 0.0624 (%0.5 yukarıda), sonra 12 saatlik (%1.4) | ⬇️ altında, %57 yukarıda engel |
+| **ARKM** ⚡ ⏳ 🔔 | **🔴5. iz** | ✅ | ×0.0 | — | 30.12 23:39 · 0.0629 | 0.0621 (%-1.3) | %+0.0 | 0.059126 | 🟡 **4 saatlik** 0.0624 (%0.5 yukarıda), sonra 12 saatlik (%1.4) | ⬇️ altında, %57 yukarıda engel |
 | **CLO·α** | 2 | — | ×0.0 | — | 30.12 23:47 · 0.061723 | 0.060139 (%-2.6) | %+0.3 | 0.059871 | **4 saatlik** 0.065 (%8.1 yukarıda) | tam içinde |
 | **PORTAL** ⚡ | 1 | — | ×0.0 | — | 30.12 23:54 · 0.01574 | 0.01572 (%-0.1) | %+0.1 | 0.014796 | **günlük** 0.02408 (%53 yukarıda) | ⬆️ üstünde, %3.3 altta destek |
 | **WCT** ⚡ 🔔 | **🟠3. iz** | ✅ | ×0.0 | — | 30.12 23:56 · 0.02347 | 0.02322 (%-1.1) | %+0.7 | 0.022062 | 🟡 **4 saatlik** 0.0234 (%0.8 yukarıda), sonra 12 saatlik (%30) | ⬇️ altında, %41 yukarıda engel |
