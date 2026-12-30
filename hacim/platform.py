@@ -14,7 +14,11 @@ def main():
     L += ["", f"## 2. Canlı izler: şu an açık {len(AC)}", "", "Uyum = günlük direnç kırık + 4 saatlik direnç kırık + magicma üstünde + 3 ve 10 günlük tepe kırık. Ayrıntı: [canli_iz.md](canli_iz.md)", "", "| Coin | Midas | İlk sinyal | İlk fiyat | Şimdi | En yüksek | Çıkış seviyesi | Uyum | Günlük direnç | 4s direnç | Magicma | Hacim 30 dk |", "|" + "---|" * 12] + ([f"| **{k['coin']}** | {'✅' if k['midas'] else '—'} | {pd.Timestamp(k['t'])+C.TR:%d.%m %H:%M} | {f(k['giris'] or k['ilk'])} | {y(k['simdi'])} | {y(k['tepe'])} | {f(k['seviye']) if k.get('seviye') else '—'} {ET.hucre(k)}|" for k in AC] or ["| açık iz yok |" + " |" * 11])
     R = satirlar(kp); Y = [r for r in R if "⭐" in r or "🔴" in r]; bas = [x for x in kp.split("\n") if x.startswith("|")][:2]; t = re.search(r"([\d.]+ [\d:]+) \(TR\)", kp)
     L += ["", f"## 3. Kesişim kapısı: direnç ve magicma ({t[1] if t else '?'})", "", "⭐ = direnç ile magicma yakın. 🟡 kapıda, 🟠 kırıyor, 🔴 kırdı. Tamamı: [kapi.md](kapi.md)", ""] + (bas + Y if Y else ["Şu an yok."])
-    K = [k for k in KL if k["durum"] != "açık" and k["sonuc"] is not None]; IL = [k for k in K if pd.Timestamp(k["t"]) >= ET.BAS and k.get("yapi")]; D = pd.read_csv(f"{O}/dbs_ileri.csv") if os.path.exists(f"{O}/dbs_ileri.csv") else pd.DataFrame(columns=["coin", "durum"]); yl = D.coin.astype(str).str.endswith("*") if len(D) else pd.Series(dtype=bool); kd = lambda m: int((D[m].durum != "açık").sum()) if len(D) else 0
+    K = [k for k in KL if k["durum"] != "açık" and k["sonuc"] is not None]; IL = [k for k in K if pd.Timestamp(k["t"]) >= ET.BAS and k.get("yapi")]; D = pd.read_csv(f"{O}/dbs_ileri.csv") if os.path.exists(f"{O}/dbs_ileri.csv") else pd.DataFrame(columns=["coin", "durum"]); so = D.coin.astype(str).str[-1]; kd = lambda m: f"{int((D[m].durum == 'kapandı').sum())}/40 kapanan" + (f", {int(D[m].durum.isin(['açık', 'bekliyor']).sum())} sürüyor" if len(D) else "")
+    def h3(X, n=3):
+        b = {}
+        for k in X: b[k['coin']] = b.get(k['coin'], 0) + k['sonuc']
+        en = sorted(b, key=lambda c: -b[c])[:n]; d = [k['sonuc'] for k in X if k['coin'] not in en]; return f"{'%%%+.2f' % (100*np.mean(d))} ({len(d)})" if d else '—'
     ort = f"ortalama {'%%%+.2f' % (100*np.mean([k['sonuc'] for k in K]))}, artıda %{100*np.mean([k['sonuc'] > 0 for k in K]):.0f}" if K else "—"
     L += ["", "## 4. Hangi parça hangi aşamada?", "", "| Parça | Ne yapıyor | Durum | Karar |", "|---|---|---|---|",
       "| Zemin süzgeci | Zayıf piyasada alımı durdurur | ✅ **karar verici** | sürekli |",
@@ -22,10 +26,11 @@ def main():
       "| 4 saatlik planlar | Alım, stop, hedef üretir | 🧪 canlı sınavda | 10 Ocak'tan sonra, 60 işlem |",
       "| ML sıralama | Planlardan zayıfı eler | 🧪 canlı sınavda | 3 Ocak |",
       "| Milat | 6 saatte sert yükselecek coini arar | 🧪 canlı sınavda | 10 Ocak |",
-      f"| Canlı iz | Dakikada bir hacim ve fiyat izi arar | 🧪 {len(K)}/100 kapanan · {ort} | 100 kapanışta ilk değerlendirme |",
+      f"| Canlı iz | Dakikada bir hacim ve fiyat izi arar | 🧪 {len(K)} kapanan · {ort} · en iyi 3 coin hariç {h3(K)} · Midas'takiler {h3([k for k in K if k['midas']], 0)} | Midas'ta 100 kapanış, en iyi 3 coin hariç artıda |",
       f"| İz + direnç + magicma (uyum) | Canlı izi süzer | 🧪 uyum 3-4: {sum(ET.uyum(k) >= 3 for k in IL)}/60 · uyum 0-2: {sum(ET.uyum(k) < 3 for k in IL)}/60 | iki yanda 60 kapanış |",
-      f"| Günlük direnç kırılışı | Hacmi en az 3 kat, magicma üstünde | 🧪 {kd(~yl) if len(D) else 0}/40 kapanan | 40 kapanış |",
-      f"| Direnç + magicma kesişimi | İkisi aynı yerde ve kırılmış | 🧪 {kd(yl) if len(D) else 0}/40 kapanan | 40 kapanış |",
+      f"| Günlük direnç kırılışı | Hacmi en az 3 kat, magicma üstünde | 🧪 {kd(~so.isin(["*", "+"]))} | 40 kapanış |",
+      f"| Direnç + magicma kesişimi | İkisi aynı yerde ve kırılmış | 🧪 {kd(so == "*")} | 40 kapanış |",
+      f"| Kırılıştan sonra geri çekilme | Kırılış kapanışının %5 altına emir | 🧪 {kd(so == '+')} | 40 kapanış |",
       "| Kendi kendine öğrenme | Her gece rakip model eğitir | 🔁 geçerse eskisinin yerini alır | her gün |", "",
       "**Birleştirme kuralı:** bir parça kendi sınavını geçerse karar verici olur. Geçemezse bu sayfadan çıkar.", "", "Etiketlerin karşılaştırması: [etiket_rapor.md](etiket_rapor.md)", "", "<sub>Yatırım tavsiyesi değildir.</sub>"]
     open(f"{O}/platform.md", "w").write("\n".join(L) + "\n"); print(len(L), "satır")
