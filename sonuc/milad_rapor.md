@@ -21,10 +21,10 @@ THE: sıra 85/336, puan %0.8
 
 ## Doğrulama karnesi (başlangıç 27.12.2026, karar 10.01.2027)
 
-17 karar anı, 15 tanesi sonuçlandı.
+17 karar anı, 16 tanesi sonuçlandı.
 
 | Grup | Adet | 6s'te +%12 | 6s'te −%6 | İşlem yapılsa | 24s ort. |
 |---|---|---|---|---|---|
-| İz, ilk 3 | 45 | %40 | %42 | %+0.73 | %+3.89 |
-| İz, ilk 6 | 90 | %29 | %41 | %-0.37 | %-0.75 |
-| Rastgele | 90 | %1 | %3 | %-0.98 | %-0.64 |
+| İz, ilk 3 | 48 | %44 | %42 | %+1.39 | %+3.89 |
+| İz, ilk 6 | 96 | %30 | %41 | %-0.13 | %-0.75 |
+| Rastgele | 96 | %1 | %3 | %-1.00 | %-0.64 |
