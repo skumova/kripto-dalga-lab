@@ -1,0 +1,6 @@
+{"surum": "IVME-CIKIS-v1", "yazildi": "2026-12-30 14:45 TR (sonuç görülmeden)", "fikir": "Sertan: sinyalden sonra hacim artmaya devam ediyorsa erken çıkma (RED +%3,5'te kapandı, +%96 gördü)",
+ "evren": "IVME-v1 ile aynı karıştırmanın 6000. sırasından sonraki BÜTÜN coin-günler (IVME-v1'in kullandıkları dahil); aynı tetik; giriş sonraki dakikanın açılışı",
+ "taban": {"T3": "canlı kuralımız: ilk fiyatın %3 altı; tepe >= +%3 sonrası tepeden %3", "A": "stop %6 hedef %10"},
+ "tut": "son 5 dk ortalama hacim >= e x sinyal hacmi (tetik ve önceki 2 mum ort.) olduğu sürece tepeden geri çekilme çıkışı ASKIDA, yalnız ilk fiyatın s altı stop; hacim eşiğin altına inince geri çekilme kuralı g ile başlar (tepe >= +%3 ise)",
+ "izgara": {"e": [0.5, 1.0], "s": [0.03, 0.06], "g": [0.03, 0.05, 0.10]}, "sure": "24 saat", "masraf": "yön başı %0,40",
+ "secim": "ilk 38 gün: 12 birleşimde en yüksek ortalama net", "gecer": "seçimde ve sınavda (son 20 gün) hem > 0 hem T3 ve A'dan iyi, en iyi 3 coin hariç > 0; yalnız T3'ten iyiyse 'canlı çıkış kuralı adayı' notu düşülür", "deneme_sayisi": 1}
