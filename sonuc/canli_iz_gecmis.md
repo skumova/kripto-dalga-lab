@@ -1,4 +1,4 @@
-# 👣 İz geçmişi — 31.12.2026 00:05 (TR)
+# 👣 İz geçmişi — 31.12.2026 00:07 (TR)
 
 Sade liste: [canli_iz.md](canli_iz.md) · coin başına ilk sinyal, masraf dahil. Alım listesi değildir.
 
