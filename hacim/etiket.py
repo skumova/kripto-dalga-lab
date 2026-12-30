@@ -28,6 +28,17 @@ def alici(x):
     """Alış hacmi: ALICI-v1'de en ayırt edici ölçü (alış hacmi >=4 kat)."""
     if x.get("ral") is None: return "veri yok"
     return f"{'🟢 güçlü' if x['ral'] >= 4 else '🟡 orta' if x['ral'] >= 2 else '🔴 zayıf'}: sinyal anının {x['ral']:.1f} katı"
+def canli_hacim(u, son):
+    """ŞU ANKİ hacim: son 5 dakikanın dakika ortalaması / ondan önceki 60 dakikanın ortalaması. Gösterim ve sıralama ölçüsüdür, alım kuralı değildir."""
+    x = u[(u.index > son - 65 * C.DK) & (u.index <= son)]; y = x[x.index > son - 5 * C.DK]; z = x[x.index <= son - 5 * C.DK]; v = float(y.qv.sum() / 5); n = float(z.qv.sum() / 60); f0, f1 = u.c.asof(son - 5 * C.DK), u.c.asof(son)
+    return dict(x=v / max(n, 50.), v=v, al=float(y.tbq.fillna(0).sum() / y.qv.sum()) if y.qv.sum() > 0 else None, d=float(f1 / f0 - 1) if f0 == f0 and f0 else 0., f=float(f1), s=str(son))
+def durum(k):
+    """(sıra, etiket): 3 = 🚀🚀, 2 = 🚀, 1 = 🔴 hacim satışla artıyor, 0 = diğer"""
+    h = k.get("canli")
+    if not h: return 0, "—"
+    b = h["x"] >= 3 and h["v"] >= 300
+    if b and h["d"] > 0: return (3, f"🚀🚀 ×{h['x']:.0f}") if h["x"] >= 10 else (2, f"🚀 ×{h['x']:.1f}")
+    return (1, f"🔴 ×{h['x']:.1f} fiyat düşüyor") if b and h["d"] < 0 else (0, f"×{h['x']:.1f}")
 def tekrar_bak(k, u, son):
     """Sinyalden sonraki 3-120 dakikada her dakika: son 5 dakikanın hacmi sinyal anının >=2 katı (ya da >=1 katı ve normalin >=100 katı) ve fiyat sinyalin üstündeyse kayıt döner.
     Aynı coinde yeni kayıt: son uyarıdan >=5 dk sonra, hacim en az son uyarıdaki kadar ve fiyat daha yüksekse. En çok 6."""
