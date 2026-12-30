@@ -1,59 +1,80 @@
-0 hata []
-# 🟢 Hacmi alıcı mı getiriyor, satıcı mı?
 
-15,003 coin-gün · 2,996 ani çıkış, 311 tanesinde hacim ivmelendi · spec `93c3dee51d68`
+Büyük emir eşiği: 2,325 $
 
-## Hacmi ivmelenenler: sinyalden sonraki 5 dakikada alıcı payı
+## Parite payı (6 saat)
 
-| Grup | Adet (seçim / sınav) | Sonra +%10 (seçim / sınav) | Sonra +%20 (toplam) | Önce +%10, sonra −%6 (toplam) | İşlem neti (seçim / sınav) |
+- CKBUSDT: 569,496 $ · alıcı payı %49 · veri 11:07'den
+- CKBTRY: 235,174 $ · alıcı payı %46 · veri 11:06'den
+- CKBUSDC: 4,736 $ · alıcı payı %44 · veri 11:08'den
+
+## En büyük 10 emir (6 saat)
+
+- 12:03:20 CKBUSDT ALIM 9,817 $ @ 0.001237
+- 17:04:19 CKBUSDT SATIŞ 8,781 $ @ 0.001249
+- 16:55:45 CKBUSDT SATIŞ 8,056 $ @ 0.001215
+- 17:04:19 CKBUSDT ALIM 7,710 $ @ 0.001242
+- 11:09:34 CKBTRY SATIŞ 6,724 $ @ 0.0628
+- 16:57:20 CKBUSDT ALIM 5,646 $ @ 0.001236
+- 16:57:20 CKBUSDT ALIM 4,946 $ @ 0.001232
+- 13:23:22 CKBUSDT SATIŞ 4,924 $ @ 0.001219
+- 11:52:55 CKBUSDT SATIŞ 4,633 $ @ 0.001228
+- 13:23:22 CKBUSDT SATIŞ 4,474 $ @ 0.001221
+
+## Hangi fiyatta ne kadar el değiştirdi (TRY, 6 saat)
+
+| Fiyat | Hacim (TL) | Alıcı payı |
+|---|---|---|
+| 0.05–0.10 | 12,109,131 | %46 |
+
+Ortalama işlem fiyatı (6 saat): 0.063 TL
+
+## Emir defteri (8 ölçüm, 10 sn arayla; ortanca)
+
+| Parite | Uzaklık | Alış emri | Satış emri | Alış / satış | En düşük–en yüksek |
 |---|---|---|---|---|---|
-| alıcı < %40 | 12 / 9 | %33 / %44 | %24 | %29 | %-1.96 / %-0.35 |
-| %40-45 | 17 / 12 | %35 / %42 | %24 | %28 | %-0.54 / %-2.87 |
-| %45-50 | 36 / 23 | %36 / %39 | %19 | %27 | %-1.82 / %-1.74 |
-| %50-55 | 49 / 22 | %43 / %50 | %18 | %32 | %-1.26 / %-0.97 |
-| %55-60 | 40 / 21 | %40 / %33 | %16 | %31 | %-1.23 / %-0.87 |
-| ≥ %60 | 47 / 23 | %23 / %48 | %17 | %29 | %-2.40 / %+0.19 |
+| CKBUSDT | ±%1 | 30,769 | 12,296 | 2.57 | 2.31–3.21 |
+| CKBUSDT | ±%2 | 50,055 | 19,889 | 2.51 | 2.24–2.73 |
+| CKBUSDT | ±%5 | 73,799 | 40,407 | 1.85 | 1.68–1.92 |
+| CKBTRY | ±%1 | 14,935 | 8,559 | 1.76 | 1.00–2.41 |
+| CKBTRY | ±%2 | 20,104 | 14,318 | 1.40 | 0.77–1.70 |
+| CKBTRY | ±%5 | 26,871 | 29,456 | 0.89 | 0.83–0.99 |
+| CKBUSDC | ±%1 | 2,204 | 1,858 | 1.14 | 0.76–1.24 |
+| CKBUSDC | ±%2 | 2,337 | 1,934 | 1.21 | 0.75–3.07 |
+| CKBUSDC | ±%5 | 6,590 | 2,627 | 2.49 | 2.21–2.75 |
 
-## Hacmi ivmelenenler: ALIŞ hacmi kaç katına çıktı
+### CKBUSDT kalıcı duvarlar (8 ölçümün en az 5'inde) · alış 0.001229 / satış 0.001231
 
-| Grup | Adet (seçim / sınav) | Sonra +%10 (seçim / sınav) | Sonra +%20 (toplam) | Önce +%10, sonra −%6 (toplam) | İşlem neti (seçim / sınav) |
-|---|---|---|---|---|---|
-| < 1 | 6 / 4 | %0 / %25 | %10 | %10 | %-5.93 / %-1.19 |
-| 1-2 | 68 / 32 | %25 / %41 | %15 | %20 | %-2.96 / %-1.99 |
-| 2-4 | 86 / 52 | %40 / %44 | %20 | %32 | %-1.31 / %-0.87 |
-| ≥ 4 | 41 / 22 | %49 / %45 | %22 | %43 | %+0.67 / %+0.03 |
+- SATIŞ 0.0013: 6,956 $ (8/8)
+- SATIŞ 0.001268: 3,082 $ (5/8)
+- SATIŞ 0.001267: 3,860 $ (8/8)
+- SATIŞ 0.00125: 2,863 $ (8/8)
+- ALIŞ 0.00122: 9,889 $ (7/8)
+- ALIŞ 0.00118: 6,435 $ (8/8)
+- ALIŞ 0.001178: 7,677 $ (8/8)
+- ALIŞ 0.001157: 5,077 $ (8/8)
 
-## Hacmi ivmelenenler: alıcı payı sinyal anına göre
+### CKBTRY kalıcı duvarlar (8 ölçümün en az 5'inde) · alış 0.0634 / satış 0.0636
 
-| Grup | Adet (seçim / sınav) | Sonra +%10 (seçim / sınav) | Sonra +%20 (toplam) | Önce +%10, sonra −%6 (toplam) | İşlem neti (seçim / sınav) |
-|---|---|---|---|---|---|
-| düştü (5 puandan çok) | 142 / 72 | %32 / %42 | %17 | %27 | %-2.08 / %-1.28 |
-| aynı | 38 / 24 | %58 / %50 | %31 | %47 | %+0.68 / %+1.51 |
-| arttı (5 puandan çok) | 21 / 14 | %19 / %36 | %9 | %17 | %-2.49 / %-4.04 |
+- SATIŞ 0.066: 362,713 TL (8/8)
+- SATIŞ 0.065: 460,129 TL (8/8)
+- SATIŞ 0.0643: 256,207 TL (8/8)
+- SATIŞ 0.0638: 204,031 TL (5/8)
+- ALIŞ 0.0633: 106,809 TL (5/8)
+- ALIŞ 0.0632: 110,572 TL (8/8)
+- ALIŞ 0.0631: 129,155 TL (5/8)
+- ALIŞ 0.063: 370,255 TL (5/8)
 
-## Hacmi ivmelenMEYENLER: alıcı payı
+### CKBUSDC kalıcı duvarlar (8 ölçümün en az 5'inde) · alış 0.001229 / satış 0.001235
 
-| Grup | Adet (seçim / sınav) | Sonra +%10 (seçim / sınav) | Sonra +%20 (toplam) | Önce +%10, sonra −%6 (toplam) | İşlem neti (seçim / sınav) |
-|---|---|---|---|---|---|
-| alıcı < %40 | 477 / 280 | %20 / %20 | %7 | %18 | %-1.50 / %-0.37 |
-| %40-45 | 202 / 103 | %20 / %29 | %10 | %21 | %-2.18 / %+0.01 |
-| %45-50 | 250 / 142 | %25 / %24 | %9 | %20 | %-2.13 / %-0.70 |
-| %50-55 | 228 / 135 | %23 / %27 | %11 | %20 | %-1.96 / %-0.90 |
-| %55-60 | 196 / 97 | %18 / %30 | %8 | %19 | %-1.99 / %-0.46 |
-| ≥ %60 | 362 / 213 | %18 / %22 | %9 | %17 | %-1.98 / %-0.31 |
+- SATIŞ 0.00128: 320 $ (8/8)
+- SATIŞ 0.001238: 633 $ (5/8)
 
-## Hacim ivmesi ≥1 ve ALIŞ hacmi ≥2 kat (yeni tanım) ile eski tanım
+## Piyasa emriyle satarsan (TRY defteri)
 
-| Grup | Adet (seçim / sınav) | Sonra +%10 (seçim / sınav) | Sonra +%20 (toplam) | Önce +%10, sonra −%6 (toplam) | İşlem neti (seçim / sınav) |
-|---|---|---|---|---|---|
-| eski: hacim ivmesi | 201 / 110 | %35 / %43 | %19 | %30 | %-1.60 / %-1.02 |
-| yeni: ALIŞ hacmi ≥2 kat + fiyat üstte | 134 / 81 | %42 / %43 | %20 | %34 | %-0.68 / %-0.64 |
-| yeni + alıcı ≥ %50 | 101 / 58 | %42 / %43 | %18 | %34 | %-0.57 / %-0.66 |
+- 50,000 TL'lik satış: ortalama 0.063 TL (kayma %-0.02)
+- 110,000 TL'lik satış: ortalama 0.063 TL (kayma %-0.10)
+- 225,000 TL'lik satış: ortalama 0.063 TL (kayma %-0.19)
 
-- Alıcı ≥ %40 şartı: +%10 görme farkı seçimde +2 puan, sınavda -2 puan
-- Alıcı ≥ %45 şartı: +%10 görme farkı seçimde +1 puan, sınavda -0 puan
-- Alıcı ≥ %50 şartı: +%10 görme farkı seçimde -0 puan, sınavda +3 puan
+BTC 15 dk kapanışları: 15:45 48682 · 16:00 48632 · 16:15 48597 · 16:30 48705 · 16:45 48811 · 17:00 48804 (açık)
 
-## Karar: eşik konmaz, alıcı payı uyarıda bilgi olarak yazılır
-
-797 sn · alım önerisi değildir
+<sub>107 sn · alım önerisi değildir</sub>
