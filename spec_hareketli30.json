@@ -1,0 +1,10 @@
+{
+ "surum": "HAREKETLI-30DK-v1",
+ "yazildi": "2026-12-30 23:50 TR",
+ "kaynak": "CIKIS-AKILLI-v1 alt grup bulgusu (sonuç görüldükten sonra seçildi → yalnız ileri sınav): hareketli coinlerde '30 dk'da +%1 görmediyse çık; stop %6, hedef %10' seçim +%0,24, sınav +%0,21, canlı +%0,10 (masraf dahil); sessiz coinlerde bütün çıkışlar ekside",
+ "kural": "yalnız grup=hareketli; giriş sinyalden sonraki dakikanın açılışı; ilk 30 dakikada +%1 görülmediyse 31. dakikanın açılışında çık; yoksa stop %6, hedef %10, en çok 24 saat; masraf yön başı %0,40",
+ "ileri_sinav": {
+  "baslangic_utc": "2026-12-30T21:00",
+  "karar": "en az 100 kapanmış; ortalama > 0, en iyi 3 coin hariç > 0 ve kendi içinde Midas'takiler > 0 ise küçük gerçek işleme aday"
+ }
+}
