@@ -1,80 +1,25 @@
-- 14:18:59 0GUSDT ALIM 3,996 $ @ 0.0713
-- 12:43:33 0GUSDT ALIM 3,148 $ @ 0.0711
-- 13:34:21 0GUSDT SATIŞ 2,854 $ @ 0.0711
-- 13:31:09 0GUSDT SATIŞ 2,813 $ @ 0.0713
-- 14:08:15 0GTRY SATIŞ 2,654 $ @ 3.67
-- 13:33:33 0GUSDT ALIM 2,476 $ @ 0.0712
-- 13:39:17 0GUSDT SATIŞ 2,255 $ @ 0.0712
-- 12:23:26 0GUSDT SATIŞ 2,179 $ @ 0.0703
-- 12:08:45 0GUSDT ALIM 1,933 $ @ 0.0701
+0 hata []
+# 🚀 Hacim sürdükçe çıkma
 
-## Hangi fiyatta ne kadar el değiştirdi (TRY, 6 saat)
+15,003 coin-gün · 2,996 ani çıkış (1916 seçim, 1080 sınav) · spec `28e11798bcf9`
 
-| Fiyat | Hacim (TL) | Alıcı payı |
-|---|---|---|
-| 3.70–3.75 | 4,225 | %100 |
-| 3.65–3.70 | 1,404,758 | %31 |
-| 3.60–3.65 | 33,740 | %17 |
-| 3.55–3.60 | 1,268,824 | %80 |
-| 3.50–3.55 | 19,766 | %0 |
+| Çıkış | Seçim | Sınav | Sınav, en iyi 3 coin hariç | Artıda | +%20 üstü biten | Çok yükselenlerde (24s tepe ≥ %30) ortalama |
+|---|---|---|---|---|---|---|
+| **Canlı kuralımız** (%3 stop, tepeden %3) | %-0.79 | %-0.78 | %-0.89 | %37 | %0.2 | %+3.40 |
+| **Stop %6, hedef %10** | %-1.53 | %-0.41 | %-0.58 | %35 | %0.0 | %+7.29 |
+| hacim ≥1.0× sürdükçe tut; stop %3; sonra tepeden %3 | %-0.87 | %-1.02 | %-1.18 | %32 | %0.5 | %+6.39 |
+| hacim ≥0.5× sürdükçe tut; stop %3; sonra tepeden %3 | %-0.96 | %-1.21 | %-1.38 | %30 | %0.4 | %+6.14 |
+| hacim ≥1.0× sürdükçe tut; stop %3; sonra tepeden %5 | %-1.14 | %-1.10 | %-1.24 | %24 | %0.7 | %+7.34 |
+| hacim ≥1.0× sürdükçe tut; stop %6; sonra tepeden %3 | %-1.20 | %-0.97 | %-1.15 | %39 | %0.6 | %+7.20 |
+| hacim ≥0.5× sürdükçe tut; stop %3; sonra tepeden %5 | %-1.23 | %-1.20 | %-1.40 | %23 | %0.6 | %+7.22 |
+| hacim ≥0.5× sürdükçe tut; stop %6; sonra tepeden %3 | %-1.32 | %-1.11 | %-1.29 | %37 | %0.5 | %+7.28 |
+| hacim ≥0.5× sürdükçe tut; stop %3; sonra tepeden %10 | %-1.47 | %-1.22 | %-1.42 | %21 | %1.0 | %+11.81 |
+| hacim ≥1.0× sürdükçe tut; stop %6; sonra tepeden %5 | %-1.49 | %-1.05 | %-1.19 | %31 | %0.7 | %+8.19 |
+| hacim ≥1.0× sürdükçe tut; stop %3; sonra tepeden %10 | %-1.52 | %-1.16 | %-1.33 | %21 | %1.2 | %+10.70 |
+| hacim ≥0.5× sürdükçe tut; stop %6; sonra tepeden %5 | %-1.61 | %-1.07 | %-1.28 | %30 | %0.7 | %+8.48 |
+| hacim ≥0.5× sürdükçe tut; stop %6; sonra tepeden %10 | %-1.94 | %-1.05 | %-1.25 | %29 | %1.4 | %+14.51 |
+| hacim ≥1.0× sürdükçe tut; stop %6; sonra tepeden %10 | %-2.03 | %-1.00 | %-1.20 | %29 | %1.5 | %+12.96 |
 
-Ortalama işlem fiyatı (6 saat): 3.623 TL
+## Karar: geçmedi
 
-## Emir defteri (8 ölçüm, 10 sn arayla; ortanca)
-
-| Parite | Uzaklık | Alış emri | Satış emri | Alış / satış | En düşük–en yüksek |
-|---|---|---|---|---|---|
-| 0GUSDT | ±%1 | 23,865 | 17,284 | 1.42 | 1.16–1.58 |
-| 0GUSDT | ±%2 | 32,815 | 24,706 | 1.32 | 1.12–1.37 |
-| 0GUSDT | ±%5 | 36,541 | 31,139 | 1.17 | 1.16–1.27 |
-| 0GTRY | ±%1 | 4,231 | 2,304 | 1.78 | 1.44–1.97 |
-| 0GTRY | ±%2 | 4,231 | 2,352 | 1.74 | 1.41–1.93 |
-| 0GTRY | ±%5 | 4,231 | 2,457 | 1.67 | 1.37–1.84 |
-| 0GUSDC | ±%1 | 2,095 | 1,206 | 1.70 | 1.66–2.01 |
-| 0GUSDC | ±%2 | 2,372 | 1,439 | 1.64 | 1.31–1.93 |
-| 0GUSDC | ±%5 | 2,873 | 1,901 | 1.51 | 1.28–1.71 |
-
-### 0GUSDT kalıcı duvarlar (8 ölçümün en az 5'inde) · alış 0.0713 / satış 0.0715
-
-- SATIŞ 0.0721: 2,642 $ (5/8)
-- SATIŞ 0.072: 3,354 $ (8/8)
-- SATIŞ 0.0718: 2,886 $ (8/8)
-- SATIŞ 0.0717: 2,677 $ (5/8)
-- ALIŞ 0.0713: 3,624 $ (5/8)
-- ALIŞ 0.0712: 3,643 $ (6/8)
-- ALIŞ 0.0711: 4,419 $ (6/8)
-- ALIŞ 0.0708: 4,916 $ (8/8)
-
-### 0GTRY kalıcı duvarlar (8 ölçümün en az 5'inde) · alış 3.679 / satış 3.684
-
-- SATIŞ 3.9: 26,004 TL (8/8)
-- SATIŞ 3.703: 20,921 TL (5/8)
-- SATIŞ 3.702: 6,055 TL (5/8)
-- SATIŞ 3.695: 28,791 TL (6/8)
-- ALIŞ 3.678: 84,886 TL (5/8)
-- ALIŞ 3.676: 21,880 TL (5/8)
-- ALIŞ 3.673: 14,765 TL (5/8)
-- ALIŞ 3.656: 35,365 TL (8/8)
-
-### 0GUSDC kalıcı duvarlar (8 ölçümün en az 5'inde) · alış 0.0712 / satış 0.0715
-
-- SATIŞ 0.0759: 273 $ (8/8)
-- SATIŞ 0.0729: 273 $ (6/8)
-- SATIŞ 0.0721: 263 $ (8/8)
-- SATIŞ 0.0718: 230 $ (5/8)
-- SATIŞ 0.0717: 324 $ (5/8)
-- ALIŞ 0.0713: 233 $ (5/8)
-- ALIŞ 0.0712: 805 $ (6/8)
-- ALIŞ 0.0711: 600 $ (7/8)
-- ALIŞ 0.0709: 244 $ (6/8)
-- ALIŞ 0.07: 351 $ (8/8)
-
-## Piyasa emriyle satarsan (TRY defteri)
-
-- 50,000 TL'lik satış: ortalama 3.676 TL (kayma %-0.09)
-- 110,000 TL'lik satış: ortalama 3.674 TL (kayma %-0.13)
-- 225,000 TL'lik satış: ortalama 3.667 TL (kayma %-0.32)
-
-BTC 15 dk kapanışları: 13:15 48656 · 13:30 48738 · 13:45 48835 · 14:00 48716 · 14:15 48924 · 14:30 48900 (açık)
-
-<sub>94 sn · alım önerisi değildir</sub>
+153 çıkış 24 saatte +%30 gördü · 601 sn · alım önerisi değildir
