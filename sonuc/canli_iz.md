@@ -1,4 +1,4 @@
-# 👣 Canlı iz — 30.12.2026 21:02 (TR)
+# 👣 Canlı iz — 30.12.2026 21:06 (TR)
 
 **🚀 Şu an hacmi artan: 0** · 🟢 aktif: 75 · bugün kapanan: ✅ 67 kazanan, ❌ 52 kaybeden
 
@@ -8,81 +8,81 @@
 
 | Coin | Midas | Şu anki hacim | Alıcı | Sinyal | Şimdi | En yüksek | Çıkış seviyesi | Önündeki ilk direnç | Magicma |
 |---|---|---|---|---|---|---|---|---|---|
-| **PHA** | ✅ | 🔴 ×15.0 fiyat düşüyor | %12 | 07:09 · 0.0282 | 0.0279 (%-1.1) | %+2.8 | 0.026508 | 🟡 **günlük** 0.0279 (%0.0 yukarıda), sonra 4 saatlik (%0.7) | ⬇️ altında, %35 yukarıda engel |
-| **BANANAS31** | — | 🔴 ×5.9 fiyat düşüyor | %23 | 13:09 · 0.005214 | 0.005108 (%-2.0) | %+1.6 | 0.0049012 | 🟡 **4 saatlik** 0.005126 (%0.4 yukarıda), sonra 12 saatlik (%2.4) | ⬇️ altında, %20 yukarıda engel |
-| **ZKC** | ✅ | 🔴 ×4.0 fiyat düşüyor | %5 | 11:39 · 0.01796 | 0.0178 (%-0.9) | %+1.8 | 0.017421 | **12 saatlik** 0.01856 (%4.3 yukarıda), sonra günlük (%141) | ⬇️ altında, %76 yukarıda engel |
-| **T** | — | ×4.9 | %98 | 09:54 · 0.00335 | 0.00331 (%-1.2) | %+1.5 | 0.0032495 | 🟡 **1 saatlik** 0.00334 (%0.9 yukarıda), sonra 4 saatlik (%2.7) | ⬇️ altında, %29 yukarıda engel |
-| **CHIP** | ✅ | ×3.9 | %32 | 08:18 · 0.02091 | 0.02103 (%+0.6) | %+5.5 | 0.019655 | **günlük** 0.05396 (%157 yukarıda) | ⬇️ altında, %74 yukarıda engel |
-| **VTHO** | — | ×3.5 | %88 | 11:12 · 0.000379 | 0.000391 (%+3.2) | %+4.7 | 0.00038509 | ✅ önü açık | ⬇️ altında, %30 yukarıda engel |
-| **VIRTUAL** | ✅ | ×3.0 | %15 | 14:53 · 0.306 | 0.3004 (%-1.8) | %+2.0 | 0.29682 | **1 saatlik** 0.3112 (%3.6 yukarıda), sonra 4 saatlik (%8.1) | ⬇️ altında, %79 yukarıda engel |
-| **ESP** | — | ×2.8 | %6 | 13:02 · 0.07723 | 0.07537 (%-2.4) | %+2.9 | 0.074913 | **4 saatlik** 0.07979 (%5.9 yukarıda), sonra 12 saatlik (%6.1) | ⬇️ altında, %14 yukarıda engel |
-| **ZEC** | — | ×2.1 | %46 | 08:10 · 899.8 | 941.6 (%+4.6) | %+8.7 | 845.81 | ✅ önü açık | ⬇️ altında, %10 yukarıda engel |
-| **GTC** | — | ×2.1 | %85 | 13:17 · 0.0938 | 0.0927 (%-1.2) | %+1.4 | 0.090986 | **4 saatlik** 0.1 (%7.9 yukarıda), sonra 12 saatlik (%10) | ⬇️ altında, %45 yukarıda engel |
-| **BNT** | — | ×2.0 | %24 | 19:01 · 0.1916 | 0.1884 (%-1.7) | %+1.0 | 0.18585 | 🟡 **1 saatlik** 0.1897 (%0.7 yukarıda), sonra 4 saatlik (%1.7) | ⬇️ altında, %43 yukarıda engel |
-| **DOGS** | ✅ | ×1.9 | %61 | 05:25 · 2.174e-05 | 2.221e-05 (%+2.2) | %+4.6 | 2.2058e-05 | **günlük** 4.24e-05 (%91 yukarıda) | ⬇️ altında, %55 yukarıda engel |
-| **KNC** | — | ×1.7 | %0 | 08:18 · 0.0841 | 0.0839 (%-0.2) | %+1.2 | 0.081577 | 🟡 **12 saatlik** 0.0842 (%0.4 yukarıda), sonra 4 saatlik (%0.5) | ⬇️ altında, %33 yukarıda engel |
-| **XTZ** | — | ×1.6 | %4 | 14:02 · 0.1846 | 0.1834 (%-0.7) | %+2.8 | 0.17906 | 🟡 **1 saatlik** 0.1841 (%0.4 yukarıda), sonra 12 saatlik (%8.8) | ⬇️ altında, %36 yukarıda engel |
-| **TURBO** | ✅ | ×1.4 | %0 | 11:39 · 0.000455 | 0.000442 (%-2.9) | %+0.2 | 0.00044135 | 🟡 **1 saatlik** 0.000444 (%0.5 yukarıda), sonra 4 saatlik (%7.7) | ⬇️ altında, %71 yukarıda engel |
-| **YFI** | — | ×1.4 | %16 | 12:32 · 1447 | 1425 (%-1.5) | %+1.2 | 1403.6 | 🟡 **1 saatlik** 1441 (%1.1 yukarıda), sonra 4 saatlik (%2.8) | ⬇️ altında, %36 yukarıda engel |
-| **ARK** | ✅ | ×1.2 | %0 | 11:39 · 0.1324 | 0.133 (%+0.5) | %+2.3 | 0.12843 | 🎯 **4 saatlik** 0.1348 (%1.4 yukarıda), sonra günlük (%1.4) | ⬇️ altında, %12 yukarıda engel |
-| **OP** | ✅ | ×1.1 | %29 | 14:02 · 0.065 | 0.064 (%-1.5) | %+2.3 | 0.0611 | 🟡 **4 saatlik** 0.065 (%1.6 yukarıda), sonra 12 saatlik (%5.8) | ⬇️ altında, %53 yukarıda engel |
-| **SNX** | ✅ | ×1.1 | %92 | 08:11 · 0.1165 | 0.1149 (%-1.4) | %+1.4 | 0.11301 | **4 saatlik** 0.1185 (%3.1 yukarıda), sonra 12 saatlik (%3.7) | ⬇️ altında, %58 yukarıda engel |
-| **OPN** | ✅ | ×1.1 | %2 | 08:10 · 0.0233 | 0.0237 (%+1.7) | %+6.4 | 0.021902 | 🟡 **4 saatlik** 0.0238 (%0.4 yukarıda), sonra 12 saatlik (%40) | ⬇️ altında, %74 yukarıda engel |
-| **MET** | ✅ | ×1.1 | %47 | 15:40 · 0.1713 | 0.1629 (%-4.9) | %+1.1 | 0.16102 | 🟡 **1 saatlik** 0.1639 (%0.6 yukarıda), sonra 4 saatlik (%4.4) | ⬇️ altında, %53 yukarıda engel |
-| **SHELL** | ✅ | ×1.1 | %21 | 11:54 · 0.02828 | 0.02724 (%-3.7) | %+1.1 | 0.026583 | 🟡 **1 saatlik** 0.02781 (%2.1 yukarıda), sonra 4 saatlik (%13) | ⬆️ üstünde, %8.6 altta destek |
-| **THE** | — | ×1.0 | %50 | 08:18 · 0.0201 | 0.02 (%-0.5) | %+1.0 | 0.019497 | 🟡 **1 saatlik** 0.0202 (%1.0 yukarıda), sonra 4 saatlik (%3.5) | ⬇️ altında, %135 yukarıda engel |
-| **GENIUS** | — | ×1.0 | %42 | 08:04 · 0.2159 | 0.2224 (%+3.0) | %+8.8 | 0.20295 | **4 saatlik** 0.2345 (%5.4 yukarıda), sonra 12 saatlik (%17) | ⬇️ altında, %30 yukarıda engel |
-| **ADA** | ✅ | ×0.9 | %68 | 08:18 · 0.1247 | 0.1234 (%-1.0) | %+1.7 | 0.12096 | 🟡 **1 saatlik** 0.125 (%1.3 yukarıda), sonra 4 saatlik (%6.7) | ⬇️ altında, %51 yukarıda engel |
-| **ALPINE** | — | ×0.9 | %0 | 08:18 · 0.2033 | 0.2022 (%-0.5) | %+0.8 | 0.1972 | 🟡 **1 saatlik** 0.2042 (%1.0 yukarıda), sonra 4 saatlik (%4.1) | ⬇️ altında, %43 yukarıda engel |
-| **RLC** | — | ×0.9 | %89 | 12:54 · 0.2837 | 0.2774 (%-2.2) | %+0.7 | 0.27519 | 🟡 **1 saatlik** 0.2812 (%1.4 yukarıda), sonra 12 saatlik (%8.7) | ⬇️ altında, %45 yukarıda engel |
-| **TIA** | ✅ | ×0.9 | %53 | 08:17 · 0.2463 | 0.2414 (%-2.0) | %+1.7 | 0.23891 | 🟡 **4 saatlik** 0.2445 (%1.3 yukarıda), sonra 12 saatlik (%4.8) | ⬇️ altında, %62 yukarıda engel |
-| **IOTX** | — | ×0.8 | %12 | 13:54 · 0.002548 | 0.002519 (%-1.1) | %+1.2 | 0.0024716 | 🟡 **1 saatlik** 0.002532 (%0.5 yukarıda), sonra 4 saatlik (%11) | ⬇️ altında, %22 yukarıda engel |
-| **XVG** | — | ×0.7 | %0 | 10:40 · 0.001522 | 0.0015 (%-1.4) | %+1.9 | 0.0014763 | **4 saatlik** 0.001551 (%3.4 yukarıda), sonra günlük (%8.8) | ⬇️ altında, %48 yukarıda engel |
-| **FTT** | — | ×0.7 | %87 | 08:41 · 0.1375 | 0.138 (%+0.4) | %+2.2 | 0.13337 | **4 saatlik** 0.144 (%4.3 yukarıda), sonra 12 saatlik (%4.6) | ⬇️ altında, %50 yukarıda engel |
-| **ORDI** | ✅ | ×0.7 | %19 | 08:10 · 2.2 | 2.176 (%-1.1) | %+2.7 | 2.134 | 🟡 **1 saatlik** 2.229 (%2.4 yukarıda), sonra 4 saatlik (%5.8) | ⬇️ altında, %55 yukarıda engel |
+| **DUSK** | — | 🔴 ×8.6 fiyat düşüyor | %4 | 10:39 · 0.0535 | 0.0563 (%+5.2) | %+7.5 | 0.055775 | 🟡 **günlük** 0.0568 (%0.9 yukarıda), sonra 12 saatlik (%4.6) | ⬇️ altında, %32 yukarıda engel |
+| **THE** | — | 🔴 ×7.1 fiyat düşüyor | %83 | 08:18 · 0.0201 | 0.0199 (%-1.0) | %+1.0 | 0.019497 | 🟡 **1 saatlik** 0.0202 (%1.5 yukarıda), sonra 4 saatlik (%4.0) | ⬇️ altında, %136 yukarıda engel |
+| **ZKC** | ✅ | 🔴 ×4.5 fiyat düşüyor | %6 | 11:39 · 0.01796 | 0.01779 (%-0.9) | %+1.8 | 0.017421 | **12 saatlik** 0.01856 (%4.3 yukarıda), sonra günlük (%141) | ⬇️ altında, %76 yukarıda engel |
+| **T** | — | ×3.8 | %49 | 09:54 · 0.00335 | 0.00331 (%-1.2) | %+1.5 | 0.0032495 | 🟡 **1 saatlik** 0.00334 (%0.9 yukarıda), sonra 4 saatlik (%2.7) | ⬇️ altında, %29 yukarıda engel |
+| **SC** | — | ×3.2 | %100 | 14:04 · 0.000498 | 0.000487 (%-2.2) | %+0.6 | 0.00048306 | 🟡 **1 saatlik** 0.000497 (%2.1 yukarıda), sonra 12 saatlik (%4.7) | ⬇️ altında, %49 yukarıda engel |
+| **TURBO** | ✅ | ×2.1 | %100 | 11:39 · 0.000455 | 0.000443 (%-2.6) | %+0.2 | 0.00044135 | 🟡 **1 saatlik** 0.000444 (%0.2 yukarıda), sonra 4 saatlik (%7.4) | ⬇️ altında, %70 yukarıda engel |
+| **CHIP** | ✅ | ×2.1 | %80 | 08:18 · 0.02091 | 0.02104 (%+0.6) | %+5.5 | 0.019655 | **günlük** 0.05396 (%156 yukarıda) | ⬇️ altında, %74 yukarıda engel |
+| **BLUR** | ✅ | ×1.9 | %79 | 17:07 · 0.00275 | 0.00272 (%-1.1) | %+2.9 | 0.0026675 | **4 saatlik** 0.00293 (%7.7 yukarıda), sonra 12 saatlik (%171) | ⬇️ altında, %283 yukarıda engel |
+| **MET** | ✅ | ×1.6 | %22 | 15:40 · 0.1713 | 0.1631 (%-4.8) | %+1.1 | 0.16102 | 🟡 **1 saatlik** 0.1639 (%0.5 yukarıda), sonra 4 saatlik (%4.3) | ⬇️ altında, %53 yukarıda engel |
+| **KNC** | — | ×1.5 | %0 | 08:18 · 0.0841 | 0.0839 (%-0.2) | %+1.2 | 0.081577 | 🟡 **12 saatlik** 0.0842 (%0.4 yukarıda), sonra 4 saatlik (%0.5) | ⬇️ altında, %33 yukarıda engel |
+| **XTZ** | — | ×1.3 | %1 | 14:02 · 0.1846 | 0.1836 (%-0.5) | %+2.8 | 0.17906 | 🟡 **1 saatlik** 0.1841 (%0.3 yukarıda), sonra 12 saatlik (%8.7) | ⬇️ altında, %36 yukarıda engel |
+| **OPN** | ✅ | ×1.3 | %0 | 08:10 · 0.0233 | 0.0236 (%+1.3) | %+6.4 | 0.021902 | 🟡 **4 saatlik** 0.0238 (%0.8 yukarıda), sonra 12 saatlik (%41) | ⬇️ altında, %75 yukarıda engel |
+| **FF** | ✅ | ×1.2 | %24 | 19:26 · 0.02542 | 0.02425 (%-4.6) | %+1.3 | 0.023895 | **1 saatlik** 0.04339 (%79 yukarıda), sonra 12 saatlik (%87) | ⬇️ altında, %289 yukarıda engel |
+| **GTC** | — | ×1.1 | %86 | 13:17 · 0.0938 | 0.09278 (%-1.1) | %+1.4 | 0.090986 | **4 saatlik** 0.1 (%7.8 yukarıda), sonra 12 saatlik (%10) | ⬇️ altında, %45 yukarıda engel |
+| **DYDX** | ✅ | ×1.0 | %38 | 08:17 · 0.0549 | 0.0537 (%-2.2) | %+0.4 | 0.053253 | 🟡 **4 saatlik** 0.0543 (%1.1 yukarıda), sonra 12 saatlik (%3.9) | ⬇️ altında, %81 yukarıda engel |
+| **WOO** | — | ×1.0 | %38 | 12:49 · 0.00944 | 0.0092 (%-2.5) | %+1.2 | 0.0091568 | 🟡 **1 saatlik** 0.00937 (%1.8 yukarıda), sonra 4 saatlik (%2.5) | ⬇️ altında, %18 yukarıda engel |
+| **ESP** | — | ×0.9 | %24 | 13:02 · 0.07723 | 0.07541 (%-2.4) | %+2.9 | 0.074913 | **4 saatlik** 0.07979 (%5.8 yukarıda), sonra 12 saatlik (%6.1) | ⬇️ altında, %14 yukarıda engel |
+| **ZEC** | — | ×0.9 | %35 | 08:10 · 899.8 | 941 (%+4.6) | %+8.7 | 845.81 | ✅ önü açık | ⬇️ altında, %10 yukarıda engel |
+| **ARK** | ✅ | ×0.8 | %0 | 11:39 · 0.1324 | 0.1329 (%+0.4) | %+2.3 | 0.12843 | 🎯 **4 saatlik** 0.1348 (%1.4 yukarıda), sonra günlük (%1.4) | ⬇️ altında, %12 yukarıda engel |
+| **NOM** | — | ×0.8 | %40 | 12:56 · 0.000956 | 0.000952 (%-0.4) | %+0.3 | 0.00092732 | 🟡 **1 saatlik** 0.000958 (%0.6 yukarıda), sonra 4 saatlik (%0.6) | ⬇️ altında, %59 yukarıda engel |
+| **AVNT** | — | ×0.8 | %100 | 05:55 · 0.0483 | 0.0485 (%+0.4) | %+8.9 | 0.045402 | **1 saatlik** 0.0501 (%3.3 yukarıda), sonra 4 saatlik (%13) | ⬇️ altında, %83 yukarıda engel |
+| **RLC** | — | ×0.8 | %38 | 12:54 · 0.2837 | 0.2771 (%-2.3) | %+0.7 | 0.27519 | 🟡 **1 saatlik** 0.2812 (%1.5 yukarıda), sonra 12 saatlik (%8.8) | ⬇️ altında, %45 yukarıda engel |
+| **XVG** | — | ×0.8 | %0 | 10:40 · 0.001522 | 0.001503 (%-1.2) | %+1.9 | 0.0014763 | **4 saatlik** 0.001551 (%3.2 yukarıda), sonra günlük (%8.6) | ⬇️ altında, %48 yukarıda engel |
+| **VIRTUAL** | ✅ | ×0.7 | %24 | 14:53 · 0.306 | 0.3006 (%-1.8) | %+2.0 | 0.29682 | **1 saatlik** 0.3112 (%3.5 yukarıda), sonra 4 saatlik (%8.0) | ⬇️ altında, %79 yukarıda engel |
 | **AUCTION** | ✅ | ×0.7 | %0 | 08:18 · 2.024 | 2.022 (%-0.1) | %+2.2 | 1.9633 | 🟡 **1 saatlik** 2.027 (%0.2 yukarıda), sonra günlük (%63) | ⬇️ altında, %47 yukarıda engel |
-| **AVNT** | — | ×0.7 | %100 | 05:55 · 0.0483 | 0.0485 (%+0.4) | %+8.9 | 0.045402 | **1 saatlik** 0.0501 (%3.3 yukarıda), sonra 4 saatlik (%13) | ⬇️ altında, %83 yukarıda engel |
-| **SC** | — | ×0.6 | %100 | 14:04 · 0.000498 | 0.000487 (%-2.2) | %+0.6 | 0.00048306 | 🟡 **1 saatlik** 0.000497 (%2.1 yukarıda), sonra 12 saatlik (%4.7) | ⬇️ altında, %49 yukarıda engel |
-| **WIF** | ✅ | ×0.6 | %35 | 08:18 · 0.1226 | 0.1157 (%-5.6) | %+2.8 | 0.11524 | **12 saatlik** 0.1203 (%4.0 yukarıda), sonra 4 saatlik (%6.9) | ⬇️ altında, %48 yukarıda engel |
-| **NOM** | — | ×0.6 | %0 | 12:56 · 0.000956 | 0.00095 (%-0.6) | %+0.3 | 0.00092732 | 🟡 **1 saatlik** 0.000958 (%0.8 yukarıda), sonra 4 saatlik (%0.8) | ⬇️ altında, %59 yukarıda engel |
-| **BARD** | ✅ | ×0.5 | %33 | 19:18 · 0.0996 | 0.1016 (%+2.0) | %+4.4 | 0.093624 | ✅ önü açık | ⬇️ altında, %3.6 yukarıda engel |
-| **WOO** | — | ×0.5 | %0 | 12:49 · 0.00944 | 0.00922 (%-2.3) | %+1.2 | 0.0091568 | 🟡 **1 saatlik** 0.00937 (%1.6 yukarıda), sonra 4 saatlik (%2.3) | ⬇️ altında, %18 yukarıda engel |
-| **FF** | ✅ | ×0.5 | %34 | 19:26 · 0.02542 | 0.02432 (%-4.3) | %+1.3 | 0.023895 | **1 saatlik** 0.04339 (%78 yukarıda), sonra 12 saatlik (%87) | ⬇️ altında, %288 yukarıda engel |
-| **DYDX** | ✅ | ×0.5 | %10 | 08:17 · 0.0549 | 0.05376 (%-2.1) | %+0.4 | 0.053253 | 🟡 **4 saatlik** 0.0543 (%1.0 yukarıda), sonra 12 saatlik (%3.8) | ⬇️ altında, %81 yukarıda engel |
-| **AWE** | — | ×0.5 | %0 | 11:26 · 0.04394 | 0.04131 (%-6.0) | %+0.0 | 0.041304 | 🟡 **1 saatlik** 0.04239 (%2.6 yukarıda), sonra 12 saatlik (%5.0) | ⬇️ altında, %39 yukarıda engel |
-| **BBB** | — | ×0.4 | %0 | 15:24 · 13.6 | 14.48 (%+6.5) | %+7.6 | 14.201 | ✅ önü açık | veri kısa |
-| **BLUR** | ✅ | ×0.4 | %15 | 17:07 · 0.00275 | 0.00271 (%-1.5) | %+2.9 | 0.0026675 | **4 saatlik** 0.00293 (%8.1 yukarıda), sonra 12 saatlik (%172) | ⬇️ altında, %284 yukarıda engel |
-| **SUSHI** | ✅ | ×0.4 | %0 | 08:18 · 0.1312 | 0.1318 (%+0.5) | %+2.4 | 0.12726 | **günlük** 0.1838 (%39 yukarıda) | ⬇️ altında, %43 yukarıda engel |
-| **DUSK** | — | ×0.4 | %74 | 10:39 · 0.0535 | 0.0567 (%+6.0) | %+7.5 | 0.055775 | 🟡 **günlük** 0.0568 (%0.2 yukarıda), sonra 12 saatlik (%3.9) | ⬇️ altında, %31 yukarıda engel |
-| **TUT** | — | ×0.4 | %0 | 12:26 · 0.01013 | 0.01002 (%-1.1) | %+2.6 | 0.0098261 | 🟡 **12 saatlik** 0.0101 (%0.8 yukarıda), sonra 4 saatlik (%1.4) | ⬇️ altında, %71 yukarıda engel |
-| **LINEA** | ✅ | ×0.4 | %15 | 10:51 · 0.00171 | 0.001712 (%+0.1) | %+2.7 | 0.0016587 | 🟡 **4 saatlik** 0.001724 (%0.7 yukarıda), sonra 12 saatlik (%3.2) | ⬇️ altında, %32 yukarıda engel |
-| **POL** | ✅ | ×0.3 | %17 | 08:17 · 0.0549 | 0.05575 (%+1.5) | %+3.1 | 0.054902 | 🟡 **1 saatlik** 0.05626 (%0.9 yukarıda), sonra 4 saatlik (%4.1) | ⬇️ altında, %54 yukarıda engel |
-| **SKL** | ✅ | ×0.3 | %0 | 11:18 · 0.00232 | 0.00227 (%-2.2) | %+2.2 | 0.0022504 | 🟡 **1 saatlik** 0.00232 (%2.2 yukarıda), sonra 4 saatlik (%4.4) | ⬇️ altında, %57 yukarıda engel |
-| **RSR** | — | ×0.3 | %27 | 08:18 · 0.000925 | 0.00092 (%-0.5) | %+2.9 | 0.00089725 | 🟡 **1 saatlik** 0.000927 (%0.8 yukarıda), sonra 4 saatlik (%8.5) | ⬇️ altında, %54 yukarıda engel |
-| **COTI** | ✅ | ×0.3 | %19 | 10:34 · 0.00564 | 0.00556 (%-1.4) | %+2.8 | 0.0054708 | **12 saatlik** 0.00596 (%7.2 yukarıda), sonra 4 saatlik (%7.9) | ⬇️ altında, %94 yukarıda engel |
-| **THETA** | ✅ | ×0.2 | %0 | 14:25 · 0.1055 | 0.1033 (%-2.1) | %+0.5 | 0.10233 | 🟡 **1 saatlik** 0.106 (%2.6 yukarıda), sonra 4 saatlik (%10) | ⬇️ altında, %58 yukarıda engel |
-| **INIT** | ✅ | ×0.2 | %77 | 07:55 · 0.229 | 0.24108 (%+5.3) | %+7.0 | 0.21526 | **4 saatlik** 0.26215 (%8.7 yukarıda), sonra 1 saatlik (%25) | ⬆️ üstünde, %45 altta destek |
-| **GIGGLE** | — | ×0.2 | %16 | 08:18 · 18.09 | 18.03 (%-0.3) | %+2.1 | 17.547 | **12 saatlik** 18.65 (%3.4 yukarıda), sonra 4 saatlik (%4.7) | ⬇️ altında, %58 yukarıda engel |
-| **XNO** | — | ×0.1 | %100 | 19:34 · 0.214 | 0.212 (%-0.9) | %+1.4 | 0.20758 | **4 saatlik** 0.222 (%4.7 yukarıda), sonra 12 saatlik (%64) | ⬇️ altında, %46 yukarıda engel |
-| **ZK** | ✅ | ×0.1 | %28 | 08:17 · 0.00621 | 0.00615 (%-1.0) | %+2.4 | 0.0060237 | 🟡 **4 saatlik** 0.00624 (%1.5 yukarıda), sonra 12 saatlik (%2.9) | ⬇️ altında, %55 yukarıda engel |
-| **DCR** | — | ×0.1 | %100 | 10:56 · 7.78 | 7.82 (%+0.5) | %+2.3 | 7.5466 | 🟡 **1 saatlik** 7.85 (%0.4 yukarıda), sonra 4 saatlik (%0.4) | ⬇️ altında, %68 yukarıda engel |
-| **SLP** | — | ×0.1 | %100 | 08:18 · 0.000369 | 0.000367 (%-0.5) | %+2.4 | 0.00035793 | 🟡 **12 saatlik** 0.000368 (%0.3 yukarıda), sonra günlük (%90) | ⬇️ altında, %39 yukarıda engel |
-| **HEMI** | — | ×0.1 | %0 | 17:09 · 0.00217 | 0.00212 (%-2.3) | %+1.4 | 0.0021049 | 🟡 **1 saatlik** 0.00212 (%0.0 yukarıda), sonra 4 saatlik (%1.9) | ⬇️ altında, %130 yukarıda engel |
+| **ADA** | ✅ | ×0.7 | %62 | 08:18 · 0.1247 | 0.1233 (%-1.1) | %+1.7 | 0.12096 | 🟡 **1 saatlik** 0.125 (%1.4 yukarıda), sonra 4 saatlik (%6.8) | ⬇️ altında, %51 yukarıda engel |
+| **FTT** | — | ×0.7 | %62 | 08:41 · 0.1375 | 0.1377 (%+0.1) | %+2.2 | 0.13337 | **4 saatlik** 0.144 (%4.6 yukarıda), sonra 12 saatlik (%4.9) | ⬇️ altında, %51 yukarıda engel |
+| **DOGS** | ✅ | ×0.7 | %36 | 05:25 · 2.174e-05 | 2.224e-05 (%+2.3) | %+4.6 | 2.2058e-05 | **günlük** 4.24e-05 (%91 yukarıda) | ⬇️ altında, %55 yukarıda engel |
+| **INIT** | ✅ | ×0.7 | %51 | 07:55 · 0.229 | 0.23904 (%+4.4) | %+7.0 | 0.21526 | **4 saatlik** 0.26215 (%9.7 yukarıda), sonra 1 saatlik (%26) | ⬆️ üstünde, %45 altta destek |
+| **ORDI** | ✅ | ×0.6 | %14 | 08:10 · 2.2 | 2.173 (%-1.2) | %+2.7 | 2.134 | 🟡 **1 saatlik** 2.229 (%2.6 yukarıda), sonra 4 saatlik (%5.9) | ⬇️ altında, %55 yukarıda engel |
+| **IOTX** | — | ×0.6 | %33 | 13:54 · 0.002548 | 0.002519 (%-1.1) | %+1.2 | 0.0024716 | 🟡 **1 saatlik** 0.002532 (%0.5 yukarıda), sonra 4 saatlik (%11) | ⬇️ altında, %22 yukarıda engel |
+| **OP** | ✅ | ×0.6 | %19 | 14:02 · 0.065 | 0.064 (%-1.5) | %+2.3 | 0.0611 | 🟡 **4 saatlik** 0.065 (%1.6 yukarıda), sonra 12 saatlik (%5.8) | ⬇️ altında, %53 yukarıda engel |
+| **PHA** | ✅ | ×0.6 | %0 | 07:09 · 0.0282 | 0.0279 (%-1.1) | %+2.8 | 0.026508 | 🟡 **günlük** 0.0279 (%0.0 yukarıda), sonra 4 saatlik (%0.7) | ⬇️ altında, %35 yukarıda engel |
+| **ZK** | ✅ | ×0.6 | %25 | 08:17 · 0.00621 | 0.00616 (%-0.8) | %+2.4 | 0.0060237 | 🟡 **4 saatlik** 0.00624 (%1.3 yukarıda), sonra 12 saatlik (%2.8) | ⬇️ altında, %54 yukarıda engel |
+| **ALPINE** | — | ×0.5 | %100 | 08:18 · 0.2033 | 0.2021 (%-0.6) | %+0.8 | 0.1972 | 🟡 **1 saatlik** 0.2042 (%1.0 yukarıda), sonra 4 saatlik (%4.1) | ⬇️ altında, %43 yukarıda engel |
+| **GENIUS** | — | ×0.5 | %46 | 08:04 · 0.2159 | 0.2223 (%+3.0) | %+8.8 | 0.20295 | **4 saatlik** 0.2345 (%5.5 yukarıda), sonra 12 saatlik (%17) | ⬇️ altında, %30 yukarıda engel |
+| **BNT** | — | ×0.5 | %84 | 19:01 · 0.1916 | 0.1883 (%-1.7) | %+1.0 | 0.18585 | 🟡 **1 saatlik** 0.1897 (%0.7 yukarıda), sonra 4 saatlik (%1.8) | ⬇️ altında, %43 yukarıda engel |
+| **TIA** | ✅ | ×0.5 | %40 | 08:17 · 0.2463 | 0.2412 (%-2.1) | %+1.7 | 0.23891 | 🟡 **4 saatlik** 0.2445 (%1.4 yukarıda), sonra 12 saatlik (%4.9) | ⬇️ altında, %62 yukarıda engel |
+| **BARD** | ✅ | ×0.5 | %28 | 19:18 · 0.0996 | 0.1013 (%+1.7) | %+4.4 | 0.093624 | ✅ önü açık | ⬇️ altında, %3.9 yukarıda engel |
+| **WIF** | ✅ | ×0.5 | %37 | 08:18 · 0.1226 | 0.1159 (%-5.5) | %+2.8 | 0.11524 | **12 saatlik** 0.1203 (%3.8 yukarıda), sonra 4 saatlik (%6.7) | ⬇️ altında, %48 yukarıda engel |
+| **COTI** | ✅ | ×0.5 | %43 | 10:34 · 0.00564 | 0.00557 (%-1.2) | %+2.8 | 0.0054708 | **12 saatlik** 0.00596 (%7.0 yukarıda), sonra 4 saatlik (%7.7) | ⬇️ altında, %93 yukarıda engel |
+| **LINEA** | ✅ | ×0.4 | %25 | 10:51 · 0.00171 | 0.001715 (%+0.3) | %+2.7 | 0.0016587 | 🟡 **4 saatlik** 0.001724 (%0.5 yukarıda), sonra 12 saatlik (%3.0) | ⬇️ altında, %32 yukarıda engel |
+| **AWE** | — | ×0.3 | %0 | 11:26 · 0.04394 | 0.04136 (%-5.9) | %+0.0 | 0.041304 | 🟡 **1 saatlik** 0.04239 (%2.5 yukarıda), sonra 12 saatlik (%4.9) | ⬇️ altında, %38 yukarıda engel |
+| **YFI** | — | ×0.3 | %49 | 12:32 · 1447 | 1425 (%-1.5) | %+1.2 | 1403.6 | 🟡 **1 saatlik** 1441 (%1.1 yukarıda), sonra 4 saatlik (%2.8) | ⬇️ altında, %36 yukarıda engel |
+| **THETA** | ✅ | ×0.3 | %0 | 14:25 · 0.1055 | 0.1032 (%-2.2) | %+0.5 | 0.10233 | 🟡 **1 saatlik** 0.106 (%2.7 yukarıda), sonra 4 saatlik (%11) | ⬇️ altında, %59 yukarıda engel |
+| **SKL** | ✅ | ×0.3 | %9 | 11:18 · 0.00232 | 0.00227 (%-2.2) | %+2.2 | 0.0022504 | 🟡 **1 saatlik** 0.00232 (%2.2 yukarıda), sonra 4 saatlik (%4.4) | ⬇️ altında, %57 yukarıda engel |
+| **SHELL** | ✅ | ×0.3 | %81 | 11:54 · 0.02828 | 0.02724 (%-3.7) | %+1.1 | 0.026583 | 🟡 **1 saatlik** 0.02781 (%2.1 yukarıda), sonra 4 saatlik (%13) | ⬆️ üstünde, %8.6 altta destek |
+| **HEMI** | — | ×0.2 | %100 | 17:09 · 0.00217 | 0.00213 (%-1.8) | %+1.4 | 0.0021049 | 🟡 **4 saatlik** 0.00216 (%1.4 yukarıda), sonra günlük (%167) | ⬇️ altında, %129 yukarıda engel |
+| **RSR** | — | ×0.2 | %15 | 08:18 · 0.000925 | 0.00092 (%-0.5) | %+2.9 | 0.00089725 | 🟡 **1 saatlik** 0.000927 (%0.8 yukarıda), sonra 4 saatlik (%8.5) | ⬇️ altında, %54 yukarıda engel |
+| **VTHO** | — | ×0.1 | %1 | 11:12 · 0.000379 | 0.000391 (%+3.2) | %+4.7 | 0.00038509 | ✅ önü açık | ⬇️ altında, %30 yukarıda engel |
+| **XNO** | — | ×0.1 | %0 | 19:34 · 0.214 | 0.211 (%-1.4) | %+1.4 | 0.20758 | **4 saatlik** 0.222 (%5.2 yukarıda), sonra 12 saatlik (%65) | ⬇️ altında, %47 yukarıda engel |
+| **WLFI** | ✅ | ×0.1 | %1 | 15:26 · 0.0065 | 0.0066 (%+1.5) | %+6.2 | 0.00611 | **12 saatlik** 0.0068 (%3.0 yukarıda), sonra 4 saatlik (%4.5) | ⬇️ altında, %515 yukarıda engel |
 | **G** | ✅ | ×0.1 | %0 | 13:19 · 0.00252 | 0.00248 (%-1.6) | %+1.6 | 0.0024444 | **günlük** 0.0049 (%98 yukarıda) | ⬇️ altında, %43 yukarıda engel |
-| **WLFI** | ✅ | ×0.1 | %2 | 15:26 · 0.0065 | 0.0066 (%+1.5) | %+6.2 | 0.00611 | **12 saatlik** 0.0068 (%3.0 yukarıda), sonra 4 saatlik (%4.5) | ⬇️ altında, %515 yukarıda engel |
-| **API3** | ✅ | ×0.1 | %67 | 08:19 · 0.1468 | 0.1488 (%+1.4) | %+3.5 | 0.14734 | 🟡 **4 saatlik** 0.1493 (%0.3 yukarıda), sonra 12 saatlik (%7.9) | ⬇️ altında, %48 yukarıda engel |
+| **SNX** | ✅ | ×0.1 | %0 | 08:11 · 0.1165 | 0.1149 (%-1.4) | %+1.4 | 0.11301 | **4 saatlik** 0.1185 (%3.1 yukarıda), sonra 12 saatlik (%3.7) | ⬇️ altında, %58 yukarıda engel |
+| **API3** | ✅ | ×0.1 | %100 | 08:19 · 0.1468 | 0.1487 (%+1.3) | %+3.5 | 0.14734 | 🟡 **1 saatlik** 0.1487 (%0.0 yukarıda), sonra 4 saatlik (%0.4) | ⬇️ altında, %48 yukarıda engel |
+| **SLP** | — | ×0.1 | %100 | 08:18 · 0.000369 | 0.000367 (%-0.5) | %+2.4 | 0.00035793 | 🟡 **12 saatlik** 0.000368 (%0.3 yukarıda), sonra günlük (%90) | ⬇️ altında, %39 yukarıda engel |
+| **POPMARTB** | — | ×0.1 | %100 | 04:32 · 18.18 | 18.44 (%+1.4) | %+2.3 | 17.635 | ✅ önü açık | veri kısa |
+| **KAT** | ✅ | ×0.1 | %100 | 05:20 · 0.00226 | 0.00227 (%+0.4) | %+2.2 | 0.0021922 | 🟡 **1 saatlik** 0.00228 (%0.4 yukarıda), sonra 12 saatlik (%11) | ⬇️ altında, %63 yukarıda engel |
+| **SUSHI** | ✅ | ×0.1 | %0 | 08:18 · 0.1312 | 0.1317 (%+0.4) | %+2.4 | 0.12726 | **günlük** 0.1838 (%40 yukarıda) | ⬇️ altında, %44 yukarıda engel |
+| **POL** | ✅ | ×0.1 | %26 | 08:17 · 0.0549 | 0.05574 (%+1.5) | %+3.1 | 0.054902 | 🟡 **1 saatlik** 0.05626 (%0.9 yukarıda), sonra 4 saatlik (%4.1) | ⬇️ altında, %54 yukarıda engel |
+| **BBB** | — | ×0.1 | %0 | 15:24 · 13.6 | 14.48 (%+6.5) | %+7.6 | 14.201 | ✅ önü açık | veri kısa |
+| **GIGGLE** | — | ×0.0 | %0 | 08:18 · 18.09 | 18 (%-0.5) | %+2.1 | 17.547 | **12 saatlik** 18.65 (%3.6 yukarıda), sonra 4 saatlik (%4.9) | ⬇️ altında, %58 yukarıda engel |
+| **TUT** | — | ×0.0 | %0 | 12:26 · 0.01013 | 0.01002 (%-1.1) | %+2.6 | 0.0098261 | 🟡 **12 saatlik** 0.0101 (%0.8 yukarıda), sonra 4 saatlik (%1.4) | ⬇️ altında, %71 yukarıda engel |
 | **BAND** | — | ×0.0 | %0 | 12:17 · 0.1357 | 0.1325 (%-2.4) | %+3.8 | 0.12756 | 🟡 **4 saatlik** 0.1356 (%2.3 yukarıda) | ⬇️ altında, %34 yukarıda engel |
-| **RIF** | — | ×0.0 | %0 | 08:18 · 0.0322 | 0.0319 (%-0.9) | %+1.6 | 0.031234 | 🟡 **1 saatlik** 0.0326 (%2.2 yukarıda), sonra 12 saatlik (%16) | ⬇️ altında, %93 yukarıda engel |
-| **KAT** | ✅ | ×0.0 | %100 | 05:20 · 0.00226 | 0.00227 (%+0.4) | %+2.2 | 0.0021922 | 🟡 **1 saatlik** 0.00228 (%0.4 yukarıda), sonra 12 saatlik (%11) | ⬇️ altında, %63 yukarıda engel |
-| **PEOPLE** | — | ×0.0 | %66 | 14:25 · 0.00432 | 0.0042 (%-2.8) | %+0.2 | 0.0041904 | **12 saatlik** 0.00441 (%5.0 yukarıda), sonra 4 saatlik (%5.2) | ⬇️ altında, %55 yukarıda engel |
-| **POPMARTB** | — | ×0.0 | — | 04:32 · 18.18 | 18.45 (%+1.5) | %+2.3 | 17.635 | ✅ önü açık | veri kısa |
+| **DCR** | — | ×0.0 | %0 | 10:56 · 7.78 | 7.81 (%+0.4) | %+2.3 | 7.5466 | 🟡 **1 saatlik** 7.85 (%0.5 yukarıda), sonra 4 saatlik (%0.5) | ⬇️ altında, %68 yukarıda engel |
+| **AUDIO** | ✅ | ×0.0 | %100 | 14:55 · 0.00785 | 0.00778 (%-0.9) | %+0.1 | 0.007379 | 🟡 **1 saatlik** 0.00781 (%0.4 yukarıda), sonra 4 saatlik (%5.9) | ⬇️ altında, %57 yukarıda engel |
+| **BANANAS31** | — | ×0.0 | %100 | 13:09 · 0.005214 | 0.005108 (%-2.0) | %+1.6 | 0.0049012 | 🟡 **4 saatlik** 0.005126 (%0.4 yukarıda), sonra 12 saatlik (%2.4) | ⬇️ altında, %20 yukarıda engel |
+| **FLOW** | — | ×0.0 | %0 | 11:09 · 0.01246 | 0.01209 (%-3.0) | %+1.1 | 0.012086 | **12 saatlik** 0.01306 (%8.0 yukarıda), sonra günlük (%156) | ⬇️ altında, %84 yukarıda engel |
+| **BSB·α** | — | ×0.0 | %100 | 20:26 · 0.059249 | 0.058527 (%-1.2) | %+0.0 | 0.057472 | 🟡 **4 saatlik** 0.059053 (%0.9 yukarıda), sonra 12 saatlik (%15) | ⬇️ altında, %44 yukarıda engel |
+| **RIF** | — | ×0.0 | — | 08:18 · 0.0322 | 0.0319 (%-0.9) | %+1.6 | 0.031234 | 🟡 **1 saatlik** 0.0326 (%2.2 yukarıda), sonra 12 saatlik (%16) | ⬇️ altında, %93 yukarıda engel |
 | **B·α** | — | ×0.0 | — | 08:24 · 0.08049 | 0.08152 (%+1.3) | %+1.9 | 0.078075 | 🟡 **4 saatlik** 0.082197 (%0.8 yukarıda), sonra 12 saatlik (%3.1) | ⬇️ altında, %59 yukarıda engel |
 | **CVC** | — | ×0.0 | — | 09:54 · 0.00932 | 0.00919 (%-1.4) | %+1.2 | 0.0087608 | 🟡 **1 saatlik** 0.00938 (%2.1 yukarıda), sonra 4 saatlik (%8.6) | ⬇️ altında, %121 yukarıda engel |
 | **DNA·α** | — | ×0.0 | — | 10:40 · 0.14185 | 0.14038 (%-1.0) | %+2.0 | 0.13759 | **4 saatlik** 0.14635 (%4.3 yukarıda), sonra 12 saatlik (%7.6) | veri kısa |
-| **FLOW** | — | ×0.0 | — | 11:09 · 0.01246 | 0.01212 (%-2.7) | %+1.1 | 0.012086 | **12 saatlik** 0.01306 (%7.8 yukarıda), sonra günlük (%156) | ⬇️ altında, %84 yukarıda engel |
-| **AUDIO** | ✅ | ×0.0 | — | 14:55 · 0.00785 | 0.00776 (%-1.1) | %+0.1 | 0.007379 | 🟡 **1 saatlik** 0.00781 (%0.6 yukarıda), sonra 4 saatlik (%6.2) | ⬇️ altında, %57 yukarıda engel |
+| **PEOPLE** | — | ×0.0 | — | 14:25 · 0.00432 | 0.0042 (%-2.8) | %+0.2 | 0.0041904 | **12 saatlik** 0.00441 (%5.0 yukarıda), sonra 4 saatlik (%5.2) | ⬇️ altında, %55 yukarıda engel |
 | **COOKIE** | — | ×0.0 | — | 15:34 · 0.00647 | 0.00637 (%-1.5) | %+0.6 | 0.0062759 | 🟡 **1 saatlik** 0.0065 (%2.0 yukarıda), sonra 12 saatlik (%5.0) | ⬇️ altında, %43 yukarıda engel |
-| **BSB·α** | — | ×0.0 | — | 20:26 · 0.059249 | 0.058748 (%-0.8) | %+0.0 | 0.057472 | 🟡 **4 saatlik** 0.059053 (%0.5 yukarıda), sonra 12 saatlik (%14) | ⬇️ altında, %43 yukarıda engel |
 
 **Şu anki hacim:** son 5 dakika, önceki 1 saatin kaç katı. 🚀 = en az 3 kat ve fiyat yükseliyor · 🚀🚀 = en az 10 kat · 🔴 = hacim artıyor ama fiyat düşüyor (satış) · 🎯 = 4 saatlik ya da günlük direnç ile magicma yakın, fiyat dibinde · 🟡 = dirence %3'ten az kaldı
 
@@ -204,7 +204,7 @@
 | ✅ | **ARTX·α** | — | 29.12 21:02 · 0.12724 | 06:14 · 0.135 | **%+5.3** | %+17.1 | tepeden geri çekildi | — |
 | ❌ | **BARD** | ✅ | 03:49 · 0.1059 | 05:56 · 0.099546 | **%-6.8** | %+0.7 | stop | — |
 | ✅ | **ON·α** | — | 04:54 · 0.074916 | 05:17 · 0.084771 | **%+12.4** | %+16.7 | tepeden geri çekildi | — |
-| ✅ | **CLO·α** | — | 05:03 · 0.084745 | 05:10 · 0.093777 | **%+9.9** | %+15.2 | tepeden geri çekildi | 🚀 ×3.1 · 0.066771 |
+| ✅ | **CLO·α** | — | 05:03 · 0.084745 | 05:10 · 0.093777 | **%+9.9** | %+15.2 | tepeden geri çekildi | — |
 | ❌ | **BTW·α** | — | 04:24 · 0.46934 | 04:26 · 0.47125 | **%-0.4** | %+5.9 | tepeden geri çekildi | — |
 | ❌ | **PREDICT** | — | 29.12 14:25 · 0.7555 | 04:22 · 0.71017 | **%-6.8** | %+1.1 | stop | — |
 | ✅ | **WIF** | ✅ | 29.12 20:18 · 0.1117 | 02:20 · 0.11834 | **%+5.1** | %+12.8 | tepeden geri çekildi | — |
