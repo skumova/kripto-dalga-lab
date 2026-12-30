@@ -1,4 +1,4 @@
-# 👣 Canlı iz — 30.12.2026 15:46 (TR)
+# 👣 Canlı iz — 30.12.2026 15:47 (TR)
 
 452 coin izleniyor. **İzleme listesidir, alım listesi değildir.**
 
