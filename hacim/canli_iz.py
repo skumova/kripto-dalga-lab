@@ -152,7 +152,7 @@ def main(tur=None):
         ad_ = A.ALPHA_AD.get(sy_, sy_)
         if ad_ + "USDT" in AMAP or not ad_.replace("·α", "").isascii(): continue
         AMAP[ad_ + "USDT"] = sy_; ac.append(ad_); hep.add(ad_ + "USDT")
-    print(A.ALPHA_NOT, flush=True); S = sessizler(ex, ac); ac = [c for c in S if not (c.endswith("B") and 4 <= len(c) <= 7 and S[c].c.ffill().iloc[-1] > 5 and "·α" not in c and c not in {"ARB", "ORB", "COMB"})]; par = {c: [q for q in K.Q if c + q in hep] for c in ac}
+    print(A.ALPHA_NOT, flush=True); s0_ = simdi().floor("h"); S = sessizler(ex, ac); ac = [c for c in S if not (c.endswith("B") and 4 <= len(c) <= 7 and S[c].c.ffill().iloc[-1] > 5 and "·α" not in c and c not in {"ARB", "ORB", "COMB"})]; par = {c: [q for q in K.Q if c + q in hep] for c in ac}
     def doldur(sy):
         a = kl(sy, "1m", 1000)
         if a is None: return sy, None
@@ -169,11 +169,12 @@ def main(tur=None):
         G = pd.concat(G); gun = (1980 - 720) / 1440; es = dict(gun=str(bitis.date()), model=SK.surum)
         for gr in ("sessiz", "hareketli", "alpha"): v = G[G.gr == gr].p.sort_values(ascending=False).values; es[gr] = [max(float(v[min(int(k * gun), len(v) - 1)]), .06) if len(v) else 2. for k in (100, 20)] + [len(v)]
         es = {**es, **eski}; json.dump(es, open(ESK, "w"))
-    print(es, flush=True); alarm = {(r.coin, pd.Timestamp(r.t).floor("h")) for r in E.itertuples() if r.guc >= 1}; hafif = {(r.coin, pd.Timestamp(r.t).floor("h")) for r in E.itertuples()}; OY = ESK.replace("esik", "olay"); O = [[a, pd.Timestamp(b_), y, pd.Timestamp(z) if z else None] for a, b_, y, z in json.load(open(OY))] if os.path.exists(OY) else []; snpush = 0; yk = None; ilk_tur = not os.path.exists(KART); KL = json.load(open(KART)) if os.path.exists(KART) else []; snsaat = son.floor("h"); n = 0
+    print(es, flush=True); alarm = {(r.coin, pd.Timestamp(r.t).floor("h")) for r in E.itertuples() if r.guc >= 1}; hafif = {(r.coin, pd.Timestamp(r.t).floor("h")) for r in E.itertuples()}; OY = ESK.replace("esik", "olay"); O = [[a, pd.Timestamp(b_), y, pd.Timestamp(z) if z else None] for a, b_, y, z in json.load(open(OY))] if os.path.exists(OY) else []; snpush = 0; yk = None; ilk_tur = not os.path.exists(KART); KL = json.load(open(KART)) if os.path.exists(KART) else []; snsaat = s0_; n = 0      # S hangi saatte hesaplandıysa o; başlangıç saat değişimine denk gelirse yeniden hesaplanır
     if simdi() < bitis: bildir(ET.tablo("▶️ Takip çalışıyor", [("Başlangıç", f"{simdi()+TR:%H:%M}"), ("Bitiş", f"{bitis+TR:%H:%M}"), ("İzlenen coin", len(aday))]), bitis)
     while time.time() - t0 < sure and simdi() < bitis and (tur is None or n < tur):
         n += 1; sa = simdi().floor("h")
         if sa != snsaat: S = {**S, **sessizler(ex, ac)}; snsaat = sa
+        if sum(sa in S[c].index for c in S) < .5 * len(S): print("saat listesi eksik, yenileniyor", flush=True); S = {**S, **sessizler(ex, ac)}
         bak = [c for c in ac if c in S and sa in S[c].index]; yeni = [c + q for c in bak for q in par[c] if c + q not in buf]
         for s, d in ex.map(doldur, yeni):
             if d is not None: buf[s] = d
