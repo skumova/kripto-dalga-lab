@@ -1,0 +1,16 @@
+{
+ "surum": "IVME-ILERI-v1",
+ "yazildi": "2026-12-30 14:15 TR",
+ "kaynak": "IVME-v1: hacim ivmelenince sonraki 24 saatte +%10 görme %16'dan %39-44'e, +%20 görme %7'den %15-23'e çıkıyor; ama girişte işlem masraf sonrası zararda (sınavı geçmedi)",
+ "etiket": {
+  "r5": "sinyalden sonraki 5 dk ortalama hacim / sinyal dakikası ve önceki 2 dakikanın ortalaması",
+  "kat5": "aynı 5 dk ortalaması / önceki 12 saat dakika ortalaması",
+  "🚀🚀 devasa": "3. ya da 5. dakikada r>=1, kat>=100, fiyat sinyal kapanışının üstünde",
+  "🚀 ivmeli": "5. dakikada r>=2 ve fiyat üstte"
+ },
+ "ileri_sinav": {
+  "baslangic_utc": "2026-12-30T11:30",
+  "olcum": "alarm fiyatından (5. dk kapanışı) sonraki 24 saat: +%10 görme, stop %6 / hedef %10 neti",
+  "karar": "en az 40 roketli ve 100 roketsiz kapanmış kart; roketlilerin neti > 0 ve en iyi 3 coin hariç > 0 olursa giriş süzgeci"
+ }
+}

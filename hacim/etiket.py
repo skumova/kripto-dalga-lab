@@ -12,6 +12,20 @@ def yapi(c, t, p):
     e = int(pd.Timestamp(t).timestamp() * 1000); g, f = C.kl(c + "USDT", "1d", 200, endTime=e), C.kl(c + "USDT", "4h", 300, endTime=e); r = dict(gd=direnc(g, p), fd=direnc(f, p), mg=None)
     if g is not None and len(g) >= 134: q = np.r_[g.c.values[:-1], p]; m = q[-121:].mean(), q[-134:].mean(); r["mg"] = [float(min(m)), float(max(m))]
     return r
+def ivme(k, u, D):
+    """Sinyalden sonraki D dakikada hacim ivmesi (IVME-v1 ölçüsü): r = sonraki / sinyal anı, kat = normale göre."""
+    t = pd.Timestamp(k["t"]); b = u[(u.index >= t - 725 * C.DK) & (u.index <= t - 5 * C.DK)].qv
+    if u.index[0] > t - 180 * C.DK or u.index[-1] < t + D * C.DK or not len(b): return None
+    nb = min(720, (t - 5 * C.DK - max(u.index[0], t - 725 * C.DK)) / C.DK); a = u[(u.index > t) & (u.index <= t + D * C.DK)]; s0 = u[(u.index > t - 3 * C.DK) & (u.index <= t)].qv.sum() / 3; c0 = u.c.asof(t); f = u.c.asof(t + D * C.DK); v = a.qv.sum() / D
+    return dict(r=float(v / max(s0, 1e-9)), kat=float(v / max(b.sum() / nb, 1e-9)), ust=bool(f > c0), f=float(f), g=float(f / k["ilk"] - 1))
+def roket(k):
+    """2 = devasa, 1 = ivmeli, 0 = yok"""
+    v = k.get("ivme") or {}; dv = lambda x: x and x["ust"] and x["r"] >= 1 and x["kat"] >= 100; b = v.get("5")
+    return 2 if dv(v.get("3")) or dv(b) else 1 if b and b["ust"] and b["r"] >= 2 else 0
+def ivh(k):
+    v = k.get("ivme") or {}; x = v.get("5") or v.get("3")
+    if not x: return "bekleniyor" if pd.Timestamp(k["t"]) > C.simdi() - 10 * C.DK else "—"
+    q = roket(k); return ("🚀🚀 devasa" if q == 2 else "🚀 ivmeli" if q else "sürüyor" if x["r"] >= 1 else "azalıyor" if x["r"] >= .3 else "⚠️ sönüyor") + f" ×{x['r']:.1f}"
 ZD = (("1 saatlik", "1h"), ("4 saatlik", "4h"), ("12 saatlik", "12h"), ("günlük", "1d"))
 def dbs(c):
     """Şu anki DBS seviyeleri: dört zaman diliminin direnci (son kapanmış yukarı kesişim mumunun tepesi) ve magicma."""

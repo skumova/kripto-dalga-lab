@@ -54,6 +54,7 @@ Bu repoda dürüst testi (ön-kayıtlı kurallar, maliyet dahil, delist olmuş c
 | 2026-12-30 | DBS-v2b (düzeltilmiş referans: ilk hacimli kırılış) | `51e93e9f0182` | Seçimde en iyi +%4,37, sınav −%0,77. Günlük, hacim ≥3, magicma üstü, 3 kat risk hedefi +%2,09 / +%1,62 → DBS-ILERI-v1 ileri testte sürüyor. |
 | 2026-12-30 | DBS-v3b (düzeltilmiş referans: direnç + magicma üst üste) | `2b88ee5d3974` | Fark ≤%5, hacim ≥1,5: seçim −%2,31, sınav +%0,36. v3'teki +%2,64 yanlış referanstan geliyordu. İleri testte yalnız gözlem. |
 | 2026-12-30 | DBS-GIRIS-v1 (en iyi giriş yeri/zamanı) | `8d9fbb4c4daf` | 11 giriş × 3 yer × 5 çıkış. Seçimde en iyi (kapanışın %5 altına limit, 3 risk hedef) +%4,13, sınav +%0,38, en iyi 3 coin hariç −%0,28. Kapıda/anında/saatlik girişler zayıf; günlük kapanış ve geri dönüş daha iyi. Aday: DBS-ILERI-v3. |
+| 2026-12-30 | IVME-v1 (sinyalden sonra hacim ivmesiyle giriş) | `c89a7aed2173` | 72 birleşim. Bilgi güçlü (hacim ivmelenince sonraki 24 saatte +%10 görme %16'dan %39-44'e), işlem zararda: seçimde en iyi (5 dk, ivme, stop %6 hedef %10) −%0,22, sınav −%0,62, en iyi 3 coin hariç −%1,23. Etiket ve alarm olarak canlıda: IVME-ILERI-v1. |
 | 2026-12-28 | IZ-KIRILIM-v1 (hareketli coinlerde 3+10 günlük kırılım şartı) | `a18ea94af701` | Son 45 gün +%1,20 ama önceki 5 ay −%1,05: iki dönemde birden tutmadı. |
 
 ## Canlıda olan (geçti / izlemede)

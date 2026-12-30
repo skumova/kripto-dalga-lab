@@ -1,6 +1,6 @@
 {
  "_aciklama": "KESİN ELENENLER — dürüst testte (ön-kayıtlı, maliyetli, delist dahil) başarısız olan stratejiler. Bu spec hash'leriyle araştırma koşusu BAŞLATILAMAZ (elenen_kontrol.py). Aynı fikri yeniden denemeden önce ELENENLER.md'deki gerekçe okunmalı ve yeni bir ön-kayıt yazılmalı.",
- "guncelleme": "2026-12-28",
+ "guncelleme": "2026-12-30",
  "elenenler": [
   {
    "ad": "KDL-v1 (H1 BANKER-K, H2 RS-BTC, H3 KAPİTÜLASYON)",
@@ -295,6 +295,12 @@
    "spec_hash": "8d9fbb4c4daf",
    "tarih": "2026-12-30",
    "neden": "11 giriş × 3 yer × 5 çıkış. Seçimde en iyi (kapanışın %5 altına limit, 3 risk hedef) +%4,13, sınav +%0,38, en iyi 3 coin hariç −%0,28. Kapıda/anında/saatlik girişler zayıf; günlük kapanış ve geri dönüş daha iyi. Aday: DBS-ILERI-v3."
+  },
+  {
+   "ad": "IVME-v1 (sinyalden sonra hacim ivmesiyle giriş)",
+   "spec_hash": "c89a7aed2173",
+   "tarih": "2026-12-30",
+   "neden": "72 birleşim. Bilgi güçlü (hacim ivmelenince sonraki 24 saatte +%10 görme %16'dan %39-44'e), işlem zararda: seçimde en iyi (5 dk, ivme, stop %6 hedef %10) −%0,22, sınav −%0,62, en iyi 3 coin hariç −%1,23. Etiket ve alarm olarak canlıda: IVME-ILERI-v1."
   }
  ]
 }
