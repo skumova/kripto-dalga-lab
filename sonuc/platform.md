@@ -1,4 +1,4 @@
-# 🧭 Tek platform — 31.12.2026 09:13 (TR)
+# 🧭 Tek platform — 31.12.2026 09:16 (TR)
 
 Bütün parçalar tek sayfada. **Karar yalnız 1. bölümdedir;** ötekiler izlemedir.
 
@@ -41,20 +41,20 @@ Hepsi: [canli_iz.md](canli_iz.md)
 | **INIT** | 30.12 07:55 | %+4.2 | **4 saatlik** 0.26215 (%9.9 yukarıda), sonra 1 saatlik (%26) | 12s, günlük | ⬆️ üstünde, %44 altta destek |
 | **W** | 31.12 01:12 | %+4.2 | 🟡 **4 saatlik** 0.00643 (%2.6 yukarıda), sonra 12 saatlik (%48) | 1s | ⬇️ altında, %65 yukarıda engel |
 
-## 3. Kesişim kapısı: direnç ve magicma (31.12.2026 09:12)
+## 3. Kesişim kapısı: direnç ve magicma (31.12.2026 09:15)
 
 ⭐ = direnç ile magicma yakın. 🟡 kapıda, 🟠 kırıyor, 🔴 kırdı. Tamamı: [kapi.md](kapi.md)
 
 | | Coin | Midas | Zaman | Fiyat | Direnç | Kalan | Magicma | Dip | Mum hacmi | Alıcı 6s | Günlük hacim |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 🔴 kırdı | **ARK** | ✅ | günlük | 0.1333 $ (≈6.837 TL) | 0.1348 (≈6.914 TL) | %1.1 | ⭐ 0.14909–0.15342 (+12%) | 0.1269 | 0.4 kat | %43 | 0.5 mn $ |
-| 🟠 kırıyor | **BANANAS31** | — | günlük | 0.006033 $ | 0.005692 | geçti | ⭐ 0.0061007–0.0063686 (+1%) | 0.00533 | 3.1 kat | %60 | 1.0 mn $ |
-| 🟡 kapıda | **TRX** | ✅ | günlük | 0.2862 $ (≈14.68 TL) | 0.2868 (≈14.71 TL) | %0.2 | ⭐ 0.31405–0.3164 (+10%) | 0.2856 | 0.2 kat | %53 | 15.4 mn $ |
-| 🟡 kapıda | **RUNE** | — | günlük | 0.5 $ | 0.503 | %0.6 | ⭐ 0.55748–0.56637 (+11%) | 0.475 | 0.4 kat | %48 | 0.9 mn $ |
-| 🔴 kırdı | **MMT** | — | 4 saatlik | 0.1521 $ | 0.153 | %0.6 | ⭐ 0.15064–0.15221 (-1%) | 0.1466 | 0.9 kat | %55 | 2.4 mn $ |
-| 🟡 kapıda | **MEGA** | — | 4 saatlik | 0.03786 $ | 0.03856 | %1.8 | ⭐ 0.042255–0.042586 (+12%) | 0.03731 | 0.3 kat | %43 | 0.9 mn $ |
-| 🟡 kapıda | **PORTAL** | — | 4 saatlik | 0.01599 $ | 0.0163 | %1.9 | ⭐ 0.015147–0.015223 (-5%) | 0.01532 | 1.3 kat | %49 | 1.5 mn $ |
-| 🟡 kapıda | **CKB** | ✅ | 4 saatlik | 0.001263 $ (≈0.06478 TL) | 0.0013 (≈0.06668 TL) | %2.9 | ⭐ 0.0011832–0.0012037 (-6%) | 0.001268 | 6.4 kat | %50 | 5.3 mn $ |
+| 🔴 kırdı | **ARK** | ✅ | günlük | 0.1335 $ (≈6.847 TL) | 0.1348 (≈6.914 TL) | %1.0 | ⭐ 0.14909–0.15342 (+12%) | 0.1269 | 0.4 kat | %42 | 0.5 mn $ |
+| 🟠 kırıyor | **BANANAS31** | — | günlük | 0.006044 $ | 0.005692 | geçti | ⭐ 0.0061008–0.0063686 (+1%) | 0.00533 | 3.1 kat | %60 | 1.0 mn $ |
+| 🟡 kapıda | **TRX** | ✅ | günlük | 0.286 $ (≈14.67 TL) | 0.2868 (≈14.71 TL) | %0.3 | ⭐ 0.31405–0.3164 (+10%) | 0.2856 | 0.2 kat | %53 | 15.4 mn $ |
+| 🟡 kapıda | **RUNE** | — | günlük | 0.5 $ | 0.503 | %0.6 | ⭐ 0.55748–0.56637 (+11%) | 0.475 | 0.4 kat | %47 | 0.9 mn $ |
+| 🔴 kırdı | **MMT** | — | 4 saatlik | 0.1517 $ | 0.153 | %0.9 | ⭐ 0.15064–0.15221 (-1%) | 0.1466 | 0.9 kat | %55 | 2.4 mn $ |
+| 🟡 kapıda | **MEGA** | — | 4 saatlik | 0.03787 $ | 0.03856 | %1.8 | ⭐ 0.042255–0.042586 (+12%) | 0.03731 | 0.3 kat | %44 | 0.9 mn $ |
+| 🟡 kapıda | **CKB** | ✅ | 4 saatlik | 0.001271 $ (≈0.06519 TL) | 0.0013 (≈0.06668 TL) | %2.3 | ⭐ 0.0011833–0.0012038 (-7%) | 0.001268 | 6.5 kat | %50 | 5.3 mn $ |
+| 🟡 kapıda | **PORTAL** | — | 4 saatlik | 0.01592 $ | 0.0163 | %2.4 | ⭐ 0.015147–0.015223 (-5%) | 0.01532 | 1.3 kat | %49 | 1.5 mn $ |
 
 <details><summary>Hangi parça hangi sınavda? (sonunda tek sade sistem kalacak)</summary>
 
