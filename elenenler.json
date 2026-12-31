@@ -319,6 +319,12 @@
    "spec_hash": "b267f8f830f2",
    "tarih": "2026-12-31",
    "neden": "60 gün, 6.000 rastgele coin-gün, 2.126 iz. Sıra arttıkça hareket büyüyor: 24 saatte +%10 görme %15 (1.) → %31 (3.) → %58 (6+), ama −%5 görme de %37 → %79. 3+ iz, stop %6 hedef %10, yön başı %0,20: ilk 30 gün −%0,70, son 30 gün +%0,55, en iyi 3 coin hariç −%0,22. Ayrıca ⚡ hareketli coinlerin ilk izi bu bağımsız örnekte −%0,02 / −%0,98: CIKIS-AKILLI alt grup bulgusu desteklenmedi."
+  },
+  {
+   "ad": "KOVALAMA-v1 (hızlı mumu ele / bekle)",
+   "spec_hash": "c2a06c736356",
+   "tarih": "2026-12-31",
+   "neden": "988+668 arşiv, 332 canlı sinyal; 14 kural. 5 dk'da hızlı yükselmiş sinyalleri elemek, geri çekilme ya da teyit beklemek ortalamayı anlamlı değiştirmiyor (en iyi eleme: −%0,11/+%0,07/+%1,70; hemen: −%0,16/+%0,07/+%1,69). 10 dk içinde stop oranı ise %0-2'den %18-37'ye çıkıyor. Risk düzeni olarak ≥%6'da 5 dk teyit listeye giriş kuralı yapıldı."
   }
  ]
 }
