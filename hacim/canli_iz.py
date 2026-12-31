@@ -101,6 +101,11 @@ def kartlar(E, buf, eski):
 GM = .002      # gösterim masrafı, yön başı: Midas komisyonu %0,12 + fiyat farkı payı. Sınavlar kendi yazılı masrafını (M) kullanır.
 def oran(f, k): return f / k["ilk"] - 1      # ekranda ve mailde her yüzde AYNI fiyata, ilk sinyal fiyatına göre
 def netg(k): return oran(k["cikis"][1], k) - 2 * GM
+def dalga(OZ, son15):
+    """Aynı anda çok coin iz verirse (piyasa dalgası) tek mailde tek tablo; yoksa None"""
+    if len(OZ) < 6 and son15 < 15: return None
+    O = sorted(OZ, key=lambda x: (-x["m"], -x["h"])); t = f"### 🌊 Piyasa dalgası — {len(OZ)} coin birden iz verdi (son 15 dakikada {son15})\n\nÇoğu coin birlikte hareket ediyor; bunlar coinin kendi izi değil, piyasa hareketi olabilir.\n\n| Coin | Kaçıncı iz | Midas | Fiyat | Son 60 dk | Hacim (15 dk) | Alıcı | İlk direnç |\n|:---|:---|:---|:---|:---|:---|:---|:---|\n"
+    return t + "\n".join(f"| **{x['c']}** | {rk(x['no'])} | {'✅' if x['m'] else '—'} | {x['p']:.5g} $ | %{100*x['d']:+.1f} | {x['h']:.0f} kat | %{100*x['a']:.0f} | {x['y']} |" for x in O[:15]) + (f"\n\nve {len(O)-15} coin daha: sayfada" if len(O) > 15 else "")
 def iz_say(E, c, t):
     """KACINCI-IZ: t dahil son 24 saatte bu coinin kaçıncı izi (hafifler sayılmaz) ve öncekilerin saatleri"""
     t = pd.Timestamp(t); z = sorted(pd.Timestamp(x) for x in E[(E.coin == c) & (E.guc >= 1)].t if pd.Timedelta(0) < t - pd.Timestamp(x) < pd.Timedelta(hours=24)); return len(z) + 1, z
@@ -193,11 +198,13 @@ def main(tur=None):
             L = pd.concat(L); L["p"] = np.where(L.se, SK(L, "sessiz"), SK(L, "hareketli")); L["e1"], L["e2"] = L.gr.map(lambda g: es[g][0]), L.gr.map(lambda g: es[g][1])
             L["o"] = 0.; z = L.assign(o=np.log(L.p.clip(1e-9, 1 - 1e-9) / (1 - L.p.clip(1e-9, 1 - 1e-9))) / np.log(L.e1.clip(upper=1 - 1e-9) / (1 - L.e1.clip(upper=1 - 1e-9)))); HF = z[(z.o >= .8) & (z.o < 1)]; z = z.nlargest(5, "o"); yk = " · ".join(f"{r.coin} {r.o:.2f}" for r in z.itertuples()) + f" ({son+TR:%H:%M})"
             YENI = []; DB = {}
+            OZ = []
             def satir(r, g_):
                 p = U[r.coin].c.iloc[-1]
                 try: DB[r.coin] = ET.dbs(r.coin)
                 except Exception as e: DB[r.coin] = None; print("dbs", r.coin, type(e).__name__, flush=True)
                 no_ = iz_say(E, r.coin, son)[0]; k_ = next((k for k in reversed(KL) if k["coin"] == r.coin and (k["durum"] == "açık" or pd.Timestamp(k["t"]) > son - pd.Timedelta(hours=24))), None); ilk_ = [("İlk iz", f"{pd.Timestamp(k_['t'])+TR:%d.%m %H:%M} · {k_['ilk']:.5g} $ (ondan beri %{100*(p/k_['ilk']-1):+.1f})")] if k_ else []
+                OZ.append(dict(c=r.coin, m=r.coin in HT.MIDAS, p=p, d=r.d60, h=r.h15, a=r.a15, no=no_, y=ET.dirhucre(DB[r.coin], p).split(" | ")[0]))
                 return ET.tablo(f"{'🔔' if no_ >= 3 else '👣'} **{r.coin}** — {rk(no_) if no_ > 1 else 'yeni iz'}", [("Saat", f"{son+TR:%H:%M}"), ("Güç", g_), ("Tür", {"hareketli": "⚡ hareketli coin", "sessiz": "sessiz coin"}.get(r.gr, r.gr)), *onceki_iz(E, r.coin, son), *ilk_, ("Midas", ET.mid(r.coin in HT.MIDAS)), ("Fiyat", f"{p:.5g} $"), ("Fiyat değişimi, son 60 dk", f"%{100*r.d60:+.1f}"), ("Hacim, son 15 dk", f"normalin {r.h15:.0f} katı"), ("Alıcı payı, son 15 dk", f"%{100*r.a15:.0f}"), *ET.dbs_sat(DB[r.coin], p)])
             for t, r in HF.iterrows():
                 if (r.coin, sa) in hafif: continue
@@ -206,7 +213,7 @@ def main(tur=None):
                 if (r.coin, sa) in alarm: continue
                 alarm.add((r.coin, sa)); hafif.add((r.coin, sa)); degis = True; E = pd.concat([E, pd.DataFrame([dict(t=str(t), coin=r.coin, grup=r.gr, q24=r.q24, midas=r.coin in HT.MIDAS, guc=2 if r.p >= r.e2 else 1, puan=r.p, fiyat=U[r.coin].c.iloc[-1], d60=r.d60)])], ignore_index=True); print(f"{t+TR:%H:%M} İZ {r.coin} p={r.p:.3f}", flush=True); YENI.insert(0, satir(r, "🔥 güçlü" if r.p >= r.e2 else "iz"))
             # tekrar izler de mail gelir: kaçıncı olduğu ve ilk izden beri değişim yazılır
-            if YENI: bildir("\n\n".join(YENI), bitis)
+            if YENI: bildir(dalga(OZ, len(E[(E.guc >= 1) & (pd.to_datetime(E.t) > son - 15 * DK)])) or "\n\n".join(YENI), bitis)
         KL = kartlar(E, buf, KL); mesaj = []
         for k in KL:
             if k.get("kir") is None and k["coin"] in S:
