@@ -1,33 +1,28 @@
-# 🧭 Tek platform — 31.12.2026 19:12 (TR)
+# 🧭 Tek platform — 31.12.2026 23:08 (TR)
 
 Bütün parçalar tek sayfada. **Karar yalnız 1. bölümdedir;** ötekiler izlemedir.
 
-## 1. Karar (tarama 31.12.2026 19:07)
+## 1. Karar (tarama 31.12.2026 23:07)
 
 ### 🔴 ALIM YOK: zemin zayıf
 
-- **Piyasa:** 😨 KORKU · BTC 49,647.44 · günlük trend **yukarı**
-- **Zemin:** 🔴 **ZAYIF** — yeni alım önerilmez · BTC 50 günlük ortalamanın altında (54,642 $) · coinlerin %48'i yükseliş yapısında
-- **Alım kapısı:** ⛔ **KAPALI** — BTC 15 dakikalıkta 50,725.36 üstünde kapanırsa açılır
+- **Piyasa:** 😐 KARARSIZLIK · BTC 49,342.73 · günlük trend **yukarı**
+- **Zemin:** 🔴 **ZAYIF** — yeni alım önerilmez · BTC 50 günlük ortalamanın altında (54,642 $) · coinlerin %44'i yükseliş yapısında
+- **Alım kapısı:** ⛔ **KAPALI** — BTC 15 dakikalıkta 50,001.88 üstünde kapanırsa açılır
 - **Pozisyon boyutu:** normalin **×0.5**'i (işlem başı risk kasanın %0,5'i × 0.5)
-- **Acil çıkış:** BTC 15 dakikalık kapanış 49,645.02 altına inerse açık pozisyonları kapat
+- **Acil çıkış:** BTC 15 dakikalık kapanış 49,022.73 altına inerse açık pozisyonları kapat
 
 <details><summary>Planlar (zemin düzelene kadar beklemede)</summary>
 
 *Kapı kapalı: aşağıdaki seviyeler ancak kapı açılınca geçerli.*
 
-**Şimdi alınabilir** (limit emir):
-
-| Coin | Tür (süre) | Alım | Stop | Hedef 1 | Hedef 2 | Boyut |
-|---|---|---|---|---|---|---|
-| **BIO** | 4 saatlik ⭐ (3 gün) | 0.013006 – 0.013430 | 0.011973 (−%9.4) | 0.014800 | 0.016952 | yarım |
+Şu an alım bölgesinde coin yok.
 
 **Bekleyen emir** (fiyat %0,5–3 uzakta; gelirse dolsun):
 
 | Coin | Tür (süre) | Alım | Uzaklık | Stop | Hedef 1 | Boyut |
 |---|---|---|---|---|---|---|
-| **SUPER** | 4 saatlik ⭐ (3 gün) | 0.095895 – 0.099066 | %1.5 | 0.087385 (−%10.4) | 0.117673 | yarım |
-| **BARD** | 4 saatlik ⭐ (3 gün) | 0.094984 – 0.099230 | %2.4 | 0.087634 (−%9.8) | 0.106800 | yarım |
+| **币安人生** | 4 saatlik ⭐ (3 gün) | 0.566810 – 0.581451 | %1.8 | 0.544734 (−%5.1) | 0.624800 | tam |
 
 <sub>⭐ = geri çekilme düşük hacimle (en tutarlı alt tür). Stop altına inerse çık · Hedef 1'de yarısını sat, stopu girişe çek · süre dolarsa çık.</sub>
 
@@ -50,15 +45,14 @@ Hepsi: [canli_iz.md](canli_iz.md)
 | **CAKE** | 31.12 01:12 | %-0.8 | 🟡 **günlük** 1.536 (%2.5 yukarıda), sonra 4 saatlik (%2.7) | 12s | ⬇️ altında, %27 yukarıda engel |
 | **PIXEL** | 31.12 01:12 | %-1.2 | **günlük** 0.00588 (%140 yukarıda) | 1s, 4s, 12s | ⬇️ altında, %69 yukarıda engel |
 
-## 3. Kesişim kapısı: direnç ve magicma (31.12.2026 19:11)
+## 3. Kesişim kapısı: direnç ve magicma (31.12.2026 23:07)
 
 ⭐ = direnç ile magicma yakın. 🟡 kapıda, 🟠 kırıyor, 🔴 kırdı. Tamamı: [kapi.md](kapi.md)
 
 | | Coin | Midas | Zaman | Fiyat | Direnç | Kalan | Magicma | Dip | Mum hacmi | Alıcı 6s | Günlük hacim |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 🔴 kırdı | **ARK** | ✅ | günlük | 0.1312 $ (≈6.762 TL) | 0.1348 (≈6.948 TL) | %2.7 | ⭐ 0.14908–0.1534 (+14%) | 0.1269 | 0.4 kat | %33 | 0.4 mn $ |
-| 🟠 kırıyor | **BANANAS31** | — | günlük | 0.005757 $ | 0.005692 | geçti | ⭐ 0.0060984–0.0063665 (+6%) | 0.00533 | 5.8 kat | %52 | 1.4 mn $ |
-| 🟡 kapıda | **TRX** | ✅ | günlük | 0.2864 $ (≈14.76 TL) | 0.2868 (≈14.78 TL) | %0.1 | ⭐ 0.31406–0.3164 (+10%) | 0.2856 | 0.6 kat | %51 | 15.6 mn $ |
+| 🟠 kırıyor | **TRX** | ✅ | günlük | 0.2869 $ (≈14.82 TL) | 0.2868 (≈14.82 TL) | geçti | ⭐ 0.31406–0.31641 (+9%) | 0.2856 | 0.6 kat | %41 | 11.7 mn $ |
+| 🟡 kapıda | **BANANAS31** | — | günlük | 0.00562 $ | 0.005692 | %1.3 | ⭐ 0.0060973–0.0063655 (+8%) | 0.00533 | 6.6 kat | %52 | 1.5 mn $ |
 
 <details><summary>Hangi parça hangi sınavda? (sonunda tek sade sistem kalacak)</summary>
 
