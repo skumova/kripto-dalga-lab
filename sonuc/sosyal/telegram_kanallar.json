@@ -22,31 +22,31 @@
   "wublockchainenglish",
   "cointelegraph"
  ],
- "guncelleme": "2026-12-31T08:33Z",
+ "guncelleme": "2026-12-31T20:40Z",
  "durum": {
   "WatcherGuru": {
-   "son": "2026-12-31 04:03",
-   "ay": 439,
+   "son": "2026-12-31 17:58",
+   "ay": 433,
    "aktif": true
   },
   "cointelegraph": {
-   "son": "2026-12-31 07:01",
-   "ay": 380,
+   "son": "2026-12-31 20:01",
+   "ay": 371,
    "aktif": true
   },
   "wublockchainenglish": {
-   "son": "2026-12-31 07:41",
-   "ay": 313,
+   "son": "2026-12-31 13:19",
+   "ay": 312,
    "aktif": true
   },
   "lookonchainchannel": {
-   "son": "2026-12-31 05:56",
+   "son": "2026-12-31 13:55",
    "ay": 303,
    "aktif": true
   },
   "binance_announcements": {
-   "son": "2026-12-31 08:02",
-   "ay": 98,
+   "son": "2026-12-31 11:02",
+   "ay": 99,
    "aktif": true
   },
   "whale_alert": {
