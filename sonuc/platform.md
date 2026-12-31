@@ -1,4 +1,4 @@
-# 🧭 Tek platform — 31.12.2026 10:24 (TR)
+# 🧭 Tek platform — 31.12.2026 10:42 (TR)
 
 Bütün parçalar tek sayfada. **Karar yalnız 1. bölümdedir;** ötekiler izlemedir.
 
@@ -41,17 +41,17 @@ Hepsi: [canli_iz.md](canli_iz.md)
 | **INIT** | 30.12 07:55 | %+4.2 | **4 saatlik** 0.26215 (%9.9 yukarıda), sonra 1 saatlik (%26) | 12s, günlük | ⬆️ üstünde, %44 altta destek |
 | **W** | 31.12 01:12 | %+4.2 | 🟡 **4 saatlik** 0.00643 (%2.6 yukarıda), sonra 12 saatlik (%48) | 1s | ⬇️ altında, %65 yukarıda engel |
 
-## 3. Kesişim kapısı: direnç ve magicma (31.12.2026 10:22)
+## 3. Kesişim kapısı: direnç ve magicma (31.12.2026 10:41)
 
 ⭐ = direnç ile magicma yakın. 🟡 kapıda, 🟠 kırıyor, 🔴 kırdı. Tamamı: [kapi.md](kapi.md)
 
 | | Coin | Midas | Zaman | Fiyat | Direnç | Kalan | Magicma | Dip | Mum hacmi | Alıcı 6s | Günlük hacim |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 🔴 kırdı | **ARK** | ✅ | günlük | 0.1338 $ (≈6.872 TL) | 0.1348 (≈6.923 TL) | %0.7 | ⭐ 0.1491–0.15342 (+11%) | 0.1269 | 0.4 kat | %48 | 0.5 mn $ |
-| 🟠 kırıyor | **BANANAS31** | — | günlük | 0.005841 $ | 0.005692 | geçti | ⭐ 0.0060991–0.0063671 (+4%) | 0.00533 | 3.8 kat | %55 | 1.1 mn $ |
-| 🟡 kapıda | **TRX** | ✅ | günlük | 0.2862 $ (≈14.7 TL) | 0.2868 (≈14.73 TL) | %0.2 | ⭐ 0.31405–0.3164 (+10%) | 0.2856 | 0.3 kat | %47 | 15.5 mn $ |
-| 🟡 kapıda | **MEGA** | — | 4 saatlik | 0.03771 $ | 0.03856 | %2.3 | ⭐ 0.042254–0.042585 (+12%) | 0.03731 | 0.6 kat | %47 | 0.9 mn $ |
-| 🟡 kapıda | **PORTAL** | — | 4 saatlik | 0.01594 $ | 0.0163 | %2.3 | ⭐ 0.015147–0.015223 (-5%) | 0.01532 | 1.9 kat | %48 | 1.6 mn $ |
+| 🔴 kırdı | **ARK** | ✅ | günlük | 0.1338 $ (≈6.876 TL) | 0.1348 (≈6.927 TL) | %0.7 | ⭐ 0.1491–0.15342 (+11%) | 0.1269 | 0.4 kat | %50 | 0.5 mn $ |
+| 🟠 kırıyor | **BANANAS31** | — | günlük | 0.005783 $ | 0.005692 | geçti | ⭐ 0.0060986–0.0063667 (+5%) | 0.00533 | 3.9 kat | %55 | 1.2 mn $ |
+| 🟡 kapıda | **TRX** | ✅ | günlük | 0.2862 $ (≈14.71 TL) | 0.2868 (≈14.74 TL) | %0.2 | ⭐ 0.31405–0.3164 (+10%) | 0.2856 | 0.3 kat | %48 | 15.6 mn $ |
+| 🟡 kapıda | **MEGA** | — | 4 saatlik | 0.03769 $ | 0.03856 | %2.3 | ⭐ 0.042254–0.042585 (+12%) | 0.03731 | 0.6 kat | %47 | 0.9 mn $ |
+| 🟡 kapıda | **PORTAL** | — | 4 saatlik | 0.01589 $ | 0.0163 | %2.6 | ⭐ 0.015146–0.015222 (-5%) | 0.01532 | 2.0 kat | %48 | 1.6 mn $ |
 
 <details><summary>Hangi parça hangi sınavda? (sonunda tek sade sistem kalacak)</summary>
 
