@@ -1,16 +1,16 @@
-# 🧭 Tek platform — 31.12.2026 08:51 (TR)
+# 🧭 Tek platform — 31.12.2026 09:09 (TR)
 
 Bütün parçalar tek sayfada. **Karar yalnız 1. bölümdedir;** ötekiler izlemedir.
 
-## 1. Karar (tarama 31.12.2026 03:12)
+## 1. Karar (tarama 31.12.2026 09:07)
 
 ### 🟢 Zemin uygun: aşağıdaki planlara bakılabilir
 
-- **Piyasa:** 😐 KARARSIZLIK · BTC 49,999.98 · günlük trend **yukarı**
-- **Zemin:** 🟡 **ORTA** — en fazla tek küçük işlem · BTC 50 günlük ortalamanın altında (54,642 $) · coinlerin %65'i yükseliş yapısında
+- **Piyasa:** 😐 KARARSIZLIK · BTC 51,418.08 · günlük trend **yukarı**
+- **Zemin:** 🟡 **ORTA** — en fazla tek küçük işlem · BTC 50 günlük ortalamanın altında (54,642 $) · coinlerin %79'i yükseliş yapısında
 - **Alım kapısı:** ✅ **AÇIK**
 - **Pozisyon boyutu:** normalin **×0.5**'i (işlem başı risk kasanın %0,5'i × 0.5)
-- **Acil çıkış:** BTC 15 dakikalık kapanış 48,226.85 altına inerse açık pozisyonları kapat
+- **Acil çıkış:** BTC 15 dakikalık kapanış 50,771.47 altına inerse açık pozisyonları kapat
 
 <details><summary>Planlar</summary>
 
@@ -18,8 +18,7 @@ Bütün parçalar tek sayfada. **Karar yalnız 1. bölümdedir;** ötekiler izle
 
 | Coin | Tür (süre) | Alım | Stop | Hedef 1 | Hedef 2 | Boyut |
 |---|---|---|---|---|---|---|
-| **MEME** | 4 saatlik ⭐ (3 gün) | 0.00038230 – 0.00039500 | 0.00036732 (−%5.5) | 0.00043131 | 0.00047397 | tam |
-| **BANK** | 4 saatlik ⭐ (3 gün) | 0.014900 – 0.015900 | 0.014152 (−%8.1) | 0.017896 | 0.020391 | yarım |
+| **BANK** | 4 saatlik ⭐ (3 gün) | 0.015918 – 0.016000 | 0.014229 (−%10.8) | 0.019420 | 0.022880 | yarım |
 
 <sub>⭐ = geri çekilme düşük hacimle (en tutarlı alt tür). Stop altına inerse çık · Hedef 1'de yarısını sat, stopu girişe çek · süre dolarsa çık.</sub>
 
@@ -42,20 +41,20 @@ Hepsi: [canli_iz.md](canli_iz.md)
 | **INIT** | 30.12 07:55 | %+4.2 | **4 saatlik** 0.26215 (%9.9 yukarıda), sonra 1 saatlik (%26) | 12s, günlük | ⬆️ üstünde, %44 altta destek |
 | **W** | 31.12 01:12 | %+4.2 | 🟡 **4 saatlik** 0.00643 (%2.6 yukarıda), sonra 12 saatlik (%48) | 1s | ⬇️ altında, %65 yukarıda engel |
 
-## 3. Kesişim kapısı: direnç ve magicma (31.12.2026 08:50)
+## 3. Kesişim kapısı: direnç ve magicma (31.12.2026 09:08)
 
 ⭐ = direnç ile magicma yakın. 🟡 kapıda, 🟠 kırıyor, 🔴 kırdı. Tamamı: [kapi.md](kapi.md)
 
 | | Coin | Midas | Zaman | Fiyat | Direnç | Kalan | Magicma | Dip | Mum hacmi | Alıcı 6s | Günlük hacim |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 🔴 kırdı | **ARK** | ✅ | günlük | 0.1337 $ (≈6.86 TL) | 0.1348 (≈6.917 TL) | %0.8 | ⭐ 0.14909–0.15342 (+12%) | 0.1269 | 0.4 kat | %45 | 0.6 mn $ |
-| 🟠 kırıyor | **BANANAS31** | — | günlük | 0.005954 $ | 0.005692 | geçti | ⭐ 0.0061–0.006368 (+2%) | 0.00533 | 2.7 kat | %61 | 0.9 mn $ |
-| 🟡 kapıda | **TRX** | ✅ | günlük | 0.2863 $ (≈14.69 TL) | 0.2868 (≈14.72 TL) | %0.2 | ⭐ 0.31405–0.3164 (+10%) | 0.2856 | 0.2 kat | %55 | 15.6 mn $ |
-| 🟡 kapıda | **RUNE** | — | günlük | 0.502 $ | 0.503 | %0.2 | ⭐ 0.55749–0.56639 (+11%) | 0.475 | 0.3 kat | %54 | 0.8 mn $ |
-| 🔴 kırdı | **MMT** | — | 4 saatlik | 0.1545 $ | 0.153 | geçti | ⭐ 0.15066–0.15223 (-2%) | 0.1466 | 0.9 kat | %53 | 2.4 mn $ |
-| 🟡 kapıda | **CKB** | ✅ | 4 saatlik | 0.001291 $ (≈0.06624 TL) | 0.0013 (≈0.0667 TL) | %0.7 | ⭐ 0.0011835–0.001204 (-8%) | 0.001268 | 6.1 kat | %51 | 5.2 mn $ |
-| 🟡 kapıda | **MEGA** | — | 4 saatlik | 0.03789 $ | 0.03856 | %1.8 | ⭐ 0.042255–0.042587 (+12%) | 0.03731 | 0.3 kat | %46 | 0.9 mn $ |
-| 🟡 kapıda | **PORTAL** | — | 4 saatlik | 0.01596 $ | 0.0163 | %2.1 | ⭐ 0.015147–0.015223 (-5%) | 0.01532 | 1.1 kat | %46 | 1.5 mn $ |
+| 🔴 kırdı | **ARK** | ✅ | günlük | 0.134 $ (≈6.873 TL) | 0.1348 (≈6.914 TL) | %0.6 | ⭐ 0.1491–0.15343 (+11%) | 0.1269 | 0.4 kat | %46 | 0.5 mn $ |
+| 🟠 kırıyor | **BANANAS31** | — | günlük | 0.006026 $ | 0.005692 | geçti | ⭐ 0.0061006–0.0063685 (+1%) | 0.00533 | 2.9 kat | %61 | 1.0 mn $ |
+| 🟡 kapıda | **TRX** | ✅ | günlük | 0.2863 $ (≈14.68 TL) | 0.2868 (≈14.71 TL) | %0.2 | ⭐ 0.31405–0.3164 (+10%) | 0.2856 | 0.2 kat | %53 | 15.3 mn $ |
+| 🟡 kapıda | **RUNE** | — | günlük | 0.501 $ | 0.503 | %0.4 | ⭐ 0.55749–0.56638 (+11%) | 0.475 | 0.4 kat | %50 | 0.8 mn $ |
+| 🔴 kırdı | **MMT** | — | 4 saatlik | 0.1527 $ | 0.153 | %0.2 | ⭐ 0.15064–0.15221 (-1%) | 0.1466 | 0.9 kat | %55 | 2.4 mn $ |
+| 🟡 kapıda | **PORTAL** | — | 4 saatlik | 0.01602 $ | 0.0163 | %1.7 | ⭐ 0.015147–0.015223 (-5%) | 0.01532 | 1.3 kat | %49 | 1.5 mn $ |
+| 🟡 kapıda | **MEGA** | — | 4 saatlik | 0.03787 $ | 0.03856 | %1.8 | ⭐ 0.042255–0.042586 (+12%) | 0.03731 | 0.3 kat | %43 | 0.9 mn $ |
+| 🟡 kapıda | **CKB** | ✅ | 4 saatlik | 0.001263 $ (≈0.06478 TL) | 0.0013 (≈0.06668 TL) | %2.9 | ⭐ 0.0011832–0.0012037 (-6%) | 0.001268 | 6.4 kat | %50 | 5.3 mn $ |
 
 <details><summary>Hangi parça hangi sınavda? (sonunda tek sade sistem kalacak)</summary>
 
