@@ -1,0 +1,6 @@
+{"surum": "KOVALAMA-v1", "yazildi": "2026-12-31 12:35 TR (sonuç görülmeden)", "fikir": "Sertan: 3-5 dakikada çok hızlı yükselen coine sinyal anında girme (örnek GNO 31.12: sinyal 75,09, stop 70,86)",
+ "sinyal": "CIKIS-AKILLI-v1 ile aynı: bugünkü modelin arşiv alarmları (seçim 150 gün, sınav son 45 gün) + 28.12'den beri canlı sinyaller; coin başına 12 saatte ilk",
+ "olcu": "h3 = sinyal kapanışı / son 3 dakikanın en düşüğü - 1; h5 = aynısı 5 dakika",
+ "kurallar": {"hemen": "sonraki dakikanın açılışında gir", "ele": "h5 >= e ise hiç girme (e: %4, %6, %8, %10)", "bekle": "h5 >= e ise (e: %4, %6, %8) yükselişin %38 ya da %50'si geri verilen fiyata limit, 30 dakika geçerli; dolmazsa işlem yok; h5 < e ise hemen gir", "teyit": "h5 >= e ise (e: %4, %6, %8) 5 dakika bekle; fiyat hâlâ sinyal fiyatının üstündeyse o fiyattan gir, değilse girme"},
+ "cikis": "stop %6, hedef %10, 24 saat; yön başı %0,20; dolduğu dakikada stop sayılır, hedef sayılmaz",
+ "secim": "seçimde sinyal başına en yüksek katkı (girilmeyen sinyal 0 sayılır) = toplam net / sinyal sayısı", "gecer": "seçimde, sınavda ve canlıda 'hemen'den iyi; elenen/bekletilen sinyallerin 'hemen' neti seçimde ve sınavda < 0", "deneme_sayisi": 1}
