@@ -331,6 +331,12 @@
    "spec_hash": "b0751f9138fa",
    "tarih": "2026-12-31",
    "neden": "1.654 arşiv + 216 canlı sinyal, +%10'a ulaşan 795; 32 birleşim. En iyisi (hacim güçlüyse tut, stop +%8, hacim yarıya inince sat) +%9,80/+%8,89/+%9,04, +%10'da satmak +%9,60; sınavda üstünlük güveni %3. +%10'da hacim güçlü olanların %56'sı, zayıf olanların %48'i +%20 gördü: fark küçük."
+  },
+  {
+   "ad": "ON-PATLAMA-v1 (AMP deseni)",
+   "spec_hash": "66a4635fadea",
+   "tarih": "2026-12-31",
+   "neden": "1.870 sinyal. AMP deseni (ilk patlama + sessizlik + fiyat başa döndü) net +%0,27/−%1,12/+%1,88 (41/49/12 sinyal), sınavda kötü. Not: yalnız 'önceki 26-3 saatte ≥10 kat hacim patlaması var' grubu +%10'u %25/%25/%32 gördü, olmayanlar %20/%17/%19; ama −%5 görme de yüksek ve net kazanç neredeyse aynı (−0,08/+0,14/+1,92'ye karşı −0,21/+0,03/+1,85)."
   }
  ]
 }
