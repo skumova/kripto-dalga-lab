@@ -1,49 +1,40 @@
-# Kripto tarama — 30.12.2026 23:05 TR
+# Kripto tarama — 31.12.2026 03:12 TR
 
 ## Özet
 
-- **Piyasa:** 😐 KARARSIZLIK · BTC 48,417.16 · günlük trend **aşağı**
-- **Zemin:** 🔴 **ZAYIF** — yeni alım önerilmez · BTC 50 günlük ortalamanın altında (54,797 $) · coinlerin %50'i yükseliş yapısında
-- **Alım kapısı:** ⛔ **KAPALI** — BTC 15 dakikalıkta 48,573.63 üstünde kapanırsa açılır
+- **Piyasa:** 😐 KARARSIZLIK · BTC 49,999.98 · günlük trend **yukarı**
+- **Zemin:** 🟡 **ORTA** — en fazla tek küçük işlem · BTC 50 günlük ortalamanın altında (54,642 $) · coinlerin %65'i yükseliş yapısında
+- **Alım kapısı:** ✅ **AÇIK**
 - **Pozisyon boyutu:** normalin **×0.5**'i (işlem başı risk kasanın %0,5'i × 0.5)
-- **Acil çıkış:** BTC 15 dakikalık kapanış 48,198.09 altına inerse açık pozisyonları kapat
+- **Acil çıkış:** BTC 15 dakikalık kapanış 48,226.85 altına inerse açık pozisyonları kapat
 
 ## 🧠 Piyasa psikolojisi
 
-Aşırı korku: geçmişte **BTC** tepki verme eğiliminde, **altcoinler ise zayıf kaldı** → alt boyutu yarıya indir; tepki oyunu oynanacaksa BTC/ETH tercih et.
+Aşırı korku: geçmişte **BTC** tepki verme eğiliminde, **altcoinler ise zayıf kaldı** → alt boyutu yarıya indir; tepki oyunu oynanacaksa BTC/ETH tercih et. Fonlama negatif: short'lar kalabalık — geçmişte BTC 7 günde ortalama +%2,7 (sıkışma). BTC lehine bir işaret.
 
 | Ölçü | Şu an | Ne söylüyor |
 |---|---|---|
-| Korku & Açgözlülük | 10 (Extreme Fear) · dün 12 · 30g ort. 10 | aşırı korku — geçmişte BTC'de tepki eğilimi (7g ort. +%1,1), altlar ise zayıf kaldı (−%1,2) |
-| Fonlama (kaldıraç yönü) | piyasa %+0.0023 / 8s · altlar %+0.0000 · pozitif kontrat %59 | dengeli — kaldıraç ne yönde aşırı değil |
-| Açık pozisyon (BTC vadeli, 24s) | OI %+3.3 · fiyat %+1.0 | yeni long'lar giriyor — yükseliş kaldıraçla besleniyor |
-| Tasfiyeler (24s) | long 2.1M$ · short 3.9M$ (long payı %35) | dengeli |
-| Kalabalık vs büyük oyuncular (BTC) | hesap L/S 1.32 (z -0.5) · büyük oyuncu pozisyon L/S 1.04 (z +0.3) | belirgin ayrışma yok |
-| Para nerede? (hakimiyet) | BTC %54.2 · stabil coin %13.3 · toplam piyasa 24s %-1.9 | para stabil coine kaçıyor — risk iştahı düşük |
-| Piyasa genişliği | coinlerin %50'i 4H EMA50 üstünde · %3'i 4H aşırı satımda | karışık |
+| Korku & Açgözlülük | 19 (Extreme Fear) · dün 10 · 30g ort. 10 | aşırı korku — geçmişte BTC'de tepki eğilimi (7g ort. +%1,1), altlar ise zayıf kaldı (−%1,2) |
+| Fonlama (kaldıraç yönü) | piyasa %-0.0061 / 8s · altlar %-0.0027 · pozitif kontrat %41 | negatif fonlama: short'lar kalabalık — geçmişte BTC 7g +%2,7, günlerin %59'u artıda (sıkışma yakıtı) |
+| Açık pozisyon (BTC vadeli, 24s) | OI %+6.7 · fiyat %+3.8 | yeni long'lar giriyor — yükseliş kaldıraçla besleniyor |
+| Tasfiyeler (24s) | long 1.6M$ · short 10.1M$ (long payı %13) | short'lar süpürüldü — yükseliş zorla, kovalamak riskli |
+| Kalabalık vs büyük oyuncular (BTC) | hesap L/S 1.17 (z -0.9) · büyük oyuncu pozisyon L/S 1.14 (z +1.2) | büyükler long ekliyor, kalabalık korkuyor — sağlıklı birikim işareti |
+| Para nerede? (hakimiyet) | BTC %54.8 · stabil coin %13.0 · toplam piyasa 24s %+0.1 | nötr |
+| Piyasa genişliği | coinlerin %65'i 4H EMA50 üstünde · %2'i 4H aşırı satımda | karışık |
 
 ## ✅ Alım listesi
-
-*Kapı kapalı: aşağıdaki seviyeler ancak kapı açılınca geçerli.*
 
 **Şimdi alınabilir** (limit emir):
 
 | Coin | Tür (süre) | Alım | Stop | Hedef 1 | Hedef 2 | Boyut |
 |---|---|---|---|---|---|---|
-| **MEME** | 4 saatlik ⭐ (3 gün) | 0.00038165 – 0.00038700 | 0.00036421 (−%5.2) | 0.00042456 | 0.00046479 | tam |
-| **BANK** | 4 saatlik ⭐ (3 gün) | 0.016045 – 0.016600 | 0.014088 (−%13.7) | 0.020792 | 0.025261 | yarım |
-
-**Bekleyen emir** (fiyat %0,5–3 uzakta; gelirse dolsun):
-
-| Coin | Tür (süre) | Alım | Uzaklık | Stop | Hedef 1 | Boyut |
-|---|---|---|---|---|---|---|
-| **NIGHT** | 4 saatlik ⭐ (3 gün) | 0.040198 – 0.041263 | %2.4 | 0.038718 (−%4.9) | 0.044756 | tam |
-| **币安人生** | 4 saatlik ⭐ (3 gün) | 0.558704 – 0.572807 | %2.6 | 0.518939 (−%8.3) | 0.635979 | yarım |
+| **MEME** | 4 saatlik ⭐ (3 gün) | 0.00038230 – 0.00039500 | 0.00036732 (−%5.5) | 0.00043131 | 0.00047397 | tam |
+| **BANK** | 4 saatlik ⭐ (3 gün) | 0.014900 – 0.015900 | 0.014152 (−%8.1) | 0.017896 | 0.020391 | yarım |
 
 <sub>⭐ = geri çekilme düşük hacimle (en tutarlı alt tür). Stop altına inerse çık · Hedef 1'de yarısını sat, stopu girişe çek · süre dolarsa çık.</sub>
 
 ## 👀 Test edilen sinyaller (bilgi — alım listesi değil)
 
-- **🤖 ML ilk 5:** HOME, HAEDAL, CETUS, MEME, SOMI — kötü coinleri ayıklıyor, tek başına kâr ettirdiği kanıtlanmadı; canlı sınav 3 Ocak'a kadar sürüyor · BTC 4H trendi yukarı
+- **🤖 ML ilk 5:** CETUS, HOME, MEME, MAGIC, SOMI — kötü coinleri ayıklıyor, tek başına kâr ettirdiği kanıtlanmadı; canlı sınav 3 Ocak'a kadar sürüyor · BTC 4H trendi yukarı
 
 <sub>Ayrıntılı tablolar: sonuc/anlik_detay.md · Yatırım tavsiyesi değildir.</sub>
