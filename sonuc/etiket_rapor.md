@@ -1,6 +1,6 @@
 # 🧪 Etiket sınavı: direnç, magicma, hacim canlı izde işe yarıyor mu?
 
-31.12.2026 15:10 (TR) · 406/411 kart etiketli
+31.12.2026 15:13 (TR) · 406/411 kart etiketli
 
 ### Geriye dönük bakış (28.12'den beri, bilgi)
 
