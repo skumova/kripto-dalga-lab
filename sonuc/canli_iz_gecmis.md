@@ -1,4 +1,4 @@
-# 👣 İz geçmişi — 31.12.2026 04:41 (TR)
+# 👣 İz geçmişi — 31.12.2026 04:44 (TR)
 
 Sade liste: [canli_iz.md](canli_iz.md) · coin başına ilk sinyal, masraf dahil. Alım listesi değildir.
 
@@ -9,7 +9,7 @@ Sade liste: [canli_iz.md](canli_iz.md) · coin başına ilk sinyal, masraf dahil
 | 04:34 | **PROVE** | hareketli | — | iz | 0.1539 | 0.1429 (%-7.1) | **0.1579** (%+2.6, 04:38) | **0.1405** (%-8.7, 04:38) | — | 🚪 stop 04:38 → %-6.0 | %8.6 | **2/4** | %27 üstte | ✅ kırık | altında (%7) | bekleniyor | ✅ 3+10 gün | 0 |
 | 04:11 | **KMNO** | hareketli | — | iz | 0.01935 | 0.01906 (%-1.5) | **0.01942** (%+0.4, 04:17) | **0.01905** (%-1.6, 04:32) | 0.018189 | 🟢 açık | — | **1/4** | %3 üstte | ✅ kırık | altında (%48) | bekleniyor | yok | 0 |
 | 04:11 | **2Z** | sessiz | ✅ | iz | 0.01308 | 0.01296 (%-0.9) | **0.01311** (%+0.2, 04:15) | **0.01294** (%-1.1, 04:36) | 0.012688 | 🟢 açık | — | **0/4** | %357 üstte | 🟡 %1.0 üstte | altında (%126) | bekleniyor | 3 gün | 0 |
-| 04:09 | **SOMI** | hareketli | ✅ | iz | 0.1848 | 0.1865 (%+0.9) | **0.1916** (%+3.7, 04:32) | **0.1838** (%-0.5, 04:37) | 0.17371 | 🟢 açık | — | **2/4** | ✅ kırık | %4 üstte | ✅ üstünde | bekleniyor | yok | 0 |
+| 04:09 | **SOMI** | hareketli | ✅ | iz | 0.1848 | 0.1865 (%+0.9) | **0.1916** (%+3.7, 04:32) | **0.1838** (%-0.5, 04:37) | 0.17371 | 🟢 açık | — | **2/4** | ✅ kırık | %4 üstte | ✅ üstünde | — | yok | 0 |
 | 04:02 | **JUP** | hareketli | ✅ | iz | 0.2053 | 0.2028 (%-1.2) | **0.2059** (%+0.3, 04:03) | **0.2026** (%-1.3, 04:35) | 0.19298 | 🟢 açık | — | **1/4** | %6 üstte | ✅ kırık | altında (%23) | azaldı (×0.9) | 3 gün | 0 |
 | 03:39 | **ERA** | sessiz | — | iz | 0.0478 | 0.0501 (%+4.8) | **0.0508** (%+6.3, 04:27) | **0.0478** (%+0.0, 03:40) | — | 🚪 tepeden geri çekildi 03:44 → %+0.2 | %6.0 | **1/4** | %62 üstte | ✅ kırık | altında (%30) | ✅ sürüyor (×5.2) | yok | 1 |
 | 03:26 | **MARSCOIN** | hareketli | — | iz | 0.0404 | 0.0409 (%+1.2) | **0.0419** (%+3.7, 04:00) | **0.0403** (%-0.2, 03:27) | 0.037976 | 🟢 açık | — | **0/4** | 🟡 %0.2 üstte | %10 üstte | veri kısa | ✅ sürüyor (×1.1) | yok | 0 |
@@ -415,7 +415,7 @@ Sade liste: [canli_iz.md](canli_iz.md) · coin başına ilk sinyal, masraf dahil
 ## Karne (her sinyal ayrı, araştırma için)
 
 - Tüm izler: 612 sonuçlandı · 60 dk'da +%5 gören 122 · +%10 gören 44 · işlem yapılsa ortalama %-0.54
-- Hafif izler (mail gitmez): 1185 sonuçlandı · 60 dk'da +%5 gören 106 · +%10 gören 49 · işlem yapılsa ortalama %-0.69
+- Hafif izler (mail gitmez): 1186 sonuçlandı · 60 dk'da +%5 gören 106 · +%10 gören 49 · işlem yapılsa ortalama %-0.69
 - Alpha: 158 sonuçlandı · 60 dk'da +%5 gören 53 · +%10 gören 19 · işlem yapılsa ortalama %-0.28
 - Sessiz coinler: 262 sonuçlandı · 60 dk'da +%5 gören 7 · +%10 gören 2 · işlem yapılsa ortalama %-0.79
 - Hareketli coinler: 192 sonuçlandı · 60 dk'da +%5 gören 62 · +%10 gören 23 · işlem yapılsa ortalama %-0.40

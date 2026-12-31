@@ -1,4 +1,4 @@
-# 👣 Canlı iz — 31.12.2026 04:41 (TR)
+# 👣 Canlı iz — 31.12.2026 04:44 (TR)
 
 **🚀 Şu an hacmi artan: 1** · 🟢 aktif: 143 · 🏃 kapandı ama koşuyor: 20 · bugün kapanan: ✅ 6 kazanan, ❌ 6 kaybeden
 
