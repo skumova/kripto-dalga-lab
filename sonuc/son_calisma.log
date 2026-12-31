@@ -1,28 +1,48 @@
-# Geniş liste taraması — 31.12 17:08 TR
+# Kripto tarama — 31.12.2026 19:07 TR
 
-Liste 287 · incelenen 270 (Binance 224, Gate 46) · hacmi 2M üstü 73 · verisi olmayan 11: AI16Z BASED BEAM BNX EOS LAUNCHCOIN OMNI CAT IP TON VANRY
-BTC 50,961.79 · 15m kapanış 50,961.79 · 15m EMA50 50,800.47 · kapı AÇIK
+## Özet
 
-## Hacmi yeterli (≥2M $)
+- **Piyasa:** 😨 KORKU · BTC 49,647.44 · günlük trend **yukarı**
+- **Zemin:** 🔴 **ZAYIF** — yeni alım önerilmez · BTC 50 günlük ortalamanın altında (54,642 $) · coinlerin %48'i yükseliş yapısında
+- **Alım kapısı:** ⛔ **KAPALI** — BTC 15 dakikalıkta 50,725.36 üstünde kapanırsa açılır
+- **Pozisyon boyutu:** normalin **×0.5**'i (işlem başı risk kasanın %0,5'i × 0.5)
+- **Acil çıkış:** BTC 15 dakikalık kapanış 49,645.02 altına inerse açık pozisyonları kapat
 
-| Coin | Veri | Fiyat | Alım | Uzaklık % | Stop | Hedef 1 | Risk % | R1 | Sakin | Hacim M$ | 24s % | 7g % | Günlük üstü |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ALGO | Binance | 0.1155 | 0.111621 – 0.11486 | 0.6 | 0.106336 | 0.1225 | 6.1 | 1.3 | ⭐ | 10.2 | -2.0 | +6.1 | evet |
-| SUPER | Binance | 0.1009 | 0.0957033 – 0.0988227 | 2.1 | 0.0873434 | 0.117102 | 10.2 | 2.0 |  | 2.8 | +0.3 | +14.9 | evet |
-| CETUS | Binance | 0.01451 | 0.0137391 – 0.01451 | 0.0 | 0.0126408 | 0.017092 | 10.5 | 2.0 | ⭐ | 2.1 | +2.0 | +12.7 | evet |
+## 🧠 Piyasa psikolojisi
 
-## Hacmi düşük (0,5–2M $) — kural bu grupta sınanmadı
+Aşırı korku: geçmişte **BTC** tepki verme eğiliminde, **altcoinler ise zayıf kaldı** → alt boyutu yarıya indir; tepki oyunu oynanacaksa BTC/ETH tercih et. Fonlama negatif: short'lar kalabalık — geçmişte BTC 7 günde ortalama +%2,7 (sıkışma). BTC lehine bir işaret.
 
-| Coin | Veri | Fiyat | Alım | Uzaklık % | Stop | Hedef 1 | Risk % | R1 | Sakin | Hacim M$ | 24s % | 7g % | Günlük üstü |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| EGLD | Binance | 2.469 | 2.44384 – 2.469 | 0.0 | 2.3745 | 2.62026 | 3.3 | 2.0 |  | 1.3 | -1.0 | +2.7 | evet |
-| ORCA | Binance | 1.059 | 1.01957 – 1.03876 | 1.9 | 0.982882 | 1.12173 | 4.5 | 2.0 | ⭐ | 0.7 | +1.0 | +10.8 | evet |
-| BERA | Binance | 0.0701 | 0.0673232 – 0.0690009 | 1.6 | 0.0650383 | 0.0744097 | 4.6 | 2.0 | ⭐ | 1.1 | -2.2 | +8.2 | evet |
-| MEME | Binance | 0.000395 | 0.000384608 – 0.000395 | 0.0 | 0.000371206 | 0.000427 | 4.8 | 2.0 | ⭐ | 1.3 | +0.8 | +6.2 | evet |
-| JTO | Binance | 0.1764 | 0.171143 – 0.175325 | 0.6 | 0.164545 | 0.1868 | 5.0 | 1.6 | ⭐ | 0.8 | -3.3 | +10.8 | evet |
-| METIS | Binance | 1.75 | 1.71308 – 1.75 | 0.0 | 1.64377 | 1.90708 | 5.1 | 2.0 | ⭐ | 0.6 | -1.1 | +0.0 | evet |
-| BOME | Binance | 0.0004511 | 0.000434336 – 0.000443313 | 1.7 | 0.000414406 | 0.000468 | 5.6 | 1.2 | ⭐ | 0.6 | -1.0 | +5.4 | evet |
-| ROBO | Binance | 0.00281 | 0.0026343 – 0.00273744 | 2.6 | 0.00252119 | 0.00301524 | 6.1 | 2.0 |  | 2.0 | -1.4 | +12.9 | evet |
-| WIF | Binance | 0.1201 | 0.114097 – 0.116784 | 2.8 | 0.107939 | 0.126 | 6.5 | 1.4 | ⭐ | 0.7 | -0.1 | +5.9 | evet |
+| Ölçü | Şu an | Ne söylüyor |
+|---|---|---|
+| Korku & Açgözlülük | 19 (Extreme Fear) · dün 10 · 30g ort. 10 | aşırı korku — geçmişte BTC'de tepki eğilimi (7g ort. +%1,1), altlar ise zayıf kaldı (−%1,2) |
+| Fonlama (kaldıraç yönü) | piyasa %-0.0036 / 8s · altlar %-0.0127 · pozitif kontrat %16 | negatif fonlama: short'lar kalabalık — geçmişte BTC 7g +%2,7, günlerin %59'u artıda (sıkışma yakıtı) |
+| Açık pozisyon (BTC vadeli, 24s) | OI %-10.3 · fiyat %+1.9 | short'lar kapanıyor — yükseliş zayıf, kalıcılığı şüpheli |
+| Tasfiyeler (24s) | long 8.0M$ · short 99.1M$ (long payı %7) | short'lar süpürüldü — yükseliş zorla, kovalamak riskli |
+| Kalabalık vs büyük oyuncular (BTC) | hesap L/S 1.12 (z -1.0) · büyük oyuncu pozisyon L/S 1.18 (z +1.3) | büyükler long ekliyor, kalabalık korkuyor — sağlıklı birikim işareti |
+| Para nerede? (hakimiyet) | BTC %54.6 · stabil coin %13.0 · toplam piyasa 24s %-1.6 | para stabil coine kaçıyor — risk iştahı düşük |
+| Piyasa genişliği | coinlerin %48'i 4H EMA50 üstünde · %2'i 4H aşırı satımda | karışık |
 
-<sub>Yatırım tavsiyesi değildir.</sub>
+## ✅ Alım listesi
+
+*Kapı kapalı: aşağıdaki seviyeler ancak kapı açılınca geçerli.*
+
+**Şimdi alınabilir** (limit emir):
+
+| Coin | Tür (süre) | Alım | Stop | Hedef 1 | Hedef 2 | Boyut |
+|---|---|---|---|---|---|---|
+| **BIO** | 4 saatlik ⭐ (3 gün) | 0.013006 – 0.013430 | 0.011973 (−%9.4) | 0.014800 | 0.016952 | yarım |
+
+**Bekleyen emir** (fiyat %0,5–3 uzakta; gelirse dolsun):
+
+| Coin | Tür (süre) | Alım | Uzaklık | Stop | Hedef 1 | Boyut |
+|---|---|---|---|---|---|---|
+| **SUPER** | 4 saatlik ⭐ (3 gün) | 0.095895 – 0.099066 | %1.5 | 0.087385 (−%10.4) | 0.117673 | yarım |
+| **BARD** | 4 saatlik ⭐ (3 gün) | 0.094984 – 0.099230 | %2.4 | 0.087634 (−%9.8) | 0.106800 | yarım |
+
+<sub>⭐ = geri çekilme düşük hacimle (en tutarlı alt tür). Stop altına inerse çık · Hedef 1'de yarısını sat, stopu girişe çek · süre dolarsa çık.</sub>
+
+## 👀 Test edilen sinyaller (bilgi — alım listesi değil)
+
+- **🤖 ML ilk 5:** FRAX, BARD, BIO, JST, MMT — kötü coinleri ayıklıyor, tek başına kâr ettirdiği kanıtlanmadı; canlı sınav 3 Ocak'a kadar sürüyor · BTC 4H trendi yukarı
+
+<sub>Ayrıntılı tablolar: sonuc/anlik_detay.md · Yatırım tavsiyesi değildir.</sub>
