@@ -31,7 +31,7 @@ def sina(N, T, m, D, ad, bugun):
     if ter: D.pop(ad)
     return b, r, ter
 def main():
-    t0 = time.time(); T = pd.read_csv(f"{HT.KOK}/veri/gil/iz_alarm.csv", parse_dates=["t"]); T = T[T.model == "eski"]; assert HT.SAHTE or T.coin.nunique() > 100; T["s"] = T.t + pd.to_timedelta(T.m - 720, unit="min"); E = pd.read_csv(C.CSV, parse_dates=["t"]); E = E[(E.guc >= 1) & (E.t < C.simdi() - pd.Timedelta(hours=24, minutes=20)) & ~E.coin.str.contains("·α")]; T = pd.concat([T[["coin", "s", "w", "d", "gr"]], pd.DataFrame(dict(coin=E.coin, s=E.t, w=1., d="canli", gr=E.grup))]); R = []
+    t0 = time.time(); T = pd.read_csv(f"{HT.KOK}/veri/gil/iz_alarm.csv", parse_dates=["t"]); T = T[T.model == "eski"]; assert HT.SAHTE or T.coin.nunique() > 100; T["s"] = T.t + pd.to_timedelta(T.m - 720, unit="min"); E = pd.read_csv(C.CSV, parse_dates=["t"]); E = E[(E.guc >= 1) & (E.t < C.simdi() - pd.Timedelta(hours=24, minutes=20)) & ~E.coin.str.contains("·α")]; T = pd.concat([T[["coin", "s", "w", "d", "gr"]], pd.DataFrame(dict(coin=E.coin, s=E.t, w=1., d="canli", gr=E.grup))], ignore_index=True); R = []
     for _, g in T.sort_values("s").groupby([T.d == "canli", "coin"]):
         son = None
         for r in g.itertuples():
