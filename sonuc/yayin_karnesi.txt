@@ -1,16 +1,16 @@
-YAYINLANAN LİSTE: işlem 37 (14 açık) · coin 31 · kazanan %41 · işlem başı net %+0.04 = -0.07R · aynı sürede ortanca coin %-2.26 · FARK %+2.30
-   gün: 25.12 n=11 -0.51R · 26.12 n=7 -0.42R · 27.12 n=9 +0.49R · 28.12 n=6 +0.31R · 29.12 n=4 -0.08R
-  ⭐ olanlar: işlem 37 (14 açık) · coin 31 · kazanan %41 · işlem başı net %+0.04 = -0.07R · aynı sürede ortanca coin %-2.26 · FARK %+2.30
-   gün: 25.12 n=11 -0.51R · 26.12 n=7 -0.42R · 27.12 n=9 +0.49R · 28.12 n=6 +0.31R · 29.12 n=4 -0.08R
+YAYINLANAN LİSTE: işlem 41 (12 açık) · coin 32 · kazanan %44 · işlem başı net %+0.08 = -0.06R · aynı sürede ortanca coin %-1.91 · FARK %+1.99
+   gün: 25.12 n=11 -0.42R · 26.12 n=7 -0.62R · 27.12 n=9 +0.57R · 28.12 n=6 +0.25R · 29.12 n=6 -0.00R · 30.12 n=2 -0.07R
+  ⭐ olanlar: işlem 41 (12 açık) · coin 32 · kazanan %44 · işlem başı net %+0.08 = -0.06R · aynı sürede ortanca coin %-1.91 · FARK %+1.99
+   gün: 25.12 n=11 -0.42R · 26.12 n=7 -0.62R · 27.12 n=9 +0.57R · 28.12 n=6 +0.25R · 29.12 n=6 -0.00R · 30.12 n=2 -0.07R
   ⭐ olmayanlar işlem yok
-TÜM 4S PLANLAR: işlem 65 (34 açık) · coin 54 · kazanan %49 · işlem başı net %+0.51 = +0.04R · aynı sürede ortanca coin %-2.34 · FARK %+2.85
-   gün: 25.12 n=16 -0.45R · 26.12 n=15 +0.01R · 27.12 n=16 +0.36R · 28.12 n=12 +0.24R · 29.12 n=6 +0.20R
+TÜM 4S PLANLAR: işlem 73 (32 açık) · coin 59 · kazanan %52 · işlem başı net %+1.08 = +0.12R · aynı sürede ortanca coin %-1.90 · FARK %+2.98
+   gün: 25.12 n=16 -0.39R · 26.12 n=15 +0.10R · 27.12 n=16 +0.33R · 28.12 n=12 +0.18R · 29.12 n=9 +0.41R · 30.12 n=5 +0.38R
 --- tüm kayıt
-YAYINLANAN LİSTE: işlem 74 (18 açık) · coin 47 · kazanan %51 · işlem başı net %+1.99 = +0.15R · aynı sürede ortanca coin %-0.93 · FARK %+2.92
-   gün: 21.12 n=20 +0.36R · 22.12 n=7 +0.42R · 23.12 n=11 +0.39R · 24.12 n=4 -0.18R · 25.12 n=6 -0.93R · 26.12 n=7 -0.42R · 27.12 n=9 +0.49R · 28.12 n=6 +0.31R · 29.12 n=4 -0.08R
-  ⭐ olanlar: işlem 71 (18 açık) · coin 45 · kazanan %49 · işlem başı net %+1.70 = +0.11R · aynı sürede ortanca coin %-1.07 · FARK %+2.76
-   gün: 21.12 n=19 +0.31R · 22.12 n=5 +0.14R · 23.12 n=10 +0.54R · 24.12 n=5 -0.35R · 25.12 n=6 -0.93R · 26.12 n=7 -0.42R · 27.12 n=9 +0.49R · 28.12 n=6 +0.31R · 29.12 n=4 -0.08R
-  ⭐ olmayanlar: işlem 13 (2 açık) · coin 12 · kazanan %77 · işlem başı net %+5.79 = +0.75R · aynı sürede ortanca coin %+0.30 · FARK %+5.49
+YAYINLANAN LİSTE: işlem 78 (15 açık) · coin 47 · kazanan %51 · işlem başı net %+1.75 = +0.13R · aynı sürede ortanca coin %-0.79 · FARK %+2.53
+   gün: 21.12 n=20 +0.36R · 22.12 n=7 +0.42R · 23.12 n=10 +0.41R · 24.12 n=4 -0.16R · 25.12 n=7 -0.79R · 26.12 n=7 -0.62R · 27.12 n=9 +0.57R · 28.12 n=6 +0.25R · 29.12 n=6 -0.00R · 30.12 n=2 -0.07R
+  ⭐ olanlar: işlem 75 (15 açık) · coin 45 · kazanan %49 · işlem başı net %+1.46 = +0.09R · aynı sürede ortanca coin %-0.94 · FARK %+2.39
+   gün: 21.12 n=19 +0.31R · 22.12 n=5 +0.14R · 23.12 n=9 +0.58R · 24.12 n=5 -0.34R · 25.12 n=7 -0.79R · 26.12 n=7 -0.62R · 27.12 n=9 +0.57R · 28.12 n=6 +0.25R · 29.12 n=6 -0.00R · 30.12 n=2 -0.07R
+  ⭐ olmayanlar: işlem 13 (2 açık) · coin 12 · kazanan %77 · işlem başı net %+5.79 = +0.75R · aynı sürede ortanca coin %+0.47 · FARK %+5.32
    gün: 21.12 n=3 +1.20R · 22.12 n=3 +1.21R · 23.12 n=7 +0.36R
-TÜM 4S PLANLAR: işlem 131 (40 açık) · coin 85 · kazanan %56 · işlem başı net %+2.17 = +0.18R · aynı sürede ortanca coin %-1.46 · FARK %+3.63
-   gün: 16.12 n=4 +0.66R · 17.12 n=1 -1.05R · 18.12 n=2 +0.73R · 19.12 n=8 -0.79R · 20.12 n=14 +0.23R · 21.12 n=15 +0.68R · 22.12 n=9 +0.73R · 23.12 n=10 +0.34R · 24.12 n=9 -0.02R · 25.12 n=10 -0.58R · 26.12 n=15 +0.01R · 27.12 n=16 +0.36R · 28.12 n=12 +0.24R · 29.12 n=6 +0.20R
+TÜM 4S PLANLAR: işlem 139 (37 açık) · coin 89 · kazanan %56 · işlem başı net %+2.36 = +0.21R · aynı sürede ortanca coin %-1.22 · FARK %+3.58
+   gün: 16.12 n=4 +0.66R · 17.12 n=1 -1.05R · 18.12 n=2 +0.73R · 19.12 n=8 -0.79R · 20.12 n=14 +0.23R · 21.12 n=15 +0.68R · 22.12 n=9 +0.73R · 23.12 n=9 +0.36R · 24.12 n=10 +0.02R · 25.12 n=10 -0.52R · 26.12 n=15 +0.10R · 27.12 n=16 +0.33R · 28.12 n=12 +0.18R · 29.12 n=9 +0.41R · 30.12 n=5 +0.38R
