@@ -1,15 +1,15 @@
-## 📈 KTS-v2 — 30.12.2026 günlük hedef (AKTİF)
+## 📈 KTS-v2 — 31.12.2026 günlük hedef (AKTİF)
 
 🔒 Stabil sürüm kilitli · spec `5ee81cd370e9` · kod `04e49935fabc`
 
-**Canlı karne** (başlangıç 14.12.2026): KTS **%+0.1** · aynı dönem BTC/ETH 50/50 al-tut %+8.1
+**Canlı karne** (başlangıç 14.12.2026): KTS **%+0.4** · aynı dönem BTC/ETH 50/50 al-tut %+12.3
 
-Varyant **T3_TREND_VOL_VIX** · karar 29.12.2026 kapanışı · VIX (önceki ABD kapanışı) **15.4**
+Varyant **T3_TREND_VOL_VIX** · karar 30.12.2026 kapanışı · VIX (önceki ABD kapanışı) **15.6**
 
 | Varlık | Fiyat | Trend oyu | Bugünkü hedef | Dünkü hedef | Yapılacak |
 |---|---|---|---|---|---|
-| BTC | 48,074.98 | 1/4 | **%4** | %4 | değişiklik yok |
-| ETH | 1,537.75 | 1/4 | **%5** | %5 | değişiklik yok |
+| BTC | 49,999.98 | 1/4 | **%4** | %4 | değişiklik yok |
+| ETH | 1,596.18 | 1/4 | **%5** | %5 | değişiklik yok |
 | USDT | | | **%91** | | |
 
 **Örnek 1,000 USDT kasa için:** BTC ≈ 43 USDT · ETH ≈ 47 USDT · USDT ≈ 910
@@ -19,8 +19,8 @@ Pozisyon tek bir stopla değil, 4 trend eşiğiyle kademeli değişir. **Günlü
 
 | Varlık | Fiyat | SMA20 | SMA50 | SMA100 | SMA200 |
 |---|---|---|---|---|---|
-| BTC | 48,074.98 | 🟢 47,114.76 | 🔴 54,548.93 | 🔴 68,127.18 | 🔴 68,229.22 |
-| ETH | 1,537.75 | 🟢 1,499.71 | 🔴 1,615.19 | 🔴 2,044.06 | 🔴 2,035.18 |
+| BTC | 49,999.98 | 🟢 47,268.75 | 🔴 54,073.01 | 🔴 67,760.98 | 🔴 68,156.93 |
+| ETH | 1,596.18 | 🟢 1,507.05 | 🔴 1,606.05 | 🔴 2,032.26 | 🔴 2,034.75 |
 
 🟢 fiyat eşiğin üstünde (o oy pozitif) · 🔴 altında. Ek olarak: oynaklık yükselirse pay küçülür; VIX > 25 olursa yarıya, > 35 olursa sıfıra iner.
 
