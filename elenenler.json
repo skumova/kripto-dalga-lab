@@ -325,6 +325,12 @@
    "spec_hash": "c2a06c736356",
    "tarih": "2026-12-31",
    "neden": "988+668 arşiv, 332 canlı sinyal; 14 kural. 5 dk'da hızlı yükselmiş sinyalleri elemek, geri çekilme ya da teyit beklemek ortalamayı anlamlı değiştirmiyor (en iyi eleme: −%0,11/+%0,07/+%1,70; hemen: −%0,16/+%0,07/+%1,69). 10 dk içinde stop oranı ise %0-2'den %18-37'ye çıkıyor. Risk düzeni olarak ≥%6'da 5 dk teyit listeye giriş kuralı yapıldı."
+  },
+  {
+   "ad": "HEDEF-UZAT-v1 (+%10'da satma, stopu yükselt)",
+   "spec_hash": "b0751f9138fa",
+   "tarih": "2026-12-31",
+   "neden": "1.654 arşiv + 216 canlı sinyal, +%10'a ulaşan 795; 32 birleşim. En iyisi (hacim güçlüyse tut, stop +%8, hacim yarıya inince sat) +%9,80/+%8,89/+%9,04, +%10'da satmak +%9,60; sınavda üstünlük güveni %3. +%10'da hacim güçlü olanların %56'sı, zayıf olanların %48'i +%20 gördü: fark küçük."
   }
  ]
 }
