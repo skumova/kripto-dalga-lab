@@ -69,7 +69,11 @@ def kural(gr):
     k = json.load(open(KUR)) if os.path.exists(KUR) else {}
     return k.get(gr) or VARS
 def seviye(g, tp, q): return max((1 - q[0]) * g, (1 - q[2]) * tp if tp >= (1 + q[1]) * g else 0)
-FTY = f"{HT.OUT}/canli_iz_fitil.json"; HIZ = .06      # KOVALAMA: 5 dakikada >= %6 yükselmişse listeye hemen girmez, 5 dakika teyit beklenir
+FTY = f"{HT.OUT}/canli_iz_fitil.json"; GKJ = f"{HT.OUT}/iz_giris_kural.json"
+def giris_kural():
+    """Her gün giris_ogren'in sınadığı giriş kuralı: (eşik, bekleme dk); None = hemen gir. Dosya yoksa %6 / 5 dakika."""
+    k = json.load(open(GKJ)) if os.path.exists(GKJ) else dict(esik=.06, bekle=5); return (k["esik"], int(k["bekle"])) if k.get("esik") else None
+HIZ, BEK = giris_kural() or (99., 0)      # son 5 dakikada >= HIZ yükselmişse listeye hemen girmez, BEK dakika teyit beklenir
 FT = json.load(open(FTY)) if os.path.exists(FTY) else {}
 def hiz5(u, t):
     """Sinyal kapanışı / son 5 dakikanın en düşüğü - 1"""
@@ -88,10 +92,10 @@ def kartlar(E, buf, eski):
         an = f"{x.coin}|{t}"; hz = None; t_k, f_k = t, float(x.fiyat); u = buf.get(x.coin + "USDT")
         if an in FT: continue
         if t >= pd.Timestamp("2026-12-31 09:30") and u is not None and len(u) and u.index[0] < t - 5 * DK and (h5 := hiz5(u, t)) >= HIZ:
-            if u.index[-1] < t + 5 * DK: continue      # teyit bekleniyor; sonraki turda yeniden bakılır
-            f5 = float(u.c.asof(t + 5 * DK))
+            if u.index[-1] < t + BEK * DK: continue      # teyit bekleniyor; sonraki turda yeniden bakılır
+            f5 = float(u.c.asof(t + BEK * DK))
             if not f5 > f_k: FT[an] = dict(coin=x.coin, t=str(t), midas=bool(x.midas), f0=f_k, f5=f5, h5=h5); continue
-            hz = dict(t0=str(t), f0=f_k, h5=h5); t_k, f_k = t + 5 * DK, f5
+            hz = dict(t0=str(t), f0=f_k, h5=h5); t_k, f_k = t + BEK * DK, f5
         K_.append(dict(kural=kural(x.grup), coin=x.coin, t=str(t_k), hizli=hz, grup=x.grup, guc=int(x.guc), midas=bool(x.midas), ilk=f_k, giris=None, tekrar=[], durum="açık", neden="", tepe=0., dip=0., simdi=0., cikis=None, sonuc=None, son=str(t), hafif=[str(hf.t.iloc[0]), float(hf.fiyat.iloc[0])] if len(hf) else None, bildirim=["yeni"] if eski is None else []))
     for k in K_:
         u = buf.get(k["coin"] + "USDT"); t = pd.Timestamp(k["t"])
@@ -230,7 +234,7 @@ def main(tur=None):
                 no_ = iz_say(E, r.coin, son)[0]; k_ = next((k for k in reversed(KL) if k["coin"] == r.coin and (k["durum"] == "açık" or pd.Timestamp(k["t"]) > son - pd.Timedelta(hours=24))), None); ilk_ = [("İlk iz", f"{pd.Timestamp(k_['t'])+TR:%d.%m %H:%M} · {k_['ilk']:.5g} $ (ondan beri %{100*(p/k_['ilk']-1):+.1f})")] if k_ else []
                 OZ.append(dict(c=r.coin, m=r.coin in HT.MIDAS, p=p, d=r.d60, h=r.h15, a=r.a15, no=no_, y=ET.dirhucre(DB[r.coin], p).split(" | ")[0]))
                 h5_ = hiz5(U[r.coin], son)
-                return ET.tablo(f"⏳ **{r.coin}** — {rk(no_)}, hızlı mum: HEMEN GİRME" if h5_ >= HIZ else f"{'🔔' if no_ >= 3 else '👣'} **{r.coin}** — {rk(no_)}", [*([("Uyarı", f"son 5 dakikada %{100*h5_:+.0f} yükseldi; 5 dakika teyit bekleniyor, sonucu ayrıca gelecek")] if h5_ >= HIZ else []), *sira(E, KL, r.coin, son, True)[1], ("Saat", f"{son+TR:%H:%M}"), ("Güç", g_), ("Tür", {"hareketli": "⚡ hareketli coin", "sessiz": "sessiz coin"}.get(r.gr, r.gr)), *ilk_, ("Midas", ET.mid(r.coin in HT.MIDAS)), ("Fiyat", f"{p:.5g} $"), ("Fiyat değişimi, son 60 dk", f"%{100*r.d60:+.1f}"), ("Hacim, son 15 dk", f"normalin {r.h15:.0f} katı"), ("Alıcı payı, son 15 dk", f"%{100*r.a15:.0f}"), *ET.dbs_sat(DB[r.coin], p)])
+                return ET.tablo(f"⏳ **{r.coin}** — {rk(no_)}, hızlı mum: HEMEN GİRME" if h5_ >= HIZ else f"{'🔔' if no_ >= 3 else '👣'} **{r.coin}** — {rk(no_)}", [*([("Uyarı", f"son 5 dakikada %{100*h5_:+.0f} yükseldi; {BEK} dakika teyit bekleniyor, sonucu ayrıca gelecek")] if h5_ >= HIZ else []), *sira(E, KL, r.coin, son, True)[1], ("Saat", f"{son+TR:%H:%M}"), ("Güç", g_), ("Tür", {"hareketli": "⚡ hareketli coin", "sessiz": "sessiz coin"}.get(r.gr, r.gr)), *ilk_, ("Midas", ET.mid(r.coin in HT.MIDAS)), ("Fiyat", f"{p:.5g} $"), ("Fiyat değişimi, son 60 dk", f"%{100*r.d60:+.1f}"), ("Hacim, son 15 dk", f"normalin {r.h15:.0f} katı"), ("Alıcı payı, son 15 dk", f"%{100*r.a15:.0f}"), *ET.dbs_sat(DB[r.coin], p)])
             for t, r in HF.iterrows():
                 if (r.coin, sa) in hafif: continue
                 hafif.add((r.coin, sa)); degis = True; E = pd.concat([E, pd.DataFrame([dict(t=str(t), coin=r.coin, grup=r.gr, q24=r.q24, midas=r.coin in HT.MIDAS, guc=0, puan=r.p, fiyat=U[r.coin].c.iloc[-1], d60=r.d60)])], ignore_index=True)
@@ -242,10 +246,10 @@ def main(tur=None):
         KL = kartlar(E, buf, KL); mesaj = []
         for k in KL:
             if k.get("hizli") and "teyit" not in k["bildirim"]:
-                z = k["hizli"]; k["bildirim"].append("teyit"); degis = True; mesaj.append(ET.tablo(f"✅ **{k['coin']}** — hızlı mum teyit aldı, listeye girdi", [*sira(E, KL, k["coin"], son)[1], ("Midas", ET.mid(k["midas"])), ("İz fiyatı", f"{pd.Timestamp(z['t0'])+TR:%H:%M} · {z['f0']:.5g} $ (5 dakikada %{100*z['h5']:+.0f} yükselmişti)"), ("Listeye giriş fiyatı", f"{pd.Timestamp(k['t'])+TR:%H:%M} · {k['ilk']:.5g} $"), ("Anlamı", "5 dakika sonra fiyat hâlâ yukarıda; yine de riskli, sert dönebilir")]))
+                z = k["hizli"]; k["bildirim"].append("teyit"); degis = True; mesaj.append(ET.tablo(f"✅ **{k['coin']}** — hızlı mum teyit aldı, listeye girdi", [*sira(E, KL, k["coin"], son)[1], ("Midas", ET.mid(k["midas"])), ("İz fiyatı", f"{pd.Timestamp(z['t0'])+TR:%H:%M} · {z['f0']:.5g} $ (5 dakikada %{100*z['h5']:+.0f} yükselmişti)"), ("Listeye giriş fiyatı", f"{pd.Timestamp(k['t'])+TR:%H:%M} · {k['ilk']:.5g} $"), ("Anlamı", f"{BEK} dakika sonra fiyat hâlâ yukarıda; yine de riskli, sert dönebilir")]))
         for z in FT.values():
             if not z.get("mail"):
-                z["mail"] = True; degis = True; json.dump(FT, open(FTY, "w"), ensure_ascii=False, indent=0); mesaj.append(ET.tablo(f"🕯️ **{z['coin']}** — fitil kaldı, listeye alınmadı", [*sira(E, KL, z["coin"], son)[1], ("Midas", ET.mid(z["midas"])), ("İz fiyatı", f"{pd.Timestamp(z['t'])+TR:%H:%M} · {z['f0']:.5g} $ (5 dakikada %{100*z['h5']:+.0f} yükselmişti)"), ("5 dakika sonra", f"{z['f5']:.5g} $ (%{100*(z['f5']/z['f0']-1):+.1f})")]))
+                z["mail"] = True; degis = True; json.dump(FT, open(FTY, "w"), ensure_ascii=False, indent=0); mesaj.append(ET.tablo(f"🕯️ **{z['coin']}** — fitil kaldı, listeye alınmadı", [*sira(E, KL, z["coin"], son)[1], ("Midas", ET.mid(z["midas"])), ("İz fiyatı", f"{pd.Timestamp(z['t'])+TR:%H:%M} · {z['f0']:.5g} $ (5 dakikada %{100*z['h5']:+.0f} yükselmişti)"), (f"{BEK} dakika sonra", f"{z['f5']:.5g} $ (%{100*(z['f5']/z['f0']-1):+.1f})")]))
         for k in KL:
             if k.get("kir") is None and k["coin"] in S:
                 z = S[k["coin"]]; h_ = pd.Timestamp(k["t"]).floor("h")

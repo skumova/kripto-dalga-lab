@@ -1,0 +1,7 @@
+{"surum": "GIRIS-CIKIS-OGREN-v1", "yazildi": "2026-12-31 15:00 TR (sonuç görülmeden)", "amac": "Giriş ve çıkış kuralının her gün arşiv + canlıda yakalanan sinyallerin gerçek sonucuyla kendini yenilemesi",
+ "sinyal": "bugünkü modelin arşiv alarmları (seçim 150 gün, sınav son 45 gün) + canlı izler (guc>=1, en az 24 saat geçmiş, Alpha hariç); coin başına 12 saatte ilk",
+ "giris_adaylari": {"esik": [0.04, 0.06, 0.08, 0.10], "bekle_dk": [3, 5, 10], "ayrica": "hiç bekletme (hemen gir)"}, "giris_kural": "5 dk yükselişi >= eşik ise bekle_dk bekle; fiyat iz fiyatının üstündeyse o andaki açılıştan gir, değilse girme (0 sayılır)",
+ "cikis_adaylari": "spec_cikis.json ızgarası + mevcut; grup başına (sessiz, hareketli); şampiyon girişle",
+ "secim": "seçim döneminde sinyal başına ağırlıklı net en yüksek tek aday sınava girer",
+ "terfi": "adayın şampiyona farkı: seçimde > 0; sınavda gün bloklu 2000 yeniden örneklemde farkın pozitif olma payı >= 0,90; canlıda >= 0 ve o grupta en az 100 canlı sinyal; AYNI aday art arda 3 ayrı gün geçmeli",
+ "masraf": "yön başı %0,20", "yetki": "CIKIS-OGREN-v1 artık yalnız rapor yazar; çıkış kuralını yalnız bu modül değiştirir (daha sıkı kapı). Alım izni değildir."}
