@@ -1,4 +1,4 @@
-# 🧭 Tek platform — 01.01.2027 19:09 (TR)
+# 🧭 Tek platform — 01.01.2027 19:13 (TR)
 
 Bütün parçalar tek sayfada. **Karar yalnız 1. bölümdedir;** ötekiler izlemedir.
 
@@ -40,25 +40,25 @@ Hepsi: [canli_iz.md](canli_iz.md)
 
 | Coin | İlk sinyal | Şimdi | Önündeki ilk direnç | Geçtiği dirençler | Magicma |
 |---|---|---|---|---|---|
-| **COTI** | 01.01 00:47 | %+2.2 | 🟡 **1 saatlik** 0.00561 (%0.0 yukarıda), sonra 4 saatlik (%0.7) | yok | ⬇️ altında, %90 yukarıda engel |
-| **ZK** | 01.01 08:03 | %+0.9 | ✅ önü açık | 1s, 4s, 12s, günlük | ⬇️ altında, %40 yukarıda engel |
-| **MANTA** | 01.01 13:18 | %+0.8 | **günlük** 0.03137 (%8.7 yukarıda), sonra 4 saatlik (%9.3) | 1s | ⬇️ altında, %76 yukarıda engel |
+| **COTI** | 01.01 00:47 | %+2.7 | 🟡 **4 saatlik** 0.00565 (%0.2 yukarıda), sonra 12 saatlik (%5.7) | 1s | ⬇️ altında, %89 yukarıda engel |
+| **HMSTR** | 01.01 19:04 | %+2.5 | 🟡 **12 saatlik** 0.000102 (%2.2 yukarıda), sonra günlük (%44) | 1s, 4s | ⬇️ altında, %38 yukarıda engel |
+| **ZK** | 01.01 08:03 | %+1.3 | ✅ önü açık | 1s, 4s, 12s, günlük | ⬇️ altında, %39 yukarıda engel |
+| **MANTA** | 01.01 13:18 | %+0.7 | **günlük** 0.03137 (%8.8 yukarıda), sonra 4 saatlik (%9.4) | 1s | ⬇️ altında, %76 yukarıda engel |
 | **ANIME** | 01.01 00:55 | %+0.7 | 🟡 **12 saatlik** 0.002081 (%1.4 yukarıda), sonra 4 saatlik (%1.5) | 1s | ⬇️ altında, %26 yukarıda engel |
-| **COW** | 01.01 10:02 | %+0.5 | ✅ önü açık | 1s, 4s, 12s, günlük | ⬆️ üstünde, %14 altta destek |
-| **HMSTR** | 01.01 19:04 | %+0.2 | 🟡 **4 saatlik** 9.85e-05 (%0.9 yukarıda), sonra 12 saatlik (%4.5) | 1s | ⬇️ altında, %41 yukarıda engel |
+| **COW** | 01.01 10:02 | %+0.7 | ✅ önü açık | 1s, 4s, 12s, günlük | ⬆️ üstünde, %14 altta destek |
 | **AIXBT** | 01.01 13:46 | %+0.1 | 🟡 **1 saatlik** 0.01076 (%0.6 yukarıda), sonra 4 saatlik (%2.0) | yok | ⬇️ altında, %52 yukarıda engel |
 | **ROSE** | 01.01 14:34 | %+0.0 | 🟡 **1 saatlik** 0.00311 (%0.3 yukarıda), sonra 4 saatlik (%14) | yok | ⬇️ altında, %88 yukarıda engel |
-| **WLFI** | 01.01 10:02 | %+0.0 | 🟡 **12 saatlik** 0.0068 (%1.5 yukarıda), sonra 4 saatlik (%4.5) | 1s | ⬇️ altında, %493 yukarıda engel |
-| **EDEN** | 01.01 09:25 | %-0.4 | **1 saatlik** 0.057 (%22 yukarıda), sonra 4 saatlik (%49) | yok | ⬇️ altında, %20 yukarıda engel |
+| **WCT** | 01.01 01:04 | %-0.7 | 🟡 **4 saatlik** 0.0234 (%0.9 yukarıda), sonra 1 saatlik (%1.8) | yok | ⬇️ altında, %41 yukarıda engel |
+| **TNSR** | 01.01 18:56 | %-0.8 | **12 saatlik** 0.0365 (%177 yukarıda), sonra günlük (%180) | 1s, 4s | ⬇️ altında, %101 yukarıda engel |
 
-## 3. Kesişim kapısı: direnç ve magicma (01.01.2027 19:08)
+## 3. Kesişim kapısı: direnç ve magicma (01.01.2027 19:12)
 
 ⭐ = direnç ile magicma yakın. 🟡 kapıda, 🟠 kırıyor, 🔴 kırdı. Tamamı: [kapi.md](kapi.md)
 
 | | Coin | Midas | Zaman | Fiyat | Direnç | Kalan | Magicma | Dip | Mum hacmi | Alıcı 6s | Günlük hacim |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 🟠 kırıyor | **BANANAS31** | — | günlük | 0.005828 $ | 0.005692 | geçti | ⭐ 0.006078–0.0063423 (+4%) | 0.00533 | 0.9 kat | %48 | 0.5 mn $ |
-| 🟠 kırıyor | **TRX** | ✅ | günlük | 0.2869 $ (≈14.84 TL) | 0.2868 (≈14.83 TL) | geçti | ⭐ 0.31374–0.31602 (+9%) | 0.2856 | 0.8 kat | %57 | 14.7 mn $ |
+| 🟠 kırıyor | **BANANAS31** | — | günlük | 0.005836 $ | 0.005692 | geçti | ⭐ 0.0060781–0.0063424 (+4%) | 0.00533 | 0.9 kat | %47 | 0.5 mn $ |
+| 🟡 kapıda | **TRX** | ✅ | günlük | 0.2868 $ (≈14.83 TL) | 0.2868 (≈14.83 TL) | %0.0 | ⭐ 0.31374–0.31602 (+9%) | 0.2856 | 0.8 kat | %56 | 14.7 mn $ |
 
 <details><summary>Hangi parça hangi sınavda? (sonunda tek sade sistem kalacak)</summary>
 
