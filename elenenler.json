@@ -343,6 +343,12 @@
    "spec_hash": "53b054a26a9b",
    "tarih": "2027-01-01",
    "neden": "527 coin, 6 ay dakika verisi, 20 aday. TLM tipi sessiz alım: +%10 görme %6-9 (rastgele sessiz an %5), sınavda net −%0,5..−%1,3; günde çok sayıda yanlış iz. AMP tipi sessizlikten patlama (≥50 kat): +%10 görme %19 (rastgelenin 4 katı) ama %51'i −%5'i de görüyor, sınavda net −%1,30. Seçilen aday 54 sinyal, net −%0,54, güven %54."
+  },
+  {
+   "ad": "PIYASA-SUZGEC-v1 (iz anında BTC yönü)",
+   "spec_hash": "1f3623afd737",
+   "tarih": "2027-01-02",
+   "neden": "1.934 sinyal (937/635/362), 12 süzgeç. BTC'nin son 1/4/24 saatte artıda olması izleri iyileştirmiyor (4 saat artıda: −%1,29/+%0,02/+%0,37; değilken +%1,48/+%0,39/+%0,96). Seçilen 'BTC sakin' sınavda %48 güven. Kayıp, iz anındaki yönden değil sonradan gelen ani BTC düşüşünden; takibe yalnız uyarı (btc_sok) eklendi."
   }
  ]
 }
