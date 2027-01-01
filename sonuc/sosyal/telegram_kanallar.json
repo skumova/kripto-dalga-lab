@@ -13,8 +13,10 @@
   "BRICSNews",
   "ButterNetworkio",
   "CryptoHayes",
+  "GarrettBullish",
   "KyleSamani",
-  "machibigbrother"
+  "machibigbrother",
+  "zachxbt"
  ],
  "takip": [
   "lookonchainchannel",
@@ -23,31 +25,31 @@
   "wublockchainenglish",
   "cointelegraph"
  ],
- "guncelleme": "2027-01-01T08:53Z",
+ "guncelleme": "2027-01-01T20:59Z",
  "durum": {
   "WatcherGuru": {
    "son": "2027-01-01 07:58",
-   "ay": 430,
+   "ay": 421,
    "aktif": true
   },
   "cointelegraph": {
-   "son": "2027-01-01 08:36",
-   "ay": 368,
+   "son": "2027-01-01 20:01",
+   "ay": 363,
    "aktif": true
   },
   "wublockchainenglish": {
-   "son": "2027-01-01 07:37",
-   "ay": 310,
+   "son": "2027-01-01 15:39",
+   "ay": 308,
    "aktif": true
   },
   "lookonchainchannel": {
    "son": "2027-01-01 08:50",
-   "ay": 303,
+   "ay": 298,
    "aktif": true
   },
   "binance_announcements": {
    "son": "2026-12-31 11:02",
-   "ay": 96,
+   "ay": 93,
    "aktif": true
   },
   "whale_alert": {
