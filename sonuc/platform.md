@@ -1,4 +1,4 @@
-# 🧭 Tek platform — 01.01.2027 17:09 (TR)
+# 🧭 Tek platform — 01.01.2027 17:12 (TR)
 
 Bütün parçalar tek sayfada. **Karar yalnız 1. bölümdedir;** ötekiler izlemedir.
 
@@ -49,14 +49,14 @@ Hepsi: [canli_iz.md](canli_iz.md)
 | **REZ** | 01.01 05:49 | %-0.0 | 🟡 **1 saatlik** 0.00253 (%0.4 yukarıda), sonra günlük (%62) | 4s, 12s | ⬇️ altında, %30 yukarıda engel |
 | **ZKC** | 01.01 03:10 | %-0.2 | **günlük** 0.0429 (%130 yukarıda) | 1s, 4s, 12s | ⬇️ altında, %66 yukarıda engel |
 
-## 3. Kesişim kapısı: direnç ve magicma (01.01.2027 17:08)
+## 3. Kesişim kapısı: direnç ve magicma (01.01.2027 17:11)
 
 ⭐ = direnç ile magicma yakın. 🟡 kapıda, 🟠 kırıyor, 🔴 kırdı. Tamamı: [kapi.md](kapi.md)
 
 | | Coin | Midas | Zaman | Fiyat | Direnç | Kalan | Magicma | Dip | Mum hacmi | Alıcı 6s | Günlük hacim |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 🟠 kırıyor | **BANANAS31** | — | günlük | 0.00593 $ | 0.005692 | geçti | ⭐ 0.0060788–0.0063431 (+3%) | 0.00533 | 0.8 kat | %56 | 0.6 mn $ |
-| 🟠 kırıyor | **TRX** | ✅ | günlük | 0.2872 $ (≈14.85 TL) | 0.2868 (≈14.83 TL) | geçti | ⭐ 0.31374–0.31603 (+9%) | 0.2856 | 0.3 kat | %51 | 8.4 mn $ |
+| 🟠 kırıyor | **BANANAS31** | — | günlük | 0.005919 $ | 0.005692 | geçti | ⭐ 0.0060788–0.006343 (+3%) | 0.00533 | 0.8 kat | %57 | 0.6 mn $ |
+| 🟠 kırıyor | **TRX** | ✅ | günlük | 0.2873 $ (≈14.85 TL) | 0.2868 (≈14.82 TL) | geçti | ⭐ 0.31374–0.31603 (+9%) | 0.2856 | 0.3 kat | %51 | 8.4 mn $ |
 
 <details><summary>Hangi parça hangi sınavda? (sonunda tek sade sistem kalacak)</summary>
 
