@@ -1,0 +1,6 @@
+{"surum": "DIP-DONUS-v1", "yazildi": "2027-01-02 (sonuç görülmeden)", "fikir": "Çok değer kaybetmiş coinde RSI dipteyken başlayan hacimli dönüş",
+ "fark": "TURNUVA-v2 TREND_DIP yükselen trendde dip almayı, KDL-v1 H3 2021-23'te ana coinlerde kapitülasyonu sınadı; burada sert düşmüş bütün coinler, kısa vade ve hacimli dönüş mumu",
+ "evren": "Binance spot USDT, delist dahil, 24 saatlik hacim >= 100 bin $", "donem": {"secim": "2026-07..2026-10", "sinav": "2026-11-01..2026-12-30"},
+ "giris": {"zaman": ["15 dk", "1 saat"], "dusus": "fiyat son 7 günün tepesinden en az %25 / %40 aşağıda", "rsi": "RSI14 son 4 mumda en az bir kez <= 25 / 30", "donus": "mum yeşil, kapanış önceki mumun tepesinin üstünde, alıcı payı >= %52", "hacim": "mum hacmi önceki 96 mum ortalamasının >= 2 / 4 katı"},
+ "cikis": {"M2": "stop %6 hedef %10", "M1": "stop %3, +%3 sonrası tepeden %3"}, "sure": "24 saat", "aday_sayisi": 32, "islem": "mum kapanışından sonraki dakikanın açılışı; yön başı %0,20; coin başına 12 saatte ilk",
+ "rastgele": "aynı coinlerde, 7 günlük tepeden >= %25 düşmüş rastgele anlar", "secim_kurali": "seçimde en az 100 sinyal, en yüksek ortalama net", "gecer": "sınavda net > 0; rastgeleden iyi olma payı (gün bloklu) >= 0,90; en iyi 3 coin hariç net > 0; en az 60 sinyal"}
