@@ -1,6 +1,6 @@
 # 🧪 Etiket sınavı: direnç, magicma, hacim canlı izde işe yarıyor mu?
 
-31.12.2026 23:32 (TR) · 425/430 kart etiketli
+01.01.2027 03:14 (TR) · 449/454 kart etiketli
 
 ### Geriye dönük bakış (28.12'den beri, bilgi)
 
@@ -21,14 +21,14 @@
 
 | Etiket | Kapanan | Artıda | +%10 gören | Ortalama (masraf dahil) | En iyi 3 coin hariç |
 |---|---|---|---|---|---|
-| **Uyum 3-4** | 9 | %56 | %22 | %-0.08 | %-2.79 |
-| **Uyum 0-2** | 163 | %49 | %17 | %-0.03 | %-0.24 |
-| günlük direnç kırık | 30 | %60 | %27 | %+0.91 | %-0.01 |
-| günlük direnç üstte | 140 | %48 | %15 | %-0.18 | %-0.44 |
-| 4 saatlik direnç kırık | 62 | %50 | %24 | %-0.06 | %-0.55 |
-| 4 saatlik direnç üstte | 110 | %49 | %13 | %-0.02 | %-0.29 |
-| magicma üstünde | 19 | %47 | %37 | %-0.32 | %-2.10 |
-| magicma altında | 149 | %50 | %15 | %+0.08 | %-0.15 |
-| hacim sürüyor (≥1) | 47 | %47 | %28 | %+0.78 | %+0.20 |
-| hacim sönüyor (<0,5) | 81 | %53 | %14 | %+0.20 | %-0.17 |
+| **Uyum 3-4** | 11 | %55 | %18 | %+0.22 | %-1.94 |
+| **Uyum 0-2** | 203 | %42 | %14 | %-0.54 | %-0.72 |
+| günlük direnç kırık | 36 | %53 | %22 | %+0.23 | %-0.59 |
+| günlük direnç üstte | 176 | %41 | %13 | %-0.61 | %-0.83 |
+| 4 saatlik direnç kırık | 76 | %42 | %20 | %-0.61 | %-1.04 |
+| 4 saatlik direnç üstte | 138 | %43 | %12 | %-0.44 | %-0.67 |
+| magicma üstünde | 22 | %45 | %32 | %-0.69 | %-2.25 |
+| magicma altında | 187 | %43 | %13 | %-0.45 | %-0.65 |
+| hacim sürüyor (≥1) | 56 | %43 | %25 | %+0.29 | %-0.23 |
+| hacim sönüyor (<0,5) | 103 | %45 | %11 | %-0.34 | %-0.64 |
 

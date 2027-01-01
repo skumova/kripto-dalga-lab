@@ -1,46 +1,51 @@
 # 🚪 Sınırda bekleyenler
 
-31.12.2026 23:32 (TR) · 399 coin · izleme listesidir, alım önerisi değildir
+01.01.2027 03:14 (TR) · 400 coin · izleme listesidir, alım önerisi değildir
 
 ## Günlük: magicma ÜSTÜNDE, direnç önünde (≤%12): 0
 
 | Coin | Midas | Fiyat | Direnç | Uzaklık | Dip | Magicma | 24s hacim kat | Alıcı 6s | 7g | Hacim $ | 4H |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 
-## Günlük: magicma'ya %15'ten yakın, dirence ≤%6: 1
+## Günlük: magicma'ya %15'ten yakın, dirence ≤%6: 2
 
 | Coin | Midas | Fiyat | Direnç | Uzaklık | Dip | Magicma | 24s hacim kat | Alıcı 6s | 7g | Hacim $ | 4H |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| BANANAS31 | — | 0.005626 | 0.005692 | %1.2 | 0.00533 (−%5) | altında (%8) | 7.0 | %52 | +14% | 1.5 mn | kırdı |
+| TRX | ✅ | 0.2861 | 0.2868 | %0.2 | 0.2856 (−%0) | altında (%10) | 0.7 | %49 | -0% | 10.6 mn | kırdı |
+| BANANAS31 | — | 0.005556 | 0.005692 | %2.4 | 0.00533 (−%4) | altında (%9) | 4.4 | %58 | +12% | 1.4 mn | kırdı |
 
-## Günlük: dirence ≤%3, magicma uzak: 5
+## Günlük: dirence ≤%3, magicma uzak: 15
 
 | Coin | Midas | Fiyat | Direnç | Uzaklık | Dip | Magicma | 24s hacim kat | Alıcı 6s | 7g | Hacim $ | 4H |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| FIL | ✅ | 0.4531 | 0.4537 | %0.1 | 0.4282 (−%5) | altında (%67) | 0.9 | %46 | +2% | 3.5 mn | kırdı |
-| MET | ✅ | 0.1719 | 0.1731 | %0.7 | 0.1577 (−%8) | altında (%45) | 4.0 | %49 | +4% | 1.8 mn | kırdı |
-| VTHO | — | 0.000382 | 0.000389 | %1.8 | 0.000371 (−%3) | altında (%34) | 0.7 | %47 | +0% | 0.5 mn | kapıda |
-| HUMA | ✅ | 0.00541 | 0.00551 | %1.8 | 0.00532 (−%2) | altında (%222) | 0.3 | %52 | +1% | 0.4 mn | kırdı |
-| TURTLE | — | 0.0258 | 0.0264 | %2.3 | 0.025 (−%3) | altında (%31) | 2.2 | %44 | +4% | 0.2 mn | kırdı |
+| CITY | ✅ | 0.188 | 0.188 | %0.0 | 0.187 (−%1) | altında (%45) | 0.9 | %48 | -2% | 0.3 mn | kapıda |
+| PEOPLE | — | 0.00436 | 0.00436 | %0.0 | 0.00435 (−%0) | altında (%48) | 3.3 | %18 | +1% | 0.6 mn | kırdı |
+| BIGTIME | — | 0.00407 | 0.00407 | %0.0 | 0.00406 (−%0) | altında (%50) | 0.2 | %49 | +2% | 0.3 mn | kırdı |
+| BTC | ✅ | 49430 | 49445 | %0.0 | 49366 (−%0) | altında (%40) | 1.1 | %54 | -1% | 1205.0 mn | kapıda |
+| ME | ✅ | 0.02792 | 0.028 | %0.3 | 0.02784 (−%0) | altında (%82) | 0.3 | %44 | -4% | 0.3 mn | kırdı |
+| JTO | ✅ | 0.1726 | 0.1731 | %0.3 | 0.1718 (−%0) | altında (%102) | 0.5 | %51 | -0% | 0.5 mn | kırdı |
+| C98 | — | 0.00927 | 0.0093 | %0.3 | 0.00833 (−%10) | altında (%30) | 10.8 | %51 | +31% | 6.0 mn | kırdı |
+| WAXP | — | 0.00304 | 0.00305 | %0.3 | 0.00304 (−%0) | altında (%39) | 3.3 | %46 | +1% | 0.4 mn | kapıda |
+| SUPER | ✅ | 0.1007 | 0.1015 | %0.8 | 0.1005 (−%0) | altında (%41) | 1.0 | %51 | -3% | 1.7 mn | kapıda |
+| VTHO | — | 0.000385 | 0.000389 | %1.0 | 0.000371 (−%4) | altında (%33) | 0.7 | %50 | -4% | 0.5 mn | kapıda |
+| HAEDAL | — | 0.01613 | 0.01632 | %1.2 | 0.01613 (−%0) | altında (%18) | 0.7 | %34 | +8% | 0.3 mn | kırdı |
+| HUMA | ✅ | 0.00554 | 0.00563 | %1.6 | 0.00532 (−%4) | altında (%212) | 0.4 | %53 | +6% | 0.4 mn | kırdı |
+| G | ✅ | 0.00249 | 0.00256 | %2.8 | 0.00238 (−%4) | altında (%41) | 0.7 | %46 | -2% | 0.2 mn | kapıda |
+| CAKE | ✅ | 1.493 | 1.536 | %2.9 | 1.49 (−%0) | altında (%28) | 1.3 | %40 | -1% | 1.3 mn | kapıda |
+| MET | ✅ | 0.1682 | 0.1731 | %2.9 | 0.1577 (−%6) | altında (%48) | 3.4 | %43 | +3% | 1.8 mn | kırdı |
 
 ## 4 saatlik: magicma ÜSTÜNDE, direnç ≤%4: 1
 
 | Coin | Midas | Fiyat | Direnç | Uzaklık | Dip | Magicma | 24s hacim kat | Alıcı 6s | 7g | Hacim $ | 4H |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| CKB | ✅ | 0.001242 | 0.001257 | %1.2 | 0.001229 (−%1) | üstünde (%3) | 3.5 | %49 | -6% | 5.3 mn | kapıda |
+| MAGIC | ✅ | 0.0834 | 0.0863 | %3.5 | 0.0825 (−%1) | üstünde (%17) | 1.0 | %51 | +5% | 0.9 mn | kapıda |
 
-## Günlük: dün/bugün ilk kez kıran: 8
+## Günlük: dün/bugün ilk kez kıran: 2
 
 | Coin | Midas | Fiyat | Direnç | Kırılış hacmi | Magicma | Bugün mü |
 |---|---|---|---|---|---|---|
-| OG | — | 1.665 | 1.564 | 3.0 | altında (%33) | dün |
-| STRK | ✅ | 0.07513 | 0.0728 | 2.4 | üstünde (%66) | dün |
-| CTK | — | 0.0746 | 0.0695 | 2.3 | altında (%26) | dün |
-| ZK | ✅ | 0.00655 | 0.00641 | 1.5 | altında (%45) | bugün |
-| PHA | ✅ | 0.0285 | 0.0279 | 0.9 | altında (%32) | dün |
-| BAT | — | 0.0652 | 0.0646 | 0.7 | altında (%46) | dün |
-| ALT | — | 0.00383 | 0.00377 | 0.7 | altında (%52) | dün |
-| TRX | ✅ | 0.2869 | 0.2868 | 0.6 | altında (%9) | bugün |
+| ZK | ✅ | 0.00653 | 0.00641 | 1.6 | altında (%45) | dün |
+| FIL | ✅ | 0.4562 | 0.4537 | 0.9 | altında (%65) | dün |
 
 ## İleri test defteri
 
