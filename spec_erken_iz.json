@@ -1,0 +1,9 @@
+{"surum": "ERKEN-IZ-v1", "yazildi": "2027-01-01 18:30 TR (sonuç görülmeden)", "fikir": "Sertan: TLM (01.01) ve AMP (31.12) benzerlerini yükselmeden yakala",
+ "ornekler": "TLM: 21 saat sessizlik, 17:38-17:50 küçük üst üste alımlar, 17:51 patlama. AMP: 5 saat sessizlik, 15:05 tek dakikada 229 kat hacim. İkisi kuralın ilhamıdır, sınava dahil DEĞİLDİR (sınav 30.12'de biter).",
+ "evren": "Binance spot USDT, delist olanlar dahil, 24 saatlik hacim >= 50 bin $", "donem": {"secim": "2026-07..2026-10", "sinav": "2026-11-01..2026-12-30"},
+ "ortak": {"taban": "önceki 7 gün dakika ortalama hacim", "sessiz": "t-360..t-30 dk ortalama hacim <= 0,5 x taban; t-195..t-16 arası fiyat genişliği <= %2"},
+ "A_sessiz_alim": {"hacim": "son 15 dk ortalaması >= k x sessiz dönem ortalaması, k: 5, 15, 30; son 15 dk toplam >= 1.000 $", "alici": [0.55, 0.65], "fiyat": "15 dakikada +%0,8..+%3,5", "patlamamis": "son 15 dakikada hiçbir dakika > 50 x taban"},
+ "B_patlama": {"hacim": "son 3 dk ortalaması >= k x taban, k: 50, 150", "alici": [0.55, 0.65], "fiyat": "5 dakikada +%1,5..+%5"},
+ "on_patlama": "ek şart var/yok: 26-3 saat önce en az bir 15 dk'da hacim >= 10 x taban", "aday_sayisi": 20,
+ "islem": "sonraki dakikanın açılışı; stop %6, hedef %10, 24 saat; yön başı %0,20; coin başına 12 saatte ilk", "rastgele": "aynı coinlerin sessiz anlarından rastgele seçilen dakikalar",
+ "secim_kurali": "seçimde en az 100 sinyal, en yüksek ortalama net", "gecer": "sınavda net > 0; rastgeleden iyi olma payı (gün bloklu) >= 0,90; en iyi 3 coin hariç net > 0; en az 60 sinyal", "gecmezse": "alım kuralı olmaz; +%10 görme oranı rastgelenin en az 2 katıysa canlı takipte yalnız bilgi notu + ileri sınav olarak eklenebilir"}
