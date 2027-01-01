@@ -349,6 +349,12 @@
    "spec_hash": "1f3623afd737",
    "tarih": "2027-01-02",
    "neden": "1.934 sinyal (937/635/362), 12 süzgeç. BTC'nin son 1/4/24 saatte artıda olması izleri iyileştirmiyor (4 saat artıda: −%1,29/+%0,02/+%0,37; değilken +%1,48/+%0,39/+%0,96). Seçilen 'BTC sakin' sınavda %48 güven. Kayıp, iz anındaki yönden değil sonradan gelen ani BTC düşüşünden; takibe yalnız uyarı (btc_sok) eklendi."
+  },
+  {
+   "ad": "DIP-DONUS-v1 (sert düşmüş + RSI dipte + hacimli dönüş)",
+   "spec_hash": "8c1b7c8f8ea0",
+   "tarih": "2027-01-02",
+   "neden": "468 coin, 6 ay, 32 aday. Seçilen (15 dk, tepeden ≥%25 düşüş, RSI ≤30, hacim ≥4 kat): seçim +%0,19, sınav −%0,47 (179 sinyal, %42 kazanan). +%10 görme %25, −%5 görme %50. Düşmüş coinde rastgele anın sınavdaki +%1,97'si 5-6 Aralık tepkisine yığılmış; en iyi 5 gün hariç her ay ekside."
   }
  ]
 }
