@@ -1,4 +1,4 @@
-# 👣 Canlı iz — 01.01.2027 14:40 (TR)
+# 👣 Canlı iz — 01.01.2027 14:41 (TR)
 
 **🚀 Şu an hacmi artan: 2** · 🟢 aktif: 56 · 🏃 kapandı ama koşuyor: 1 · bugün kapanan: ✅ 19 kazanan, ❌ 30 kaybeden
 
