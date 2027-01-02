@@ -1,4 +1,4 @@
-# 🧭 Tek platform — 02.01.2027 15:09 (TR)
+# 🧭 Tek platform — 02.01.2027 15:13 (TR)
 
 Bütün parçalar tek sayfada. **Karar yalnız 1. bölümdedir;** ötekiler izlemedir.
 
@@ -41,24 +41,24 @@ Hepsi: [canli_iz.md](canli_iz.md)
 
 | Coin | İlk sinyal | Şimdi | Önündeki ilk direnç | Geçtiği dirençler | Magicma |
 |---|---|---|---|---|---|
-| **ALLO** | 02.01 09:26 | %+6.5 | 🟡 **1 saatlik** 0.1696 (%2.0 yukarıda), sonra 4 saatlik (%4.6) | 12s, günlük | ⬇️ altında, %13 yukarıda engel |
-| **USUAL** | 02.01 14:55 | %+1.4 | 🟡 **4 saatlik** 0.00991 (%0.0 yukarıda), sonra 12 saatlik (%8.6) | 1s | ⬇️ altında, %13 yukarıda engel |
-| **AUDIO** | 02.01 14:39 | %+0.3 | 🟡 **1 saatlik** 0.00789 (%0.1 yukarıda), sonra 4 saatlik (%2.7) | yok | ⬇️ altında, %53 yukarıda engel |
-| **ACH** | 02.01 13:54 | %-1.0 | **1 saatlik** 0.00216 (%3.8 yukarıda), sonra 4 saatlik (%43) | yok | ⬇️ altında, %113 yukarıda engel |
-| **CHIP** | 02.01 12:34 | %-1.7 | 🟡 **1 saatlik** 0.0203 (%0.5 yukarıda), sonra günlük (%167) | 4s, 12s | ⬇️ altında, %79 yukarıda engel |
-| **BAR** | 02.01 14:01 | %-1.8 | 🟡 **12 saatlik** 0.168 (%1.8 yukarıda), sonra 4 saatlik (%1.8) | yok | ⬇️ altında, %38 yukarıda engel |
-| **HUMA** | 02.01 02:48 | %-2.4 | **1 saatlik** 0.00543 (%3.8 yukarıda), sonra 4 saatlik (%4.2) | yok | ⬇️ altında, %228 yukarıda engel |
-| **CITY** | 02.01 14:19 | %-2.7 | **1 saatlik** 0.19 (%5.0 yukarıda), sonra 4 saatlik (%7.2) | yok | ⬇️ altında, %50 yukarıda engel |
-| **XPL** | 02.01 01:02 | %-2.9 | **1 saatlik** 0.02541 (%12 yukarıda), sonra 4 saatlik (%13) | yok | ⬇️ altında, %172 yukarıda engel |
+| **ALLO** | 02.01 09:26 | %+5.4 | **1 saatlik** 0.1696 (%3.1 yukarıda), sonra 4 saatlik (%5.7) | 12s, günlük | ⬇️ altında, %14 yukarıda engel |
+| **USUAL** | 02.01 14:55 | %+0.5 | 🟡 **4 saatlik** 0.00991 (%0.9 yukarıda), sonra 12 saatlik (%9.6) | 1s | ⬇️ altında, %14 yukarıda engel |
+| **AUDIO** | 02.01 14:39 | %+0.0 | 🟡 **1 saatlik** 0.00789 (%0.4 yukarıda), sonra 4 saatlik (%2.9) | yok | ⬇️ altında, %53 yukarıda engel |
+| **ACH** | 02.01 13:54 | %-0.5 | **1 saatlik** 0.00216 (%3.3 yukarıda), sonra 4 saatlik (%43) | yok | ⬇️ altında, %112 yukarıda engel |
+| **BAR** | 02.01 14:01 | %-1.2 | 🟡 **12 saatlik** 0.168 (%1.2 yukarıda), sonra 4 saatlik (%1.2) | yok | ⬇️ altında, %37 yukarıda engel |
+| **CHIP** | 02.01 12:34 | %-1.4 | 🟡 **1 saatlik** 0.0203 (%0.2 yukarıda), sonra günlük (%166) | 4s, 12s | ⬇️ altında, %78 yukarıda engel |
+| **CITY** | 02.01 14:19 | %-2.2 | **1 saatlik** 0.19 (%4.4 yukarıda), sonra 4 saatlik (%6.6) | yok | ⬇️ altında, %49 yukarıda engel |
+| **XPL** | 02.01 01:02 | %-2.8 | **1 saatlik** 0.02541 (%12 yukarıda), sonra 4 saatlik (%13) | yok | ⬇️ altında, %172 yukarıda engel |
+| **HUMA** | 02.01 02:48 | %-3.0 | **1 saatlik** 0.00543 (%4.4 yukarıda), sonra 4 saatlik (%4.8) | yok | ⬇️ altında, %230 yukarıda engel |
 | **RAD** | 02.01 14:23 | %-4.0 | **1 saatlik** 0.125 (%3.3 yukarıda), sonra 4 saatlik (%5.8) | yok | ⬇️ altında, %78 yukarıda engel |
 
-## 3. Kesişim kapısı: direnç ve magicma (02.01.2027 15:08)
+## 3. Kesişim kapısı: direnç ve magicma (02.01.2027 15:11)
 
 ⭐ = direnç ile magicma yakın. 🟡 kapıda, 🟠 kırıyor, 🔴 kırdı. Tamamı: [kapi.md](kapi.md)
 
 | | Coin | Midas | Zaman | Fiyat | Direnç | Kalan | Magicma | Dip | Mum hacmi | Alıcı 6s | Günlük hacim |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 🟡 kapıda | **TRX** | ✅ | günlük | 0.2833 $ (≈14.67 TL) | 0.2868 (≈14.85 TL) | %1.2 | ⭐ 0.31333–0.31556 (+11%) | 0.2856 | 0.7 kat | %55 | 23.1 mn $ |
+| 🟡 kapıda | **TRX** | ✅ | günlük | 0.2834 $ (≈14.68 TL) | 0.2868 (≈14.85 TL) | %1.2 | ⭐ 0.31333–0.31556 (+11%) | 0.2856 | 0.7 kat | %55 | 23.1 mn $ |
 
 <details><summary>Hangi parça hangi sınavda? (sonunda tek sade sistem kalacak)</summary>
 
