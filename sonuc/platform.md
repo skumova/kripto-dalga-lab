@@ -1,4 +1,4 @@
-# 🧭 Tek platform — 02.01.2027 09:19 (TR)
+# 🧭 Tek platform — 02.01.2027 09:49 (TR)
 
 Bütün parçalar tek sayfada. **Karar yalnız 1. bölümdedir;** ötekiler izlemedir.
 
@@ -35,21 +35,21 @@ Hepsi: [canli_iz.md](canli_iz.md)
 
 | Coin | İlk sinyal | Şimdi | Önündeki ilk direnç | Geçtiği dirençler | Magicma |
 |---|---|---|---|---|---|
-| **SHELL** | 02.01 01:55 | %-1.3 | **4 saatlik** 0.02755 (%13 yukarıda), sonra 1 saatlik (%14) | yok | ⬇️ altında, %1.0 yukarıda engel |
-| **HUMA** | 02.01 02:48 | %-2.2 | **1 saatlik** 0.00543 (%3.6 yukarıda), sonra 4 saatlik (%4.0) | yok | ⬇️ altında, %227 yukarıda engel |
-| **XPL** | 02.01 01:02 | %-2.4 | **1 saatlik** 0.02541 (%11 yukarıda), sonra 4 saatlik (%12) | yok | ⬇️ altında, %171 yukarıda engel |
-| **BMT** | 02.01 02:03 | %-3.4 | 🟡 **12 saatlik** 0.01385 (%2.2 yukarıda), sonra 1 saatlik (%6.9) | yok | ⬇️ altında, %38 yukarıda engel |
-| **AUDIO** | 01.01 13:32 | %-4.2 | 🟡 **1 saatlik** 0.00789 (%2.3 yukarıda), sonra 4 saatlik (%4.9) | yok | ⬇️ altında, %56 yukarıda engel |
-| **GALA** | 02.01 02:18 | %-4.4 | **1 saatlik** 0.000828 (%18 yukarıda), sonra 4 saatlik (%35) | yok | ⬇️ altında, %128 yukarıda engel |
-| **QNT** | 01.01 21:55 | %-5.6 | 🟡 **1 saatlik** 118.32 (%2.3 yukarıda), sonra 12 saatlik (%8.8) | günlük | ⬇️ altında, %23 yukarıda engel |
+| **ALLO** | 02.01 09:26 | %-0.6 | **1 saatlik** 0.1696 (%9.4 yukarıda), sonra 4 saatlik (%12) | 12s, günlük | ⬇️ altında, %21 yukarıda engel |
+| **SHELL** | 02.01 01:55 | %-1.8 | **4 saatlik** 0.02755 (%13 yukarıda), sonra 1 saatlik (%14) | yok | ⬇️ altında, %1.6 yukarıda engel |
+| **HUMA** | 02.01 02:48 | %-3.4 | **1 saatlik** 0.00543 (%4.8 yukarıda), sonra 4 saatlik (%5.2) | yok | ⬇️ altında, %231 yukarıda engel |
+| **XPL** | 02.01 01:02 | %-3.4 | **1 saatlik** 0.02541 (%12 yukarıda), sonra 4 saatlik (%14) | yok | ⬇️ altında, %173 yukarıda engel |
+| **BMT** | 02.01 02:03 | %-4.3 | **12 saatlik** 0.01385 (%3.1 yukarıda), sonra 1 saatlik (%7.9) | yok | ⬇️ altında, %40 yukarıda engel |
+| **AUDIO** | 01.01 13:32 | %-4.5 | 🟡 **1 saatlik** 0.00789 (%2.6 yukarıda), sonra 4 saatlik (%5.2) | yok | ⬇️ altında, %57 yukarıda engel |
+| **GALA** | 02.01 02:18 | %-5.3 | **1 saatlik** 0.000828 (%19 yukarıda), sonra 4 saatlik (%37) | yok | ⬇️ altında, %130 yukarıda engel |
 
-## 3. Kesişim kapısı: direnç ve magicma (02.01.2027 09:18)
+## 3. Kesişim kapısı: direnç ve magicma (02.01.2027 09:48)
 
 ⭐ = direnç ile magicma yakın. 🟡 kapıda, 🟠 kırıyor, 🔴 kırdı. Tamamı: [kapi.md](kapi.md)
 
 | | Coin | Midas | Zaman | Fiyat | Direnç | Kalan | Magicma | Dip | Mum hacmi | Alıcı 6s | Günlük hacim |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 🟡 kapıda | **TRX** | ✅ | günlük | 0.2822 $ (≈14.62 TL) | 0.2868 (≈14.86 TL) | %1.6 | ⭐ 0.31332–0.31555 (+11%) | 0.2856 | 0.3 kat | %42 | 20.6 mn $ |
+| 🟡 kapıda | **TRX** | ✅ | günlük | 0.2831 $ (≈14.67 TL) | 0.2868 (≈14.86 TL) | %1.3 | ⭐ 0.31333–0.31556 (+11%) | 0.2856 | 0.4 kat | %44 | 21.3 mn $ |
 
 <details><summary>Hangi parça hangi sınavda? (sonunda tek sade sistem kalacak)</summary>
 
@@ -60,8 +60,8 @@ Hepsi: [canli_iz.md](canli_iz.md)
 | 4 saatlik planlar | Alım, stop, hedef üretir | 🧪 canlı sınavda | 10 Ocak'tan sonra, 60 işlem |
 | ML sıralama | Planlardan zayıfı eler | 🧪 canlı sınavda | 3 Ocak |
 | Milat | 6 saatte sert yükselecek coini arar | 🧪 canlı sınavda | 10 Ocak |
-| Canlı iz | Dakikada bir hacim ve fiyat izi arar | 🧪 591 kapanan · ortalama %-0.36, artıda %41 · en iyi 3 coin hariç %-0.52 (582) · Midas'takiler %-0.48 (249) | Midas'ta 100 kapanış, en iyi 3 coin hariç artıda |
-| İz + direnç + magicma (uyum) | Canlı izi süzer | 🧪 uyum 3-4: 23/60 · uyum 0-2: 357/60 | iki yanda 60 kapanış |
+| Canlı iz | Dakikada bir hacim ve fiyat izi arar | 🧪 593 kapanan · ortalama %-0.38, artıda %41 · en iyi 3 coin hariç %-0.54 (584) · Midas'takiler %-0.50 (250) | Midas'ta 100 kapanış, en iyi 3 coin hariç artıda |
+| İz + direnç + magicma (uyum) | Canlı izi süzer | 🧪 uyum 3-4: 23/60 · uyum 0-2: 359/60 | iki yanda 60 kapanış |
 | Günlük direnç kırılışı | Hacmi en az 3 kat, magicma üstünde | 🧪 0/40 kapanan, 0 sürüyor | 40 kapanış |
 | Direnç + magicma kesişimi | İkisi aynı yerde ve kırılmış | 🧪 0/40 kapanan, 0 sürüyor | 40 kapanış |
 | Kırılıştan sonra geri çekilme | Kırılış kapanışının %5 altına emir | 🧪 0/40 kapanan, 1 sürüyor | 40 kapanış |
