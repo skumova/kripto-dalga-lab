@@ -1,26 +1,26 @@
 # 🚪 Giriş ve çıkış: her gün kendini sınayan kurallar
 
-01.01.2027 09:14 (TR) · 1,988 sinyal · spec `6751f590cd72` · yön başı %0,20 masraf, sinyal başına net
+02.01.2027 09:17 (TR) · 2,061 sinyal · spec `6751f590cd72` · yön başı %0,20 masraf, sinyal başına net
 
 ## Giriş
 
 | | Bugünkü kural | En iyi aday |
 |---|---|---|
-| Kural | 5 dakikada ≥%6 yükseldiyse 5 dakika teyit bekle | 5 dakikada ≥%4 yükseldiyse 10 dakika teyit bekle |
-| Seçim, 150 gün (983 sinyal) | %-0.06 | %-0.01 |
-| Sınav, son 45 gün (673 sinyal) | %+0.14 | %+0.14 |
-| Canlıda yakalananlar (332 sinyal) | %+0.70 | %+0.63 |
+| Kural | 5 dakikada ≥%6 yükseldiyse 5 dakika teyit bekle | hemen gir |
+| Seçim, 150 gün (996 sinyal) | %-0.10 | %-0.09 |
+| Sınav, son 45 gün (671 sinyal) | %-0.09 | %-0.08 |
+| Canlıda yakalananlar (394 sinyal) | %+0.39 | %+0.46 |
 
-**Sonuç:** bugünkü kural kaldı (adayın sınavda üstün olma güveni %40, gereken %90; canlıda en az 100 sinyal ve geri kalmamak şart)
+**Sonuç:** bugünkü kural kaldı (adayın sınavda üstün olma güveni %87, gereken %90; canlıda en az 100 sinyal ve geri kalmamak şart)
 
 ## Çıkış — sessiz coinler
 
 | | Bugünkü kural | En iyi aday |
 |---|---|---|
 | Kural | stop %3, +%3 sonrası tepeden %3 geri çekilince, en çok 24 saat | stop %3, en çok 24 saat |
-| Seçim, 150 gün (404 sinyal) | %-0.71 | %+1.18 |
-| Sınav, son 45 gün (234 sinyal) | %-0.20 | %-0.82 |
-| Canlıda yakalananlar (234 sinyal) | %+0.76 | %+0.26 |
+| Seçim, 150 gün (406 sinyal) | %-0.84 | %+1.14 |
+| Sınav, son 45 gün (238 sinyal) | %-0.25 | %-0.87 |
+| Canlıda yakalananlar (266 sinyal) | %+0.53 | %-0.10 |
 
 **Sonuç:** bugünkü kural kaldı (adayın sınavda üstün olma güveni %10, gereken %90; canlıda en az 100 sinyal ve geri kalmamak şart)
 
@@ -29,12 +29,12 @@
 | | Bugünkü kural | En iyi aday |
 |---|---|---|
 | Kural | stop %6, hedef +%10, en çok 24 saat | aynısı |
-| Seçim, 150 gün (579 sinyal) | %+0.63 | %+0.63 |
-| Sınav, son 45 gün (439 sinyal) | %+0.55 | %+0.55 |
-| Canlıda yakalananlar (98 sinyal) | %+0.54 | %+0.54 |
+| Seçim, 150 gün (590 sinyal) | %+0.67 | %+0.67 |
+| Sınav, son 45 gün (433 sinyal) | %+0.11 | %+0.11 |
+| Canlıda yakalananlar (128 sinyal) | %+0.11 | %+0.11 |
 
 **Sonuç:** bugünkü kural zaten en iyisi
 
 Bugün değişen: yok
 
-<sub>83 sn · alım önerisi değildir</sub>
+<sub>87 sn · alım önerisi değildir</sub>
