@@ -1,4 +1,4 @@
-# 🧭 Tek platform — 02.01.2027 03:18 (TR)
+# 🧭 Tek platform — 02.01.2027 08:40 (TR)
 
 Bütün parçalar tek sayfada. **Karar yalnız 1. bölümdedir;** ötekiler izlemedir.
 
@@ -38,31 +38,30 @@ Bütün parçalar tek sayfada. **Karar yalnız 1. bölümdedir;** ötekiler izle
 
 </details>
 
-## 2. Midas'ta en iyi giden açık izler (toplam açık: 39)
+## 2. Midas'ta en iyi giden açık izler (toplam açık: 30)
 
 Hepsi: [canli_iz.md](canli_iz.md)
 
 | Coin | İlk sinyal | Şimdi | Önündeki ilk direnç | Geçtiği dirençler | Magicma |
 |---|---|---|---|---|---|
-| **TURBO** | 02.01 03:11 | %+0.0 | 🟡 **12 saatlik** 0.000603 (%1.9 yukarıda), sonra 4 saatlik (%6.1) | 1s | ⬇️ altında, %26 yukarıda engel |
-| **G** | 02.01 02:22 | %-0.4 | 🟡 **1 saatlik** 0.00253 (%0.4 yukarıda), sonra günlük (%1.6) | 12s | ⬇️ altında, %39 yukarıda engel |
-| **SHELL** | 02.01 01:55 | %-1.0 | **4 saatlik** 0.02755 (%12 yukarıda), sonra 1 saatlik (%13) | yok | ⬇️ altında, %0.7 yukarıda engel |
-| **BMT** | 02.01 02:03 | %-1.0 | **1 saatlik** 0.01449 (%4.3 yukarıda), sonra günlük (%13) | 12s | ⬇️ altında, %35 yukarıda engel |
-| **RARE** | 01.01 19:33 | %-1.6 | 🟡 **1 saatlik** 0.00919 (%0.9 yukarıda), sonra 4 saatlik (%1.8) | yok | ⬇️ altında, %35 yukarıda engel |
-| **HUMA** | 02.01 02:48 | %-1.7 | **1 saatlik** 0.00543 (%3.0 yukarıda), sonra 4 saatlik (%3.4) | yok | ⬇️ altında, %226 yukarıda engel |
-| **LPT** | 02.01 01:51 | %-1.7 | **1 saatlik** 0.664 (%6.4 yukarıda), sonra 4 saatlik (%15) | yok | ⬇️ altında, %104 yukarıda engel |
-| **METIS** | 02.01 01:55 | %-1.8 | **12 saatlik** 1.75 (%7.4 yukarıda), sonra 1 saatlik (%8.0) | yok | ⬇️ altında, %65 yukarıda engel |
-| **GALA** | 02.01 02:18 | %-1.9 | **1 saatlik** 0.000828 (%15 yukarıda), sonra 4 saatlik (%32) | yok | ⬇️ altında, %122 yukarıda engel |
-| **AUCTION** | 02.01 01:48 | %-2.0 | 🟡 **12 saatlik** 1.967 (%2.8 yukarıda), sonra 1 saatlik (%6.7) | yok | ⬇️ altında, %54 yukarıda engel |
+| **CTSI** | 02.01 04:33 | %-0.4 | 🟡 **1 saatlik** 0.01674 (%1.6 yukarıda), sonra 12 saatlik (%6.3) | yok | ⬇️ altında, %46 yukarıda engel |
+| **HUMA** | 02.01 02:48 | %-1.5 | 🟡 **1 saatlik** 0.00543 (%2.8 yukarıda), sonra 4 saatlik (%3.2) | yok | ⬇️ altında, %225 yukarıda engel |
+| **SHELL** | 02.01 01:55 | %-1.7 | **4 saatlik** 0.02755 (%13 yukarıda), sonra 1 saatlik (%14) | yok | ⬇️ altında, %1.5 yukarıda engel |
+| **RARE** | 01.01 19:33 | %-1.8 | 🟡 **1 saatlik** 0.00919 (%1.1 yukarıda), sonra 4 saatlik (%2.0) | yok | ⬇️ altında, %35 yukarıda engel |
+| **LPT** | 02.01 01:51 | %-2.4 | **1 saatlik** 0.664 (%7.1 yukarıda), sonra 4 saatlik (%16) | yok | ⬇️ altında, %106 yukarıda engel |
+| **XPL** | 02.01 01:02 | %-2.5 | **1 saatlik** 0.02541 (%11 yukarıda), sonra 4 saatlik (%12) | yok | ⬇️ altında, %171 yukarıda engel |
+| **BMT** | 02.01 02:03 | %-2.8 | 🟡 **12 saatlik** 0.01385 (%1.5 yukarıda), sonra 1 saatlik (%6.2) | yok | ⬇️ altında, %37 yukarıda engel |
+| **COW** | 01.01 10:02 | %-3.1 | ✅ önü açık | 1s, 4s, 12s, günlük | ⬆️ üstünde, %11 altta destek |
+| **QNT** | 01.01 21:55 | %-3.1 | **12 saatlik** 125.82 (%6.1 yukarıda), sonra 4 saatlik (%11) | 1s, günlük | ⬇️ altında, %20 yukarıda engel |
+| **GALA** | 02.01 02:18 | %-3.5 | **1 saatlik** 0.000828 (%17 yukarıda), sonra 4 saatlik (%34) | yok | ⬇️ altında, %126 yukarıda engel |
 
-## 3. Kesişim kapısı: direnç ve magicma (02.01.2027 03:17)
+## 3. Kesişim kapısı: direnç ve magicma (02.01.2027 08:39)
 
 ⭐ = direnç ile magicma yakın. 🟡 kapıda, 🟠 kırıyor, 🔴 kırdı. Tamamı: [kapi.md](kapi.md)
 
 | | Coin | Midas | Zaman | Fiyat | Direnç | Kalan | Magicma | Dip | Mum hacmi | Alıcı 6s | Günlük hacim |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 🔴 kırdı | **BANANAS31** | — | günlük | 0.005653 $ | 0.005692 | %0.7 | ⭐ 0.0060544–0.0063122 (+7%) | 0.00533 | 1.2 kat | %51 | 0.4 mn $ |
-| 🟡 kapıda | **TRX** | ✅ | günlük | 0.2852 $ (≈14.76 TL) | 0.2868 (≈14.85 TL) | %0.6 | ⭐ 0.31335–0.31558 (+10%) | 0.2856 | 0.0 kat | %42 | 17.2 mn $ |
+| 🟡 kapıda | **TRX** | ✅ | günlük | 0.283 $ (≈14.66 TL) | 0.2868 (≈14.86 TL) | %1.3 | ⭐ 0.31333–0.31556 (+11%) | 0.2856 | 0.2 kat | %37 | 19.1 mn $ |
 
 <details><summary>Hangi parça hangi sınavda? (sonunda tek sade sistem kalacak)</summary>
 
@@ -73,8 +72,8 @@ Hepsi: [canli_iz.md](canli_iz.md)
 | 4 saatlik planlar | Alım, stop, hedef üretir | 🧪 canlı sınavda | 10 Ocak'tan sonra, 60 işlem |
 | ML sıralama | Planlardan zayıfı eler | 🧪 canlı sınavda | 3 Ocak |
 | Milat | 6 saatte sert yükselecek coini arar | 🧪 canlı sınavda | 10 Ocak |
-| Canlı iz | Dakikada bir hacim ve fiyat izi arar | 🧪 557 kapanan · ortalama %-0.18, artıda %43 · en iyi 3 coin hariç %-0.36 (549) · Midas'takiler %-0.29 (235) | Midas'ta 100 kapanış, en iyi 3 coin hariç artıda |
-| İz + direnç + magicma (uyum) | Canlı izi süzer | 🧪 uyum 3-4: 21/60 · uyum 0-2: 325/60 | iki yanda 60 kapanış |
+| Canlı iz | Dakikada bir hacim ve fiyat izi arar | 🧪 575 kapanan · ortalama %-0.28, artıda %42 · en iyi 3 coin hariç %-0.46 (567) · Midas'takiler %-0.38 (244) | Midas'ta 100 kapanış, en iyi 3 coin hariç artıda |
+| İz + direnç + magicma (uyum) | Canlı izi süzer | 🧪 uyum 3-4: 22/60 · uyum 0-2: 342/60 | iki yanda 60 kapanış |
 | Günlük direnç kırılışı | Hacmi en az 3 kat, magicma üstünde | 🧪 0/40 kapanan, 0 sürüyor | 40 kapanış |
 | Direnç + magicma kesişimi | İkisi aynı yerde ve kırılmış | 🧪 0/40 kapanan, 0 sürüyor | 40 kapanış |
 | Kırılıştan sonra geri çekilme | Kırılış kapanışının %5 altına emir | 🧪 0/40 kapanan, 1 sürüyor | 40 kapanış |
