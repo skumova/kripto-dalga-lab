@@ -1,6 +1,6 @@
 # 🚪 Sınırda bekleyenler
 
-02.01.2027 08:40 (TR) · 400 coin · izleme listesidir, alım önerisi değildir
+02.01.2027 09:11 (TR) · 400 coin · izleme listesidir, alım önerisi değildir
 
 ## Günlük: magicma ÜSTÜNDE, direnç önünde (≤%12): 0
 
@@ -11,18 +11,19 @@
 
 | Coin | Midas | Fiyat | Direnç | Uzaklık | Dip | Magicma | 24s hacim kat | Alıcı 6s | 7g | Hacim $ | 4H |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| TRX | ✅ | 0.2831 | 0.2868 | %1.3 | 0.2856 (−%-1) | altında (%11) | 1.2 | %37 | -1% | 19.1 mn | kırdı |
+| TRX | ✅ | 0.2822 | 0.2868 | %1.6 | 0.2856 (−%-1) | altında (%11) | 1.3 | %41 | -1% | 20.6 mn | kırdı |
 
-## Günlük: dirence ≤%3, magicma uzak: 0
+## Günlük: dirence ≤%3, magicma uzak: 1
 
 | Coin | Midas | Fiyat | Direnç | Uzaklık | Dip | Magicma | 24s hacim kat | Alıcı 6s | 7g | Hacim $ | 4H |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| VTHO | — | 0.000379 | 0.000389 | %2.6 | 0.000371 (−%2) | altında (%35) | 1.9 | %61 | -3% | 1.2 mn | kapıda |
 
 ## 4 saatlik: magicma ÜSTÜNDE, direnç ≤%4: 1
 
 | Coin | Midas | Fiyat | Direnç | Uzaklık | Dip | Magicma | 24s hacim kat | Alıcı 6s | 7g | Hacim $ | 4H |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| BEAMX | — | 0.003284 | 0.0034 | %3.5 | 0.003334 (−%-2) | üstünde (%7) | 0.8 | %59 | -2% | 0.8 mn | kapıda |
+| BEAMX | — | 0.003288 | 0.0034 | %3.4 | 0.003334 (−%-1) | üstünde (%7) | 0.7 | %59 | -2% | 0.8 mn | kapıda |
 
 ## Günlük: dün/bugün ilk kez kıran: 0
 
