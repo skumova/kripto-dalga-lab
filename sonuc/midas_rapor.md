@@ -1,23 +1,22 @@
-# Geniş liste taraması — 02.01 11:09 TR
+# Geniş liste taraması — 02.01 15:09 TR
 
-Liste 287 · incelenen 269 (Binance 224, Gate 45) · hacmi 2M üstü 57 · verisi olmayan 12: ACX AI16Z BASED BEAM BNX EOS LAUNCHCOIN OMNI CAT IP TON VANRY
-BTC 46,784.56 · 15m kapanış 46,784.56 · 15m EMA50 47,454.75 · kapı KAPALI
+Liste 287 · incelenen 269 (Binance 224, Gate 45) · hacmi 2M üstü 60 · verisi olmayan 12: ACX AI16Z BASED BEAM BNX EOS LAUNCHCOIN OMNI CAT IP TON VANRY
+BTC 47,173.46 · 15m kapanış 47,173.46 · 15m EMA50 47,278.02 · kapı KAPALI
 
 ## Hacmi yeterli (≥2M $)
 
 | Coin | Veri | Fiyat | Alım | Uzaklık % | Stop | Hedef 1 | Risk % | R1 | Sakin | Hacim M$ | 24s % | 7g % | Günlük üstü |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| NEAR | Binance | 2.454 | 2.40339 – 2.454 | 0.0 | 2.34852 | 2.58905 | 3.3 | 2.0 |  | 63.7 | -4.7 | +8.7 | evet |
-| RED | Binance | 0.09367 | 0.0885645 – 0.09367 | 0.0 | 0.0864232 | 0.100505 | 5.2 | 2.0 | ⭐ | 6.1 | -4.8 | +11.7 | evet |
-| PUMP | Binance | 0.003505 | 0.00348183 – 0.003505 | 0.0 | 0.00326992 | 0.0039404 | 6.4 | 2.0 |  | 17.7 | -2.5 | +10.3 | evet |
-| ENJ | Binance | 0.01754 | 0.0174077 – 0.01754 | 0.0 | 0.0162505 | 0.0199206 | 7.0 | 2.0 | ⭐ | 2.5 | -3.5 | +11.9 | evet |
-| STRK | Binance | 0.07616 | 0.0715858 – 0.0754434 | 0.9 | 0.0642377 | 0.08539 | 12.6 | 1.3 |  | 37.7 | -3.2 | +21.8 | evet |
+| NEAR | Binance | 2.473 | 2.46318 – 2.473 | 0.0 | 2.35257 | 2.69914 | 4.7 | 2.0 | ⭐ | 56.1 | -7.2 | +9.6 | evet |
+| PUMP | Binance | 0.003549 | 0.00348042 – 0.003549 | 0.0 | 0.00327711 | 0.003972 | 6.8 | 1.9 | ⭐ | 18.8 | -3.7 | +11.7 | evet |
+| RED | Binance | 0.09552 | 0.0936486 – 0.09552 | 0.0 | 0.0867518 | 0.110249 | 8.3 | 2.0 | ⭐ | 6.3 | -4.6 | +13.9 | evet |
+| STRK | Binance | 0.0745 | 0.0716225 – 0.0745 | 0.0 | 0.0645239 | 0.08539 | 11.7 | 1.4 | ⭐ | 38.4 | -10.5 | +19.1 | evet |
 
 ## Hacmi düşük (0,5–2M $) — kural bu grupta sınanmadı
 
 | Coin | Veri | Fiyat | Alım | Uzaklık % | Stop | Hedef 1 | Risk % | R1 | Sakin | Hacim M$ | 24s % | 7g % | Günlük üstü |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| PI | Gate | 0.058 | 0.0569787 – 0.058 | 0.0 | 0.0554192 | 0.0616295 | 3.6 | 2.0 |  | 1.4 | -0.3 | +2.1 | evet |
-| COW | Binance | 0.1273 | 0.125985 – 0.1273 | 0.0 | 0.11639 | 0.147148 | 8.1 | 2.0 | ⭐ | 1.7 | -6.0 | +13.2 | evet |
+| PI | Gate | 0.0581 | 0.0570267 – 0.0581 | 0.0 | 0.0555077 | 0.0616747 | 3.6 | 2.0 |  | 1.3 | -3.6 | +2.3 | evet |
+| COW | Binance | 0.1261 | 0.125789 – 0.1261 | 0.0 | 0.116764 | 0.144305 | 7.3 | 2.0 | ⭐ | 1.2 | -7.8 | +12.1 | evet |
 
 <sub>Yatırım tavsiyesi değildir.</sub>
