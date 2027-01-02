@@ -1,6 +1,6 @@
-# 👣 Canlı iz — 02.01.2027 12:02 (TR)
+# 👣 Canlı iz — 02.01.2027 12:03 (TR)
 
-**🚀 Şu an hacmi artan: 0** · 🟢 aktif: 16 · 🏃 kapandı ama koşuyor: 1 · bugün kapanan: ✅ 12 kazanan, ❌ 94 kaybeden
+**🚀 Şu an hacmi artan: 1** · 🟢 aktif: 17 · 🏃 kapandı ama koşuyor: 1 · bugün kapanan: ✅ 12 kazanan, ❌ 94 kaybeden
 
 *İzleme listesidir, alım listesi değildir.*
 
@@ -8,23 +8,24 @@
 
 | Coin | İz · hacim uyarısı (24 saat) | Midas | Şu anki hacim | Alıcı | İlk sinyal | Şimdi | En yüksek | Çıkış seviyesi | Önündeki ilk direnç | Magicma |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **FIGHT·α** 🏃 | 2 | — | 🔴 ×4.8 fiyat düşüyor | %100 | 04:41 · 0.015763 | 0.016817 (%+6.7) | %+10.0 | kart %+1.2 ile kapandı | **4 saatlik** 0.024414 (%45 yukarıda) | ⬆️ üstünde, %40 altta destek |
+| **ZEC** ⚡ | 1 | — | **🚀 ×5.3** | %62 | 12:02 · 912.4 | 912.4 (%+0.0) | %+0.0 | — | **1 saatlik** 1054.2 (%16 yukarıda) | ⬇️ altında, %15 yukarıda engel |
+| **FIGHT·α** 🏃 | 2 | — | 🔴 ×3.5 fiyat düşüyor | %100 | 04:41 · 0.015763 | 0.017009 (%+7.9) | %+10.0 | kart %+1.2 ile kapandı | **4 saatlik** 0.024414 (%44 yukarıda) | ⬆️ üstünde, %41 altta destek |
 | **WIN** ⚡ | 1 · 🚀2 | — | 🔴 ×3.4 fiyat düşüyor | %7 | 01.01 17:55 · 7.756e-05 | 7.53e-05 (%-2.9) | %+2.3 | 7.2972e-05 | ✅ önü açık | ⬆️ üstünde, %27 altta destek |
-| **C98** ⚡ ⏳ | 1 | — | ×2.9 | %66 | 03:19 · 0.00777 | 0.00741 (%-4.6) | %+0.6 | 0.0073038 | **12 saatlik** 0.01214 (%64 yukarıda), sonra günlük (%136) | ⬇️ altında, %61 yukarıda engel |
-| **ALLO** ⚡ ⏳ | 1 | ✅ | ×2.5 | %61 | 09:26 · 0.156 | 0.1542 (%-1.2) | %+0.0 | 0.14664 | **1 saatlik** 0.1696 (%10.0 yukarıda), sonra 4 saatlik (%13) | ⬇️ altında, %22 yukarıda engel |
-| **KOMA·α** | 2 · 🚀2 | — | ×1.9 | %100 | 01:48 · 0.013981 | 0.014206 (%+1.6) | %+1.9 | 0.013561 | 🎯 **4 saatlik** 0.014531 (%2.3 yukarıda) | ⬇️ altında, %3.9 yukarıda engel |
-| **BMT** ⚡ ⏳ | 1 | ✅ | ×1.0 | %0 | 02:03 · 0.01401 | 0.01344 (%-4.1) | %+0.6 | 0.013188 | **12 saatlik** 0.01385 (%3.1 yukarıda), sonra 1 saatlik (%7.8) | ⬇️ altında, %40 yukarıda engel |
-| **XPL** ⚡ ⏳ | 1 | ✅ | ×0.8 | %25 | 01:02 · 0.02339 | 0.02248 (%-3.9) | %+0.0 | 0.021987 | **1 saatlik** 0.02541 (%13 yukarıda), sonra 4 saatlik (%14) | ⬇️ altında, %175 yukarıda engel |
-| **AUDIO** ⚡ ⏳ | 1 | ✅ | ×0.4 | %0 | 01.01 13:32 · 0.00805 | 0.00768 (%-4.6) | %+0.5 | 0.007567 | 🟡 **1 saatlik** 0.00789 (%2.7 yukarıda), sonra 4 saatlik (%5.3) | ⬇️ altında, %57 yukarıda engel |
+| **ALLO** ⚡ ⏳ | 1 | ✅ | ×2.1 | %84 | 09:26 · 0.156 | 0.1545 (%-1.0) | %+0.0 | 0.14664 | **1 saatlik** 0.1696 (%9.8 yukarıda), sonra 4 saatlik (%12) | ⬇️ altında, %21 yukarıda engel |
+| **KOMA·α** | 2 · 🚀2 | — | ×2.1 | %100 | 01:48 · 0.013981 | 0.014206 (%+1.6) | %+1.9 | 0.013561 | 🎯 **4 saatlik** 0.014531 (%2.3 yukarıda) | ⬇️ altında, %3.9 yukarıda engel |
+| **C98** ⚡ ⏳ | 1 | — | ×1.9 | %56 | 03:19 · 0.00777 | 0.00739 (%-4.9) | %+0.6 | 0.0073038 | **12 saatlik** 0.01214 (%64 yukarıda), sonra günlük (%136) | ⬇️ altında, %62 yukarıda engel |
+| **BMT** ⚡ ⏳ | 1 | ✅ | ×1.1 | %13 | 02:03 · 0.01401 | 0.01348 (%-3.8) | %+0.6 | 0.013188 | 🟡 **12 saatlik** 0.01385 (%2.7 yukarıda), sonra 1 saatlik (%7.5) | ⬇️ altında, %39 yukarıda engel |
+| **XPL** ⚡ ⏳ | 1 | ✅ | ×0.8 | %28 | 01:02 · 0.02339 | 0.02251 (%-3.8) | %+0.0 | 0.021987 | **1 saatlik** 0.02541 (%13 yukarıda), sonra 4 saatlik (%14) | ⬇️ altında, %174 yukarıda engel |
+| **AUDIO** ⚡ ⏳ | 1 | ✅ | ×0.4 | %36 | 01.01 13:32 · 0.00805 | 0.0077 (%-4.3) | %+0.5 | 0.007567 | 🟡 **1 saatlik** 0.00789 (%2.5 yukarıda), sonra 4 saatlik (%5.1) | ⬇️ altında, %56 yukarıda engel |
+| **TLM** ⚡ 🔔 | **🟠3. iz** · 🚀3 | — | ×0.3 | %17 | 10:17 · 0.000742 | 0.000718 (%-3.2) | %+3.8 | 0.00069654 | 🟡 **1 saatlik** 0.000726 (%1.1 yukarıda), sonra 4 saatlik (%2.1) | ⬇️ altında, %55 yukarıda engel |
+| **BASED·α** | 2 | — | ×0.3 | %100 | 11:47 · 0.051535 | 0.051326 (%-0.4) | %+0.0 | 0.049989 | 🎯 **günlük** 0.052638 (%2.6 yukarıda), sonra 1 saatlik (%11) | ⬇️ altında, %2.5 yukarıda engel |
+| **CNPY·α** 🔔 | **🔴6. iz** · 🚀5 | — | ×0.3 | %100 | 09:48 · 0.049185 | 0.050603 (%+2.9) | %+2.9 | 0.04771 | **12 saatlik** 0.063395 (%25 yukarıda), sonra 1 saatlik (%39) | veri kısa |
 | **KERNEL** | 1 | ✅ | ×0.2 | %51 | 11:30 · 0.0389 | 0.0383 (%-1.5) | %+1.0 | 0.037927 | **12 saatlik** 0.0416 (%8.6 yukarıda), sonra 1 saatlik (%13) | ⬇️ altında, %14 yukarıda engel |
-| **AIOT·α** | 1 | — | ×0.2 | %100 | 11:24 · 0.055287 | 0.05526 (%-0.1) | %+0.2 | 0.05357 | 🟡 **4 saatlik** 0.055933 (%1.2 yukarıda), sonra 12 saatlik (%8.6) | ⬇️ altında, %22 yukarıda engel |
-| **TLM** ⚡ 🔔 | **🟠3. iz** · 🚀3 | — | ×0.1 | %47 | 10:17 · 0.000742 | 0.000718 (%-3.2) | %+3.8 | 0.00069654 | 🟡 **1 saatlik** 0.000726 (%1.1 yukarıda), sonra 4 saatlik (%2.1) | ⬇️ altında, %55 yukarıda engel |
-| **BASED·α** | 2 | — | ×0.1 | %100 | 11:47 · 0.051535 | 0.051483 (%-0.1) | %+0.0 | 0.049989 | 🎯 **günlük** 0.052638 (%2.2 yukarıda), sonra 1 saatlik (%11) | ⬇️ altında, %2.2 yukarıda engel |
+| **AIOT·α** | 1 | — | ×0.1 | %100 | 11:24 · 0.055287 | 0.05526 (%-0.1) | %+0.2 | 0.05357 | 🟡 **4 saatlik** 0.055933 (%1.2 yukarıda), sonra 12 saatlik (%8.6) | ⬇️ altında, %22 yukarıda engel |
+| **HUMA** ⚡ ⏳ | 1 | ✅ | ×0.1 | %94 | 02:48 · 0.00536 | 0.00519 (%-3.2) | %+0.2 | 0.0050384 | **1 saatlik** 0.00543 (%4.6 yukarıda), sonra 4 saatlik (%5.0) | ⬇️ altında, %231 yukarıda engel |
 | **DNA·α** | 1 | — | ×0.0 | — | 02:09 · 0.12867 | 0.12896 (%+0.2) | %+1.2 | 0.12466 | **1 saatlik** 0.14291 (%11 yukarıda), sonra 4 saatlik (%13) | veri kısa |
 | **BAS·α** | 1 | — | — | — | 02:26 · 0.010527 | 0.010672 (%+1.4) | %+2.8 | 0.010212 | **1 saatlik** 0.011041 (%3.5 yukarıda), sonra 12 saatlik (%4.4) | ⬇️ altında, %55 yukarıda engel |
-| **HUMA** ⚡ ⏳ | 1 | ✅ | ×0.0 | — | 02:48 · 0.00536 | 0.00518 (%-3.4) | %+0.2 | 0.0050384 | **1 saatlik** 0.00543 (%4.8 yukarıda), sonra 4 saatlik (%5.2) | ⬇️ altında, %231 yukarıda engel |
 | **GPROB** ⚡ ⏳ | 1 | — | ×0.0 | — | 04:11 · 0.64 | 0.62 (%-3.1) | %+0.0 | 0.6016 | **1 saatlik** 0.72 (%16 yukarıda), sonra 12 saatlik (%29) | veri kısa |
-| **CNPY·α** 🔔 | **🔴6. iz** · 🚀5 | — | ×0.0 | — | 09:48 · 0.049185 | 0.050262 (%+2.2) | %+2.6 | 0.04771 | **12 saatlik** 0.063395 (%26 yukarıda), sonra 1 saatlik (%40) | veri kısa |
 
 ⚡ = son 24 saatte hareketli coin (sınavda) · ⏳ = 30 dakikada +%1 bile görmedi, zayıf · 🔔 = son 24 saatte 3 ya da daha çok iz verdi (sınavda) · 🏃 = kartımız hedefte ya da stopta kapandı, ama coin çıkışın en az %3 üstünde yükselmeye devam ediyor · **Şu anki hacim:** son 5 dakika, önceki 1 saatin kaç katı. 🚀 = en az 3 kat ve fiyat yükseliyor · 🚀🚀 = en az 10 kat · 🔴 = hacim artıyor ama fiyat düşüyor (satış) · 🎯 = 4 saatlik ya da günlük direnç ile magicma yakın, fiyat dibinde · 🟡 = dirence %3'ten az kaldı
 
@@ -110,7 +111,7 @@
 | ❌ | **HIVE** | — | 01.01 20:02 · 0.0285 | 00:40 · 0.027645 | %-3.0 | **%-3.4** | %+0.4 | stop | — |
 | ❌ | **KAT** | ✅ | 01.01 17:41 · 0.00236 | 00:39 · 0.0022892 | %-3.0 | **%-3.4** | %+0.4 | stop | — |
 | ❌ | **BNT** | — | 01.01 00:39 · 0.189 | 00:38 · 0.1863 | %-1.4 | **%-1.8** | %+2.2 | süre doldu | — |
-| ❌ | **PIEVERSE·α** | — | 01.01 21:17 · 4.3538 | 00:36 · 4.1991 | %-3.6 | **%-4.0** | %+2.6 | stop | — |
+| ❌ | **PIEVERSE·α** | — | 01.01 21:17 · 4.3538 | 00:36 · 4.1991 | %-3.6 | **%-4.0** | %+2.6 | stop | 🚀 ×3.1 · 4.2746 |
 | ❌ | **CELO** | — | 01.01 13:18 · 0.05107 | 00:25 · 0.049557 | %-3.0 | **%-3.4** | %+1.1 | stop | — |
 | ❌ | **GTC** | — | 01.01 18:18 · 0.09286 | 00:25 · 0.09007 | %-3.0 | **%-3.4** | %+0.4 | stop | — |
 | ❌ | **XVS** | — | 01.01 00:33 · 2.309 | 00:24 · 2.2339 | %-3.3 | **%-3.7** | %+2.3 | stop | — |
@@ -119,7 +120,7 @@
 | ❌ | **ENA** | ✅ | 01.01 19:25 · 0.1301 | 00:18 · 0.1262 | %-3.0 | **%-3.4** | %+2.1 | stop | — |
 | ✅ | **ALPINE** | — | 01.01 00:42 · 0.1984 | 00:17 · 0.19963 | %+0.6 | **%+0.2** | %+3.7 | tepeden geri çekildi | — |
 | ❌ | **MOVE** | ✅ | 01.01 10:17 · 0.00369 | 00:17 · 0.0035735 | %-3.2 | **%-3.6** | %+0.0 | stop | — |
-| ❌ | **RUNE** | — | 01.01 11:15 · 0.474 | 00:17 · 0.45784 | %-3.4 | **%-3.8** | %+0.8 | stop | — |
+| ❌ | **RUNE** | — | 01.01 11:15 · 0.474 | 00:17 · 0.45784 | %-3.4 | **%-3.8** | %+0.8 | stop | 🚀🚀 ×14 · 0.449 |
 | ❌ | **ILV** | — | 01.01 13:32 · 1.953 | 00:17 · 1.8915 | %-3.1 | **%-3.5** | %+0.8 | stop | — |
 | ❌ | **TOWNS** | — | 01.01 13:41 · 0.000625 | 00:17 · 0.00058656 | %-6.2 | **%-6.6** | %+8.0 | stop | — |
 | ❌ | **RE** | — | 01.01 20:11 · 0.1411 | 00:17 · 0.13687 | %-3.0 | **%-3.4** | %+0.2 | stop | — |
