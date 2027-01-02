@@ -1,6 +1,6 @@
 # 🚪 Sınırda bekleyenler
 
-02.01.2027 00:18 (TR) · 400 coin · izleme listesidir, alım önerisi değildir
+02.01.2027 03:14 (TR) · 400 coin · izleme listesidir, alım önerisi değildir
 
 ## Günlük: magicma ÜSTÜNDE, direnç önünde (≤%12): 0
 
@@ -11,27 +11,26 @@
 
 | Coin | Midas | Fiyat | Direnç | Uzaklık | Dip | Magicma | 24s hacim kat | Alıcı 6s | 7g | Hacim $ | 4H |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| TRX | ✅ | 0.2865 | 0.2868 | %0.1 | 0.2856 (−%0) | altında (%10) | 1.0 | %45 | +0% | 16.0 mn | kırdı |
+| TRX | ✅ | 0.2851 | 0.2868 | %0.6 | 0.2856 (−%-0) | altında (%10) | 1.1 | %42 | -0% | 17.1 mn | kırdı |
 
 ## Günlük: dirence ≤%3, magicma uzak: 3
 
 | Coin | Midas | Fiyat | Direnç | Uzaklık | Dip | Magicma | 24s hacim kat | Alıcı 6s | 7g | Hacim $ | 4H |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| VTHO | — | 0.000389 | 0.000389 | %0.0 | 0.000371 (−%5) | altında (%31) | 0.5 | %61 | -3% | 0.3 mn | kapıda |
-| CITY | ✅ | 0.19 | 0.195 | %2.6 | 0.187 (−%2) | altında (%44) | 0.9 | %54 | -1% | 0.3 mn | kapıda |
-| BTC | ✅ | 48302 | 49657 | %2.8 | 48289 (−%0) | altında (%43) | 0.6 | %46 | -3% | 652.5 mn | kapıda |
+| PSG | ✅ | 0.266 | 0.267 | %0.4 | 0.265 (−%0) | altında (%38) | 1.1 | %47 | -4% | 0.7 mn | kapıda |
+| CHIP | ✅ | 0.02043 | 0.02088 | %2.2 | 0.02033 (−%0) | altında (%77) | 1.4 | %47 | +1% | 1.9 mn | kırdı |
+| PENDLE | ✅ | 0.936 | 0.957 | %2.2 | 0.936 (−%0) | altında (%80) | 0.5 | %40 | -2% | 0.6 mn | kırdı |
 
 ## 4 saatlik: magicma ÜSTÜNDE, direnç ≤%4: 0
 
 | Coin | Midas | Fiyat | Direnç | Uzaklık | Dip | Magicma | 24s hacim kat | Alıcı 6s | 7g | Hacim $ | 4H |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 
-## Günlük: dün/bugün ilk kez kıran: 2
+## Günlük: dün/bugün ilk kez kıran: 1
 
 | Coin | Midas | Fiyat | Direnç | Kırılış hacmi | Magicma | Bugün mü |
 |---|---|---|---|---|---|---|
-| ZK | ✅ | 0.00652 | 0.00641 | 1.6 | altında (%45) | dün |
-| BANANAS31 | — | 0.005817 | 0.005692 | 1.0 | altında (%4) | bugün |
+| VTHO | — | 0.000391 | 0.000389 | 1.2 | altında (%31) | bugün |
 
 ## İleri test defteri
 
