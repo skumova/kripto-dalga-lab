@@ -1,4 +1,4 @@
-# 🧭 Tek platform — 02.01.2027 11:09 (TR)
+# 🧭 Tek platform — 02.01.2027 11:12 (TR)
 
 Bütün parçalar tek sayfada. **Karar yalnız 1. bölümdedir;** ötekiler izlemedir.
 
@@ -34,19 +34,19 @@ Hepsi: [canli_iz.md](canli_iz.md)
 
 | Coin | İlk sinyal | Şimdi | Önündeki ilk direnç | Geçtiği dirençler | Magicma |
 |---|---|---|---|---|---|
-| **ALLO** | 02.01 09:26 | %-2.4 | **1 saatlik** 0.1696 (%11 yukarıda), sonra 4 saatlik (%14) | 12s, günlük | ⬇️ altında, %23 yukarıda engel |
-| **HUMA** | 02.01 02:48 | %-3.0 | **1 saatlik** 0.00543 (%4.4 yukarıda), sonra 4 saatlik (%4.8) | yok | ⬇️ altında, %230 yukarıda engel |
-| **BMT** | 02.01 02:03 | %-3.8 | 🟡 **12 saatlik** 0.01385 (%2.7 yukarıda), sonra 1 saatlik (%7.4) | yok | ⬇️ altında, %39 yukarıda engel |
-| **XPL** | 02.01 01:02 | %-4.1 | **1 saatlik** 0.02541 (%13 yukarıda), sonra 4 saatlik (%14) | yok | ⬇️ altında, %175 yukarıda engel |
-| **AUDIO** | 01.01 13:32 | %-4.6 | 🟡 **1 saatlik** 0.00789 (%2.7 yukarıda), sonra 4 saatlik (%5.3) | yok | ⬇️ altında, %57 yukarıda engel |
+| **ALLO** | 02.01 09:26 | %-2.2 | **1 saatlik** 0.1696 (%11 yukarıda), sonra 4 saatlik (%14) | 12s, günlük | ⬇️ altında, %23 yukarıda engel |
+| **HUMA** | 02.01 02:48 | %-2.6 | **1 saatlik** 0.00543 (%4.0 yukarıda), sonra 4 saatlik (%4.4) | yok | ⬇️ altında, %229 yukarıda engel |
+| **BMT** | 02.01 02:03 | %-3.4 | 🟡 **12 saatlik** 0.01385 (%2.2 yukarıda), sonra 1 saatlik (%6.9) | yok | ⬇️ altında, %38 yukarıda engel |
+| **XPL** | 02.01 01:02 | %-3.7 | **1 saatlik** 0.02541 (%13 yukarıda), sonra 4 saatlik (%14) | yok | ⬇️ altında, %174 yukarıda engel |
+| **AUDIO** | 01.01 13:32 | %-4.2 | 🟡 **1 saatlik** 0.00789 (%2.3 yukarıda), sonra 4 saatlik (%4.9) | yok | ⬇️ altında, %56 yukarıda engel |
 
-## 3. Kesişim kapısı: direnç ve magicma (02.01.2027 11:08)
+## 3. Kesişim kapısı: direnç ve magicma (02.01.2027 11:11)
 
 ⭐ = direnç ile magicma yakın. 🟡 kapıda, 🟠 kırıyor, 🔴 kırdı. Tamamı: [kapi.md](kapi.md)
 
 | | Coin | Midas | Zaman | Fiyat | Direnç | Kalan | Magicma | Dip | Mum hacmi | Alıcı 6s | Günlük hacim |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 🟡 kapıda | **TRX** | ✅ | günlük | 0.2829 $ (≈14.65 TL) | 0.2868 (≈14.86 TL) | %1.4 | ⭐ 0.31333–0.31556 (+11%) | 0.2856 | 0.5 kat | %51 | 22.9 mn $ |
+| 🟡 kapıda | **TRX** | ✅ | günlük | 0.283 $ (≈14.66 TL) | 0.2868 (≈14.85 TL) | %1.3 | ⭐ 0.31333–0.31556 (+11%) | 0.2856 | 0.5 kat | %51 | 22.9 mn $ |
 
 <details><summary>Hangi parça hangi sınavda? (sonunda tek sade sistem kalacak)</summary>
 
