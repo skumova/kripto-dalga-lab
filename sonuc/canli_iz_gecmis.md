@@ -1,4 +1,4 @@
-# 👣 İz geçmişi — 02.01.2027 05:35 (TR)
+# 👣 İz geçmişi — 02.01.2027 05:36 (TR)
 
 Sade liste: [canli_iz.md](canli_iz.md) · coin başına ilk sinyal, masraf dahil. Alım listesi değildir.
 
@@ -648,9 +648,9 @@ Sade liste: [canli_iz.md](canli_iz.md) · coin başına ilk sinyal, masraf dahil
 
 ## Karne (her sinyal ayrı, araştırma için)
 
-- Tüm izler: 961 sonuçlandı · 60 dk'da +%5 gören 179 · +%10 gören 69 · işlem yapılsa ortalama %-0.74
-- Hafif izler (mail gitmez): 1870 sonuçlandı · 60 dk'da +%5 gören 142 · +%10 gören 68 · işlem yapılsa ortalama %-0.88
+- Tüm izler: 962 sonuçlandı · 60 dk'da +%5 gören 179 · +%10 gören 69 · işlem yapılsa ortalama %-0.74
+- Hafif izler (mail gitmez): 1871 sonuçlandı · 60 dk'da +%5 gören 142 · +%10 gören 68 · işlem yapılsa ortalama %-0.88
 - Alpha: 267 sonuçlandı · 60 dk'da +%5 gören 73 · +%10 gören 27 · işlem yapılsa ortalama %-0.60
-- Sessiz coinler: 380 sonuçlandı · 60 dk'da +%5 gören 14 · +%10 gören 6 · işlem yapılsa ortalama %-0.93
+- Sessiz coinler: 381 sonuçlandı · 60 dk'da +%5 gören 14 · +%10 gören 6 · işlem yapılsa ortalama %-0.93
 - Hareketli coinler: 314 sonuçlandı · 60 dk'da +%5 gören 92 · +%10 gören 36 · işlem yapılsa ortalama %-0.64
 - 🔥 güçlü: 71 sonuçlandı · 60 dk'da +%5 gören 24 · +%10 gören 7 · işlem yapılsa ortalama %-1.40
