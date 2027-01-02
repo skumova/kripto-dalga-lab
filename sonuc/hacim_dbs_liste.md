@@ -1,6 +1,6 @@
 # 🚪 Sınırda bekleyenler
 
-02.01.2027 03:14 (TR) · 400 coin · izleme listesidir, alım önerisi değildir
+02.01.2027 03:18 (TR) · 400 coin · izleme listesidir, alım önerisi değildir
 
 ## Günlük: magicma ÜSTÜNDE, direnç önünde (≤%12): 0
 
@@ -11,15 +11,17 @@
 
 | Coin | Midas | Fiyat | Direnç | Uzaklık | Dip | Magicma | 24s hacim kat | Alıcı 6s | 7g | Hacim $ | 4H |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| TRX | ✅ | 0.2851 | 0.2868 | %0.6 | 0.2856 (−%-0) | altında (%10) | 1.1 | %42 | -0% | 17.1 mn | kırdı |
+| TRX | ✅ | 0.2854 | 0.2868 | %0.5 | 0.2856 (−%-0) | altında (%10) | 1.1 | %42 | -0% | 17.2 mn | kırdı |
 
-## Günlük: dirence ≤%3, magicma uzak: 3
+## Günlük: dirence ≤%3, magicma uzak: 5
 
 | Coin | Midas | Fiyat | Direnç | Uzaklık | Dip | Magicma | 24s hacim kat | Alıcı 6s | 7g | Hacim $ | 4H |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | PSG | ✅ | 0.266 | 0.267 | %0.4 | 0.265 (−%0) | altında (%38) | 1.1 | %47 | -4% | 0.7 mn | kapıda |
-| CHIP | ✅ | 0.02043 | 0.02088 | %2.2 | 0.02033 (−%0) | altında (%77) | 1.4 | %47 | +1% | 1.9 mn | kırdı |
-| PENDLE | ✅ | 0.936 | 0.957 | %2.2 | 0.936 (−%0) | altında (%80) | 0.5 | %40 | -2% | 0.6 mn | kırdı |
+| PENDLE | ✅ | 0.943 | 0.957 | %1.5 | 0.933 (−%1) | altında (%79) | 0.5 | %40 | -1% | 0.6 mn | kırdı |
+| CHIP | ✅ | 0.02054 | 0.02088 | %1.7 | 0.02033 (−%1) | altında (%76) | 1.4 | %47 | +2% | 1.9 mn | kırdı |
+| ZKP | — | 0.0229 | 0.0234 | %2.2 | 0.0226 (−%1) | altında (%59) | 1.8 | %29 | +1% | 1.0 mn | kapıda |
+| C98 | — | 0.00778 | 0.00795 | %2.2 | 0.00752 (−%3) | altında (%54) | 4.4 | %46 | +13% | 4.2 mn | kırdı |
 
 ## 4 saatlik: magicma ÜSTÜNDE, direnç ≤%4: 0
 
@@ -30,7 +32,7 @@
 
 | Coin | Midas | Fiyat | Direnç | Kırılış hacmi | Magicma | Bugün mü |
 |---|---|---|---|---|---|---|
-| VTHO | — | 0.000391 | 0.000389 | 1.2 | altında (%31) | bugün |
+| VTHO | — | 0.00039 | 0.000389 | 1.2 | altında (%31) | bugün |
 
 ## İleri test defteri
 
